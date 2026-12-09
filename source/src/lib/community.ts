@@ -2,6 +2,7 @@
 // resolved per language via community-core.ts.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from '../kit/markdown';
 import { SITE_LANGS, type SiteLang } from '../locales';
 import {
@@ -16,9 +17,10 @@ export type CommunityEntry = CommunityEntryLike;
 export type CommunityPost = ResolvedCommunityPost<CommunityEntry>;
 
 const CATEGORY_SET = new Set<string>(COMMUNITY_CATEGORIES);
+const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
 
 /** Read all Markdown entries from docs/community/<lang>/ on disk. */
-export function loadCommunityEntries(rootDir = process.cwd()): CommunityEntry[] {
+export function loadCommunityEntries(rootDir = repoRoot): CommunityEntry[] {
 	const baseDir = path.join(rootDir, 'docs', 'community');
 	const entries: CommunityEntry[] = [];
 	if (!existsSync(baseDir)) return entries;
@@ -61,6 +63,6 @@ export function loadCommunityEntries(rootDir = process.cwd()): CommunityEntry[] 
 }
 
 /** All published community posts for `lang`, with English fallback when untranslated. */
-export async function getCommunityPosts(lang: SiteLang, rootDir = process.cwd()): Promise<CommunityPost[]> {
+export async function getCommunityPosts(lang: SiteLang, rootDir = repoRoot): Promise<CommunityPost[]> {
 	return resolveCommunityPosts(loadCommunityEntries(rootDir), lang);
 }

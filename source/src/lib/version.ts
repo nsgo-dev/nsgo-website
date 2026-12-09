@@ -30,7 +30,7 @@ export function pickLatestVersion(candidates: Iterable<string>): string | null {
 }
 
 function versionsFromCommunity(): string[] {
-  const dir = fileURLToPath(new URL('../../docs/community/en/', import.meta.url));
+  const dir = fileURLToPath(new URL('../../../docs/community/en/', import.meta.url));
   const versions: string[] = [];
   try {
     for (const entry of readdirSync(dir)) {
@@ -50,7 +50,7 @@ function versionsFromCommunity(): string[] {
 function versionsFromGitTags(): string[] {
   try {
     const out = execFileSync('git', ['tag', '--list', 'v*'], {
-      cwd: fileURLToPath(new URL('../../', import.meta.url)),
+      cwd: fileURLToPath(new URL('../../../', import.meta.url)),
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     });

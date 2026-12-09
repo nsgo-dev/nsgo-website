@@ -68,6 +68,11 @@ export interface CompiledContent {
 
 export { codeBlockKey };
 
+function communityRootDir(rootDir: string, options: SiteOptions): string {
+	const docsRoot = path.resolve(rootDir, options.docs?.dir ?? './docs/public');
+	return path.resolve(docsRoot, '..', '..');
+}
+
 function scanDocs(rootDir: string, options: SiteOptions, langs: Lang[]): Map<string, Map<Lang, RawDocFile>> {
 	const docsRoot = path.resolve(rootDir, options.docs?.dir ?? './docs/public');
 	const bySlug = new Map<string, Map<Lang, RawDocFile>>();
@@ -232,8 +237,9 @@ export async function compileAllContent(options: SiteOptions, rootDir: string, b
 	const communityPostsByKey: Record<string, any> = {};
 	const renderedCommunityCache = new Map<string, { html: string; headings: Heading[] }>();
 
+	const communityRoot = communityRootDir(rootDir, options);
 	for (const lang of SITE_LANGS) {
-		const posts = await getCommunityPosts(lang, rootDir);
+		const posts = await getCommunityPosts(lang, communityRoot);
 		const summaries: any[] = [];
 		for (let i = 0; i < posts.length; i++) {
 			const post = posts[i];
@@ -302,6 +308,7 @@ export async function allPrerenderPaths(options: SiteOptions, rootDir: string, b
 	const langs = languagesOf(options);
 	const first = langs[0];
 	const rawDocs = scanDocs(rootDir, options, langs);
+	const communityRoot = communityRootDir(rootDir, options);
 	const paths: string[] = [];
 
 	for (const lang of langs) {
@@ -311,7 +318,7 @@ export async function allPrerenderPaths(options: SiteOptions, rootDir: string, b
 		paths.push(`/${pagePath('benchmarks/', lang, first)}`);
 		paths.push(`/${pagePath('community/', lang, first)}`);
 
-		const posts = await getCommunityPosts(lang, rootDir);
+		const posts = await getCommunityPosts(lang, communityRoot);
 		for (const post of posts) {
 			paths.push(`/${pagePath(`community/${post.slug}/`, lang, first)}`);
 		}
@@ -372,9 +379,10 @@ export async function buildStaticEndpoints(options: SiteOptions, rootDir: string
 	}
 
 	// Community RSS feeds for every language
+	const communityRoot = communityRootDir(rootDir, options);
 	for (const lang of SITE_LANGS) {
 		const copy = communityCopies[lang];
-		const posts = await getCommunityPosts(lang, rootDir);
+		const posts = await getCommunityPosts(lang, communityRoot);
 		const xml = buildCommunityRss({
 			site: siteOrigin,
 			base,

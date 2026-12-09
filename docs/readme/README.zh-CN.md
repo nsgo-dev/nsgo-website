@@ -41,7 +41,7 @@
 
 ## 本地运行
 
-需要 [Bun](https://bun.sh)。在存储库根目录运行：
+需要 [Bun](https://bun.sh)。在 `source/` 目录运行：
 
 ```sh
 bun install
@@ -56,15 +56,15 @@ bun run dev
 | --- | --- |
 | `GITHUB_TOKEN` 或 `GH_TOKEN` | 从 GitHub 读取页头的星标数；没有时改用 `gh auth token` |
 
-站点的文字、导航和首页在 [`site.config.ts`](../../site.config.ts) 里。
+站点的文字、导航和首页在 [`source/site.config.ts`](../../source/site.config.ts) 里。
 
 ## 部署
 
-站点预渲染到 `dist/`，作为静态文件部署在 GitHub Pages 上 nsgo.dev 的根路径。
+站点预渲染到 `source/dist/`，作为静态文件部署在 GitHub Pages 上 nsgo.dev 的根路径。
 
 ## 开发
 
-在存储库根目录运行：
+在 `source/` 目录运行：
 
 ```sh
 bun run build        # 类型检查、预渲染 dist/ 并构建 Pagefind 搜索索引

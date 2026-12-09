@@ -23,7 +23,9 @@ export function DocsPage(props: DocsPageProps): JSX.Element {
 	const ui = createMemo(() => docsUI[props.doc.lang]);
 	const hasToc = createMemo(() => props.doc.headings.length > 0);
 	const editHref = createMemo(() => {
-		const normalized = `${s().path}/${props.doc.filePath}`.replace(/\/+/g, '/');
+		const basePath = s().path.replace(/^\/+|\/+$/g, '');
+		const prefix = basePath ? `/${basePath}/` : '/';
+		const normalized = new URL(props.doc.filePath, `https://example.com${prefix}`).pathname.slice(1);
 		return `${s().repo}/edit/${s().branch}/${normalized}`;
 	});
 	let proseRef: HTMLDivElement | undefined;

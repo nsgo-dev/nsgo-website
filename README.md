@@ -41,7 +41,7 @@
 
 ## Run locally
 
-Needs [Bun](https://bun.sh). From the repository root:
+Needs [Bun](https://bun.sh). From `source/`:
 
 ```sh
 bun install
@@ -56,15 +56,15 @@ The site runs at <http://localhost:4321/>. Search works in `bun run build` follo
 | --- | --- |
 | `GITHUB_TOKEN` or `GH_TOKEN` | Reading the header's star count from GitHub; falls back to `gh auth token` |
 
-The site's words, navigation and home page live in [`site.config.ts`](site.config.ts).
+The site's words, navigation and home page live in [`source/site.config.ts`](source/site.config.ts).
 
 ## Deployment
 
-The site is prerendered into `dist/` and served as static files at the root of nsgo.dev on GitHub Pages.
+The site is prerendered into `source/dist/` and served as static files at the root of nsgo.dev on GitHub Pages.
 
 ## Development
 
-From the repository root:
+From `source/`:
 
 ```sh
 bun run build        # typecheck, prerender dist/ and build its Pagefind search index

@@ -3,12 +3,13 @@
 // language, names the sidebar group it is in. Pages without a group come
 // before the groups. site.config.ts builds the sidebar from it and the
 // llms.txt pages list the English pages by it. Runs in Node, at build time,
-// from website/, which Astro and the share-cards command run in.
+// from source/.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { NON_DEFAULT_LANGS, type SiteLang } from '../locales';
 
-export const docsDir = path.resolve('docs/public');
+export const docsDir = fileURLToPath(new URL('../../../docs/public', import.meta.url));
 
 export interface DocPage {
   /** The page's path below its language, without .md, such as ui/button or authoring/index. */
