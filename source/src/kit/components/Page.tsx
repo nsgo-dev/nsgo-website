@@ -4,7 +4,9 @@ import type { JSX } from '@solidjs/web';
 import { Show } from 'solid-js';
 import { useRouterState } from '@tanstack/solid-router';
 import type { SidebarEntry } from 'virtual:nsgo-website/content';
+import { docsUI } from '../docs-ui';
 import type { Lang } from '../locales';
+import DocsSidebar from './shell/DocsSidebar';
 import MenuPane from './shell/MenuPane';
 import SiteFooter from './shell/SiteFooter';
 import SiteHeader from './shell/SiteHeader';
@@ -31,26 +33,25 @@ export function Page(props: PageProps): JSX.Element {
 	return (
 		<div class={{ shell: true, 'is-home': isHome(), 'is-docs': isDocs() }}>
 			<SiteHeader lang={props.lang} pathname={pathname()} is404={props.is404} />
+			<MenuPane lang={props.lang} pathname={pathname()} is404={props.is404} />
 			<Show
 				when={isDocs()}
 				fallback={
-					<>
-						<MenuPane lang={props.lang} pathname={pathname()} docked={false} is404={props.is404} />
-						<div class="main-frame" data-pagefind-body={props.search ? '' : undefined}>
-							<main>{props.children}</main>
-						</div>
-					</>
+					<div class="main-frame" data-pagefind-body={props.search ? '' : undefined}>
+						<main>{props.children}</main>
+					</div>
 				}
 			>
 				<div class="container docs-frame">
-					<MenuPane
-						lang={props.lang}
-						pathname={pathname()}
-						docked
-						is404={props.is404}
-						sidebar={props.sidebar}
-						currentSlug={props.currentSlug}
-					/>
+					<Show when={props.sidebar}>
+						{(entries) => (
+							<aside class="docs-sidebar">
+								<nav class="sidebar-content" aria-label={docsUI[props.lang].sidebar}>
+									<DocsSidebar entries={entries()} currentSlug={props.currentSlug ?? ''} />
+								</nav>
+							</aside>
+						)}
+					</Show>
 					<div class="main-frame" data-pagefind-body={props.search !== false ? '' : undefined}>
 						{props.children}
 					</div>

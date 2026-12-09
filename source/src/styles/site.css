@@ -62,7 +62,8 @@
 }
 
 /* The package shows the seven links from 50rem, but the row is too wide
-   there for the longer locales. Below 72rem the links move into the menu.
+   there for the longer locales. Below 72rem the links move into the header
+   menu on every page (leaving the docs sidebar dedicated to docs).
    The search stays an icon until 76rem; only English, Chinese and Korean
    show the full field then, since the longer locales need the space. */
 @media (min-width: 50rem) and (max-width: 71.99rem) {
@@ -70,18 +71,9 @@
     display: none;
   }
 
-  .site-header .sponsor-button {
+  .site-header .sponsor-button,
+  .site-header .menu-button {
     display: inline-flex;
-  }
-
-  /* A page without docs opens the menu; a docs page shows the same links
-     in its docked sidebar. */
-  .shell:not(:has(.menu-pane[data-docked])) .site-header .menu-button {
-    display: inline-flex;
-  }
-
-  .docs-frame .menu-pane[data-docked] .menu-links {
-    display: grid;
   }
 }
 

@@ -63,48 +63,34 @@ export function TableOfContents(props: TableOfContentsProps): JSX.Element {
 						fallbackTitle={props.pageTitle}
 					/>
 				</Show>
-				<div class="mobile-starlight-toc-wrap" style={{ flex: '1', 'min-width': 0 }}>
-					<div class="mobile-toc-host">
-						<Popover open={mobileOpen()} onOpenChange={(next) => setMobileOpen(next)}>
-							<div class="toc-trigger-row" style={{ display: 'flex', 'align-items': 'center', 'justify-content': 'space-between', gap: '0.5rem' }}>
-								<span class="display-current" style={{ color: 'var(--muted)', 'font-size': '0.8125rem', overflow: 'hidden', 'text-overflow': 'ellipsis', 'white-space': 'nowrap' }}>
-									{activeLabel()}
-								</span>
-								<PopoverTrigger class="toggle" style={{ 'margin-inline-start': 'auto', display: 'inline-flex', 'align-items': 'center', gap: '0.375rem', padding: '0.375rem 0.625rem', border: 0, 'border-radius': '0.625rem', 'background-color': 'var(--surface)', color: 'var(--text)', 'font-size': '0.8125rem', cursor: 'pointer' }}>
-									<span>{ui().onThisPage}</span>
-									<KitIcon name="down-caret" size="0.95rem" class="caret" />
-								</PopoverTrigger>
-							</div>
-							<PopoverContent inline class="dropdown" style={{ position: 'absolute', top: 'calc(100% + 0.625rem)', right: '1.25rem', width: 'max-content', 'min-width': '11rem', 'max-width': 'min(16rem, calc(100vw - 2.5rem))', 'max-height': 'min(60vh, 24rem)', 'overflow-y': 'auto', padding: '0.25rem', border: '1px solid var(--border)', 'border-radius': '0.75rem', 'background-color': 'var(--bg)', 'box-shadow': '0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -8px rgb(0 0 0 / 0.2)', 'z-index': 60 }}>
-								<ul class="isMobile" style={{ 'list-style': 'none', padding: 0, margin: 0 }}>
-									<For each={items()}>
-										{(h) => (
-											<li>
-												<a
-													href={`#${h.slug}`}
-													aria-current={activeId() === h.slug ? 'true' : undefined}
-													style={{
-														display: 'block',
-														padding: '0.4375rem 0.625rem',
-														'padding-inline-start': `calc(0.625rem + ${Math.max(0, h.depth - 2)} * 0.75rem)`,
-														'border-radius': '0.5rem',
-														color: activeId() === h.slug ? 'var(--accent)' : 'var(--muted)',
-														'font-size': '0.8125rem',
-														'font-weight': activeId() === h.slug ? '550' : '400',
-														'line-height': '1.35',
-														'text-decoration': 'none',
-													}}
-													onClick={() => setMobileOpen(false)}
-												>
-													{h.text}
-												</a>
-											</li>
-										)}
-									</For>
-								</ul>
-							</PopoverContent>
-						</Popover>
-					</div>
+				<div class="mobile-toc-host">
+					<Popover open={mobileOpen()} onOpenChange={(next) => setMobileOpen(next)}>
+						<div class="toc-trigger-row">
+							<span class="display-current">{activeLabel()}</span>
+							<PopoverTrigger class="toggle">
+								<span>{ui().onThisPage}</span>
+								<KitIcon name="down-caret" size="0.95rem" class="caret" />
+							</PopoverTrigger>
+						</div>
+						<PopoverContent inline class="dropdown">
+							<ul class="isMobile">
+								<For each={items()}>
+									{(h) => (
+										<li>
+											<a
+												href={`#${h.slug}`}
+												aria-current={activeId() === h.slug ? 'true' : undefined}
+												style={{ '--depth': String(Math.max(0, h.depth - 2)) }}
+												onClick={() => setMobileOpen(false)}
+											>
+												{h.text}
+											</a>
+										</li>
+									)}
+								</For>
+							</ul>
+						</PopoverContent>
+					</Popover>
 				</div>
 			</div>
 

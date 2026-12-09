@@ -212,11 +212,13 @@ code {
 	text-decoration: none;
 }
 
-.toc mobile-starlight-toc {
+.mobile-toc-host {
 	position: relative;
+	flex: 1;
+	min-width: 0;
 }
 
-.toc mobile-starlight-toc .toc-trigger-row {
+.mobile-toc-host .toc-trigger-row {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -224,47 +226,63 @@ code {
 	width: 100%;
 }
 
-.toc mobile-starlight-toc .toggle {
+.mobile-toc-host .toggle {
 	display: inline-flex;
+	flex: none;
 	align-items: center;
 	gap: 0.375rem;
+	margin-inline-start: auto;
 	padding: 0.375rem 0.625rem;
 	border: 0;
 	border-radius: 0.625rem;
 	background-color: var(--surface);
 	color: var(--text);
+	font: inherit;
 	font-size: 0.8125rem;
 	font-weight: 500;
 	cursor: pointer;
+	transition: background-color 0.15s;
 }
 
-.toc mobile-starlight-toc .toggle[aria-expanded='true'] {
+.mobile-toc-host .toggle:hover,
+.mobile-toc-host .toggle[aria-expanded='true'] {
 	background-color: var(--surface-2);
 }
 
-.toc mobile-starlight-toc .toggle[aria-expanded='true'] .caret {
-	transform: rotate(-90deg);
+.mobile-toc-host .toggle:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
 }
 
-.toc mobile-starlight-toc .display-current {
+.mobile-toc-host .toggle .caret {
+	color: var(--muted);
+	transition: transform 0.2s var(--ease);
+}
+
+.mobile-toc-host .toggle[aria-expanded='true'] .caret {
+	transform: rotate(180deg);
+}
+
+.mobile-toc-host .display-current {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+	color: var(--muted);
 	font-size: 0.8125rem;
 }
 
-.toc mobile-starlight-toc .dropdown {
+.mobile-toc-host .dropdown {
 	overflow-y: auto;
 	z-index: 60;
 }
 
-.toc mobile-starlight-toc .dropdown ul {
+.mobile-toc-host .dropdown ul {
 	list-style: none;
 	padding: 0;
 	margin: 0;
 }
 
-.toc mobile-starlight-toc .isMobile a {
+.mobile-toc-host .isMobile a {
 	display: flex;
 	padding-inline-start: calc(var(--pad-inline, 0.625rem) + var(--depth, 0) * 0.75rem);
 	padding-inline-end: 0.625rem;
@@ -1081,7 +1099,7 @@ code {
 	color: var(--faint);
 }
 
-/* Mobile MenuPane state (non-native popover support for Solid + UI SDK) */
+/* Collapsed navigation menu state */
 .menu-pane {
 	display: none;
 }
@@ -1100,12 +1118,6 @@ code {
 
 body:has(.menu-pane[data-open]) {
 	overflow: hidden;
-}
-
-@media (min-width: 50rem) {
-	body:has(.menu-pane[data-open][data-docked]) {
-		overflow: auto;
-	}
 }
 
 /* ChoiceGroup (mobile language / theme radios) */

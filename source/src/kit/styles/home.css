@@ -450,7 +450,7 @@
 	--end-bg: #ffffff;
 	box-shadow: var(--shadow);
 }
-.end-card > :not(ascii-field) {
+.end-card > :not(.ascii-field) {
 	position: relative;
 	z-index: 1;
 }
