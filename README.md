@@ -26,16 +26,16 @@
 </p>
 
 <p align="center">
-  The source of <a href="https://nsgo.dev">nsgo.dev</a>, the website of the NSGo UI framework for Go: home page, docs, community, benchmarks, sponsors and the live gallery.
+  The source of <a href="https://nsgo.dev">nsgo.dev</a>, the website of the NSGo UI framework for Go: home page, docs, community, benchmarks and sponsors.
 </p>
 
 ## Features
 
-- Home page with every platform NSGo runs on, real gallery screens and the tool's workflow.
-- Searchable docs from [`docs/public/`](docs/public/) whose marked code blocks run live in the page.
-- Community posts and release notes from [`docs/community/`](docs/community/), with RSS feeds.
+- Home page with every platform NSGo runs on, gallery screens and the tool's workflow.
+- Searchable docs from [`docs/public/`](docs/public/) built with SolidJS, TanStack Start, UI SDK and Pagefind.
+- Community posts and release notes from [`docs/community/`](docs/community/), with localized RSS feeds.
 - Benchmarks page drawn from [`benchmark/results/`](benchmark/results/).
-- Sponsors page, the NSGo gallery as a web app and the `install.sh` installer.
+- Sponsors page and the `install.sh` installer.
 - `llms.txt` and `llms-full.txt` for language models.
 - Fourteen interface languages; docs and posts in English and Chinese.
 
@@ -48,40 +48,28 @@ bun install
 bun run dev
 ```
 
-The site runs at <http://localhost:4321/>. Search works only in `bun run build` followed by `bun run preview`.
-
-The gallery and the docs' live boxes are NSGo apps built from a local [nsgo](https://github.com/nsgo-dev/nsgo) checkout, which needs Go:
-
-```sh
-NSGO_REPO=../nsgo bun run build:all
-```
-
-Without them the site still builds, and its gallery links and live boxes stay empty.
+The site runs at <http://localhost:4321/>. Search works in `bun run build` followed by `bun run preview`.
 
 ## Configuration
 
 | Variable | Used for |
 | --- | --- |
-| `NSGO_REPO` | Path to the nsgo checkout for the gallery and live boxes; defaults to the parent folder |
 | `GITHUB_TOKEN` or `GH_TOKEN` | Reading the header's star count from GitHub; falls back to `gh auth token` |
 
 The site's words, navigation and home page live in [`site.config.ts`](site.config.ts).
 
 ## Deployment
 
-The site is built into `dist/` and served as static files at the root of nsgo.dev on GitHub Pages.
+The site is prerendered into `dist/` and served as static files at the root of nsgo.dev on GitHub Pages.
 
 ## Development
 
 From the repository root:
 
 ```sh
-bun run build        # typecheck, then build dist/ and its search index
+bun run build        # typecheck, prerender dist/ and build its Pagefind search index
+bun run preview      # preview the built static dist/ locally
 bun test             # unit tests
-bun run gallery      # rebuild only the gallery
-bun run live         # rebuild only the docs' live boxes
-bun run screenshots  # retake the home page's gallery screens
-bun run share-cards  # redraw the cards a shared link shows
 ```
 
 Read [ARCHITECTURE.md](ARCHITECTURE.md) before changing code and [AGENTS.md](AGENTS.md) for how work is done here.

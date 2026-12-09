@@ -1,0 +1,162 @@
+// Single community post reading view with sticky scroll-spied TOC and pager.
+import type { JSX } from '@solidjs/web';
+import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
+import type { CommunityPostData } from 'virtual:nsgo-website/content';
+import { Page, SiteLink } from '../kit/components';
+import { base } from '../kit/site';
+import { DATE_LOCALES, type SiteLang } from '../locales';
+import { communityHref } from '../lib/community-core';
+import { LANG_LABELS, communityCopies } from '../lib/community-copy';
+import Icon from './Icon';
+
+const REPO = 'https://github.com/nsgo-dev/nsgo';
+
+export function CommunityPostView(props: { lang: SiteLang; post: CommunityPostData }): JSX.Element {
+  const copy = createMemo(() => communityCopies[props.lang]);
+  const tocHeadings = createMemo(() => props.post.headings.filter((h) => h.depth === 2 || h.depth === 3));
+  const editHref = createMemo(() => `${REPO}/edit/main/${props.post.repoPath}`);
+  const listHref = createMemo(() => communityHref(props.lang, undefined, `${base}/`));
+  const formattedDate = createMemo(() =>
+    new Date(props.post.date).toLocaleDateString(DATE_LOCALES[props.lang], {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }),
+  );
+
+  const [activeId, setActiveId] = createSignal('');
+
+  createEffect(
+    () => tocHeadings().map((h) => h.slug),
+    (slugs) => {
+      if (!slugs.length) return;
+      setActiveId(slugs[0]);
+      const targets = slugs
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
+      if (!targets.length) return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting);
+          if (visible.length > 0) setActiveId(visible[0].target.id);
+        },
+        { rootMargin: '-80px 0px -70% 0px', threshold: 0 },
+      );
+      for (const el of targets) observer.observe(el);
+      return () => observer.disconnect();
+    },
+  );
+
+  return (
+    <Page lang={props.lang} title={props.post.title} description={props.post.description} search>
+      <article class="comm-post">
+        <div class="container">
+          <div class={{ 'comm-post__grid': true, 'comm-post__grid--single': tocHeadings().length === 0 }}>
+            <div class="comm-post__main">
+              <SiteLink class="comm-back" href={listHref()}>
+                <Icon name="arrow-left" size={15} />
+                <span>{copy().back}</span>
+              </SiteLink>
+
+              <Show when={props.post.isFallback}>
+                <p class="comm-notice" role="note">
+                  {copy().fallbackNotice(LANG_LABELS[props.post.sourceLang])}
+                </p>
+              </Show>
+
+              <header class="comm-post__head">
+                <div class="comm-post__meta">
+                  <span class={`comm-badge comm-badge--${props.post.category}`}>
+                    {copy().categories[props.post.category]}
+                  </span>
+                  <Show when={props.post.version}>{(v) => <span class="comm-version">{v()}</span>}</Show>
+                  <time datetime={props.post.date.slice(0, 10)}>{formattedDate()}</time>
+                </div>
+                <h1>{props.post.title}</h1>
+                <p class="comm-post__lead">{props.post.description}</p>
+                <div class="comm-post__byline">
+                  <Show
+                    when={props.post.authorUrl}
+                    fallback={<span class="comm-post__author">{props.post.author}</span>}
+                  >
+                    {(authorUrl) => (
+                      <a class="comm-post__author" href={authorUrl()} target="_blank" rel="noopener noreferrer">
+                        {props.post.author}
+                      </a>
+                    )}
+                  </Show>
+                  <span aria-hidden="true">·</span>
+                  <span>{copy().readingTime(props.post.readingMinutes)}</span>
+                </div>
+                <Show when={props.post.tags.length > 0}>
+                  <ul class="comm-tags">
+                    <For each={props.post.tags}>{(tag) => <li>{tag}</li>}</For>
+                  </ul>
+                </Show>
+              </header>
+
+              <div
+                class="sl-markdown-content comm-prose"
+                lang={DATE_LOCALES[props.post.sourceLang]}
+                innerHTML={props.post.html}
+              />
+
+              <footer class="comm-post__foot">
+                <a class="comm-post__edit" href={editHref()} target="_blank" rel="noopener noreferrer">
+                  <span>{copy().editOnGitHub}</span>
+                  <Icon name="external" size={13} />
+                </a>
+
+                <Show when={props.post.newer || props.post.older}>
+                  <nav class="comm-pager" aria-label={copy().heading}>
+                    <Show when={props.post.newer}>
+                      {(newer) => (
+                        <SiteLink class="comm-pager__link" href={communityHref(props.lang, newer().slug, `${base}/`)} rel="prev">
+                          <span>{copy().newer}</span>
+                          <span class="comm-pager__title">{newer().title}</span>
+                        </SiteLink>
+                      )}
+                    </Show>
+                    <Show when={props.post.older}>
+                      {(older) => (
+                        <SiteLink
+                          class="comm-pager__link comm-pager__link--next"
+                          href={communityHref(props.lang, older().slug, `${base}/`)}
+                          rel="next"
+                        >
+                          <span>{copy().older}</span>
+                          <span class="comm-pager__title">{older().title}</span>
+                        </SiteLink>
+                      )}
+                    </Show>
+                  </nav>
+                </Show>
+              </footer>
+            </div>
+
+            <Show when={tocHeadings().length > 0}>
+              <aside class="comm-toc" aria-label={copy().onThisPage}>
+                <h2>{copy().onThisPage}</h2>
+                <nav>
+                  <ul>
+                    <For each={tocHeadings()}>
+                      {(h) => (
+                        <li data-depth={h.depth}>
+                          <a href={`#${h.slug}`} aria-current={activeId() === h.slug ? 'true' : undefined}>
+                            {h.text}
+                          </a>
+                        </li>
+                      )}
+                    </For>
+                  </ul>
+                </nav>
+              </aside>
+            </Show>
+          </div>
+        </div>
+      </article>
+    </Page>
+  );
+}
+
+export default CommunityPostView;

@@ -1,13 +1,14 @@
 /// <reference path="./virtual.d.ts" />
 // The settings each language's pages render, and the site's paths.
-import options from 'virtual:nsgo-website/options';
+import options, { roadmap as buildRoadmap, stars as buildStars } from 'virtual:nsgo-website/options';
 import type { Lang } from './config';
 import { languagesOf, resolveHref, resolveSite, type Resolved } from './resolve';
 import { locales } from './locales';
 
-export { options };
+export { options, buildStars as stars, buildRoadmap as roadmap };
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
+export const siteUrl = (options.siteUrl ?? 'https://nsgo.dev').replace(/\/$/, '');
 
 /** The site's languages; the first is served at the root. */
 export const langs = languagesOf(options);
@@ -26,7 +27,7 @@ export function hrefIn(href: string, lang: Lang) {
 	return resolveHref(href, lang, first, base);
 }
 
-/** The site's language of a Starlight route's BCP-47 tag. */
+/** The site's language of a BCP-47 tag. */
 export function langOf(tag: string): Lang {
 	return langs.find((l) => locales[l].tag.toLowerCase() === tag.toLowerCase()) ?? first;
 }
@@ -43,4 +44,12 @@ export function pathIn(pathname: string, lang: Lang): string {
 	let path = pathname.slice(base.length).replace(/^\//, '');
 	if (from !== first) path = path.slice(from.length).replace(/^\//, '');
 	return `${base}/${lang === first ? '' : `${lang}/`}${path}`;
+}
+
+/** Normalize a href for local dev when linking to a site-hosted gallery. */
+export function resolveDevHref(href: string): string {
+	if (import.meta.env?.DEV && href.startsWith(`${siteUrl}/gallery/`)) {
+		return href.slice(siteUrl.length);
+	}
+	return href;
 }

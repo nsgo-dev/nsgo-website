@@ -1,0 +1,140 @@
+// Shared shell state: theme choice (auto / light / dark), language choice
+// (auto / lang code), and mobile menu open state, synced with localStorage
+// and document.documentElement dataset attributes.
+import type { JSX } from '@solidjs/web';
+import { createContext, createSignal, onSettled, useContext, type Accessor } from 'solid-js';
+import { useRouter } from '@tanstack/solid-router';
+import { locales, type Lang } from '../../locales';
+import { pickLanguage } from '../../scripts/language';
+import { langs, pathIn, site } from '../../site';
+
+export type ThemeChoice = 'auto' | 'light' | 'dark';
+
+export interface ShellContextValue {
+	themeChoice: Accessor<ThemeChoice>;
+	setThemeChoice: (choice: ThemeChoice) => void;
+	languageChoice: Accessor<string>;
+	chooseLanguage: (choice: string, currentLang: Lang, currentPathname: string, is404: boolean) => void;
+	menuOpen: Accessor<boolean>;
+	setMenuOpen: (open: boolean) => void;
+	scrolled: Accessor<boolean>;
+}
+
+const ShellContext = createContext<ShellContextValue>();
+
+export function useShell(): ShellContextValue {
+	const ctx = useContext(ShellContext);
+	if (!ctx) throw new Error('useShell must be used within ShellProvider');
+	return ctx;
+}
+
+export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
+	const router = useRouter();
+	const [themeChoice, setThemeChoiceSignal] = createSignal<ThemeChoice>('auto');
+	const [languageChoice, setLanguageChoiceSignal] = createSignal<string>('auto');
+	const [menuOpen, setMenuOpen] = createSignal(false);
+	const [scrolled, setScrolled] = createSignal(false);
+
+	const applyTheme = (choice: ThemeChoice) => {
+		const isLight = typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: light)').matches;
+		const resolved = choice === 'auto' ? (isLight ? 'light' : 'dark') : choice;
+		document.documentElement.dataset.theme = resolved;
+		document.documentElement.dataset.themeChoice = choice;
+		setThemeChoiceSignal(choice);
+	};
+
+	const setThemeChoice = (choice: ThemeChoice) => {
+		try {
+			localStorage.setItem('starlight-theme', choice === 'auto' ? '' : choice);
+		} catch {
+			// Ignore storage errors in private contexts.
+		}
+		applyTheme(choice);
+	};
+
+	const chooseLanguage = (choice: string, currentLang: Lang, currentPathname: string, is404: boolean) => {
+		try {
+			localStorage.setItem('site-language', choice);
+		} catch {
+			// Ignore storage errors.
+		}
+		document.documentElement.dataset.languageChoice = choice;
+		setLanguageChoiceSignal(choice);
+
+		const choices = langs.map((code) => ({ code, tag: locales[code].tag }));
+		const want = (choice === 'auto' ? pickLanguage(navigator.languages || [navigator.language], choices) : choice) as Lang;
+		if (want !== currentLang) {
+			const dest = is404 ? site[want].paths.home : pathIn(currentPathname, want);
+			setMenuOpen(false);
+			void router.navigate({ href: dest });
+		}
+	};
+
+	onSettled(() => {
+		const storedTheme = localStorage.getItem('starlight-theme');
+		const initialTheme: ThemeChoice = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'auto';
+		applyTheme(initialTheme);
+
+		const storedLang = localStorage.getItem('site-language') || 'auto';
+		document.documentElement.dataset.languageChoice = storedLang;
+		setLanguageChoiceSignal(storedLang);
+
+		const system = matchMedia('(prefers-color-scheme: light)');
+		const onSystemChange = () => {
+			const cur = localStorage.getItem('starlight-theme');
+			if (cur !== 'light' && cur !== 'dark') applyTheme('auto');
+		};
+		system.addEventListener('change', onSystemChange);
+
+		const onScroll = () => setScrolled(window.scrollY > 0);
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+
+		// Close mobile menu when crossing into desktop breakpoint.
+		const wide = matchMedia('(min-width: 50rem)');
+		const onWide = () => {
+			if (wide.matches) setMenuOpen(false);
+		};
+		wide.addEventListener('change', onWide);
+
+		// Global click handler for markdown code block copy buttons.
+		const onDocClick = (e: MouseEvent) => {
+			const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-copy-code]');
+			if (!btn) return;
+			const code = btn.dataset.copyCode ?? '';
+			void navigator.clipboard?.writeText(code).then(() => {
+				btn.setAttribute('data-copied', '');
+				const prevTitle = btn.title;
+				if (btn.dataset.copiedLabel) btn.title = btn.dataset.copiedLabel;
+				window.setTimeout(() => {
+					btn.removeAttribute('data-copied');
+					btn.title = prevTitle;
+				}, 1500);
+			});
+		};
+		document.addEventListener('click', onDocClick);
+
+		return () => {
+			system.removeEventListener('change', onSystemChange);
+			window.removeEventListener('scroll', onScroll);
+			wide.removeEventListener('change', onWide);
+			document.removeEventListener('click', onDocClick);
+		};
+	});
+
+	return (
+		<ShellContext
+			value={{
+				themeChoice,
+				setThemeChoice,
+				languageChoice,
+				chooseLanguage,
+				menuOpen,
+				setMenuOpen,
+				scrolled,
+			}}
+		>
+			{props.children}
+		</ShellContext>
+	);
+}

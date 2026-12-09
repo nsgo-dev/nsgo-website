@@ -3,27 +3,38 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev --ignore-lock",
-    "build": "astro check && astro build",
-    "build:all": "bun run gallery && bun run live && bun run build",
-    "preview": "astro preview",
-    "gallery": "bun scripts/build-gallery.mjs",
-    "live": "bun scripts/build-live.mjs",
+    "dev": "vite dev --port 4321",
+    "build": "bun run typecheck && vite build",
+    "preview": "vite preview --port 4321",
     "test": "bun test",
-    "typecheck": "astro check",
-    "screenshots": "bun scripts/screenshots.mjs",
-    "share-cards": "bun scripts/share-cards.ts"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.4.8",
-    "@astrojs/starlight": "^0.43.1",
-    "astro": "^7.4.14",
+    "@solidjs/web": "^2.0.5",
+    "@tanstack/solid-router": "2.0.0-rc.12",
+    "@tanstack/solid-start": "2.0.0-rc.12",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/solid": "0.1.0-beta.24",
+    "github-slugger": "^2.0.0",
     "kubai-icons": "^0.12.0",
     "mdast-util-from-markdown": "^2.1.0",
+    "rehype-raw": "^7.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "shiki": "^4.6.1",
+    "solid-js": "^2.0.5",
+    "unified": "^11.0.5",
+    "yaml": "^2.8.1",
     "zstddec": "0.3.4"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@types/node": "^22.15.0",
+    "pagefind": "^1.6.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
   }
 }

@@ -1,6 +1,6 @@
 // nsgo.dev's settings for nsgo-website, which builds the site from them:
 // the header and footer, the home page and the docs of docs/public/.
-// astro.config.mjs and the share-cards command read this file.
+// vite.config.ts and the share-cards command read this file.
 import { defineSite } from './src/kit/config';
 import { communityCopies } from './src/lib/community-copy';
 import { docGroups } from './src/lib/docs';
@@ -38,6 +38,7 @@ const benchmarksLabel = {
 };
 
 export default defineSite({
+  siteUrl: 'https://nsgo.dev',
   languages: [...SITE_LANGS],
   name: 'NSGo',
   title: {
@@ -316,8 +317,6 @@ export default defineSite({
   // The icons of the workflow's steps, which its component draws.
   icons: ['folder-plus', 'play', 'test-tube', 'package-check'],
   customCss: ['./src/styles/site.css'],
-  // These replace nsgo-website's own route middleware, so its share cards come first; src/seo.ts adds the pages' structured data.
-  starlight: { routeMiddleware: ['./src/kit/share.ts', './src/seo.ts'] },
   home: {
     status: {
       en: `${version} · Open source`,
@@ -407,7 +406,7 @@ export default defineSite({
         href: gallery,
       },
     ],
-    visual: './src/components/home/Platforms.astro',
+    visual: './src/components/home/Platforms.tsx',
     sections: buildHomeSections(repo, gallery, goApp),
   },
 });

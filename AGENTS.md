@@ -1,6 +1,6 @@
 # NSGo Website
 
-The source of nsgo.dev, built with Astro and Starlight. Read [ARCHITECTURE.md](ARCHITECTURE.md) before coding.
+The source of nsgo.dev, built with SolidJS, TanStack Start and UI SDK. Read [ARCHITECTURE.md](ARCHITECTURE.md) before coding.
 
 ## Principles
 

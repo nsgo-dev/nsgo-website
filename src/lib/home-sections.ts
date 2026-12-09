@@ -452,8 +452,8 @@ export function buildHomeSections(repo: string, gallery: string, goApp: string):
     (Object.entries(COPY) as [SiteLang, SectionCopy][]).map(([lang, c]) => [
       lang,
       [
-        { type: 'component', component: './src/components/home/Screens.astro' },
-        { type: 'component', component: './src/components/home/How.astro' },
+        { type: 'component', component: './src/components/home/Screens.tsx' },
+        { type: 'component', component: './src/components/home/How.tsx' },
         {
           type: 'features',
           id: 'features',
@@ -469,7 +469,7 @@ export function buildHomeSections(repo: string, gallery: string, goApp: string):
           items: c.api.items.map(([title, text], i) => ({ icon: API_ICONS[i], title, text })),
           code: { lang: 'go', code: goApp },
         },
-        { type: 'component', component: './src/components/home/Workflow.astro' },
+        { type: 'component', component: './src/components/home/Workflow.tsx' },
         {
           type: 'end',
           logo: 'nsgo',

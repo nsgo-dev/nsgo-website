@@ -3,11 +3,10 @@
 // any larger part, such as a whole section or the whole home page, when the
 // languages differ in more than their words. A language a value leaves out
 // takes the site's first language's value.
-import type { StarlightUserConfig } from '@astrojs/starlight/types';
-import type { StarlightIcon } from '@astrojs/starlight/types';
+import type { KitIconName } from './icon-paths';
 import type { Lang } from './locales';
 
-export type { Lang };
+export type { Lang, KitIconName };
 
 /** A value for every language, or one per language by its code. */
 export type Localized<T> = T | { [L in Lang]?: T };
@@ -24,8 +23,8 @@ export interface Link {
 	href: Text;
 	/** A line under the label in menus. */
 	note?: Text;
-	/** A Starlight icon, or 'nsgo' for NSGo's logo. */
-	icon?: StarlightIcon | 'nsgo';
+	/** A kit icon, or 'nsgo' for NSGo's logo. */
+	icon?: KitIconName | 'nsgo';
 	/** An image file, from the project's root, shown round in place of the icon. */
 	avatar?: string;
 }
@@ -42,8 +41,8 @@ export interface Action {
 	href: Text;
 	/** primary is filled, secondary outlined; the first is primary unless set. */
 	variant?: 'primary' | 'secondary';
-	/** A Starlight icon before the label. */
-	icon?: StarlightIcon;
+	/** A kit icon before the label. */
+	icon?: KitIconName;
 }
 
 /** One highlight of a section: a Kubai icon, a title and a sentence or two. */
@@ -84,7 +83,7 @@ export interface SplitSection extends SectionHead {
 	type: 'split';
 	items?: Localized<Item[]>;
 	code?: { code: string; lang: string };
-	/** An .astro component, from the project's root, given { lang }. */
+	/** A Solid component module, from the project's root, given { lang }. */
 	component?: string;
 }
 
@@ -96,7 +95,7 @@ export interface EndSection extends SectionHead {
 	actions?: Action[];
 }
 
-/** A project's own .astro component, from the project's root, given { lang }. */
+/** A project's own Solid component module, from the project's root, given { lang }. */
 export interface ComponentSection {
 	type: 'component';
 	component: string;
@@ -114,12 +113,12 @@ export interface HomeContent {
 	actions?: Action[];
 	/** Short tags under the buttons, as the platforms. */
 	chips?: Localized<string[]>;
-	/** The .astro component beside the words, from the project's root, given { lang }. */
+	/** The Solid component module beside the words, from the project's root, given { lang }. */
 	visual?: string;
 	sections?: Localized<Section[]>;
 }
 
-/** A Starlight sidebar group or entry, its labels in each language. */
+/** A docs sidebar group or entry, its labels in each language. */
 export type SidebarItem =
 	| string
 	| { label: Text; slug: string }
@@ -132,7 +131,7 @@ export interface DocsOptions {
 	 * The folder of the docs, from the site's root, with one folder per
 	 * language named by its code: with English first, en/quick-start.md is
 	 * served as docs/quick-start/ and zh/quick-start.md as
-	 * zh/docs/quick-start/. Defaults to ../docs/public.
+	 * zh/docs/quick-start/. Defaults to ./docs/public.
 	 */
 	dir?: string;
 	/** Every docs page by its first language's slug, as 'docs/quick-start'. */
@@ -184,21 +183,14 @@ export interface Sponsor {
 
 /**
  * A tier of the sponsors page: its title, as the project's own tiers name
- * it, and how its sponsors show. featured is a card of a logo and a line,
- * large and small are logos, service a logo with what the sponsor gives
- * instead of money, avatar a person's picture over their name and name the
- * name alone.
+ * it, and how its sponsors show.
  */
 export interface SponsorTier {
 	title: Text;
 	layout: 'featured' | 'large' | 'small' | 'service' | 'avatar' | 'name';
 	/** Whether the home page shows the tier too, before its closing card. */
 	home?: boolean;
-	/**
-	 * The places the tier offers. Its empty places show as one invitation;
-	 * sponsors beyond them still show, and the build warns, as a tier's
-	 * places are kept by the sponsors already in it.
-	 */
+	/** The places the tier offers. */
 	places?: number;
 	sponsors: Sponsor[];
 }
@@ -216,25 +208,10 @@ export interface Maintainer {
 	href?: string;
 }
 
-/**
- * The sponsors page, its links in the header's navigation and the
- * footer's corner, and its home tiers on the home page. A tier shows when it has sponsors or empty
- * places.
- */
 export interface SponsorsOptions {
-	/**
-	 * Where readers sponsor the project; defaults to the repository owner's
-	 * GitHub Sponsors. Unused with maintainers.
-	 */
 	href?: string;
-	/**
-	 * The people readers sponsor, as cards atop the page in place of its
-	 * button; invitations to empty places then lead to them.
-	 */
 	maintainers?: Maintainer[];
-	/** The words under the page's title. */
 	description?: Text;
-	/** In the order the page shows them. */
 	tiers: SponsorTier[];
 }
 
@@ -249,63 +226,36 @@ export interface Strings {
 }
 
 export interface SiteOptions {
-	/**
-	 * The languages the site is in, by code, of those in locales.ts: en, zh,
-	 * zh-tw, ja, ko, es, fr, de, pt, ru, it, vi, id and tr. The first is
-	 * served at the root and each other under its code. Defaults to en and zh.
-	 */
+	/** Public origin URL of the deployed site, e.g. https://nsgo.dev */
+	siteUrl?: string;
 	languages?: Lang[];
-	/** The project's name, beside the logo and in titles. */
 	name: string;
-	/** The home page's title. */
 	title: Text;
 	description: Text;
-	/** The logo, an image file from the site's root, such as ./src/assets/logo.png. */
 	logo: string;
-	/** In public/; defaults to /favicon.svg. */
 	favicon?: string;
-	/** In public/, such as /apple-touch-icon.png. */
 	appleTouchIcon?: string;
-	/** The project's GitHub repository, as https://github.com/owner/name. */
 	repo: string;
-	/** Defaults to main. */
 	branch?: string;
-	/** The site's folder in the repository, for docs' edit links; defaults to website. */
 	path?: string;
-	/** Whether docs pages link to their source on GitHub; defaults to true. */
 	editLink?: boolean;
-	/** Where readers report problems; defaults to the repository's issues, false shows none. */
 	feedback?: string | false;
-	/** Defaults to the repository's CHANGELOG.md; false shows none. */
 	changelog?: string | false;
-	/**
-	 * The header's navigation; defaults to the package's own links, in the
-	 * order of BuiltinNav, each where the site has its part.
-	 */
 	nav?: NavItem[];
-	/** The community menu; defaults to NSGo's places, false shows none. */
 	community?: Link[] | false;
-	/** X accounts, in a menu of the header. */
 	accounts?: Link[];
 	docs?: DocsOptions;
-	/** The home page from these settings, or false for a project's own src/pages/index.astro and <code>/index.astro. */
 	home: Localized<HomeContent> | false;
-	/** The roadmap page from the tracking issue's sub-issues; none without, or when GitHub cannot find the issue. */
 	roadmap?: RoadmapOptions | false;
-	/** The sponsors page and its tiers on the home page; none without. */
 	sponsors?: SponsorsOptions | false;
 	footer?: FooterOptions;
 	share?: ShareOptions;
 	strings?: Localized<Strings>;
-	/** Kubai icons the project's own components animate with KIcon, beyond those named here. */
 	icons?: string[];
-	/** The project's own CSS after the package's, as to change the colors in tokens.css. */
 	customCss?: string[];
-	/** Starlight settings over the package's own. */
-	starlight?: Partial<StarlightUserConfig>;
 }
 
-/** The settings, typed; for a site.config.ts that astro.config.mjs and the share-cards command import. */
+/** The settings, typed; for a site.config.ts that vite.config.ts and the share-cards command import. */
 export function defineSite(options: SiteOptions): SiteOptions {
 	return options;
 }

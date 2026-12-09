@@ -1,4 +1,4 @@
-import type { IconName } from './components/Icon.astro';
+import type { IconName } from './components/Icon';
 
 /**
  * The platforms NSGo runs on, each shown on its own, with its kind and what draws it; zh and zh-tw name one in Chinese where its users call it otherwise, experimental marks one not ready for most apps, and miniGame a mini program host that also runs mini games.
