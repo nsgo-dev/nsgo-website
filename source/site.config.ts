@@ -1,7 +1,9 @@
-// nsgo.dev's settings: its languages and the products it serves, NSGo at the
-// root and every other under /<id>/. vite.config.ts reads this file.
+// nsgo.dev's settings: its languages, the products it serves, NSGo at the
+// root and every other under /<id>/, and the products with sites of their own
+// that its menu of products links to. vite.config.ts reads this file.
 import media from './products/media/product';
 import nsgo from './products/nsgo/product';
+import rich from './products/rich/product';
 import tsx from './products/tsx/product';
 import { defineSite } from './src/kit/config';
 import { SITE_LANGS } from './src/locales';
@@ -9,5 +11,13 @@ import { SITE_LANGS } from './src/locales';
 export default defineSite({
 	siteUrl: 'https://nsgo.dev',
 	languages: [...SITE_LANGS],
-	products: [nsgo, media, tsx],
+	products: [nsgo, media, tsx, rich],
+	productLinks: [
+		{
+			name: 'NSGo Game',
+			tagline: { en: 'A pure-Go 2D and 3D game engine for NSGo', zh: '纯 Go 编写的 NSGo 2D 与 3D 游戏引擎' },
+			logo: './links/nsgo-game.png',
+			href: 'https://nsgo.games/',
+		},
+	],
 });

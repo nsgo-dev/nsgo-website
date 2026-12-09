@@ -305,6 +305,7 @@ export function assetsOf(site: SiteOptions): { components: string[]; images: str
 	const components = new Set<string>();
 	const images = new Set<string>();
 	const icons = new Set<string>(['languages', 'globe', 'sun', 'moon', 'monitor']);
+	for (const p of site.productLinks ?? []) images.add(p.logo);
 	for (const options of site.products) {
 		images.add(options.logo);
 		for (const i of options.icons ?? []) icons.add(i);
