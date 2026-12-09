@@ -67,7 +67,7 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 		},
 		configureServer(server) {
 			// Watch docs/ so edits invalidate the virtual content module and reload.
-			const docsPath = resolve(root, 'docs');
+			const docsPath = path.dirname(resolve(root, given.docs?.dir ?? './docs/public'));
 			server.watcher.add(docsPath);
 			const invalidateDocs = (changedFile: string) => {
 				if (!changedFile.startsWith(docsPath)) return;

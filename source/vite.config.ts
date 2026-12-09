@@ -17,6 +17,11 @@ export default defineConfig(async () => {
 
 	return {
 		base,
+		server: {
+			fs: {
+				allow: ['..'],
+			},
+		},
 		optimizeDeps: {
 			exclude: ['@ui-sdk/core'],
 		},

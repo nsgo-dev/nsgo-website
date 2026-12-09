@@ -51,7 +51,7 @@ export const desktops: { id: DesktopId; name: string }[] = [
   { id: 'linux', name: 'Linux' },
 ];
 
-const files = import.meta.glob('../../benchmark/results/*.json', {
+const files = import.meta.glob('../../../benchmark/results/*.json', {
   eager: true,
   import: 'default',
 }) as Record<string, Results>;

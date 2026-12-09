@@ -3,8 +3,8 @@ dist/
 .tanstack/
 .web-build/
 _live/
-public/gallery/
-public/live/
+source/public/gallery/
+source/public/live/
 .DS_Store
 ._*
 Thumbs.db

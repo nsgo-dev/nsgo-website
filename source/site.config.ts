@@ -77,6 +77,7 @@ export default defineSite({
   favicon: '/icon.png',
   appleTouchIcon: '/apple-touch-icon.png',
   repo,
+  path: 'source',
   changelog: 'community/?category=release',
   share: {
     // Allow two-line localized headlines to fit cleanly without clipping the gradient span in 1200x630 share cards.
@@ -171,6 +172,7 @@ export default defineSite({
     { label: '小莫', note: '@suzukaze_haduki', href: 'https://x.com/suzukaze_haduki', icon: 'x.com', avatar: './src/assets/sponsors/houko.png' },
   ],
   docs: {
+    dir: '../docs/public',
     sidebar: [
       ...pages.map((page) => page.slug),
       ...groups.map((group) => ({ label: group.label, items: group.pages.map((page) => page.slug) })),
