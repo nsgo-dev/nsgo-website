@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../.github/banner/zh-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="../../.github/banner/zh-light.webp">
+    <img alt="NSGo Website" src="../../.github/banner/zh-light.webp" width="100%">
+  </picture>
+</p>
+
 <h1 align="center">NSGo Website</h1>
 
 <p align="center">
