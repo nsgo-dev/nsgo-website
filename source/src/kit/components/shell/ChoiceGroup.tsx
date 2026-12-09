@@ -1,6 +1,6 @@
 // A labeled row of choices in the phone menu, built on @ui-sdk/solid/radio.
 import type { JSX } from '@solidjs/web';
-import { For } from 'solid-js';
+import { For, Show } from 'solid-js';
 import { Radio, RadioGroup } from '@ui-sdk/solid/radio';
 import KIcon from '../KIcon';
 import type { Choice } from './choices';
@@ -11,6 +11,7 @@ export interface ChoiceGroupProps {
 	items: Choice[];
 	value: string;
 	onSelect: (value: string) => void;
+	hideLabel?: boolean;
 }
 
 export function ChoiceGroup(props: ChoiceGroupProps): JSX.Element {
@@ -18,12 +19,15 @@ export function ChoiceGroup(props: ChoiceGroupProps): JSX.Element {
 
 	return (
 		<div class="choice-group" data-name={props.name}>
-			<p class="choice-label" id={id()}>
-				{props.label}
-			</p>
+			<Show when={!props.hideLabel}>
+				<p class="choice-label" id={id()}>
+					{props.label}
+				</p>
+			</Show>
 			<RadioGroup
 				class="choice-items"
-				aria-labelledby={id()}
+				aria-labelledby={props.hideLabel ? undefined : id()}
+				aria-label={props.hideLabel ? props.label : undefined}
 				value={props.value}
 				onValueChange={(val) => {
 					if (val) props.onSelect(val);

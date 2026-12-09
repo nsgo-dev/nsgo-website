@@ -112,21 +112,18 @@
 .toc starlight-toc a[aria-current='true']::before {
 	background-color: var(--accent);
 }
-.toc mobile-starlight-toc summary {
-	font-size: 0.8125rem;
-}
-.toc mobile-starlight-toc .toggle {
+.mobile-toc-host .toggle {
 	padding-block: 0.375rem;
 	border: 0;
 	border-radius: 0.625rem;
 	background-color: var(--surface);
 	color: var(--text);
 }
-.toc mobile-starlight-toc details[open] .toggle,
-.toc mobile-starlight-toc .toggle:hover {
+.mobile-toc-host .toggle[aria-expanded='true'],
+.mobile-toc-host .toggle:hover {
 	background-color: var(--surface-2);
 }
-.toc mobile-starlight-toc .display-current {
+.mobile-toc-host .display-current {
 	color: var(--muted);
 }
 

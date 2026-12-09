@@ -125,6 +125,7 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 						class="icon-button menu-button"
 						type="button"
 						aria-label={t().nav.menu}
+						aria-controls="site__menu"
 						aria-expanded={shell.menuOpen() ? 'true' : 'false'}
 						onClick={() => shell.setMenuOpen(!shell.menuOpen())}
 					>

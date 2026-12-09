@@ -90,12 +90,23 @@ export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
 		onScroll();
 		window.addEventListener('scroll', onScroll, { passive: true });
 
-		// Close mobile menu when crossing into desktop breakpoint.
-		const wide = matchMedia('(min-width: 50rem)');
-		const onWide = () => {
-			if (wide.matches) setMenuOpen(false);
+		// Close the menu whenever the header's menu button is hidden by CSS
+		// (i.e. desktop nav is visible), independent of the site's breakpoint.
+		const onResize = () => {
+			if (!menuOpen()) return;
+			const btn = document.querySelector<HTMLElement>('.site-header .menu-button');
+			if (!btn || getComputedStyle(btn).display === 'none') setMenuOpen(false);
 		};
-		wide.addEventListener('change', onWide);
+		window.addEventListener('resize', onResize, { passive: true });
+
+		// Close the menu on Escape and return focus to its trigger.
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.key === 'Escape' && menuOpen()) {
+				setMenuOpen(false);
+				document.querySelector<HTMLElement>('.site-header .menu-button')?.focus();
+			}
+		};
+		document.addEventListener('keydown', onKeyDown);
 
 		// Global click handler for markdown code block copy buttons.
 		const onDocClick = (e: MouseEvent) => {
@@ -117,7 +128,8 @@ export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
 		return () => {
 			system.removeEventListener('change', onSystemChange);
 			window.removeEventListener('scroll', onScroll);
-			wide.removeEventListener('change', onWide);
+			window.removeEventListener('resize', onResize);
+			document.removeEventListener('keydown', onKeyDown);
 			document.removeEventListener('click', onDocClick);
 		};
 	});
