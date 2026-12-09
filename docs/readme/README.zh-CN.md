@@ -26,18 +26,19 @@
 </p>
 
 <p align="center">
-  <a href="https://nsgo.dev">nsgo.dev</a> 的源码，即 Go 界面框架 NSGo 的官网：首页、文档、社区、性能测试与赞助。
+  <a href="https://nsgo.dev">nsgo.dev</a> 的源码，即 NSGo 及其旗下产品的官网：各产品的首页与文档、社区、性能测试与赞助。
 </p>
 
 ## 功能
 
-- 首页展示 NSGo 支持的所有平台、Gallery 截图和工具的工作流程。
-- 基于 SolidJS、TanStack Start、UI SDK 与 Pagefind 构建的可搜索文档，内容来自 [`docs/public/`](../public/)。
+- NSGo 位于根路径，其他产品各在 `/<id>/` 下：NSGo Media 在 `/media/`，NSGo TSX 在 `/tsx/`，点产品名称打开菜单切换，共用一套语言和主题设置。
+- 每个产品的首页都在这里设计；NSGo 的首页展示它支持的所有平台、Gallery 截图和工具的工作流程。
+- 基于 SolidJS、TanStack Start、UI SDK 与 Pagefind 构建的可搜索文档，构建时从各产品的存储库拉取。
 - 社区文章和版本日志来自 [`docs/community/`](../community/)，附带多语言 RSS 订阅。
-- 性能页根据 [`benchmark/results/`](../../benchmark/results/) 绘制。
+- NSGo 的性能页根据 [`source/products/nsgo/benchmark/results/`](../../source/products/nsgo/benchmark/results/) 绘制。
 - 赞助页和 `install.sh` 安装脚本。
 - 面向语言模型的 `llms.txt` 和 `llms-full.txt`。
-- 界面支持 14 种语言；文档和文章有英文和中文。
+- 界面支持 14 种语言；文档和文章的语言取决于各自的存储库。
 
 ## 本地运行
 
@@ -54,9 +55,10 @@ bun run dev
 
 | 变量 | 用途 |
 | --- | --- |
-| `GITHUB_TOKEN` 或 `GH_TOKEN` | 从 GitHub 读取页头的星标数；没有时改用 `gh auth token` |
+| `GITHUB_TOKEN` 或 `GH_TOKEN` | 克隆私有的文档存储库，并从 GitHub 读取星标数和路线图；没有时改用 `gh auth token` |
+| `NSGO_WEBSITE_REPOS` | 本地检出的存储库所在的文件夹，按 `<文件夹>/<所有者>/<名称>` 存放，直接读取其中的文档而不克隆 |
 
-站点的文字、导航和首页在 [`source/site.config.ts`](../../source/site.config.ts) 里。
+站点的产品列在 [`source/site.config.ts`](../../source/site.config.ts) 里；每个产品的文字、导航和首页在它的 `source/products/<id>/product.ts` 里。
 
 ## 部署
 

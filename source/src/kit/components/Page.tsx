@@ -5,6 +5,7 @@ import { Show } from 'solid-js';
 import { useRouterState } from '@tanstack/solid-router';
 import type { SidebarEntry } from 'virtual:nsgo-website/content';
 import { docsUI } from '../docs-ui';
+import { useSite } from '../site';
 import type { Lang } from '../locales';
 import DocsSidebar from './shell/DocsSidebar';
 import MenuPane from './shell/MenuPane';
@@ -29,6 +30,9 @@ export function Page(props: PageProps): JSX.Element {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
 	const isDocs = () => Boolean(props.hasSidebar);
 	const isHome = () => !isDocs();
+	const s = useSite(() => props.lang);
+	// Search finds the pages of the product it is opened in.
+	const filter = () => `product:${s().id}`;
 
 	return (
 		<div class={{ shell: true, 'is-home': isHome(), 'is-docs': isDocs() }}>
@@ -37,7 +41,7 @@ export function Page(props: PageProps): JSX.Element {
 			<Show
 				when={isDocs()}
 				fallback={
-					<div class="main-frame" data-pagefind-body={props.search ? '' : undefined}>
+					<div class="main-frame" data-pagefind-body={props.search ? '' : undefined} data-pagefind-filter={props.search ? filter() : undefined}>
 						<main>{props.children}</main>
 					</div>
 				}
@@ -52,7 +56,7 @@ export function Page(props: PageProps): JSX.Element {
 							</aside>
 						)}
 					</Show>
-					<div class="main-frame" data-pagefind-body={props.search !== false ? '' : undefined}>
+					<div class="main-frame" data-pagefind-body={props.search !== false ? '' : undefined} data-pagefind-filter={props.search !== false ? filter() : undefined}>
 						{props.children}
 					</div>
 				</div>

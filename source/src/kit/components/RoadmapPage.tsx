@@ -4,20 +4,20 @@ import { createMemo, For, Show } from 'solid-js';
 import type { Lang } from '../config';
 import { KitIcon } from '../icons';
 import type { Progress, Roadmap } from '../roadmap';
-import { roadmap as buildRoadmap, site } from '../site';
+import { roadmaps, useSite } from '../site';
 import { SiteLink } from './Link';
 import Page from './Page';
 
 const percent = (p: Progress) => (p.total ? Math.round((p.done / p.total) * 100) : 0);
 
 export function RoadmapPage(props: { lang: Lang; data?: Roadmap }): JSX.Element {
-	const s = createMemo(() => site[props.lang]);
+	const s = useSite(() => props.lang);
 	const rmConfig = createMemo(() => {
 		const res = s().roadmap;
 		if (!res) throw new Error('nsgo-website: RoadmapPage needs the roadmap setting');
 		return res;
 	});
-	const data = createMemo<Roadmap>(() => props.data ?? buildRoadmap ?? { status: 'unavailable', reason: 'no roadmap data' });
+	const data = createMemo<Roadmap>(() => props.data ?? roadmaps[s().id] ?? { status: 'unavailable', reason: 'no roadmap data' });
 	const r = () => s().t.roadmap;
 
 	const formattedDate = createMemo(() => {

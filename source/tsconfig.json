@@ -1,5 +1,5 @@
 {
-  "include": ["src/**/*", "site.config.ts", "vite.config.ts"],
+  "include": ["src/**/*", "products/**/*", "site.config.ts", "vite.config.ts"],
   "exclude": ["dist", "node_modules", "public/gallery", "public/live"],
   "compilerOptions": {
     "target": "ES2022",

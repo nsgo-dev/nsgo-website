@@ -3,7 +3,7 @@ import type { JSX } from '@solidjs/web';
 import { createMemo, For, Show } from 'solid-js';
 import { images } from 'virtual:nsgo-website/assets';
 import type { Lang } from '../config';
-import { site } from '../site';
+import { useSite } from '../site';
 import KIcon from './KIcon';
 import { SiteLink } from './Link';
 import Page from './Page';
@@ -11,7 +11,7 @@ import ActionButton from './home/ActionButton';
 import SponsorTier from './sponsors/Tier';
 
 export function SponsorsPage(props: { lang: Lang }): JSX.Element {
-	const s = createMemo(() => site[props.lang]);
+	const s = useSite(() => props.lang);
 	const sp = createMemo(() => {
 		const res = s().sponsors;
 		if (!res) throw new Error('nsgo-website: SponsorsPage needs the sponsors setting');

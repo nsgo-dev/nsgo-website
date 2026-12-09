@@ -1,31 +1,34 @@
-// NSGo's route head builder: combines the kit's Open Graph & share card tags
-// with NSGo's RSS alternate link and JSON-LD structured data.
+// The site's route head builder: combines the kit's Open Graph & share card
+// tags with the community's RSS alternate link and JSON-LD structured data.
 import { buildPageHead } from './kit/head';
 import type { Lang } from './kit/locales';
-import { base, site, siteUrl, url } from './kit/site';
+import { base, shares, sites, siteUrl, url } from './kit/site';
 import { communityRssHref } from './lib/community-core';
 import { communityCopies } from './lib/community-copy';
 import { asSiteLang } from './locales';
 
-export type NsgoPageKind = 'home' | 'docs' | 'community-index' | 'community-post' | 'other';
+export type PageKind = 'home' | 'docs' | 'community-index' | 'community-post' | 'other';
 
-export interface NsgoHeadOptions {
+export interface HeadOptions {
+	/** The product's id. */
+	product: string;
 	lang: Lang;
 	pathname: string;
 	title: string;
 	description?: string;
-	kind?: NsgoPageKind;
+	kind?: PageKind;
 	is404?: boolean;
 	jsonLd?: object;
 }
 
-export function nsgoHead(opts: NsgoHeadOptions) {
-	const s = site[opts.lang];
+export function pageHead(opts: HeadOptions) {
+	const s = sites[opts.product][opts.lang];
 	const siteLang = asSiteLang(opts.lang);
 	const canonicalPath = opts.pathname.endsWith('/') || opts.is404 ? opts.pathname : `${opts.pathname}/`;
 	const pageUrl = `${siteUrl}${canonicalPath}`;
-	const rootUrl = `${siteUrl}${base}/`;
-	const shareImage = s.share.cards ? `${siteUrl}${url(`share/${opts.lang}.png`)}` : undefined;
+	const rootUrl = `${siteUrl}${s.paths.home}`;
+	const card = shares[opts.product]?.[opts.lang];
+	const shareImage = card ? `${siteUrl}${url(card)}` : undefined;
 	const description = opts.description ?? s.description;
 	const website = { '@type': 'WebSite', '@id': `${rootUrl}#website`, name: s.name, url: rootUrl };
 
@@ -42,8 +45,7 @@ export function nsgoHead(opts: NsgoHeadOptions) {
 						description,
 						url: rootUrl,
 						codeRepository: s.repo,
-						programmingLanguage: ['Go', 'TypeScript'],
-						license: 'https://www.apache.org/licenses/LICENSE-2.0',
+						...(s.footer.license ? { license: s.footer.license.href } : {}),
 						...(shareImage ? { image: shareImage } : {}),
 					},
 				],
@@ -73,6 +75,7 @@ export function nsgoHead(opts: NsgoHeadOptions) {
 	}
 
 	return buildPageHead({
+		product: opts.product,
 		lang: opts.lang,
 		pathname: opts.pathname,
 		title: opts.title,

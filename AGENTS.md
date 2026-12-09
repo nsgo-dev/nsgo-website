@@ -4,9 +4,9 @@ The source of nsgo.dev, built with SolidJS, TanStack Start and UI SDK. Read [ARC
 
 ## Principles
 
-- Keep `source/src/kit/` free of NSGo facts; NSGo's content goes in `source/site.config.ts`, `docs/` and NSGo's own components.
+- Keep `source/src/kit/` free of product facts; a product's content goes in its `source/products/<id>/`, and its docs stay in its own repository.
 - Add every interface word in all site languages in the same change.
-- Never commit the generated `source/public/gallery/`, `source/public/live/` or `source/dist/`.
+- Never commit the generated `source/public/gallery/`, `source/public/live/`, `source/.cache/` or `source/dist/`.
 
 ## Working with the user
 

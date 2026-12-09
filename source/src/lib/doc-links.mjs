@@ -1,14 +1,29 @@
-// Rewrites the relative .md links between docs/public and docs/community pages,
-// which work on GitHub, into the site's URLs: `testing.md#run` on a Chinese doc
-// becomes /zh/docs/testing/#run, and `nsgo-0-5-0.md` in a community post becomes
-// /community/nsgo-0-5-0/. A Sätteri mdast plugin.
+// Rewrites the relative .md links between docs and community pages, which
+// work on GitHub, into the site's URLs: `testing.md#run` on a Chinese doc
+// becomes /zh/docs/testing/#run, under the product's prefix as
+// /zh/media/docs/testing/#run, and `nsgo-0-5-0.md` in a community post
+// becomes /community/nsgo-0-5-0/. A product's docs are the files below root,
+// one folder per language; without root, a file's place in docs/public/ or
+// docs/community/ tells which it is. Given repo, the address of root on
+// GitHub, a link to any other file of the repository leads there. A Sätteri
+// mdast plugin.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export function docLinks({ base }) {
+const LANG = '[a-z]{2}(?:-[a-z]{2})?';
+
+export function docLinks({ base, root, prefix = '', repo }) {
   return (context) => {
-    const file = context.fileURL ? fileURLToPath(context.fileURL) : '';
-    const match = file.split(path.sep).join('/').match(/docs\/(public|community)\/([a-z]{2}(?:-[a-z]{2})?)\/(.*)\.md$/);
+    const file = (context.fileURL ? fileURLToPath(context.fileURL) : '').split(path.sep).join('/');
+    // The file's place as public/<lang>/<id> or community/<lang>/<id>.
+    let place;
+    if (root) {
+      const rel = path.relative(root, file).split(path.sep).join('/');
+      if (!rel.startsWith('..')) place = `public/${rel}`;
+    } else {
+      place = file.match(new RegExp(`docs/((?:public|community)/${LANG}/.*\\.md)$`))?.[1];
+    }
+    const match = place?.match(new RegExp(`^(public|community)/(${LANG})/(.*)\\.md$`));
     if (!match) return null;
     const [, rootKind, lang, id] = match;
     return {
@@ -17,12 +32,19 @@ export function docLinks({ base }) {
         const href = node.url;
         if (/^[a-z]+:|^\/|^#/i.test(href)) return;
         const [target, hash] = href.split('#');
-        if (!target.endsWith('.md')) return;
+        if (!target) return;
         const resolved = path.posix.normalize(path.posix.join(rootKind, lang, path.posix.dirname(id), target));
-        const dest = resolved.match(/^(public|community)\/([a-z]{2}(?:-[a-z]{2})?)\/(.*)\.md$/);
-        if (!dest) return;
+        const dest = target.endsWith('.md') && resolved.match(new RegExp(`^(public|community)/(${LANG})/(.*)\\.md$`));
+        if (!dest) {
+          // Another file of the repository, shown on GitHub.
+          if (repo && rootKind === 'public') {
+            const file = path.posix.join(new URL(repo).pathname, lang, path.posix.dirname(id), target);
+            ctx.setProperty(node, 'url', `${new URL(repo).origin}${file}${hash ? `#${hash}` : ''}`);
+          }
+          return;
+        }
         const [, destKind, destLang, destId] = dest;
-        const section = destKind === 'public' ? 'docs' : 'community';
+        const section = destKind === 'public' ? `${prefix}docs` : 'community';
         const page = destId === 'index' ? `${section}/` : `${section}/${destId.replace(/\/index$/, '')}/`;
         ctx.setProperty(node, 'url', `${base}${destLang === 'en' ? '' : `${destLang}/`}${page}${hash ? `#${hash}` : ''}`);
       },

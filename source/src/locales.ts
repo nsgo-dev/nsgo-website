@@ -3,9 +3,6 @@ import type { Lang } from './kit/config';
 export const SITE_LANGS = ['en', 'zh', 'zh-tw', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'vi', 'id', 'tr'] as const satisfies readonly Lang[];
 export type SiteLang = (typeof SITE_LANGS)[number];
 
-export const NON_DEFAULT_LANGS = ['zh', 'zh-tw', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'vi', 'id', 'tr'] as const satisfies readonly SiteLang[];
-export type NonDefaultLang = (typeof NON_DEFAULT_LANGS)[number];
-
 export const DATE_LOCALES: Record<SiteLang, string> = {
   en: 'en-US',
   zh: 'zh-CN',

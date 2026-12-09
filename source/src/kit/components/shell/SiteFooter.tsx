@@ -3,12 +3,13 @@ import type { JSX } from '@solidjs/web';
 import { createMemo, For, Show } from 'solid-js';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
-import { site } from '../../site';
+import { useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 
 export function SiteFooter(props: { lang: Lang }): JSX.Element {
-	const f = createMemo(() => site[props.lang].footer);
+	const s = useSite(() => props.lang);
+	const f = createMemo(() => s().footer);
 
 	return (
 		<footer class="site-footer">

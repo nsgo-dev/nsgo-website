@@ -1,6 +1,7 @@
-// The settings a project gives its site. Every string a reader sees may be
-// one string for every language or one per language, as { en, zh }; so may
-// any larger part, such as a whole section or the whole home page, when the
+// The settings of a site of several products: the site's own languages and
+// address, then each product's pages. Every string a reader sees may be one
+// string for every language or one per language, as { en, zh }; so may any
+// larger part, such as a whole section or the whole home page, when the
 // languages differ in more than their words. A language a value leaves out
 // takes the site's first language's value.
 import type { KitIconName } from './icon-paths';
@@ -14,9 +15,11 @@ export type Text = Localized<string>;
 
 /**
  * A link. An address with a scheme (https:, mailto:) leaves the site; one
- * starting with # is a part of the home page; any other is a path of the
- * site as its first language has it, which other languages take under their
- * code (docs/ becomes zh/docs/).
+ * starting with # is a part of the product's home page; one starting with /
+ * is a path of the site, and any other a path of the product, as the site's
+ * first language has them. Other languages take them under their code, and
+ * a product other than the first under its id: docs/ of the media product
+ * becomes media/docs/ and zh/media/docs/.
  */
 export interface Link {
 	label: Text;
@@ -128,14 +131,29 @@ export type SidebarItem =
 
 export interface DocsOptions {
 	/**
-	 * The folder of the docs, from the site's root, with one folder per
-	 * language named by its code: with English first, en/quick-start.md is
-	 * served as docs/quick-start/ and zh/quick-start.md as
-	 * zh/docs/quick-start/. Defaults to ./docs/public.
+	 * The GitHub repository the docs are read from, fetched when the site
+	 * builds; defaults to the product's.
+	 */
+	repo?: string;
+	/** Its branch; defaults to the product's. */
+	branch?: string;
+	/**
+	 * The folder of the docs in the repository, with one folder per language
+	 * named by its code: with English first, en/quick-start.md is served as
+	 * docs/quick-start/ and zh/quick-start.md as zh/docs/quick-start/.
+	 * Defaults to docs/public.
 	 */
 	dir?: string;
-	/** Every docs page by its first language's slug, as 'docs/quick-start'. */
+	/** The page the docs link opens, as 'docs/tsx/'; defaults to docs/, the docs' index.md. */
+	entry?: string;
+	/**
+	 * Every docs page by its first language's slug, as 'docs/quick-start'.
+	 * Defaults to the pages' front matter: pages without a `group` by their
+	 * `order`, then each group in the order of its first page.
+	 */
 	sidebar?: SidebarItem[];
+	/** The front matter groups' names in the languages whose pages leave them in English. */
+	groups?: Record<string, Text>;
 }
 
 export interface RoadmapOptions {
@@ -154,18 +172,6 @@ export interface FooterOptions {
 	license?: { label: Text; href: string } | false;
 	/** Defaults to the docs, the roadmap, feedback, the changelog and GitHub. */
 	links?: Link[];
-}
-
-export interface ShareOptions {
-	/**
-	 * Whether pages name public/share/en.png and zh.png as the image of their
-	 * cards; the share-cards command draws them. Defaults to true.
-	 */
-	cards?: boolean;
-	/** The cards' right side, as HTML, 520 pixels wide; the logo otherwise. */
-	visual?: string;
-	/** CSS for the visual. */
-	css?: string;
 }
 
 /** A sponsor of the project, as its tier shows it. */
@@ -217,7 +223,7 @@ export interface SponsorsOptions {
 
 /** Words of the site's frame, to change from the package's own. */
 export interface Strings {
-	nav?: Partial<Record<'label' | 'menu' | 'docs' | 'roadmap' | 'features' | 'github' | 'community' | 'feedback' | 'changelog' | 'sponsors', string>>;
+	nav?: Partial<Record<'label' | 'menu' | 'products' | 'docs' | 'roadmap' | 'features' | 'github' | 'community' | 'feedback' | 'changelog' | 'sponsors', string>>;
 	theme?: Partial<Record<'name' | 'light' | 'dark' | 'auto', string>>;
 	language?: Partial<Record<'name' | 'auto', string>>;
 	start?: string;
@@ -225,37 +231,59 @@ export interface Strings {
 	other?: string;
 }
 
-export interface SiteOptions {
-	/** Public origin URL of the deployed site, e.g. https://nsgo.dev */
-	siteUrl?: string;
-	languages?: Lang[];
+/** A product of the site: its home page, docs and pages, under its own header and footer. */
+export interface ProductOptions {
+	/** The product's path: the first product is served at the site's root, every other under /<id>/. */
+	id: string;
 	name: string;
+	/** A line under the product's name in the header's menu of products. */
+	tagline?: Text;
 	title: Text;
 	description: Text;
 	logo: string;
+	/**
+	 * A folder, from the site's root, served as is under the product's path:
+	 * the share cards of its pages, share/<lang>.png at 1200×630, and any
+	 * other file. A language without a card takes the first language's.
+	 */
+	public?: string;
+	/** Paths in the public folder. */
 	favicon?: string;
 	appleTouchIcon?: string;
 	repo: string;
 	branch?: string;
-	path?: string;
 	editLink?: boolean;
 	feedback?: string | false;
 	changelog?: string | false;
 	nav?: NavItem[];
 	community?: Link[] | false;
 	accounts?: Link[];
-	docs?: DocsOptions;
+	docs?: DocsOptions | false;
 	home: Localized<HomeContent> | false;
 	roadmap?: RoadmapOptions | false;
 	sponsors?: SponsorsOptions | false;
 	footer?: FooterOptions;
-	share?: ShareOptions;
 	strings?: Localized<Strings>;
 	icons?: string[];
-	customCss?: string[];
+	/** The paths of the product's own pages, such as 'benchmarks/', which the site's routes draw. */
+	pages?: string[];
 }
 
-/** The settings, typed; for a site.config.ts that vite.config.ts and the share-cards command import. */
+export interface SiteOptions {
+	/** Public origin URL of the deployed site, e.g. https://nsgo.dev */
+	siteUrl?: string;
+	/** Every product's languages; the first is served at the root. */
+	languages?: Lang[];
+	/** The products; the first is served at the site's root. */
+	products: ProductOptions[];
+}
+
+/** The settings, typed; for a site.config.ts that vite.config.ts imports. */
 export function defineSite(options: SiteOptions): SiteOptions {
+	return options;
+}
+
+/** A product's settings, typed. */
+export function defineProduct(options: ProductOptions): ProductOptions {
 	return options;
 }

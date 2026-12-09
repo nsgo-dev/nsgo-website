@@ -1,0 +1,97 @@
+// The products' docs live in their own repositories: before the site builds,
+// each repository is cloned shallow and sparse into .cache/repos/, holding
+// only its docs folder. A build fetches them again; the dev server reuses a
+// clone it has. NSGO_WEBSITE_REPOS names a folder of local checkouts, as
+// <folder>/<owner>/<name>, read in place instead.
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
+import type { ProductOptions, SiteOptions } from './config';
+import { repoOf } from './resolve';
+import { token } from './roadmap';
+
+export interface DocsSource {
+	owner: string;
+	name: string;
+	branch: string;
+	/** The docs folder in the repository, as docs/public. */
+	dir: string;
+}
+
+/** Where a product's docs come from, or undefined for a product without docs. */
+export function docsSourceOf(product: ProductOptions): DocsSource | undefined {
+	if (product.docs === false) return undefined;
+	const docs = product.docs ?? {};
+	const { owner, name } = repoOf(docs.repo ?? product.repo);
+	return {
+		owner,
+		name,
+		branch: docs.branch ?? product.branch ?? 'main',
+		dir: (docs.dir ?? 'docs/public').replace(/^\/+|\/+$/g, ''),
+	};
+}
+
+function localCheckout(source: DocsSource): string | undefined {
+	const repos = process.env.NSGO_WEBSITE_REPOS;
+	if (!repos) return undefined;
+	const dir = path.resolve(repos, source.owner, source.name);
+	return existsSync(dir) ? dir : undefined;
+}
+
+function cloneDir(rootDir: string, source: DocsSource): string {
+	return path.join(rootDir, '.cache', 'repos', source.owner, source.name);
+}
+
+/** The folder of a product's docs on disk, holding a folder per language. */
+export function docsDirOf(product: ProductOptions, rootDir: string): string | undefined {
+	const source = docsSourceOf(product);
+	if (!source) return undefined;
+	return path.join(localCheckout(source) ?? cloneDir(rootDir, source), source.dir);
+}
+
+function git(args: string[], cwd?: string) {
+	const auth = token();
+	// The token goes to this command alone, never into the clone's config.
+	const header = auth ? ['-c', `http.https://github.com/.extraHeader=Authorization: Basic ${Buffer.from(`x-access-token:${auth}`).toString('base64')}`] : [];
+	execFileSync('git', [...header, ...args], { cwd, stdio: ['ignore', 'ignore', 'pipe'] });
+}
+
+/**
+ * Clones or updates every product's docs repository. refresh fetches a
+ * clone that is there already; without it only missing clones are made.
+ */
+export function fetchDocs(site: SiteOptions, rootDir: string, { refresh }: { refresh: boolean }): void {
+	// Vite loads its config more than once a build, each time anew; fetch once a process.
+	if (process.env.NSGO_WEBSITE_DOCS_FETCHED) return;
+	process.env.NSGO_WEBSITE_DOCS_FETCHED = '1';
+	// One clone a repository, holding every docs folder products read from it.
+	const byRepo = new Map<string, { source: DocsSource; dirs: Set<string> }>();
+	for (const product of site.products) {
+		const source = docsSourceOf(product);
+		if (!source || localCheckout(source)) continue;
+		const key = `${source.owner}/${source.name}@${source.branch}`;
+		const entry = byRepo.get(key) ?? { source, dirs: new Set() };
+		entry.dirs.add(source.dir);
+		byRepo.set(key, entry);
+	}
+	for (const { source, dirs } of byRepo.values()) {
+		const dir = cloneDir(rootDir, source);
+		const label = `${source.owner}/${source.name}`;
+		try {
+			if (!existsSync(path.join(dir, '.git'))) {
+				mkdirSync(path.dirname(dir), { recursive: true });
+				git(['clone', '--quiet', '--depth', '1', '--filter=blob:none', '--sparse', '--branch', source.branch, `https://github.com/${label}.git`, dir]);
+			} else if (refresh) {
+				git(['fetch', '--quiet', '--depth', '1', 'origin', source.branch], dir);
+				git(['reset', '--quiet', '--hard', 'FETCH_HEAD'], dir);
+			} else {
+				continue;
+			}
+			git(['sparse-checkout', 'set', ...dirs], dir);
+			console.log(`[docs] ${label}: ${[...dirs].join(', ')}`);
+		} catch (error) {
+			const message = error instanceof Error && 'stderr' in error ? String((error as { stderr: unknown }).stderr).trim() : String(error);
+			throw new Error(`nsgo-website: could not fetch the docs of ${label}: ${message}`);
+		}
+	}
+}

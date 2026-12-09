@@ -4,12 +4,13 @@ import { createMemo, For, Show } from 'solid-js';
 import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
 import { locales, type Lang } from '../../locales';
-import { langs, site, stars } from '../../site';
+import { langs, products, stars, useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import { colors, languageChoices, themeChoices } from './choices';
 import HeaderMenu from './HeaderMenu';
 import NavMenu from './NavMenu';
+import ProductMenu from './ProductMenu';
 import SiteSearch from './SiteSearch';
 import { useShell, type ThemeChoice } from './ThemeLangContext';
 
@@ -21,26 +22,45 @@ export interface SiteHeaderProps {
 
 export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 	const shell = useShell();
-	const s = createMemo(() => site[props.lang]);
+	const s = useSite(() => props.lang);
 	const t = createMemo(() => s().t);
-	const languages = createMemo(() => languageChoices(props.lang));
-	const themes = createMemo(() => themeChoices(props.lang));
+	const languages = createMemo(() => languageChoices(t()));
+	const themes = createMemo(() => themeChoices(t()));
 
 	const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 	const current = (href: string) =>
 		!href.includes('#') && norm(href) !== norm(s().paths.home) && norm(props.pathname).startsWith(norm(href));
 
 	const starLabel = createMemo(() =>
-		stars === undefined ? undefined : new Intl.NumberFormat(locales[props.lang].tag, { notation: 'compact' }).format(stars),
+		stars[s().id] === undefined ? undefined : new Intl.NumberFormat(locales[props.lang].tag, { notation: 'compact' }).format(stars[s().id]!),
 	);
 
 	return (
 		<header class="site-header" data-scrolled={shell.scrolled() ? '' : undefined}>
 			<div class="container header-row">
-				<SiteLink class="brand" href={s().paths.home} onClick={() => shell.setMenuOpen(false)}>
-					<img class="logo" src={images[s().logo]} alt="" width={28} height={28} />
-					<span>{s().name}</span>
-				</SiteLink>
+				{/* The logo leads home; with several products, the name opens the menu of products. */}
+				<div class="brand-group">
+					<SiteLink
+						class="brand"
+						href={s().paths.home}
+						aria-label={products.length > 1 ? s().name : undefined}
+						onClick={() => shell.setMenuOpen(false)}
+					>
+						<img class="logo" src={images[s().logo]} alt="" width={28} height={28} />
+						<Show when={products.length < 2}>
+							<span>{s().name}</span>
+						</Show>
+					</SiteLink>
+					<Show when={products.length > 1}>
+						<ProductMenu
+							lang={props.lang}
+							current={s().id}
+							name={s().name}
+							label={t().nav.products}
+							onNavigate={() => shell.setMenuOpen(false)}
+						/>
+					</Show>
+				</div>
 				<nav class="nav" aria-label={t().nav.label}>
 					<For each={s().nav}>
 						{(item) =>

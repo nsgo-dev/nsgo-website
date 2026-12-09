@@ -8,7 +8,7 @@ import { images } from 'virtual:nsgo-website/assets';
 import nsgoLogo from '../../assets/nsgo.svg?url';
 import { KitIcon } from '../../icons';
 import { locales, type Lang } from '../../locales';
-import { langs, site, stars } from '../../site';
+import { langs, stars, useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import ChoiceGroup from './ChoiceGroup';
@@ -23,7 +23,7 @@ export interface MenuPaneProps {
 
 export function MenuPane(props: MenuPaneProps): JSX.Element {
 	const shell = useShell();
-	const s = createMemo(() => site[props.lang]);
+	const s = useSite(() => props.lang);
 	const t = createMemo(() => s().t);
 	const [langOpen, setLangOpen] = createSignal(false);
 
@@ -33,11 +33,11 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 
 	const primaryLinks = createMemo(() => s().nav.flatMap((n) => (n.links ? [] : [n])));
 	const navGroups = createMemo(() => s().nav.flatMap((n) => (n.links ? [n] : [])));
-	const langItems = createMemo(() => languageChoices(props.lang));
+	const langItems = createMemo(() => languageChoices(t()));
 	const activeLangChoice = createMemo(() => langItems().find((i) => i.value === shell.languageChoice()) ?? langItems()[0]);
 
 	const starLabel = createMemo(() =>
-		stars === undefined ? undefined : new Intl.NumberFormat(locales[props.lang].tag, { notation: 'compact' }).format(stars),
+		stars[s().id] === undefined ? undefined : new Intl.NumberFormat(locales[props.lang].tag, { notation: 'compact' }).format(stars[s().id]!),
 	);
 
 	// Collapse the inline language picker whenever the menu closes.
@@ -135,7 +135,7 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 							<ChoiceGroup
 								name="theme"
 								label={t().theme.name}
-								items={themeChoices(props.lang)}
+								items={themeChoices(t())}
 								value={shell.themeChoice()}
 								onSelect={(val) => shell.setThemeChoice(val as ThemeChoice)}
 							/>

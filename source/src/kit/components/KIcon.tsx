@@ -2,9 +2,8 @@
 // closest [data-kubai-trigger] (or itself) is hovered, focused, or tapped.
 import type { JSX } from '@solidjs/web';
 import { createMemo, onSettled } from 'solid-js';
-import { toSvg } from 'kubai-icons';
 import { animate, bindTrigger } from 'kubai-icons/runtime';
-import { icons } from 'virtual:nsgo-website/icons';
+import { icons, toSvg } from 'virtual:nsgo-website/icons';
 
 export interface KIconProps {
 	name: string;

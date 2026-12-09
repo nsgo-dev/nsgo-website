@@ -4,7 +4,7 @@ import { createMemo, For, Show } from 'solid-js';
 import { components } from 'virtual:nsgo-website/assets';
 import type { Lang } from '../config';
 import type { ResolvedHome } from '../resolve';
-import { site } from '../site';
+import { useSite } from '../site';
 import Page from './Page';
 import Cards from './home/Cards';
 import End from './home/End';
@@ -19,7 +19,7 @@ export interface HomePageProps {
 }
 
 export function HomePage(props: HomePageProps): JSX.Element {
-	const s = createMemo(() => site[props.lang]);
+	const s = useSite(() => props.lang);
 	const home = createMemo(() => {
 		const h = props.home ?? s().home;
 		if (!h) throw new Error('nsgo-website: HomePage needs the home setting or a home prop');

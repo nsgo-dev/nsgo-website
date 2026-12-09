@@ -1,7 +1,7 @@
-// The settings for one language, with every default filled in: what the
-// pages render. Pure, so the integration, the pages and the share-cards
-// command share it.
-import type { Action, BuiltinNav, HomeContent, Item, Lang, Link, Localized, Maintainer, NavItem, Section, SidebarItem, SiteOptions, Sponsor, SponsorTier, Strings } from './config';
+// A product's settings for one language, with every default filled in:
+// what the pages render. Pure, so the Vite plugin, the content loader and
+// the pages share it.
+import type { Action, BuiltinNav, HomeContent, Item, Lang, Link, Localized, Maintainer, NavItem, ProductOptions, Section, SiteOptions, Sponsor, SponsorTier, Strings } from './config';
 import { isLang, locales, nsgoCommunity, type UI } from './locales';
 
 /** The site's languages, its first served at the root; English and Chinese unless set. */
@@ -43,20 +43,46 @@ export function localize<T>(value: T, lang: Lang, fallback: Lang = lang): Unloca
 	return value as Unlocalized<T>;
 }
 
-/** The site's path of a page in a language: the first language's at the root, each other's under its code. */
-export function pagePath(path: string, lang: Lang, first: Lang): string {
-	const p = path.replace(/^\//, '');
+/** Words that cannot be a product's id, being paths of the site. */
+const RESERVED = new Set(['docs', 'community', 'benchmarks', 'roadmap', 'sponsors', 'share', 'pagefind', 'gallery', 'live', 'assets', '404']);
+
+/** The site's products, checked: the first is served at the root. */
+export function productsOf(options: SiteOptions): ProductOptions[] {
+	const langs = languagesOf(options);
+	if (!options.products.length) throw new Error('nsgo-website: products needs at least one product');
+	const ids = new Set<string>();
+	for (const p of options.products) {
+		if (!/^[a-z0-9][a-z0-9-]*$/.test(p.id)) throw new Error(`nsgo-website: product id "${p.id}" must be lowercase letters, digits and dashes`);
+		if (ids.has(p.id)) throw new Error(`nsgo-website: two products have the id "${p.id}"`);
+		if (isLang(p.id) || langs.includes(p.id as Lang) || RESERVED.has(p.id)) throw new Error(`nsgo-website: product id "${p.id}" is taken by the site's paths`);
+		ids.add(p.id);
+	}
+	return options.products;
+}
+
+/** The path a product's pages are under: none for the first product, its id and a slash for the others. */
+export function productPrefix(options: SiteOptions, id: string): string {
+	return options.products[0]?.id === id ? '' : `${id}/`;
+}
+
+/**
+ * The site's path of a page in a language: the first language's at the
+ * root, each other's under its code. A path starting with / is the site's;
+ * any other is the product's, under its prefix.
+ */
+export function pagePath(path: string, lang: Lang, first: Lang, prefix = ''): string {
+	const p = path.startsWith('/') ? path.slice(1) : `${prefix}${path}`;
 	return lang === first ? p : `${lang}/${p}`;
 }
 
 export const isExternal = (href: string) => /^[a-z][a-z0-9+.-]*:/i.test(href);
 
 /** An address as a page of the site under base gives it, with whether it leaves the site. */
-export function resolveHref(href: string, lang: Lang, first: Lang, base: string): { href: string; external: boolean } {
+export function resolveHref(href: string, lang: Lang, first: Lang, base: string, prefix = ''): { href: string; external: boolean } {
 	const root = base.replace(/\/$/, '');
 	if (isExternal(href)) return { href, external: true };
-	if (href.startsWith('#')) return { href: `${root}/${pagePath('', lang, first)}${href}`, external: false };
-	return { href: `${root}/${pagePath(href, lang, first)}`, external: false };
+	if (href.startsWith('#')) return { href: `${root}/${pagePath('', lang, first, prefix)}${href}`, external: false };
+	return { href: `${root}/${pagePath(href, lang, first, prefix)}`, external: false };
 }
 
 export interface ResolvedLink {
@@ -130,12 +156,14 @@ function merge<T>(base: T, over: unknown): T {
 	return out as T;
 }
 
-export type Resolved = ReturnType<typeof resolveSite>;
+export type Resolved = ReturnType<typeof resolveProduct>;
 
-/** Everything the pages of one language show. */
-export function resolveSite(options: SiteOptions, lang: Lang, base: string) {
-	const langs = languagesOf(options);
+/** Everything the pages of one product in one language show. */
+export function resolveProduct(site: SiteOptions, options: ProductOptions, lang: Lang, base: string) {
+	const langs = languagesOf(site);
 	const first = langs[0];
+	const prefix = productPrefix(site, options.id);
+	const resolveHref_ = (href: string) => resolveHref(href, lang, first, base, prefix);
 	const locale: (typeof locales)[Lang] = locales[lang];
 	const loc = <T>(value: T) => localize(value, lang, first);
 	const t: UI = merge(locale.ui, loc(options.strings as Localized<Strings> | undefined));
@@ -143,17 +171,18 @@ export function resolveSite(options: SiteOptions, lang: Lang, base: string) {
 	const repo = options.repo.replace(/\/$/, '');
 	const feedback = options.feedback === false ? undefined : (options.feedback ?? `${repo}/issues`);
 	const changelog = options.changelog === false ? undefined : (options.changelog ?? `${repo}/blob/${branch}/CHANGELOG.md`);
+	const docsEntry = options.docs === false ? undefined : (options.docs?.entry ?? 'docs/');
 
 	const link = (l: Link): ResolvedLink => {
 		const v = loc(l);
-		return { label: v.label, note: v.note, icon: v.icon, avatar: v.avatar, ...resolveHref(v.href, lang, first, base) };
+		return { label: v.label, note: v.note, icon: v.icon, avatar: v.avatar, ...resolveHref_(v.href) };
 	};
 
 	const home: ResolvedHome | false = (() => {
 		if (!options.home) return false;
 		const h = loc(options.home) as Unlocalized<HomeContent>;
 		const actions: ResolvedAction[] = h.actions ?? [
-			{ label: t.start, href: 'docs/' },
+			...(docsEntry ? [{ label: t.start, href: docsEntry }] : []),
 			{ label: 'GitHub', href: repo, icon: 'github' },
 		];
 		return { ...h, actions, sections: (h.sections ?? []) as ResolvedSection[] };
@@ -187,7 +216,7 @@ export function resolveSite(options: SiteOptions, lang: Lang, base: string) {
 		return {
 			href,
 			maintainers,
-			invite: maintainers.length ? resolveHref('sponsors/#become', lang, first, base).href : href,
+			invite: maintainers.length ? resolveHref_('sponsors/#become').href : href,
 			description: o.description ? loc(o.description) : t.sponsors.description(options.name),
 			tiers,
 			home: tiers.filter((_, i) => shown[i].home),
@@ -201,7 +230,7 @@ export function resolveSite(options: SiteOptions, lang: Lang, base: string) {
 	// The package's own links by name; each is left out where the site has no such part.
 	const builtin: Record<BuiltinNav, ResolvedNav[]> = {
 		features: hasFeatures ? [link({ label: t.nav.features, href: '#features' })] : [],
-		docs: [link({ label: t.nav.docs, href: 'docs/' })],
+		docs: docsEntry ? [link({ label: t.nav.docs, href: docsEntry })] : [],
 		roadmap: roadmap ? [link({ label: t.nav.roadmap, href: 'roadmap/' })] : [],
 		community: community.length ? [{ label: t.nav.community, links: community }] : [],
 		feedback: feedback ? [link({ label: t.nav.feedback, href: feedback })] : [],
@@ -222,7 +251,7 @@ export function resolveSite(options: SiteOptions, lang: Lang, base: string) {
 					: { label: t.license, href: `${repo}/blob/${branch}/LICENSE` },
 		links: (
 			f.links ?? [
-				{ label: t.nav.docs, href: 'docs/' },
+				...(docsEntry ? [{ label: t.nav.docs, href: docsEntry }] : []),
 				...(roadmap ? [{ label: t.nav.roadmap, href: 'roadmap/' }] : []),
 				...(feedback ? [{ label: t.nav.feedback, href: feedback }] : []),
 				...(changelog ? [{ label: t.nav.changelog, href: changelog }] : []),
@@ -234,19 +263,23 @@ export function resolveSite(options: SiteOptions, lang: Lang, base: string) {
 	};
 
 	const root = base.replace(/\/$/, '');
+	const at = (path: string) => `${root}/${pagePath(path, lang, first, prefix)}`;
 	return {
+		/** The product's id, and the path its pages are under. */
+		id: options.id,
+		prefix,
 		lang,
 		/** The site's languages, its first at the root. */
 		langs,
 		locale,
 		t,
 		name: options.name,
+		tagline: options.tagline ? loc(options.tagline) : undefined,
 		title: loc(options.title),
 		description: loc(options.description),
 		logo: options.logo,
 		repo,
 		branch,
-		path: options.path ?? 'website',
 		editLink: options.editLink ?? true,
 		feedback,
 		changelog,
@@ -257,55 +290,41 @@ export function resolveSite(options: SiteOptions, lang: Lang, base: string) {
 		roadmap,
 		sponsors,
 		footer,
-		share: { cards: options.share?.cards ?? true },
 		paths: {
-			home: `${root}/${pagePath('', lang, first)}`,
-			docs: `${root}/${pagePath('docs/', lang, first)}`,
-			roadmap: `${root}/${pagePath('roadmap/', lang, first)}`,
-			sponsors: `${root}/${pagePath('sponsors/', lang, first)}`,
+			home: at(''),
+			docs: docsEntry ? at(docsEntry) : undefined,
+			roadmap: at('roadmap/'),
+			sponsors: at('sponsors/'),
 		},
 	};
 }
 
-/** A Starlight sidebar, its labels in the first language with the others' as translations. */
-export function starlightSidebar(items: SidebarItem[], langs: Lang[]): unknown[] {
-	const first = langs[0];
-	return items.map((item) => {
-		if (typeof item === 'string') return item;
-		const label = localize(item.label, first);
-		const out: Record<string, unknown> = { ...item, label };
-		const translations: Record<string, string> = {};
-		for (const l of langs.slice(1)) {
-			const text = localize(item.label, l, first);
-			if (text !== label) translations[locales[l].tag] = text;
-		}
-		if (Object.keys(translations).length) out.translations = translations;
-		if ('items' in item) out.items = starlightSidebar(item.items, langs);
-		return out;
-	});
-}
-
 /** Every file the settings name, by kind: components to render, images to import and Kubai icons to bundle. */
-export function assetsOf(options: SiteOptions): { components: string[]; images: string[]; icons: string[] } {
+export function assetsOf(site: SiteOptions): { components: string[]; images: string[]; icons: string[] } {
+	const langs = languagesOf(site);
 	const components = new Set<string>();
-	const images = new Set<string>([options.logo]);
-	const icons = new Set<string>(['languages', 'globe', 'sun', 'moon', 'monitor', ...(options.icons ?? [])]);
-	const links: Link[] = [...(options.accounts ?? []), ...(options.community || [])];
-	for (const n of options.nav ?? []) if (typeof n !== 'string' && 'links' in n) links.push(...n.links);
-	for (const l of links) if (l.avatar) images.add(l.avatar);
-	if (options.sponsors) {
-		icons.add('heart');
-		const shown = [...(options.sponsors.maintainers ?? []).map((m) => ({ image: m.avatar })), ...options.sponsors.tiers.flatMap((tier) => (tier.layout === 'name' ? [] : tier.sponsors))];
-		for (const s of shown as { image?: string; imageDark?: string }[]) for (const m of [s.image, s.imageDark]) if (m) images.add(m);
-	}
-	for (const lang of languagesOf(options)) {
-		if (!options.home) break;
-		const h = localize(options.home, lang, languagesOf(options)[0]) as Unlocalized<HomeContent>;
-		if (h.visual) components.add(h.visual);
-		for (const s of (h.sections ?? []) as Unlocalized<Section>[]) {
-			if ((s.type === 'component' || s.type === 'split') && s.component) components.add(s.component);
-			if (s.type === 'end' && s.logo && s.logo !== 'nsgo') images.add(s.logo);
-			if ('items' in s) for (const i of s.items ?? []) if (i.icon) icons.add(i.icon);
+	const images = new Set<string>();
+	const icons = new Set<string>(['languages', 'globe', 'sun', 'moon', 'monitor']);
+	for (const options of site.products) {
+		images.add(options.logo);
+		for (const i of options.icons ?? []) icons.add(i);
+		const links: Link[] = [...(options.accounts ?? []), ...(options.community || [])];
+		for (const n of options.nav ?? []) if (typeof n !== 'string' && 'links' in n) links.push(...n.links);
+		for (const l of links) if (l.avatar) images.add(l.avatar);
+		if (options.sponsors) {
+			icons.add('heart');
+			const shown = [...(options.sponsors.maintainers ?? []).map((m) => ({ image: m.avatar })), ...options.sponsors.tiers.flatMap((tier) => (tier.layout === 'name' ? [] : tier.sponsors))];
+			for (const s of shown as { image?: string; imageDark?: string }[]) for (const m of [s.image, s.imageDark]) if (m) images.add(m);
+		}
+		if (!options.home) continue;
+		for (const lang of langs) {
+			const h = localize(options.home, lang, langs[0]) as Unlocalized<HomeContent>;
+			if (h.visual) components.add(h.visual);
+			for (const s of (h.sections ?? []) as Unlocalized<Section>[]) {
+				if ((s.type === 'component' || s.type === 'split') && s.component) components.add(s.component);
+				if (s.type === 'end' && s.logo && s.logo !== 'nsgo') images.add(s.logo);
+				if ('items' in s) for (const i of s.items ?? []) if (i.icon) icons.add(i.icon);
+			}
 		}
 	}
 	return { components: [...components], images: [...images], icons: [...icons] };
