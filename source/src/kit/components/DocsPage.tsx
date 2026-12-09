@@ -7,7 +7,7 @@ import type { DocPageData, SidebarEntry } from 'virtual:nsgo-website/content';
 import { docsUI } from '../docs-ui';
 import { KitIcon } from '../icons';
 import { locales } from '../locales';
-import { base, site } from '../site';
+import { base, sites } from '../site';
 import { SiteLink } from './Link';
 import Page from './Page';
 import DocPicker from './shell/DocPicker';
@@ -19,15 +19,9 @@ export interface DocsPageProps {
 }
 
 export function DocsPage(props: DocsPageProps): JSX.Element {
-	const s = createMemo(() => site[props.doc.lang]);
+	const s = createMemo(() => sites[props.doc.product][props.doc.lang]);
 	const ui = createMemo(() => docsUI[props.doc.lang]);
 	const hasToc = createMemo(() => props.doc.headings.length > 0);
-	const editHref = createMemo(() => {
-		const basePath = s().path.replace(/^\/+|\/+$/g, '');
-		const prefix = basePath ? `/${basePath}/` : '/';
-		const normalized = new URL(props.doc.filePath, `https://example.com${prefix}`).pathname.slice(1);
-		return `${s().repo}/edit/${s().branch}/${normalized}`;
-	});
 	let proseRef: HTMLDivElement | undefined;
 
 	// If a doc contains live-preview boxes and was reached via client-side
@@ -111,7 +105,7 @@ export function DocsPage(props: DocsPageProps): JSX.Element {
 								<footer class="docs-footer">
 									<Show when={s().editLink && !props.doc.isFallback}>
 										<div class="meta sl-flex">
-											<SiteLink href={editHref()} external class="sl-flex print:hidden">
+											<SiteLink href={props.doc.editUrl} external class="sl-flex print:hidden">
 												<KitIcon name="pencil" size="1.2em" />
 												{ui().editLink}
 											</SiteLink>

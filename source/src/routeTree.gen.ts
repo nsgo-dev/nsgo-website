@@ -10,26 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as R404RouteImport } from './routes/404'
-import { Route as BenchmarksRouteImport } from './routes/benchmarks'
-import { Route as RoadmapRouteImport } from './routes/roadmap'
-import { Route as SponsorsRouteImport } from './routes/sponsors'
-import { Route as LangIndexRouteImport } from './routes/$lang/index'
-import { Route as LangBenchmarksRouteImport } from './routes/$lang/benchmarks'
-import { Route as LangRoadmapRouteImport } from './routes/$lang/roadmap'
-import { Route as LangSponsorsRouteImport } from './routes/$lang/sponsors'
-import { Route as CommunityIndexRouteImport } from './routes/community/index'
-import { Route as CommunitySplatRouteImport } from './routes/community/$'
-import { Route as DocsIndexRouteImport } from './routes/docs/index'
-import { Route as DocsSplatRouteImport } from './routes/docs/$'
-import { Route as LangCommunityIndexRouteImport } from './routes/$lang/community/index'
-import { Route as LangCommunitySplatRouteImport } from './routes/$lang/community/$'
-import { Route as LangDocsIndexRouteImport } from './routes/$lang/docs/index'
-import { Route as LangDocsSplatRouteImport } from './routes/$lang/docs/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const R404Route = R404RouteImport.update({
@@ -37,218 +28,35 @@ const R404Route = R404RouteImport.update({
   path: '/404',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BenchmarksRoute = BenchmarksRouteImport.update({
-  id: '/benchmarks',
-  path: '/benchmarks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoadmapRoute = RoadmapRouteImport.update({
-  id: '/roadmap',
-  path: '/roadmap',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SponsorsRoute = SponsorsRouteImport.update({
-  id: '/sponsors',
-  path: '/sponsors',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangIndexRoute = LangIndexRouteImport.update({
-  id: '/$lang/',
-  path: '/$lang/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangBenchmarksRoute = LangBenchmarksRouteImport.update({
-  id: '/$lang/benchmarks',
-  path: '/$lang/benchmarks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangRoadmapRoute = LangRoadmapRouteImport.update({
-  id: '/$lang/roadmap',
-  path: '/$lang/roadmap',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangSponsorsRoute = LangSponsorsRouteImport.update({
-  id: '/$lang/sponsors',
-  path: '/$lang/sponsors',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CommunityIndexRoute = CommunityIndexRouteImport.update({
-  id: '/community/',
-  path: '/community/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CommunitySplatRoute = CommunitySplatRouteImport.update({
-  id: '/community/$',
-  path: '/community/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DocsIndexRoute = DocsIndexRouteImport.update({
-  id: '/docs/',
-  path: '/docs/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DocsSplatRoute = DocsSplatRouteImport.update({
-  id: '/docs/$',
-  path: '/docs/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangCommunityIndexRoute = LangCommunityIndexRouteImport.update({
-  id: '/$lang/community/',
-  path: '/$lang/community/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangCommunitySplatRoute = LangCommunitySplatRouteImport.update({
-  id: '/$lang/community/$',
-  path: '/$lang/community/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangDocsIndexRoute = LangDocsIndexRouteImport.update({
-  id: '/$lang/docs/',
-  path: '/$lang/docs/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangDocsSplatRoute = LangDocsSplatRouteImport.update({
-  id: '/$lang/docs/$',
-  path: '/$lang/docs/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/404': typeof R404Route
-  '/benchmarks': typeof BenchmarksRoute
-  '/roadmap': typeof RoadmapRoute
-  '/sponsors': typeof SponsorsRoute
-  '/$lang/benchmarks': typeof LangBenchmarksRoute
-  '/$lang/roadmap': typeof LangRoadmapRoute
-  '/$lang/sponsors': typeof LangSponsorsRoute
-  '/community/$': typeof CommunitySplatRoute
-  '/docs/$': typeof DocsSplatRoute
-  '/$lang/': typeof LangIndexRoute
-  '/community/': typeof CommunityIndexRoute
-  '/docs/': typeof DocsIndexRoute
-  '/$lang/community/$': typeof LangCommunitySplatRoute
-  '/$lang/docs/$': typeof LangDocsSplatRoute
-  '/$lang/community/': typeof LangCommunityIndexRoute
-  '/$lang/docs/': typeof LangDocsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/404': typeof R404Route
-  '/benchmarks': typeof BenchmarksRoute
-  '/roadmap': typeof RoadmapRoute
-  '/sponsors': typeof SponsorsRoute
-  '/$lang/benchmarks': typeof LangBenchmarksRoute
-  '/$lang/roadmap': typeof LangRoadmapRoute
-  '/$lang/sponsors': typeof LangSponsorsRoute
-  '/community/$': typeof CommunitySplatRoute
-  '/docs/$': typeof DocsSplatRoute
-  '/$lang': typeof LangIndexRoute
-  '/community': typeof CommunityIndexRoute
-  '/docs': typeof DocsIndexRoute
-  '/$lang/community/$': typeof LangCommunitySplatRoute
-  '/$lang/docs/$': typeof LangDocsSplatRoute
-  '/$lang/community': typeof LangCommunityIndexRoute
-  '/$lang/docs': typeof LangDocsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/404': typeof R404Route
-  '/benchmarks': typeof BenchmarksRoute
-  '/roadmap': typeof RoadmapRoute
-  '/sponsors': typeof SponsorsRoute
-  '/$lang/benchmarks': typeof LangBenchmarksRoute
-  '/$lang/roadmap': typeof LangRoadmapRoute
-  '/$lang/sponsors': typeof LangSponsorsRoute
-  '/community/$': typeof CommunitySplatRoute
-  '/docs/$': typeof DocsSplatRoute
-  '/$lang/': typeof LangIndexRoute
-  '/community/': typeof CommunityIndexRoute
-  '/docs/': typeof DocsIndexRoute
-  '/$lang/community/$': typeof LangCommunitySplatRoute
-  '/$lang/docs/$': typeof LangDocsSplatRoute
-  '/$lang/community/': typeof LangCommunityIndexRoute
-  '/$lang/docs/': typeof LangDocsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/404'
-    | '/benchmarks'
-    | '/roadmap'
-    | '/sponsors'
-    | '/$lang/benchmarks'
-    | '/$lang/roadmap'
-    | '/$lang/sponsors'
-    | '/community/$'
-    | '/docs/$'
-    | '/$lang/'
-    | '/community/'
-    | '/docs/'
-    | '/$lang/community/$'
-    | '/$lang/docs/$'
-    | '/$lang/community/'
-    | '/$lang/docs/'
+  fullPaths: '/' | '/$' | '/404'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/404'
-    | '/benchmarks'
-    | '/roadmap'
-    | '/sponsors'
-    | '/$lang/benchmarks'
-    | '/$lang/roadmap'
-    | '/$lang/sponsors'
-    | '/community/$'
-    | '/docs/$'
-    | '/$lang'
-    | '/community'
-    | '/docs'
-    | '/$lang/community/$'
-    | '/$lang/docs/$'
-    | '/$lang/community'
-    | '/$lang/docs'
-  id:
-    | '__root__'
-    | '/'
-    | '/404'
-    | '/benchmarks'
-    | '/roadmap'
-    | '/sponsors'
-    | '/$lang/benchmarks'
-    | '/$lang/roadmap'
-    | '/$lang/sponsors'
-    | '/community/$'
-    | '/docs/$'
-    | '/$lang/'
-    | '/community/'
-    | '/docs/'
-    | '/$lang/community/$'
-    | '/$lang/docs/$'
-    | '/$lang/community/'
-    | '/$lang/docs/'
+  to: '/' | '/$' | '/404'
+  id: '__root__' | '/' | '/$' | '/404'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
   R404Route: typeof R404Route
-  BenchmarksRoute: typeof BenchmarksRoute
-  RoadmapRoute: typeof RoadmapRoute
-  SponsorsRoute: typeof SponsorsRoute
-  LangBenchmarksRoute: typeof LangBenchmarksRoute
-  LangRoadmapRoute: typeof LangRoadmapRoute
-  LangSponsorsRoute: typeof LangSponsorsRoute
-  CommunitySplatRoute: typeof CommunitySplatRoute
-  DocsSplatRoute: typeof DocsSplatRoute
-  LangIndexRoute: typeof LangIndexRoute
-  CommunityIndexRoute: typeof CommunityIndexRoute
-  DocsIndexRoute: typeof DocsIndexRoute
-  LangCommunitySplatRoute: typeof LangCommunitySplatRoute
-  LangDocsSplatRoute: typeof LangDocsSplatRoute
-  LangCommunityIndexRoute: typeof LangCommunityIndexRoute
-  LangDocsIndexRoute: typeof LangDocsIndexRoute
 }
 
 declare module '@tanstack/solid-router' {
@@ -260,6 +68,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/404': {
       id: '/404'
       path: '/404'
@@ -267,132 +82,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/benchmarks': {
-      id: '/benchmarks'
-      path: '/benchmarks'
-      fullPath: '/benchmarks'
-      preLoaderRoute: typeof BenchmarksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/roadmap': {
-      id: '/roadmap'
-      path: '/roadmap'
-      fullPath: '/roadmap'
-      preLoaderRoute: typeof RoadmapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sponsors': {
-      id: '/sponsors'
-      path: '/sponsors'
-      fullPath: '/sponsors'
-      preLoaderRoute: typeof SponsorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/': {
-      id: '/$lang/'
-      path: '/$lang'
-      fullPath: '/$lang/'
-      preLoaderRoute: typeof LangIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/benchmarks': {
-      id: '/$lang/benchmarks'
-      path: '/$lang/benchmarks'
-      fullPath: '/$lang/benchmarks'
-      preLoaderRoute: typeof LangBenchmarksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/roadmap': {
-      id: '/$lang/roadmap'
-      path: '/$lang/roadmap'
-      fullPath: '/$lang/roadmap'
-      preLoaderRoute: typeof LangRoadmapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/sponsors': {
-      id: '/$lang/sponsors'
-      path: '/$lang/sponsors'
-      fullPath: '/$lang/sponsors'
-      preLoaderRoute: typeof LangSponsorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/community/': {
-      id: '/community/'
-      path: '/community'
-      fullPath: '/community/'
-      preLoaderRoute: typeof CommunityIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/community/$': {
-      id: '/community/$'
-      path: '/community/$'
-      fullPath: '/community/$'
-      preLoaderRoute: typeof CommunitySplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs/': {
-      id: '/docs/'
-      path: '/docs'
-      fullPath: '/docs/'
-      preLoaderRoute: typeof DocsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs/$': {
-      id: '/docs/$'
-      path: '/docs/$'
-      fullPath: '/docs/$'
-      preLoaderRoute: typeof DocsSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/community/': {
-      id: '/$lang/community/'
-      path: '/$lang/community'
-      fullPath: '/$lang/community/'
-      preLoaderRoute: typeof LangCommunityIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/community/$': {
-      id: '/$lang/community/$'
-      path: '/$lang/community/$'
-      fullPath: '/$lang/community/$'
-      preLoaderRoute: typeof LangCommunitySplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/docs/': {
-      id: '/$lang/docs/'
-      path: '/$lang/docs'
-      fullPath: '/$lang/docs/'
-      preLoaderRoute: typeof LangDocsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang/docs/$': {
-      id: '/$lang/docs/$'
-      path: '/$lang/docs/$'
-      fullPath: '/$lang/docs/$'
-      preLoaderRoute: typeof LangDocsSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
   R404Route: R404Route,
-  BenchmarksRoute: BenchmarksRoute,
-  RoadmapRoute: RoadmapRoute,
-  SponsorsRoute: SponsorsRoute,
-  LangBenchmarksRoute: LangBenchmarksRoute,
-  LangRoadmapRoute: LangRoadmapRoute,
-  LangSponsorsRoute: LangSponsorsRoute,
-  CommunitySplatRoute: CommunitySplatRoute,
-  DocsSplatRoute: DocsSplatRoute,
-  LangIndexRoute: LangIndexRoute,
-  CommunityIndexRoute: CommunityIndexRoute,
-  DocsIndexRoute: DocsIndexRoute,
-  LangCommunitySplatRoute: LangCommunitySplatRoute,
-  LangDocsSplatRoute: LangDocsSplatRoute,
-  LangCommunityIndexRoute: LangCommunityIndexRoute,
-  LangDocsIndexRoute: LangDocsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

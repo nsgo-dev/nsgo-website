@@ -129,7 +129,7 @@ function walkTree(node: any, fn: (n: any, parent: any, index: number) => void, p
 
 export async function renderMarkdown(
 	body: string,
-	options: { filePath?: string; lang: Lang; base?: string },
+	options: { filePath?: string; lang: Lang; base?: string; docsRoot?: string; prefix?: string; repo?: string },
 ): Promise<RenderedMarkdown> {
 	const base = options.base ?? '/';
 	const ui = docsUI[isLang(options.lang) ? options.lang : 'en'];
@@ -138,7 +138,7 @@ export async function renderMarkdown(
 	const codeReplacements = new Map<string, string>();
 	let codeCounter = 0;
 
-	const linkRewriter = options.filePath ? docLinks({ base })({ fileURL: pathToFileURL(options.filePath) }) : null;
+	const linkRewriter = options.filePath ? docLinks({ base, root: options.docsRoot, prefix: options.prefix, repo: options.repo })({ fileURL: pathToFileURL(options.filePath) }) : null;
 	const liveWords = LIVE_STATUS[options.lang] ?? LIVE_STATUS.en;
 
 	const tree = unified().use(remarkParse).use(remarkGfm).use(remarkDirective).parse(body);

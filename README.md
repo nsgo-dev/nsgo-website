@@ -26,18 +26,19 @@
 </p>
 
 <p align="center">
-  The source of <a href="https://nsgo.dev">nsgo.dev</a>, the website of the NSGo UI framework for Go: home page, docs, community, benchmarks and sponsors.
+  The source of <a href="https://nsgo.dev">nsgo.dev</a>, the website of NSGo and its products: their home pages and docs, the community, benchmarks and sponsors.
 </p>
 
 ## Features
 
-- Home page with every platform NSGo runs on, gallery screens and the tool's workflow.
-- Searchable docs from [`docs/public/`](docs/public/) built with SolidJS, TanStack Start, UI SDK and Pagefind.
+- NSGo at the root and each other product at `/<id>/`: NSGo Media at `/media/` and NSGo TSX at `/tsx/`, switched from a menu on the product's name and sharing one language and theme setting.
+- A home page for each product, designed here, with every platform NSGo runs on, gallery screens and the tool's workflow on NSGo's.
+- Searchable docs, fetched from each product's repository when the site builds, built with SolidJS, TanStack Start, UI SDK and Pagefind.
 - Community posts and release notes from [`docs/community/`](docs/community/), with localized RSS feeds.
-- Benchmarks page drawn from [`benchmark/results/`](benchmark/results/).
+- NSGo's benchmarks page drawn from [`source/products/nsgo/benchmark/results/`](source/products/nsgo/benchmark/results/).
 - Sponsors page and the `install.sh` installer.
 - `llms.txt` and `llms-full.txt` for language models.
-- Fourteen interface languages; docs and posts in English and Chinese.
+- Fourteen interface languages; docs and posts in the languages their repositories have.
 
 ## Run locally
 
@@ -54,9 +55,10 @@ The site runs at <http://localhost:4321/>. Search works in `bun run build` follo
 
 | Variable | Used for |
 | --- | --- |
-| `GITHUB_TOKEN` or `GH_TOKEN` | Reading the header's star count from GitHub; falls back to `gh auth token` |
+| `GITHUB_TOKEN` or `GH_TOKEN` | Cloning private docs repositories and reading star counts and roadmaps from GitHub; falls back to `gh auth token` |
+| `NSGO_WEBSITE_REPOS` | A folder of local checkouts, as `<folder>/<owner>/<name>`, whose docs are read in place of a clone |
 
-The site's words, navigation and home page live in [`source/site.config.ts`](source/site.config.ts).
+The site's products are listed in [`source/site.config.ts`](source/site.config.ts); each product's words, navigation and home page live in its `source/products/<id>/product.ts`.
 
 ## Deployment
 

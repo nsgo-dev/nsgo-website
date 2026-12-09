@@ -1,11 +1,15 @@
 /// <reference path="./virtual.d.ts" />
-// The settings each language's pages render, and the site's paths.
-import options, { roadmap as buildRoadmap, stars as buildStars } from 'virtual:nsgo-website/options';
+// Each product's settings in each language, and the site's paths: a page's
+// path starts with its language's code, unless it is the first language,
+// then its product's id, unless it is the first product.
+import { useRouterState } from '@tanstack/solid-router';
+import { createMemo, type Accessor } from 'solid-js';
+import options, { roadmaps, shares, stars } from 'virtual:nsgo-website/options';
 import type { Lang } from './config';
-import { languagesOf, resolveHref, resolveSite, type Resolved } from './resolve';
+import { languagesOf, productPrefix, resolveHref, resolveProduct, type Resolved } from './resolve';
 import { locales } from './locales';
 
-export { options, buildStars as stars, buildRoadmap as roadmap };
+export { options, roadmaps, shares, stars };
 
 export const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
 export const siteUrl = (options.siteUrl ?? 'https://nsgo.dev').replace(/\/$/, '');
@@ -14,17 +18,23 @@ export const siteUrl = (options.siteUrl ?? 'https://nsgo.dev').replace(/\/$/, ''
 export const langs = languagesOf(options);
 export const first = langs[0];
 
-/** Each of the site's languages' content; only those in langs are there. */
-export const site = Object.fromEntries(langs.map((l) => [l, resolveSite(options, l, base)])) as Record<Lang, Resolved>;
+/** The products; the first is served at the root. */
+export const products = options.products;
+export const rootProduct = products[0].id;
+
+/** Each product's content in each of the site's languages, by its id. */
+export const sites = Object.fromEntries(
+	products.map((p) => [p.id, Object.fromEntries(langs.map((l) => [l, resolveProduct(options, p, l, base)])) as Record<Lang, Resolved>]),
+) as Record<string, Record<Lang, Resolved>>;
 
 /** A path of the site under its base, which is a subpath on GitHub Pages. */
 export function url(path: string): string {
 	return `${base}/${path.replace(/^\//, '')}`;
 }
 
-/** An address of the settings as a page in a language has it. */
-export function hrefIn(href: string, lang: Lang) {
-	return resolveHref(href, lang, first, base);
+/** An address of a product's settings as a page in a language has it. */
+export function hrefIn(href: string, lang: Lang, product: string) {
+	return resolveHref(href, lang, first, base, productPrefix(options, product));
 }
 
 /** The site's language of a BCP-47 tag. */
@@ -32,10 +42,20 @@ export function langOf(tag: string): Lang {
 	return langs.find((l) => locales[l].tag.toLowerCase() === tag.toLowerCase()) ?? first;
 }
 
+/** A path's segments below the base. */
+const segments = (pathname: string) => pathname.slice(base.length).replace(/^\//, '').split('/');
+
 /** The language a path of the site is in, by its first segment. */
 export function langOfPath(pathname: string): Lang {
-	const segment = pathname.slice(base.length).replace(/^\//, '').split('/')[0];
+	const segment = segments(pathname)[0];
 	return langs.find((l) => l !== first && l === segment) ?? first;
+}
+
+/** The product a path of the site is in, by the segment after its language. */
+export function productOfPath(pathname: string): string {
+	const parts = segments(pathname);
+	const segment = langOfPath(pathname) === first ? parts[0] : parts[1];
+	return products.find((p, i) => i > 0 && p.id === segment)?.id ?? rootProduct;
 }
 
 /** The same page's path in another language. */
@@ -44,6 +64,12 @@ export function pathIn(pathname: string, lang: Lang): string {
 	let path = pathname.slice(base.length).replace(/^\//, '');
 	if (from !== first) path = path.slice(from.length).replace(/^\//, '');
 	return `${base}/${lang === first ? '' : `${lang}/`}${path}`;
+}
+
+/** The current page's product in a language, by the router's path. */
+export function useSite(lang: () => Lang): Accessor<Resolved> {
+	const pathname = useRouterState({ select: (s) => s.location.pathname });
+	return createMemo(() => sites[productOfPath(pathname())][lang()]);
 }
 
 /** Normalize a href for local dev when linking to a site-hosted gallery. */

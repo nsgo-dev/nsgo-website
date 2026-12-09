@@ -1,10 +1,13 @@
 import type { JSX } from '@solidjs/web';
+import { useRouterState } from '@tanstack/solid-router';
 import { docsUI } from '../docs-ui';
 import type { Lang } from '../locales';
+import { langOfPath } from '../site';
 import Page from './Page';
 
 export function NotFoundPage(props: { lang?: Lang }): JSX.Element {
-	const lang = () => props.lang ?? 'en';
+	const pathname = useRouterState({ select: (s) => s.location.pathname });
+	const lang = () => props.lang ?? langOfPath(pathname());
 	const ui = () => docsUI[lang()];
 
 	return (

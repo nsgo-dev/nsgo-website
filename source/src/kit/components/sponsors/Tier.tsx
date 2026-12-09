@@ -3,7 +3,7 @@ import type { JSX } from '@solidjs/web';
 import { createMemo, For, Show } from 'solid-js';
 import type { Lang } from '../../config';
 import type { ResolvedSponsor, ResolvedTier } from '../../resolve';
-import { site } from '../../site';
+import { useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import SectionHead from '../home/SectionHead';
@@ -46,8 +46,9 @@ export interface SponsorTierProps {
 }
 
 export function SponsorTier(props: SponsorTierProps): JSX.Element {
+	const current = useSite(() => props.lang);
 	const s = createMemo(() => {
-		const resolved = site[props.lang];
+		const resolved = current();
 		if (!resolved.sponsors) throw new Error('nsgo-website: SponsorTier needs the sponsors setting');
 		return resolved;
 	});

@@ -4,7 +4,7 @@ import { createMemo, Show } from 'solid-js';
 import type { Lang } from '../../config';
 import { KitIcon } from '../../icons';
 import type { ResolvedAction } from '../../resolve';
-import { hrefIn } from '../../site';
+import { hrefIn, useSite } from '../../site';
 import { SiteLink } from '../Link';
 
 export interface ActionButtonProps {
@@ -15,7 +15,8 @@ export interface ActionButtonProps {
 
 export function ActionButton(props: ActionButtonProps): JSX.Element {
 	const variant = () => props.action.variant ?? (props.index === 0 ? 'primary' : 'secondary');
-	const target = createMemo(() => hrefIn(props.action.href, props.lang));
+	const s = useSite(() => props.lang);
+	const target = createMemo(() => hrefIn(props.action.href, props.lang, s().id));
 
 	return (
 		<SiteLink class={`button ${variant()}`} href={target().href} external={target().external}>

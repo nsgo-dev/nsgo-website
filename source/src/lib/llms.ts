@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fromMarkdown } from 'mdast-util-from-markdown';
+import type { Lang } from '../kit/config';
+import { docGroups, orderedPages, type DocPage } from '../kit/docs-pages';
 import { parseFrontmatter } from '../kit/markdown';
-import { docGroups, docsDir, englishPages, type DocPage } from './docs';
 
 // The English docs as Markdown for language models: /llms.txt lists the
 // pages, /llms-full.txt holds them all and /docs/<id>.md holds one. Links
@@ -34,9 +35,9 @@ export function markdownUrl(file: string): string {
   return `${site}/docs/${file === 'index' ? file : file.replace(/\/index$/, '')}.md`;
 }
 
-/** The English docs in the sidebar's order. */
-export async function llmsDocs(): Promise<Doc[]> {
-  return englishPages().map((page) => {
+/** The English docs of dir, NSGo's docs folder, in the sidebar's order. */
+export function llmsDocs(docsDir: string): Doc[] {
+  return orderedPages(docsDir, 'en').map((page) => {
     const filePath = path.join(docsDir, 'en', `${page.file}.md`);
     const source = readFileSync(filePath, 'utf8');
     const { data, body } = parseFrontmatter(source);
@@ -63,9 +64,9 @@ export function pageMarkdown(doc: Doc): string {
 }
 
 /** /llms.txt: what NSGo is, then every page by group. */
-export function llmsIndex(): string {
-  const { pages, groups } = docGroups();
-  const sections = [{ title: 'Overview', pages }, ...groups.map((group) => ({ title: group.label.en, pages: group.pages }))].map((group) => {
+export function llmsIndex(docsDir: string, langs: Lang[]): string {
+  const { pages, groups } = docGroups(docsDir, langs);
+  const sections = [{ title: 'Overview', pages }, ...groups.map((group) => ({ title: group.label.en ?? '', pages: group.pages }))].map((group) => {
     const items = group.pages.map(({ file, title, description }) => `- [${title}](${markdownUrl(file)})${description ? `: ${description}` : ''}`);
     return `## ${group.title}\n\n${items.join('\n')}`;
   });

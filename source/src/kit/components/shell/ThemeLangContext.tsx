@@ -6,7 +6,7 @@ import { createContext, createSignal, onSettled, useContext, type Accessor } fro
 import { useRouter } from '@tanstack/solid-router';
 import { locales, type Lang } from '../../locales';
 import { pickLanguage } from '../../scripts/language';
-import { langs, pathIn, site } from '../../site';
+import { langs, pathIn, productOfPath, sites } from '../../site';
 
 export type ThemeChoice = 'auto' | 'light' | 'dark';
 
@@ -64,7 +64,7 @@ export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
 		const choices = langs.map((code) => ({ code, tag: locales[code].tag }));
 		const want = (choice === 'auto' ? pickLanguage(navigator.languages || [navigator.language], choices) : choice) as Lang;
 		if (want !== currentLang) {
-			const dest = is404 ? site[want].paths.home : pathIn(currentPathname, want);
+			const dest = is404 ? sites[productOfPath(currentPathname)][want].paths.home : pathIn(currentPathname, want);
 			setMenuOpen(false);
 			void router.navigate({ href: dest });
 		}

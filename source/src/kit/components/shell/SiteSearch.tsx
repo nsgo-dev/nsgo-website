@@ -8,7 +8,7 @@ import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTrigger } fro
 import { docsUI } from '../../docs-ui';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
-import { base } from '../../site';
+import { base, useSite } from '../../site';
 
 interface SearchResultRow {
 	url: string;
@@ -19,7 +19,7 @@ interface SearchResultRow {
 
 interface PagefindModule {
 	init?: () => Promise<void>;
-	search: (query: string) => Promise<{
+	search: (query: string, options?: { filters?: Record<string, string> }) => Promise<{
 		results: {
 			data: () => Promise<{
 				url: string;
@@ -52,6 +52,7 @@ async function loadPagefind(): Promise<PagefindModule | null> {
 
 export function SiteSearch(props: { lang: Lang }): JSX.Element {
 	const router = useRouter();
+	const s = useSite(() => props.lang);
 	const [open, setOpen] = createSignal(false);
 	const [query, setQuery] = createSignal('');
 	const [results, setResults] = createSignal<SearchResultRow[]>([]);
@@ -79,7 +80,7 @@ export function SiteSearch(props: { lang: Lang }): JSX.Element {
 			return;
 		}
 		setDevMode(false);
-		const res = await pf.search(q);
+		const res = await pf.search(q, { filters: { product: s().id } });
 		if (seq !== searchSeq) return;
 		const loaded = await Promise.all(res.results.slice(0, 8).map((r) => r.data()));
 		if (seq !== searchSeq) return;

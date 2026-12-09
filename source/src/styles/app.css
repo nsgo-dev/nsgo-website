@@ -6,5 +6,8 @@
 @import '../kit/styles/sponsors.css';
 @import '../kit/styles/roadmap.css';
 @import './site.css';
-@import './benchmarks.css';
 @import './community.css';
+@import '../../products/nsgo/styles/nsgo.css';
+@import '../../products/nsgo/styles/benchmarks.css';
+@import '../../products/media/styles.css';
+@import '../../products/tsx/styles.css';

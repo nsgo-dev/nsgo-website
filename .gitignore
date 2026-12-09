@@ -3,6 +3,7 @@ dist/
 .tanstack/
 .web-build/
 _live/
+source/.cache/
 source/public/gallery/
 source/public/live/
 .DS_Store

@@ -1,7 +1,7 @@
 // Words and points on one side; highlighted code or a component on the other.
 import type { JSX } from '@solidjs/web';
 import { createMemo, For, Show } from 'solid-js';
-import { codeBlocks } from 'virtual:nsgo-website/content';
+import { codeBlocks } from 'virtual:nsgo-website/code-blocks';
 import { codeBlockKey } from '../../code-key';
 import type { ResolvedItem } from '../../resolve';
 import KIcon from '../KIcon';

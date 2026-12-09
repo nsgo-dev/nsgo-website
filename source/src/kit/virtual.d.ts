@@ -2,8 +2,12 @@
 declare module 'virtual:nsgo-website/options' {
 	const options: import('./config').SiteOptions;
 	export default options;
-	export const stars: number | undefined;
-	export const roadmap: import('./roadmap').Roadmap | undefined;
+	/** Each product's repository's stars, by its id. */
+	export const stars: Record<string, number | undefined>;
+	/** Each product's roadmap, by its id. */
+	export const roadmaps: Record<string, import('./roadmap').Roadmap | undefined>;
+	/** Each product's share card per language, as a path of the site, by its id. */
+	export const shares: Record<string, Record<string, string>>;
 }
 
 declare module 'virtual:nsgo-website/assets' {
@@ -17,6 +21,12 @@ declare module 'virtual:nsgo-website/assets' {
 declare module 'virtual:nsgo-website/icons' {
 	/** The Kubai icons the site renders and animates, by name. */
 	export const icons: Record<string, import('kubai-icons').KubaiIconData>;
+	export const toSvg: typeof import('kubai-icons').toSvg;
+}
+
+declare module 'virtual:nsgo-website/code-blocks' {
+	/** Highlighted HTML for home split-section code blocks, keyed by codeBlockKey(). */
+	export const codeBlocks: Record<string, string>;
 }
 
 declare module 'virtual:nsgo-website/content' {
@@ -43,11 +53,12 @@ declare module 'virtual:nsgo-website/content' {
 	export type SidebarEntry = SidebarLink | SidebarGroup;
 
 	export interface DocPageData {
+		product: string;
 		slug: string;
 		lang: import('./config').Lang;
 		sourceLang: import('./config').Lang;
 		isFallback: boolean;
-		filePath: string;
+		editUrl: string;
 		title: string;
 		description?: string;
 		html: string;
@@ -81,10 +92,14 @@ declare module 'virtual:nsgo-website/content' {
 		older?: { slug: string; title: string };
 	}
 
-	export const sidebars: Record<string, SidebarEntry[]>;
-	export const docRoutes: string[];
-	export const docsByKey: Record<string, DocPageData>;
-	export const communityByLang: Record<string, CommunityPostSummary[]>;
-	export const communityPostsByKey: Record<string, CommunityPostData>;
-	export const codeBlocks: Record<string, string>;
+	export function loadDoc(
+		product: string,
+		lang: import('./config').Lang,
+		slug: string,
+	): Promise<{ doc: DocPageData; sidebar: SidebarEntry[] } | undefined>;
+	export function loadCommunityList(lang: import('./config').Lang): Promise<CommunityPostSummary[]>;
+	export function loadCommunityPost(
+		lang: import('./config').Lang,
+		slug: string,
+	): Promise<CommunityPostData | undefined>;
 }
