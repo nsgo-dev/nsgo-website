@@ -1,6 +1,8 @@
-import { getEntry, type CollectionEntry } from 'astro:content';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { fromMarkdown } from 'mdast-util-from-markdown';
-import { docGroups, englishPages, type DocPage } from './docs';
+import { parseFrontmatter } from '../kit/markdown';
+import { docGroups, docsDir, englishPages, type DocPage } from './docs';
 
 // The English docs as Markdown for language models: /llms.txt lists the
 // pages, /llms-full.txt holds them all and /docs/<id>.md holds one. Links
@@ -15,10 +17,16 @@ const links = {
   architecture: `${repo}/blob/main/ARCHITECTURE.md`,
 };
 
-/** A page with its entry of the docs collection. */
+export interface DocEntry {
+  data: { title: string; description?: string };
+  body: string;
+  filePath: string;
+}
+
+/** A page with its raw Markdown entry on disk. */
 export interface Doc {
   page: DocPage;
-  entry: CollectionEntry<'docs'>;
+  entry: DocEntry;
 }
 
 /** The Markdown copy of a page by its file below en/, such as https://nsgo.dev/docs/testing.md. */
@@ -28,13 +36,22 @@ export function markdownUrl(file: string): string {
 
 /** The English docs in the sidebar's order. */
 export async function llmsDocs(): Promise<Doc[]> {
-  return Promise.all(
-    englishPages().map(async (page) => {
-      const entry = await getEntry('docs', page.slug);
-      if (!entry) throw new Error(`No docs entry for ${page.slug}`);
-      return { page, entry };
-    }),
-  );
+  return englishPages().map((page) => {
+    const filePath = path.join(docsDir, 'en', `${page.file}.md`);
+    const source = readFileSync(filePath, 'utf8');
+    const { data, body } = parseFrontmatter(source);
+    return {
+      page,
+      entry: {
+        data: {
+          title: String(data.title ?? page.title),
+          description: typeof data.description === 'string' ? data.description : page.description,
+        },
+        body,
+        filePath,
+      },
+    };
+  });
 }
 
 /** A page as Markdown: its title, description and body. */
@@ -42,7 +59,7 @@ export function pageMarkdown(doc: Doc): string {
   const { title, description } = doc.entry.data;
   const head = [`# ${title}`];
   if (description) head.push(`> ${description}`);
-  return `${head.join('\n\n')}\n\n${rewrite(doc.entry.body ?? '', doc.entry.filePath!.replace(/^.*docs\/public\//, '')).trim()}\n`;
+  return `${head.join('\n\n')}\n\n${rewrite(doc.entry.body ?? '', doc.entry.filePath.replace(/^.*docs\/public\//, '')).trim()}\n`;
 }
 
 /** /llms.txt: what NSGo is, then every page by group. */

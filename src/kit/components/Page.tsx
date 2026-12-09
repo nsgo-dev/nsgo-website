@@ -1,0 +1,64 @@
+// Every page's frame: the shared header and footer around the page's own
+// content (home, benchmarks, community, sponsors, roadmap, or docs).
+import type { JSX } from '@solidjs/web';
+import { Show } from 'solid-js';
+import { useRouterState } from '@tanstack/solid-router';
+import type { SidebarEntry } from 'virtual:nsgo-website/content';
+import type { Lang } from '../locales';
+import MenuPane from './shell/MenuPane';
+import SiteFooter from './shell/SiteFooter';
+import SiteHeader from './shell/SiteHeader';
+
+export interface PageProps {
+	lang: Lang;
+	title?: string;
+	description?: string;
+	/** Whether the page is indexed by Pagefind (defaults to false for marketing/index pages). */
+	search?: boolean;
+	/** Whether the page uses the docked docs layout. */
+	hasSidebar?: boolean;
+	sidebar?: SidebarEntry[];
+	currentSlug?: string;
+	is404?: boolean;
+	children?: JSX.Element;
+}
+
+export function Page(props: PageProps): JSX.Element {
+	const pathname = useRouterState({ select: (s) => s.location.pathname });
+	const isDocs = () => Boolean(props.hasSidebar);
+	const isHome = () => !isDocs();
+
+	return (
+		<div class={{ shell: true, 'is-home': isHome(), 'is-docs': isDocs() }}>
+			<SiteHeader lang={props.lang} pathname={pathname()} is404={props.is404} />
+			<Show
+				when={isDocs()}
+				fallback={
+					<>
+						<MenuPane lang={props.lang} pathname={pathname()} docked={false} is404={props.is404} />
+						<div class="main-frame" data-pagefind-body={props.search ? '' : undefined}>
+							<main>{props.children}</main>
+						</div>
+					</>
+				}
+			>
+				<div class="container docs-frame">
+					<MenuPane
+						lang={props.lang}
+						pathname={pathname()}
+						docked
+						is404={props.is404}
+						sidebar={props.sidebar}
+						currentSlug={props.currentSlug}
+					/>
+					<div class="main-frame" data-pagefind-body={props.search !== false ? '' : undefined}>
+						{props.children}
+					</div>
+				</div>
+			</Show>
+			<SiteFooter lang={props.lang} />
+		</div>
+	);
+}
+
+export default Page;

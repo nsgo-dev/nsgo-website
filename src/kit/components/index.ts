@@ -1,17 +1,17 @@
-// The pieces of the site, for a project's own pages:
-//
-//   import { Page, Hero, Features } from 'nsgo-website/components';
-export { default as Page } from './Page.astro';
-export { default as HomePage } from './HomePage.astro';
-export { default as RoadmapPage } from './RoadmapPage.astro';
-export { default as SponsorsPage } from './SponsorsPage.astro';
-export { default as SponsorTier } from './sponsors/Tier.astro';
-export { default as Hero } from './home/Hero.astro';
-export { default as Features } from './home/Features.astro';
-export { default as Cards } from './home/Cards.astro';
-export { default as Split } from './home/Split.astro';
-export { default as End } from './home/End.astro';
-export { default as SectionHead } from './home/SectionHead.astro';
-export { default as ActionButton } from './home/ActionButton.astro';
-export { default as KIcon } from './KIcon.astro';
-export { default as AsciiField } from './AsciiField.astro';
+// The pieces of the site kit, for a project's own pages.
+export { default as Page } from './Page';
+export { default as HomePage } from './HomePage';
+export { default as DocsPage } from './DocsPage';
+export { default as RoadmapPage } from './RoadmapPage';
+export { default as SponsorsPage } from './SponsorsPage';
+export { default as SponsorTier } from './sponsors/Tier';
+export { default as Hero } from './home/Hero';
+export { default as Features } from './home/Features';
+export { default as Cards } from './home/Cards';
+export { default as Split } from './home/Split';
+export { default as End } from './home/End';
+export { default as SectionHead } from './home/SectionHead';
+export { default as ActionButton } from './home/ActionButton';
+export { default as KIcon } from './KIcon';
+export { default as AsciiField } from './AsciiField';
+export { SiteLink } from './Link';
