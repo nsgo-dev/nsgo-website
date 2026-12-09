@@ -31,7 +31,7 @@
 
 ## Features
 
-- NSGo at the root and each other product at `/<id>/`: NSGo Media at `/media/` and NSGo TSX at `/tsx/`, switched from a menu on the product's name and sharing one language and theme setting.
+- NSGo at the root and each other product at `/<id>/`: NSGo Media at `/media/`, NSGo TSX at `/tsx/` and NSGo Rich at `/rich/`, switched from a menu on the product's name that also links to NSGo Game's own site, sharing one language and theme setting.
 - A home page for each product, designed here, with every platform NSGo runs on, gallery screens and the tool's workflow on NSGo's.
 - Searchable docs, fetched from each product's repository when the site builds, built with SolidJS, TanStack Start, UI SDK and Pagefind.
 - Community posts and release notes from [`docs/community/`](docs/community/), with localized RSS feeds.

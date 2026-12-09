@@ -7,7 +7,8 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 | Path | Responsibility |
 | --- | --- |
 | `assets/` | App icon Icon Composer project (`AppIcon.icon`) and its exported `icon.png` |
-| `source/site.config.ts` | The site's address, languages and products, in their order |
+| `source/site.config.ts` | The site's address, languages and products, in their order, and the products with sites of their own its menu of products links to |
+| `source/links/` | The logos of those linked products |
 | `source/products/<id>/` | A product: `product.ts` settings, home page components and styles, assets, and its `public/` folder served under its path (favicon, share cards) |
 | `source/products/nsgo/` | Also NSGo's Benchmarks page (`pages.tsx`) and its results in `benchmark/results/` |
 | `source/src/kit/` | The shared kit: Solid + UI SDK shell and pages, Markdown/Shiki loader, docs fetching, Vite plugin, settings typed in `config.ts` and resolved in `resolve.ts` |

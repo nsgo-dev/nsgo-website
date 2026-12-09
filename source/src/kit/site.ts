@@ -21,6 +21,8 @@ export const first = langs[0];
 /** The products; the first is served at the root. */
 export const products = options.products;
 export const rootProduct = products[0].id;
+/** Products elsewhere, after the site's own in the menu of products. */
+export const productLinks = options.productLinks ?? [];
 
 /** Each product's content in each of the site's languages, by its id. */
 export const sites = Object.fromEntries(
