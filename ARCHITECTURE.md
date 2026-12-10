@@ -15,7 +15,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 | `source/src/routes/` | One splat route that resolves language, product and page (`-resolve.ts`) and renders its view (`-page.tsx`), plus the index and 404 routes |
 | `source/src/components/`, `source/src/lib/` | The site's own parts: community posts, RSS, `llms.txt`, versions, visit statistics, live-box Markdown helper |
 | `source/src/pages.ts` | The products' own pages, such as NSGo's benchmarks |
-| `source/scripts/` | The build: NSGo's gallery and the docs' live app compiled to wasm from nsgo's clone, the gallery's loader and platform frame, then the pages |
+| `source/scripts/` | The build: NSGo's gallery and the docs' live app compiled to wasm from nsgo's clone, the gallery's loader and platform frame, then the pages; also the home page's gallery screenshots |
 | `source/src/scripts/live.ts` | The browser script that mounts the docs' live boxes |
 | `docs/community/` | Community posts, one folder per language, kept in this repository |
 
@@ -23,7 +23,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 
 - `source/src/kit/` names no product; products reach it only through their settings. Keep anything another product's site would need in the kit, behind a setting.
 - Every product shares one frame, so products read as one site: the kit fixes the header's order and the footer's links, and each home page closes with NSGo's card (`source/products/nsgo/lib/start-building.ts`).
-- Docs belong to each product's repository: the build clones them shallow into `source/.cache/repos/` and never keeps a copy here.
+- Docs belong to each product's repository: the build clones them shallow into `source/.cache/repos/` and never keeps a copy here. It takes a repository's latest release, its highest `vX.Y.Z` tag, so the site describes what readers can install, and its `main` only while there is none.
 - Benchmark results belong to nsgo: its runner writes `benchmark/results/<os>.json` and its `benchmark/README.md` describes them, while the site owns their names, colors, words and layout. The build reads them from nsgo's clone and stops on a format it does not know; a framework or case new to the site is left out with a warning until the page has words for it.
 - The settings must survive `JSON.stringify`: the Vite plugin hands them to pages as virtual modules, so components, images and icons are named by path.
 - Everything from GitHub, the docs and the results is compiled at build time; the browser fetches nothing but pages, per-page static JSON data under `assets/data/`, the Pagefind search index and any generated NSGo wasm.

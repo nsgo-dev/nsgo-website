@@ -65,7 +65,7 @@ bun run dev
 
 站点预渲染到 `source/dist/`，作为静态文件部署在 GitHub Pages 上 nsgo.dev 的根路径。
 
-发布需手动进行：在 `main` 上运行 [Website 工作流](https://github.com/nsgo-dev/nsgo-website/actions/workflows/website.yml)；各产品存储库的文档、基准测试结果或 Gallery 有更新时，也要再运行一次才会上线。在其他分支上运行只构建，不部署。
+发布需手动进行：在 `main` 上运行 [Website 工作流](https://github.com/nsgo-dev/nsgo-website/actions/workflows/website.yml)；产品发布新版本后也要再运行一次：每次构建取各产品最新发布版本的文档、基准测试结果和 Gallery，还没有发布过的产品取 `main`。在其他分支上运行只构建，不部署。
 
 ## 开发
 
@@ -75,6 +75,7 @@ bun run dev
 bun run build        # 类型检查、编译 Gallery 和实时预览、预渲染 dist/ 并构建搜索索引
 bun run gallery      # 只编译 Gallery
 bun run live         # 只编译文档的实时预览
+bun run screenshots  # 在 bun run gallery 之后重拍首页的 Gallery 截图，需要 macOS 和 Chrome
 bun run preview      # 本地预览构建后的静态 dist/
 bun test             # 单元测试
 sh scripts/test-install.sh  # 用模拟的发布版本测试 install.sh，需要 python3

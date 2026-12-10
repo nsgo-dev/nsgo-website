@@ -1,6 +1,6 @@
 name: Website
 
-# Builds the site and deploys it to nsgo.dev on GitHub Pages. Run by hand only (Actions › Website › Run workflow): a run takes the latest docs, benchmark results and code of the products' repositories, so run it again to publish changes there. A run on another branch than main only builds.
+# Builds the site and deploys it to nsgo.dev on GitHub Pages. Run by hand only (Actions › Website › Run workflow): a run takes the docs, benchmark results and code of each product's latest release, or of its main branch while it has none, so run it again to publish a new one. A run on another branch than main only builds.
 on:
   workflow_dispatch:
 
@@ -22,11 +22,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Find nsgo's latest release
+        id: nsgo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "tag=$(gh release view --repo nsgo-dev/nsgo --json tagName --jq .tagName)" >> "$GITHUB_OUTPUT"
+
       # The gallery and the live previews are nsgo's code, so its go.mod names the Go version and its go.sum keys the cache. The build clones nsgo itself.
       - name: Check out nsgo's go.mod
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: nsgo-dev/nsgo
+          ref: ${{ steps.nsgo.outputs.tag }}
           path: .nsgo
           sparse-checkout: |
             /go.mod
