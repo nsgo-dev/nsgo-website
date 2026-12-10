@@ -1,6 +1,6 @@
 // The site's visits, counted in the Umami website NSGo's gallery reports to
-// as well, beside its "gallery-web" and "gallery-app" tags. A page's tag is
-// its product's id.
+// as well, beside its "nsgo-gallery-web" tag on the web and "nsgo-gallery"
+// in the native app. A page's tag is its product's id.
 
 /** The name of the function the inline script defines and Umami's calls before it sends. */
 const BEFORE_SEND = 'tagVisit';
