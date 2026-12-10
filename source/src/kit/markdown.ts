@@ -72,9 +72,20 @@ function escapeHtml(s: string): string {
 export function parseFrontmatter(source: string): { data: Record<string, unknown>; body: string } {
 	const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
 	if (!match) return { data: {}, body: source };
-	const parsed = YAML.parse(match[1]);
-	const data = parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : {};
-	return { data, body: source.slice(match[0].length) };
+	const body = source.slice(match[0].length);
+	try {
+		const parsed = YAML.parse(match[1]);
+		const data = parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : {};
+		return { data, body };
+	} catch {
+		// Fall back to single-line key: value pairs when an unquoted scalar contains ": ".
+		const data: Record<string, unknown> = {};
+		for (const line of match[1].split(/\r?\n/)) {
+			const m = line.match(/^(\w+):\s*(.*)$/);
+			if (m) data[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+		}
+		return { data, body };
+	}
 }
 
 function parseCodeTitle(meta?: string | null): string | undefined {
@@ -152,6 +163,14 @@ export async function renderMarkdown(
 		for (const child of node.children) {
 			if (child.type === 'link' && linkRewriter) {
 				linkRewriter.link(child, {
+					setProperty(target: any, key: string, value: string) {
+						target[key] = value;
+					},
+				});
+			}
+
+			if (child.type === 'image' && linkRewriter?.image) {
+				linkRewriter.image(child, {
 					setProperty(target: any, key: string, value: string) {
 						target[key] = value;
 					},

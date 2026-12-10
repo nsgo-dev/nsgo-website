@@ -1,0 +1,608 @@
+/* NSGo Game's own home components over the kit's Apple-grade tokens:
+   - Playable WebAssembly showcase grid with live looping gameplay clips (.game-demos)
+   - Interactive Scene Editor + YAML inspector (.game-editor)
+   - Animated CC0 pixel-art cavern runner strip (.game-cavern) */
+
+.game-stage__dots {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.4375rem;
+}
+
+.game-stage__dots span {
+	width: 0.6875rem;
+	height: 0.6875rem;
+	border-radius: 50%;
+}
+
+.game-stage__dots span:nth-child(1) { background-color: #ff5f57; }
+.game-stage__dots span:nth-child(2) { background-color: #febc2e; }
+.game-stage__dots span:nth-child(3) { background-color: #28c840; }
+
+/* ---- Playable Examples Showcase Grid ---- */
+.game-demos {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.25rem;
+}
+
+.game-demo-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--card-border);
+	border-radius: var(--radius-lg);
+	background-color: var(--card-bg);
+	box-shadow: var(--card-highlight);
+	text-decoration: none;
+	transition:
+		transform 0.28s var(--ease),
+		border-color 0.22s var(--ease),
+		background-color 0.22s var(--ease),
+		box-shadow 0.28s var(--ease);
+}
+
+.game-demo-card:hover {
+	transform: translateY(-3px);
+	border-color: var(--card-border-hover);
+	background-color: var(--card-bg-hover);
+	box-shadow: var(--shadow);
+}
+
+.game-demo-card:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.game-demo-card__media {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background: #0b0d13;
+	border-bottom: 1px solid var(--hairline);
+}
+
+.game-demo-card__media img,
+.game-demo-card__media video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.45s var(--ease);
+}
+
+.game-demo-card__media img.is-pixelated,
+.game-demo-card__media video.is-pixelated {
+	image-rendering: pixelated;
+}
+
+.game-demo-card__media img.is-portrait {
+	object-fit: contain;
+	background: radial-gradient(circle at 50% 45%, #192238 0%, #0b0f1b 100%);
+	padding: 0.5rem;
+}
+
+.game-demo-card:hover .game-demo-card__media img,
+.game-demo-card:hover .game-demo-card__media video {
+	transform: scale(1.035);
+}
+
+.game-demo-card__genre {
+	position: absolute;
+	top: 0.6875rem;
+	left: 0.6875rem;
+	padding: 0.22rem 0.6rem;
+	border: 1px solid rgb(255 255 255 / 0.14);
+	border-radius: 9999px;
+	background: rgb(11 13 18 / 0.72);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	color: #f5f5f7;
+	font-size: 0.71875rem;
+	font-weight: 550;
+}
+
+.game-demo-card__play-pill {
+	position: absolute;
+	right: 0.6875rem;
+	bottom: 0.6875rem;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.32rem;
+	padding: 0.3rem 0.6875rem;
+	border-radius: 9999px;
+	background: var(--cta-bg);
+	color: #ffffff;
+	font-size: 0.75rem;
+	font-weight: 550;
+	box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.65);
+	transition: transform 0.24s var(--ease), background-color 0.2s var(--ease);
+}
+
+.game-demo-card:hover .game-demo-card__play-pill {
+	background: var(--cta-bg-hover);
+	transform: translateY(-1px);
+}
+
+.game-demo-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1.125rem 1.25rem 1.25rem;
+}
+
+.game-demo-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.game-demo-card__head h3 {
+	margin: 0;
+	color: var(--text);
+	font-size: 1.0625rem;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+
+.game-demo-card__ext {
+	color: var(--faint);
+	flex: none;
+	transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.game-demo-card:hover .game-demo-card__ext {
+	color: var(--accent);
+	transform: translate(1px, -1px);
+}
+
+.game-demo-card__body p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.875rem;
+	line-height: 1.55;
+}
+
+.game-demo-card__pkgs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	margin: auto 0 0;
+	padding: 0.5rem 0 0;
+	list-style: none;
+}
+
+.game-demo-card__pkgs li {
+	padding: 0.14rem 0.48rem;
+	border: 1px solid var(--hairline);
+	border-radius: 0.375rem;
+	background: rgb(255 255 255 / 0.03);
+	color: var(--faint);
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+}
+
+:root[data-theme='light'] .game-demo-card__pkgs li {
+	background: rgb(255 255 255 / 0.8);
+}
+
+.game-demos__actions {
+	display: flex;
+	justify-content: center;
+	margin-top: 2rem;
+}
+
+/* ---- Interactive Scene Editor + YAML Mock ---- */
+.game-editor {
+	width: 100%;
+	margin: 0;
+}
+
+.game-editor__window {
+	overflow: hidden;
+	border: 1px solid var(--hairline-strong);
+	border-radius: var(--radius-lg);
+	background-color: #111114;
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.08),
+		var(--shadow);
+}
+
+:root[data-theme='light'] .game-editor__window {
+	border-color: rgb(0 0 0 / 0.1);
+	background-color: #ffffff;
+	box-shadow:
+		inset 0 1px 0 #ffffff,
+		0 2px 8px rgb(0 0 0 / 0.04),
+		0 24px 56px -20px rgb(0 0 0 / 0.14);
+}
+
+.game-editor__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.6875rem 0.9375rem;
+	border-bottom: 1px solid var(--hairline);
+	background-color: #18181c;
+}
+
+:root[data-theme='light'] .game-editor__bar {
+	background-color: #f6f6f9;
+}
+
+.game-editor__cmd {
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 550;
+}
+
+.game-editor__pill {
+	padding: 0.16rem 0.5rem;
+	border: 1px solid var(--hairline);
+	border-radius: 9999px;
+	color: var(--faint);
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+}
+
+.game-editor__body {
+	display: grid;
+	grid-template-columns: minmax(9.5rem, 11.5rem) minmax(0, 1fr);
+	min-height: 15.5rem;
+}
+
+.game-editor__tree {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 0.75rem;
+	border-right: 1px solid var(--hairline);
+	background-color: #141418;
+}
+
+:root[data-theme='light'] .game-editor__tree {
+	background-color: #fbfbfd;
+}
+
+.game-editor__section {
+	padding: 0.25rem 0.5rem 0.375rem;
+	color: var(--faint);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.game-editor__node {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-areas:
+		'dot name'
+		'dot kind';
+	align-items: center;
+	column-gap: 0.55rem;
+	width: 100%;
+	padding: 0.45rem 0.55rem;
+	border: 1px solid transparent;
+	border-radius: 0.5625rem;
+	background: transparent;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.game-editor__node:hover {
+	background: rgb(255 255 255 / 0.045);
+}
+
+:root[data-theme='light'] .game-editor__node:hover {
+	background: rgb(0 0 0 / 0.035);
+}
+
+.game-editor__node.is-selected {
+	border-color: rgb(41 151 255 / 0.35);
+	background: var(--accent-soft);
+}
+
+.game-editor__swatch {
+	grid-area: dot;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+}
+
+.game-editor__name {
+	grid-area: name;
+	color: var(--text);
+	font-size: 0.8125rem;
+	font-weight: 550;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.game-editor__kind {
+	grid-area: kind;
+	color: var(--faint);
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+}
+
+.game-editor__inspector {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.game-editor__inspector-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.55rem 0.95rem;
+	border-bottom: 1px solid var(--hairline);
+	color: var(--faint);
+	font-family: var(--font-mono);
+	font-size: 0.71875rem;
+}
+
+.game-editor__yaml {
+	margin: 0;
+	padding: 0.95rem 1.05rem;
+	overflow-x: auto;
+	color: var(--text);
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	line-height: 1.65;
+}
+
+/* ---- Animated Pixel-Art Cavern Runner Strip ---- */
+.game-cavern {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid rgb(255 255 255 / 0.1);
+	border-radius: var(--radius-lg);
+	background-color: #15131f;
+	background-image:
+		linear-gradient(180deg, rgb(14 12 24 / 0.72) 0%, rgb(14 12 24 / 0.42) 55%, rgb(14 12 24 / 0.15) 100%),
+		url('./assets/sprites/wall.png');
+	background-size: auto, 64px 64px;
+	box-shadow: var(--shadow-lg);
+	color: #f5f5f7;
+}
+
+:root[data-theme='light'] .game-cavern {
+	border-color: rgb(0 0 0 / 0.12);
+}
+
+.game-cavern__copy {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.875rem;
+	padding: clamp(2.5rem, 5vw, 3.75rem) 1.5rem 1rem;
+	text-align: center;
+}
+
+.game-cavern__eyebrow {
+	margin: 0;
+	color: #7cc0ff;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.game-cavern__copy h2 {
+	margin: 0;
+	max-width: 34ch;
+	color: #ffffff;
+	font-size: clamp(1.5rem, 3vw, 2.25rem);
+	font-weight: 650;
+	line-height: 1.2;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
+.game-cavern__cmd {
+	max-width: 100%;
+	padding: 0.5rem 0.95rem;
+	overflow-x: auto;
+	border: 1px solid rgb(255 255 255 / 0.14);
+	border-radius: 0.625rem;
+	background: rgb(9 10 18 / 0.78);
+	backdrop-filter: blur(8px);
+	color: #d6e4ff;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	white-space: nowrap;
+}
+
+.game-cavern__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+	margin-top: 0.25rem;
+}
+
+.game-cavern__glass {
+	border-color: rgb(255 255 255 / 0.22);
+	background: rgb(255 255 255 / 0.1);
+	backdrop-filter: blur(10px);
+	color: #ffffff !important;
+}
+
+.game-cavern__glass:hover {
+	border-color: rgb(255 255 255 / 0.36);
+	background: rgb(255 255 255 / 0.16);
+	transform: translateY(-1px);
+}
+
+.game-cavern__scene {
+	position: relative;
+	height: 196px;
+	pointer-events: none;
+}
+
+.game-cavern__scene > * {
+	position: absolute;
+}
+
+.game-cavern__ground {
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 72px;
+	background-image: url('./assets/sprites/ground.png');
+	background-repeat: repeat-x;
+	background-size: 96px 72px;
+	image-rendering: pixelated;
+}
+
+.game-px {
+	display: block;
+	background-repeat: no-repeat;
+	image-rendering: pixelated;
+}
+
+.game-sprite-run,
+.game-sprite-slime,
+.game-sprite-portal {
+	width: 80px;
+	height: 80px;
+	background-size: 320px 80px;
+}
+
+.game-sprite-run {
+	background-image: url('./assets/sprites/run.png');
+}
+
+.game-sprite-slime {
+	background-image: url('./assets/sprites/slime.png');
+}
+
+.game-sprite-portal {
+	background-image: url('./assets/sprites/portal.png');
+	filter: drop-shadow(0 0 18px rgb(196 125 255 / 0.7));
+}
+
+.game-sprite-gem {
+	width: 48px;
+	height: 48px;
+	background-image: url('./assets/sprites/gem.png');
+	background-size: 192px 48px;
+}
+
+.game-sprite-crystal {
+	width: 64px;
+	height: 64px;
+	background-image: url('./assets/sprites/crystal.png');
+	background-size: 64px 64px;
+}
+
+.game-cavern__mover {
+	left: 105%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.game-sprite-run {
+		animation: game-strip-80 0.45s steps(4) infinite;
+	}
+	.game-sprite-slime {
+		animation: game-strip-80 0.8s steps(4) infinite;
+	}
+	.game-sprite-portal {
+		animation: game-strip-80 0.6s steps(4) infinite;
+	}
+	.game-sprite-gem {
+		animation: game-strip-48 0.7s steps(4) infinite;
+	}
+	.game-cavern__ground {
+		animation: game-ground-scroll 0.42s linear infinite;
+	}
+	.game-hover {
+		animation: game-hover 2.6s ease-in-out infinite;
+	}
+	.game-cavern__mover {
+		animation: game-cross 6s linear infinite;
+	}
+	.game-cavern__hop {
+		animation: game-hop 6s linear infinite;
+	}
+}
+
+@keyframes game-strip-80 {
+	from { background-position: 0 0; }
+	to { background-position: -320px 0; }
+}
+
+@keyframes game-strip-48 {
+	from { background-position: 0 0; }
+	to { background-position: -192px 0; }
+}
+
+@keyframes game-ground-scroll {
+	from { background-position: 0 0; }
+	to { background-position: -96px 0; }
+}
+
+@keyframes game-hover {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-9px); }
+}
+
+@keyframes game-cross {
+	from { left: 105%; }
+	to { left: -12%; }
+}
+
+@keyframes game-hop {
+	0%, 66%, 86%, 100% { transform: translateY(0); }
+	72% { transform: translateY(-104px); }
+	80% { transform: translateY(-62px); }
+}
+
+@media (max-width: 64rem) {
+	.game-demos {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 40rem) {
+	.game-demos {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.game-editor__body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.game-editor__tree {
+		flex-direction: row;
+		overflow-x: auto;
+		border-right: 0;
+		border-bottom: 1px solid var(--hairline);
+		scrollbar-width: none;
+	}
+	.game-editor__section {
+		display: none;
+	}
+	.game-editor__node {
+		flex: none;
+		width: auto;
+	}
+	.game-editor__cmd {
+		display: none;
+	}
+	.game-wide-only {
+		display: none;
+	}
+	.game-cavern__copy {
+		padding: 2.25rem 1.25rem 0.75rem;
+	}
+}

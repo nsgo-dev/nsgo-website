@@ -11,7 +11,7 @@ import { highlightCode, parseFrontmatter, renderMarkdown, type Heading, type Ren
 import { docsDirOf, docsRefOf, docsSourceOf } from './repos';
 import { languagesOf, localize, pagePath, productPrefix } from './resolve';
 import { DATE_LOCALES, SITE_LANGS, type SiteLang } from '../locales';
-import { gallery } from '../gallery';
+import { gallery, gameDemo } from '../gallery';
 import { buildCommunityRss } from '../lib/community-core';
 import { communityCopies } from '../lib/community-copy';
 import { getCommunityPosts } from '../lib/community';
@@ -142,50 +142,56 @@ function buildSidebarForLang(
 	base: string,
 	prefix: string,
 	docTitleFor: (slug: string, lang: Lang) => string,
+	hasDoc: (slug: string) => boolean,
 ): SidebarEntry[] {
 	const root = base.replace(/\/$/, '');
-	return items.map((item): SidebarEntry => {
+	const entries: SidebarEntry[] = [];
+	for (const item of items) {
 		if (typeof item === 'string') {
 			const slug = item.replace(/^\/+|\/+$/g, '');
-			return {
+			if (!hasDoc(slug)) continue;
+			entries.push({
 				type: 'link',
 				label: docTitleFor(slug, lang),
 				href: `${root}/${pagePath(`${slug}/`, lang, first, prefix)}`,
 				slug,
-			};
+			});
+			continue;
 		}
 		if ('slug' in item) {
 			const slug = item.slug.replace(/^\/+|\/+$/g, '');
-			return {
+			if (!hasDoc(slug)) continue;
+			entries.push({
 				type: 'link',
 				label: localize(item.label, lang, first),
 				href: `${root}/${pagePath(`${slug}/`, lang, first, prefix)}`,
 				slug,
-			};
+			});
+			continue;
 		}
 		if ('link' in item) {
-			return {
+			entries.push({
 				type: 'link',
 				label: localize(item.label, lang, first),
 				href: item.link,
 				slug: item.link,
-			};
+			});
+			continue;
 		}
 		if ('items' in item) {
-			return {
-				type: 'group',
-				label: localize(item.label, lang, first),
-				collapsed: item.collapsed,
-				entries: buildSidebarForLang(item.items, lang, first, base, prefix, docTitleFor),
-			};
+			const children = buildSidebarForLang(item.items, lang, first, base, prefix, docTitleFor, hasDoc);
+			if (children.length > 0) {
+				entries.push({
+					type: 'group',
+					label: localize(item.label, lang, first),
+					collapsed: item.collapsed,
+					entries: children,
+				});
+			}
+			continue;
 		}
-		return {
-			type: 'group',
-			label: localize(item.label, lang, first),
-			collapsed: item.collapsed,
-			entries: [],
-		};
-	});
+	}
+	return entries;
 }
 
 function flattenSidebarLinks(entries: SidebarEntry[]): SidebarLink[] {
@@ -225,6 +231,7 @@ interface ProductDocsIndex {
 	prefix: string;
 	repoUrl: string;
 	repo: string;
+	ref: string;
 	branch: string;
 	sourceDir: string;
 	rawDocs: Map<string, Map<Lang, RawDocFile>>;
@@ -283,7 +290,8 @@ export class ContentStore {
 		}
 		const rawDocs = scanDocs(dir, this.langs);
 		const repoUrl = `https://github.com/${source.owner}/${source.name}`;
-		const repo = `${repoUrl}/blob/${docsRefOf(source, this.rootDir)}/${source.dir}`;
+		const ref = docsRefOf(source, this.rootDir);
+		const repo = `${repoUrl}/blob/${ref}/${source.dir}`;
 		const sidebarItems =
 			(product.docs && product.docs.sidebar) ||
 			frontMatterSidebar(dir, this.langs, product.docs ? product.docs.groups : undefined);
@@ -294,6 +302,7 @@ export class ContentStore {
 			prefix: productPrefix(this.site, product.id),
 			repoUrl,
 			repo,
+			ref,
 			branch: source.branch,
 			sourceDir: source.dir,
 			rawDocs,
@@ -314,7 +323,8 @@ export class ContentStore {
 		let state = index.sidebars.get(lang);
 		if (!state) {
 			const docTitleFor = (slug: string, l: Lang) => this.resolveRawDoc(index, slug, l)?.title ?? slug;
-			const entries = buildSidebarForLang(index.sidebarItems, lang, this.first, this.base, index.prefix, docTitleFor);
+			const hasDoc = (slug: string) => index.rawDocs.has(slug);
+			const entries = buildSidebarForLang(index.sidebarItems, lang, this.first, this.base, index.prefix, docTitleFor, hasDoc);
 			const flat = flattenSidebarLinks(entries);
 			const indexBySlug = new Map(flat.map((item, idx) => [item.slug, idx]));
 			state = { entries, flat, indexBySlug };
@@ -326,7 +336,8 @@ export class ContentStore {
 	private renderDocFile(index: ProductDocsIndex, raw: RawDocFile): Promise<RenderedMarkdown> {
 		let pending = this.renderedDocs.get(raw.fullPath);
 		if (!pending) {
-			pending = renderMarkdown(raw.body, {
+			const body = index.ref.startsWith('v') ? raw.body.replaceAll('{version}', index.ref) : raw.body;
+			pending = renderMarkdown(body, {
 				filePath: raw.fullPath,
 				lang: raw.lang,
 				base: this.base,
@@ -561,7 +572,7 @@ export async function buildStaticEndpoints(options: SiteOptions, rootDir: string
 	const sitemap0 = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urlEntries}</urlset>\n`;
 	const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${at('sitemap-0.xml')}</loc></sitemap></sitemapindex>\n`;
 	const sitemapMain = `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${at('sitemap-0.xml')}</loc></sitemap><sitemap><loc>${at('sitemap-gallery.xml')}</loc></sitemap></sitemapindex>\n`;
-	const sitemapGallery = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${gallery}</loc></url></urlset>\n`;
+	const sitemapGallery = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${gallery}</loc></url><url><loc>${gameDemo}</loc></url></urlset>\n`;
 	const robotsTxt = ['User-agent: *', 'Allow: /', '', `Sitemap: ${at('sitemap.xml')}`, `Sitemap: ${at('sitemap-index.xml')}`, ''].join('\n');
 
 	endpoints.push(

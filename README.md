@@ -31,9 +31,9 @@
 
 ## Features
 
-- NSGo at the root and each other product at `/<id>/`: NSGo Media at `/media/`, NSGo TSX at `/tsx/` and NSGo Rich at `/rich/`, switched from a menu on the product's name that also links to NSGo Game's own site, sharing one language and theme setting.
+- NSGo at the root and each other product at `/<id>/`: NSGo Game at `/game/`, NSGo TSX at `/tsx/`, NSGo Media at `/media/` and NSGo Rich at `/rich/`, switched from a menu on the product's name, sharing one language and theme setting.
 - A home page for each product, designed here, with every platform NSGo runs on, gallery screens and the tool's workflow on NSGo's.
-- NSGo's gallery at `/gallery/` and live previews in its docs, compiled to WebAssembly from nsgo when the site builds.
+- NSGo's gallery at `/gallery/`, NSGo Game's playable examples at `/game/demo/` and live previews in NSGo's docs, compiled to WebAssembly when the site builds.
 - Searchable docs, fetched from each product's repository when the site builds, built with SolidJS, TanStack Start, UI SDK and Pagefind.
 - Community posts and release notes from [`docs/community/`](docs/community/), with localized RSS feeds.
 - NSGo's benchmarks page, drawn from the results in [nsgo's `benchmark/results/`](https://github.com/nsgo-dev/nsgo/tree/main/benchmark/results) when the site builds.
@@ -50,7 +50,7 @@ bun install
 bun run dev
 ```
 
-The site runs at <http://localhost:4321/>. Run `bun run gallery` and `bun run live` once to have the gallery and the docs' live previews there. Search works in `bun run build` followed by `bun run preview`.
+The site runs at <http://localhost:4321/>. Run `bun run gallery`, `bun run live` and `bun run game-demo` once to have the gallery, docs' live previews and game demos there. Search works in `bun run build` followed by `bun run preview`.
 
 ## Configuration
 
@@ -72,8 +72,9 @@ It is published by hand: run the [Website workflow](https://github.com/nsgo-dev/
 From `source/`:
 
 ```sh
-bun run build        # typecheck, build the gallery and live previews, prerender dist/ and index it
+bun run build        # typecheck, build the gallery, game demos and live previews, prerender dist/ and index it
 bun run gallery      # build only the gallery
+bun run game-demo    # build only NSGo Game's playable examples
 bun run live         # build only the docs' live previews
 bun run screenshots  # retake the home page's gallery screenshots after bun run gallery, needs macOS and Chrome
 bun run share-cards  # redraw every product's 1200×630 share cards, needs Chrome

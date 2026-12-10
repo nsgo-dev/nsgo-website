@@ -19,4 +19,20 @@ describe("docLinks for a product's docs", () => {
       'https://github.com/o/n/blob/main/docs/zh/guide/img.png',
     ]);
   });
+
+  test('rewrites relative images in product docs to raw GitHub URLs', () => {
+    const plugin = docLinks({ base: '/', root: '/cache/docs', prefix: 'game/', repo: 'https://github.com/nsgo-dev/nsgo-game/blob/v0.5.0/docs' })({
+      fileURL: pathToFileURL('/cache/docs/en/render3d.md'),
+    });
+    const rewritten = [];
+    const ctx = { setProperty: (_node, _key, value) => rewritten.push(value) };
+
+    for (const url of ['../screenshots/render3d-lightmaps/after.png', 'https://example.com/a.png', '/static/a.png']) {
+      plugin.image({ url }, ctx);
+    }
+
+    expect(rewritten).toEqual([
+      'https://raw.githubusercontent.com/nsgo-dev/nsgo-game/v0.5.0/docs/screenshots/render3d-lightmaps/after.png',
+    ]);
+  });
 });

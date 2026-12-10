@@ -54,7 +54,7 @@ describe('switching products', () => {
 		expect(pageInProduct('docs/getting-started/', to('rich'), ['docs', 'docs/getting-started'])).toBe('/zh/rich/docs/getting-started/');
 		expect(pageInProduct('docs/', to('nsgo'), ['docs'])).toBe('/zh/docs/');
 		expect(pageInProduct('docs/ui/button/', to('media'), ['docs'])).toBe('/zh/media/docs/');
-		expect(pageInProduct('docs/', to('tsx'))).toBe('/zh/tsx/docs/tsx/');
+		expect(pageInProduct('docs/', to('tsx'))).toBe('/zh/tsx/docs/');
 	});
 
 	test('from any other page opens the home page', () => {

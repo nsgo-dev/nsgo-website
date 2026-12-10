@@ -6,6 +6,7 @@
     "dev": "vite dev --port 4321",
     "build": "bun run typecheck && bun scripts/build.mjs",
     "gallery": "bun scripts/build-gallery.mjs",
+    "game-demo": "bun scripts/build-game-demo.mjs",
     "live": "bun scripts/build-live.mjs",
     "screenshots": "bun scripts/screenshots.mjs",
     "share-cards": "bun scripts/share-cards.mjs",

@@ -7,4 +7,5 @@ import { website } from './web-build.mjs';
 
 await import('./build-gallery.mjs');
 await import('./build-live.mjs');
+await import('./build-game-demo.mjs');
 execFileSync('bun', ['run', 'vite', 'build'], { cwd: website, env: process.env, stdio: 'inherit' });

@@ -16,12 +16,21 @@ import { fetchDocs, repoDirOf, WHOLE_REPO } from '../src/kit/repos.ts';
 
 export const website = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// fetchNsgo returns nsgo's checkout, whole at its latest release: the one
-// in NSGO_WEBSITE_REPOS, else the clone the docs come from, so the docs'
-// programs and the pages showing them are of one commit.
+// Whole checkouts needed by the web build scripts (nsgo for gallery & live
+// previews, game for its playable examples), fetched once per build process.
+const WHOLE_REPOS = { nsgo: [WHOLE_REPO], game: [WHOLE_REPO] };
+
+// fetchProductRepo returns a product's checkout, whole at its latest release:
+// the one in NSGO_WEBSITE_REPOS, else the clone the docs come from, so the
+// built web apps and the pages showing them are of one commit.
+export function fetchProductRepo(id) {
+  fetchDocs(site, website, { refresh: true, folders: WHOLE_REPOS });
+  return repoDirOf(site.products.find((p) => p.id === id), website);
+}
+
+// fetchNsgo returns nsgo's checkout, whole at its latest release.
 export function fetchNsgo() {
-  fetchDocs(site, website, { refresh: true, folders: { nsgo: [WHOLE_REPO] } });
-  return repoDirOf(site.products.find((p) => p.id === 'nsgo'), website);
+  return fetchProductRepo('nsgo');
 }
 
 const mb = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;

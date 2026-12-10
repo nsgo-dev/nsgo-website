@@ -48,6 +48,19 @@ export function docLinks({ base, root, prefix = '', repo }) {
         const page = destId === 'index' ? `${section}/` : `${section}/${destId.replace(/\/index$/, '')}/`;
         ctx.setProperty(node, 'url', `${base}${destLang === 'en' ? '' : `${destLang}/`}${page}${hash ? `#${hash}` : ''}`);
       },
+      image(node, ctx) {
+        const src = node.url;
+        if (!src || /^[a-z]+:|^\/|^#/i.test(src)) return;
+        if (!repo || rootKind !== 'public') return;
+        const parsed = new URL(repo);
+        const file = path.posix.join(parsed.pathname, lang, path.posix.dirname(id), src);
+        const raw = file.match(/^\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
+        if (raw && parsed.hostname === 'github.com') {
+          ctx.setProperty(node, 'url', `https://raw.githubusercontent.com/${raw[1]}/${raw[2]}/${raw[3]}`);
+        } else {
+          ctx.setProperty(node, 'url', `${parsed.origin}${file}`);
+        }
+      },
     };
   };
 }

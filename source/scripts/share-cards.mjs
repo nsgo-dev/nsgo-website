@@ -102,6 +102,54 @@ const themes = {
 			`;
 		},
 	},
+	game: {
+		icon: './products/game/assets/logo.png',
+		urlLabel: 'nsgo.dev/game',
+		accent: '#007aff',
+		accentSoft: 'rgba(0, 122, 255, 0.09)',
+		accentBorder: 'rgba(0, 122, 255, 0.22)',
+		gradient: 'linear-gradient(100deg, #007aff 6%, #4f46e5 56%, #06b6d4 100%)',
+		glow1: 'rgba(0, 122, 255, 0.16)',
+		glow2: 'rgba(79, 70, 229, 0.12)',
+		chips: (lang) =>
+			lang === 'zh'
+				? ['纯 Go', '2D & 3D', '60 Hz 循环', '六端构建']
+				: ['Pure Go', '2D & 3D', '60 Hz Loop', '6 Targets'],
+		visual: (lang) => {
+			const zh = lang === 'zh';
+			const mainImg = dataUri('./products/game/assets/media/caverun.webp');
+			const threeDImg = dataUri('./products/game/assets/media/lantern3d.webp');
+			const gemImg = dataUri('./products/game/assets/media/slidegem.webp');
+			return `
+				<div class="v-game">
+					<div class="win v-game__main">
+						<div class="win__bar">
+							<span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+							<div class="win__pill">Cave Run · 60 Hz · Canvas</div>
+						</div>
+						<div class="v-game__viewport">
+							<img class="is-pixel" src="${mainImg}" alt="">
+							<div class="v-game__hud">
+								<span class="v-game__badge"><i></i>${zh ? '原生 NSGo HUD' : 'Native NSGo HUD'}</span>
+								<span class="v-game__badge is-mono">60 FPS</span>
+							</div>
+						</div>
+					</div>
+					<div class="win v-game__sub v-game__sub--3d">
+						<div class="win__bar">
+							<span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+							<div class="win__pill">Lantern 3D</div>
+						</div>
+						<img src="${threeDImg}" alt="">
+					</div>
+					<div class="v-game__phone">
+						<div class="v-game__notch"></div>
+						<img src="${gemImg}" alt="">
+					</div>
+				</div>
+			`;
+		},
+	},
 	tsx: {
 		icon: './products/tsx/assets/logo.png',
 		urlLabel: 'nsgo.dev/tsx',
@@ -1140,6 +1188,107 @@ h1 span.accent {
 .rc-txt.is-accent { fill: #c2410c; }
 .rc-txt.is-yes { fill: #15803d; }
 .rc-txt.is-no { fill: #be123c; }
+
+/* ---- NSGo Game visual ---- */
+.v-game {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+.v-game__main {
+	position: absolute;
+	top: 56px;
+	left: 16px;
+	width: 468px;
+	background: #0b0d13;
+}
+.v-game__viewport {
+	position: relative;
+	height: 264px;
+	background: #090b10;
+	overflow: hidden;
+}
+.v-game__viewport img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.v-game__viewport img.is-pixel {
+	image-rendering: pixelated;
+}
+.v-game__hud {
+	position: absolute;
+	inset: auto 12px 12px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.v-game__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	background: rgba(11, 13, 18, 0.78);
+	color: #f8fafc;
+	font-size: 11px;
+	font-weight: 600;
+}
+.v-game__badge i {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #30d158;
+	display: block;
+}
+.v-game__badge.is-mono {
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+.v-game__sub--3d {
+	position: absolute;
+	bottom: 46px;
+	left: 28px;
+	width: 248px;
+	background: #0b0d13;
+}
+.v-game__sub--3d img {
+	display: block;
+	width: 100%;
+	height: 138px;
+	object-fit: cover;
+}
+.v-game__phone {
+	position: absolute;
+	right: 26px;
+	bottom: 42px;
+	width: 196px;
+	height: 224px;
+	padding: 20px 10px 10px;
+	border-radius: 26px;
+	background: #141722;
+	border: 4px solid #262b3b;
+	box-shadow: 0 24px 52px -16px rgba(15, 23, 42, 0.45);
+	overflow: hidden;
+}
+.v-game__notch {
+	position: absolute;
+	top: 7px;
+	left: 50%;
+	width: 44px;
+	height: 5px;
+	transform: translateX(-50%);
+	border-radius: 999px;
+	background: #2f3548;
+}
+.v-game__phone img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 14px;
+}
 </style>
 </head>
 <body>

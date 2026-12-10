@@ -6,6 +6,7 @@ _live/
 source/.cache/
 source/public/gallery/
 source/public/live/
+source/public/game/
 .DS_Store
 ._*
 Thumbs.db
