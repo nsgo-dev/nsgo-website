@@ -269,13 +269,15 @@ export interface ProductOptions {
 	pages?: string[];
 }
 
-/** A product with a site of its own, listed after the site's products in the header's menu of products and opened in a new tab. */
+/** A product with a site of its own, listed after the first product in the header's menu of products and opened in a new tab. */
 export interface ProductLink {
 	name: string;
 	tagline?: Text;
 	/** An image file from the project's root. */
 	logo: string;
 	href: string;
+	/** Its GitHub repository, whose stars the menu shows. */
+	repo?: string;
 }
 
 export interface SiteOptions {
@@ -285,7 +287,7 @@ export interface SiteOptions {
 	languages?: Lang[];
 	/** The products; the first is served at the site's root. */
 	products: ProductOptions[];
-	/** Products elsewhere, after the site's own in the menu of products. */
+	/** Products elsewhere, after the first product in the menu of products. */
 	productLinks?: ProductLink[];
 }
 

@@ -7,8 +7,8 @@ import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/solid
 import { images } from 'virtual:nsgo-website/assets';
 import nsgoLogo from '../../assets/nsgo.svg?url';
 import { KitIcon } from '../../icons';
-import { locales, type Lang } from '../../locales';
-import { langs, stars, useSite } from '../../site';
+import type { Lang } from '../../locales';
+import { langs, starsIn, useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import ChoiceGroup from './ChoiceGroup';
@@ -36,9 +36,7 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 	const langItems = createMemo(() => languageChoices(t()));
 	const activeLangChoice = createMemo(() => langItems().find((i) => i.value === shell.languageChoice()) ?? langItems()[0]);
 
-	const starLabel = createMemo(() =>
-		stars[s().id] === undefined ? undefined : new Intl.NumberFormat(locales[props.lang].tag, { notation: 'compact' }).format(stars[s().id]!),
-	);
+	const starLabel = createMemo(() => starsIn(s().repo, props.lang));
 
 	// Collapse the inline language picker whenever the menu closes.
 	createEffect(

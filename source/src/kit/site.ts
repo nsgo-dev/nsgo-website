@@ -21,13 +21,19 @@ export const first = langs[0];
 /** The products; the first is served at the root. */
 export const products = options.products;
 export const rootProduct = products[0].id;
-/** Products elsewhere, after the site's own in the menu of products. */
+/** Products elsewhere, after the first product in the menu of products. */
 export const productLinks = options.productLinks ?? [];
 
 /** Each product's content in each of the site's languages, by its id. */
 export const sites = Object.fromEntries(
 	products.map((p) => [p.id, Object.fromEntries(langs.map((l) => [l, resolveProduct(options, p, l, base)])) as Record<Lang, Resolved>]),
 ) as Record<string, Record<Lang, Resolved>>;
+
+/** A repository's stars as a language writes them, such as 1K, or undefined when GitHub did not tell them. */
+export function starsIn(repo: string, lang: Lang): string | undefined {
+	const count = stars[repo.replace(/\/$/, '')];
+	return count === undefined ? undefined : new Intl.NumberFormat(locales[lang].tag, { notation: 'compact' }).format(count);
+}
 
 /** A path of the site under its base, which is a subpath on GitHub Pages. */
 export function url(path: string): string {

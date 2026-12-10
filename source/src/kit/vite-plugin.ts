@@ -81,7 +81,11 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 	productsOf(given);
 
 	const getStars = () =>
-		(starsPromise ??= Promise.all(given.products.map(async (p) => [p.id, await loadStars(p.repo)] as const)).then(Object.fromEntries));
+		(starsPromise ??= Promise.all(
+			[...given.products, ...(given.productLinks ?? [])]
+				.flatMap((p) => (p.repo ? [p.repo.replace(/\/$/, '')] : []))
+				.map(async (repo) => [repo, await loadStars(repo)] as const),
+		).then(Object.fromEntries));
 	const getRoadmaps = () =>
 		(roadmapPromise ??= (async () => {
 			const first = languagesOf(given)[0];
