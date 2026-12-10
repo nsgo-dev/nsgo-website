@@ -76,6 +76,7 @@ bun run build        # 类型检查、编译 Gallery 和实时预览、预渲染
 bun run gallery      # 只编译 Gallery
 bun run live         # 只编译文档的实时预览
 bun run screenshots  # 在 bun run gallery 之后重拍首页的 Gallery 截图，需要 macOS 和 Chrome
+bun run share-cards  # 重绘各产品的 1200×630 分享图，需要 Chrome
 bun run preview      # 本地预览构建后的静态 dist/
 bun test             # 单元测试
 sh scripts/test-install.sh  # 用模拟的发布版本测试 install.sh，需要 python3
