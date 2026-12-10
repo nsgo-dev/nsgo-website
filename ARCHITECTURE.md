@@ -45,4 +45,4 @@ None at present.
 
 ## Verification
 
-From `source/`, `bun test` covers versions, visit tags, community posts, doc links, the benchmark contract and the gallery's resumable download; `bun scripts/test-gallery-resume.mjs` drives the built gallery in Chrome. `bun run build` type-checks (`tsc --noEmit`), compiles the gallery and live previews, fetches the docs, prerenders every page, writes static endpoints and builds the Pagefind index. Look at the pages in a browser after changing components or styles.
+From `source/`, `bun test` covers versions, visit tags, community posts, doc links, the benchmark contract and the gallery's resumable download; `bun scripts/test-gallery-resume.mjs` drives the built gallery in Chrome, and `sh scripts/test-install.sh` runs `install.sh` against fake releases. `bun run build` type-checks (`tsc --noEmit`), compiles the gallery and live previews, fetches the docs, prerenders every page, writes static endpoints and builds the Pagefind index. Look at the pages in a browser after changing components or styles.
