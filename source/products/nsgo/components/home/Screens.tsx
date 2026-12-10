@@ -73,7 +73,7 @@ export function Screens(props: { lang: string }): JSX.Element {
   const screens = (layout: 'desktop' | 'phone') =>
     (['light', 'dark'] as const).map((theme) => {
       const src = files[`../../assets/screens/${layout}-${assetLang()}-${theme}.jpg`];
-      if (!src) throw new Error(`src/assets/screens/${layout}-${assetLang()}-${theme}.jpg is missing: run \`bun run screenshots\``);
+      if (!src) throw new Error(`products/nsgo/assets/screens/${layout}-${assetLang()}-${theme}.jpg is missing: run \`bun run screenshots\``);
       return { theme, src };
     });
 

@@ -7,6 +7,7 @@
     "build": "bun run typecheck && bun scripts/build.mjs",
     "gallery": "bun scripts/build-gallery.mjs",
     "live": "bun scripts/build-live.mjs",
+    "screenshots": "bun scripts/screenshots.mjs",
     "preview": "vite preview --port 4321",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
