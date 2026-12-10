@@ -23,7 +23,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 
 - `source/src/kit/` names no product; products reach it only through their settings. Keep anything another product's site would need in the kit, behind a setting.
 - Every product shares one frame, so products read as one site: the kit fixes the header's order and the footer's links, while each product owns its home page's closing section.
-- Docs belong to each product's repository: the build clones them shallow into `source/.cache/repos/` and never keeps a copy here. It takes a repository's latest release, its highest `vX.Y.Z` tag, so the site describes what readers can install, and its `main` only while there is none.
+- Docs belong to each product's repository: the build clones them shallow into `source/.cache/repos/` from each product's `main` branch and never keeps a copy here.
 - Benchmark results belong to nsgo: its runner writes `benchmark/results/<os>.json` and its `benchmark/README.md` describes them, while the site owns their names, colors, words and layout. The build reads them from nsgo's clone and stops on a format it does not know; a framework or case new to the site is left out with a warning until the page has words for it.
 - The settings must survive `JSON.stringify`: the Vite plugin hands them to pages as virtual modules, so components, images and icons are named by path.
 - Everything from GitHub, the docs and the results is compiled at build time; the browser fetches nothing but pages, per-page static JSON data under `assets/data/`, the Pagefind search index and any generated NSGo wasm.
