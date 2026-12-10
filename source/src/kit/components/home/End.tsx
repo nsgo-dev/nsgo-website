@@ -22,6 +22,7 @@ export function End(props: EndProps): JSX.Element {
 	const src = createMemo(() =>
 		props.logo === 'nsgo' ? nsgoLogo : props.logo ? images[props.logo] : undefined,
 	);
+	const isIcon = createMemo(() => Boolean(props.logo && /\.(png|webp|jpg|jpeg)$/i.test(props.logo)));
 	const phrases = createMemo(() => props.title.split(/(?<=[，、])/));
 
 	return (
@@ -29,7 +30,9 @@ export function End(props: EndProps): JSX.Element {
 			<div class="container">
 				<div class="end-card">
 					<AsciiField />
-					<Show when={src()}>{(url) => <img class="end-logo" src={url()} alt="" width={64} height={64} />}</Show>
+					<Show when={src()}>
+						{(url) => <img class={isIcon() ? 'end-logo end-logo--icon' : 'end-logo'} src={url()} alt="" width={64} height={64} />}
+					</Show>
 					<Show when={props.eyebrow}>{(eyebrow) => <p class="eyebrow">{eyebrow()}</p>}</Show>
 					<h2>
 						<For each={phrases()}>{(p) => <span class="phrase">{p}</span>}</For>

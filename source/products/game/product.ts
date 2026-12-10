@@ -4,7 +4,6 @@
 // saying the same thing.
 import { defineProduct, type SidebarItem } from '../../src/kit/config';
 import { gameDemo } from '../../src/gallery';
-import { startBuilding } from '../nsgo/lib/start-building';
 
 const repo = 'https://github.com/nsgo-dev/nsgo-game';
 
@@ -536,7 +535,6 @@ export default defineProduct({
 					type: 'component',
 					component: './products/game/components/CavernRunner.tsx',
 				},
-				startBuilding,
 			],
 			zh: [
 				{
@@ -615,7 +613,6 @@ export default defineProduct({
 					type: 'component',
 					component: './products/game/components/CavernRunner.tsx',
 				},
-				startBuilding,
 			],
 		},
 	},

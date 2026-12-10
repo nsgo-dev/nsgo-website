@@ -3,7 +3,6 @@
 // that repository's website/. Every fact comes from the project's README,
 // CHANGELOG, ARCHITECTURE and docs; keep both languages saying the same thing.
 import { defineProduct } from '../../src/kit/config';
-import { startBuilding } from '../nsgo/lib/start-building';
 
 const repo = 'https://github.com/nsgo-dev/nsgo-media';
 
@@ -178,7 +177,17 @@ export default defineProduct({
 						platformColors,
 					),
 				},
-				startBuilding,
+				{
+					type: 'end',
+					logo: './products/media/assets/logo.png',
+					title: 'Start with NSGo Media.',
+					text: 'Use NSGo Player, write a one-file source plugin, or build on the video player core in your NSGo app.',
+					actions: [
+						{ label: 'Get started', href: 'docs/' },
+						{ label: 'Build on the core', href: 'docs/core/' },
+						{ label: 'GitHub', href: repo, icon: 'github' },
+					],
+				},
 			],
 			zh: [
 				{
@@ -273,7 +282,17 @@ export default defineProduct({
 						platformColors,
 					),
 				},
-				startBuilding,
+				{
+					type: 'end',
+					logo: './products/media/assets/logo.png',
+					title: '开始使用 NSGo Media',
+					text: '使用 NSGo Player、编写单文件来源插件，或在你的 NSGo 应用中基于视频播放器内核开发。',
+					actions: [
+						{ label: '开始使用', href: 'docs/' },
+						{ label: '基于内核开发', href: 'docs/core/' },
+						{ label: 'GitHub', href: repo, icon: 'github' },
+					],
+				},
 			],
 		},
 	},

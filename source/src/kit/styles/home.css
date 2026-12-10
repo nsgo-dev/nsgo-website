@@ -722,6 +722,20 @@
 		inset 0 1px 0 #ffffff,
 		0 12px 28px -10px rgb(0 113 227 / 0.22);
 }
+.end-logo--icon {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	filter: drop-shadow(0 14px 28px rgb(0 0 0 / 0.42));
+}
+:root[data-theme='light'] .end-logo--icon {
+	border: 0;
+	background: none;
+	box-shadow: none;
+	filter: drop-shadow(0 10px 22px rgb(0 0 0 / 0.14));
+}
 .end-card h2 {
 	margin: 0;
 	font-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
