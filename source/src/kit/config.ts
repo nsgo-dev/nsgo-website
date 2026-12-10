@@ -159,7 +159,7 @@ export interface DocsOptions {
 	groups?: Record<string, Text>;
 }
 
-/** The footer's words; its links are the same for every product: the docs, GitHub and the sponsors. */
+/** The footer's words; its links are the same for every product: the docs, GitHub, feedback and the sponsors. */
 export interface FooterOptions {
 	/** Defaults to © the year and the project's name. */
 	copyright?: Text;
@@ -249,7 +249,7 @@ export interface ProductOptions {
 	feedback?: string | false;
 	/**
 	 * The header's links between the home page, which every product starts
-	 * with, and the docs, the community, feedback and the sponsors, which every
+	 * with, and the docs, the community and the sponsors, which every
 	 * product ends with. They lead to pages, never to parts of the home page.
 	 */
 	nav?: NavItem[];

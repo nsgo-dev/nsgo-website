@@ -9,9 +9,10 @@ describe.each(site.products.map((p) => [p.id, p]))('the frame of %s', (_, produc
 	const s = at(product, 'zh');
 	const home = s.paths.home;
 
-	test('the header leads with the home page, then ends with the docs, community, feedback and sponsors', () => {
+	test('the header leads with the home page, then ends with the docs, community and sponsors', () => {
 		const hrefs = s.nav.map(kind);
-		expect(hrefs.slice(-4)).toEqual([s.paths.docs, 'menu', `${s.repo}/issues/new/choose`, '/zh/sponsors/']);
+		expect(hrefs.slice(-3)).toEqual([s.paths.docs, 'menu', '/zh/sponsors/']);
+		expect(hrefs).not.toContain(`${s.repo}/issues/new/choose`);
 		expect(hrefs[0]).toBe(home);
 		expect(hrefs.filter((href) => href.includes('#'))).toEqual([]);
 	});
@@ -36,8 +37,10 @@ describe.each(site.products.map((p) => [p.id, p]))('the frame of %s', (_, produc
 		for (const account of s.accounts) expect(images).toContain(account.avatar);
 	});
 
-	test('the footer links the docs, GitHub and sponsors', () => {
-		expect([...s.footer.links, s.footer.sponsors].map(kind)).toEqual([s.paths.docs, s.repo, '/zh/sponsors/']);
+	test('the footer links the docs, GitHub, feedback and sponsors', () => {
+		expect([...s.footer.links, s.footer.sponsors].map(kind)).toEqual([s.paths.docs, s.repo, `${s.repo}/issues/new/choose`, '/zh/sponsors/']);
+		const withoutFeedback = at({ ...product, feedback: false }, 'zh');
+		expect([...withoutFeedback.footer.links, withoutFeedback.footer.sponsors].map(kind)).toEqual([s.paths.docs, s.repo, '/zh/sponsors/']);
 	});
 
 	test('only NSGo closes with the card to start building with NSGo', () => {
