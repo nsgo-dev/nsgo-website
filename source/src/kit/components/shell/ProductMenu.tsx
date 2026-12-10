@@ -79,7 +79,7 @@ export function ProductMenu(props: ProductMenuProps): JSX.Element {
 					<span>{props.name}</span>
 					<KitIcon name="down-caret" size="1rem" class="caret" />
 				</PopoverTrigger>
-				<PopoverContent inline class="nav-list product-list">
+				<PopoverContent side="bottom" align="start" sideOffset={8} class="nav-list product-list">
 					{item(items()[0])}
 					<For each={links()}>
 						{(p) => (

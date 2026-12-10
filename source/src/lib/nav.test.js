@@ -16,6 +16,17 @@ describe.each(site.products.map((p) => [p.id, p]))('the frame of %s', (_, produc
 		expect(hrefs.filter((href) => href.includes('#'))).toEqual([]);
 	});
 
+	test('the header shares the same community menu across every product', () => {
+		const expected = [
+			{ label: '社区文章与动态', note: '文章、动向与发布日志', href: '/zh/community/' },
+			{ label: 'Telegram 群组', note: '@nsgo_dev', href: 'https://t.me/nsgo_dev' },
+			{ label: 'Awesome NSGo', note: '应用、库和资源', href: 'https://awesomensgo.dev/' },
+		];
+		expect(s.community.map(({ label, note, href }) => ({ label, note, href }))).toEqual(expected);
+		const communityNav = s.nav.find((item) => item.links && item.label === s.t.nav.community);
+		expect(communityNav?.links.map(({ label, note, href }) => ({ label, note, href }))).toEqual(expected);
+	});
+
 	test('the header shares the same X accounts across every product', () => {
 		expect(s.accounts.map(({ label, note, href }) => ({ label, note, href }))).toEqual([
 			{ label: 'ONEO', note: '@oneo666', href: 'https://x.com/oneo666' },

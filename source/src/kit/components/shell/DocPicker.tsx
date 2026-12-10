@@ -50,7 +50,7 @@ export function DocPicker(props: {
 					<span class="doc-title">{title()}</span>
 					<KitIcon name="down-caret" size="1rem" class="caret" />
 				</PopoverTrigger>
-				<PopoverContent inline class="doc-list">
+				<PopoverContent side="bottom" align="start" sideOffset={10} class="doc-list">
 					<nav aria-label={docsUI[props.lang].sidebar} style={{ display: 'grid' }}>
 						<For each={rows()}>
 							{(r) =>

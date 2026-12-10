@@ -163,7 +163,6 @@ body {
 	transform: rotate(180deg);
 }
 .product-list {
-	left: 0;
 	width: max-content;
 	min-width: min(20rem, calc(100vw - 1.5rem));
 	max-width: calc(100vw - 1.5rem);
@@ -995,12 +994,12 @@ site-search button[data-close-modal] {
 	max-height: min(60vh, 24rem);
 	margin: 0;
 	padding: 0.25rem;
-	border: 1px solid var(--border);
+	border: 1px solid var(--hairline-strong, var(--border));
 	border-radius: 0.75rem;
-	background-color: var(--bg);
-	box-shadow:
-		0 1px 2px rgb(0 0 0 / 0.06),
-		0 12px 32px -8px rgb(0 0 0 / 0.2);
+	background-color: color-mix(in srgb, var(--bg) 84%, transparent);
+	-webkit-backdrop-filter: saturate(180%) blur(20px);
+	backdrop-filter: saturate(180%) blur(20px);
+	box-shadow: var(--shadow-lg, var(--shadow));
 	transform-origin: top right;
 	animation: toc-in 0.18s var(--ease);
 }
