@@ -218,7 +218,7 @@ export default defineProduct({
       label: localizedCommunity('navLabel'),
       note: localizedCommunity('navNote'),
       href: '/community/',
-      icon: 'open-book',
+      icon: 'nsgo',
     },
     {
       label: {
@@ -260,7 +260,7 @@ export default defineProduct({
         tr: 'Uygulamalar, kütüphaneler ve kaynaklar',
       },
       href: 'https://awesomensgo.dev/',
-      icon: 'star',
+      icon: 'awesome-nsgo',
     },
   ],
   accounts: [

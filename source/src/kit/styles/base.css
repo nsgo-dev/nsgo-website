@@ -1069,8 +1069,12 @@ code {
 }
 
 .nav-icon img {
-	width: 1.125rem;
-	height: 1.125rem;
+	width: 100%;
+	height: 100%;
+}
+
+.nav-icon.logo {
+	background: none;
 }
 
 .nav-icon.avatar {
@@ -1079,8 +1083,6 @@ code {
 }
 
 .nav-icon.avatar img {
-	width: 100%;
-	height: 100%;
 	object-fit: cover;
 }
 

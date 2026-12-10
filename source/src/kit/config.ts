@@ -13,6 +13,9 @@ export type { Lang, KitIconName };
 export type Localized<T> = T | { [L in Lang]?: T };
 export type Text = Localized<string>;
 
+/** The places of NSGo's community whose own logos the kit has. */
+export type PlaceLogo = 'nsgo' | 'telegram' | 'awesome-nsgo';
+
 /**
  * A link. An address with a scheme (https:, mailto:) leaves the site; one
  * starting with # is a part of the product's home page; one starting with /
@@ -26,8 +29,8 @@ export interface Link {
 	href: Text;
 	/** A line under the label in menus. */
 	note?: Text;
-	/** A kit icon, or 'nsgo' for NSGo's logo. */
-	icon?: KitIconName | 'nsgo';
+	/** A kit icon, or the logo of one of NSGo's places. */
+	icon?: KitIconName | PlaceLogo;
 	/** An image file, from the project's root, shown round in place of the icon. */
 	avatar?: string;
 }

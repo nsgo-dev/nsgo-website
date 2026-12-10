@@ -56,7 +56,7 @@ export default defineProduct({
 	community: [
 		{ label: 'NSGo', note: { en: 'The UI engine TSX apps run on', zh: 'TSX 应用运行的 UI 引擎' }, href: '/', icon: 'nsgo' },
 		{ label: { en: 'NSGo Telegram', zh: 'NSGo Telegram 群组' }, note: '@nsgo_dev', href: 'https://t.me/nsgo_dev', icon: 'telegram' },
-		{ label: 'Awesome NSGo', note: { en: 'Apps, libraries and resources', zh: '应用、库和资源' }, href: 'https://awesomensgo.dev/', icon: 'star' },
+		{ label: 'Awesome NSGo', note: { en: 'Apps, libraries and resources', zh: '应用、库和资源' }, href: 'https://awesomensgo.dev/', icon: 'awesome-nsgo' },
 	],
 	// The docs are one page, docs/<lang>/tsx.md; NSGo's guides cover the rest.
 	docs: { dir: 'docs', entry: 'docs/tsx/' },

@@ -3,11 +3,10 @@
 import type { JSX } from '@solidjs/web';
 import { createSignal, For, Show } from 'solid-js';
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/solid/popover';
-import { images } from 'virtual:nsgo-website/assets';
-import nsgoLogo from '../../assets/nsgo.svg?url';
 import { KitIcon, type KitIconName } from '../../icons';
 import type { ResolvedLink } from '../../resolve';
 import { SiteLink } from '../Link';
+import LinkIcon from './LinkIcon';
 
 export interface NavMenuProps {
 	label: string;
@@ -41,17 +40,7 @@ export function NavMenu(props: NavMenuProps): JSX.Element {
 					<For each={props.links}>
 						{(link) => (
 							<SiteLink href={link.href} external={link.external} onClick={() => setOpen(false)}>
-								<Show when={link.avatar || link.icon}>
-									<span class={{ 'nav-icon': true, avatar: Boolean(link.avatar) }}>
-										{link.avatar ? (
-											<img src={images[link.avatar]} alt="" width={28} height={28} />
-										) : link.icon === 'nsgo' ? (
-											<img src={nsgoLogo} alt="" width={18} height={18} />
-										) : link.icon ? (
-											<KitIcon name={link.icon} size="1.05rem" />
-										) : null}
-									</span>
-								</Show>
+								<LinkIcon link={link} />
 								<span class="nav-text">
 									<span>{link.label}</span>
 									<Show when={link.note}>
