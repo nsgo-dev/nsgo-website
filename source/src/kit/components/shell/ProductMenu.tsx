@@ -1,7 +1,8 @@
 // The header's menu of the site's products, opened from the current
 // product's name beside its logo: each product's app icon, name, stars and
-// tagline, leading to its home page in the page's language. The products with
-// sites of their own, opened in a new tab, come right after the first one.
+// tagline, leading to its home page in the page's language, or from the docs to
+// its docs. The products with sites of their own, opened in a new tab, come
+// right after the first one.
 import type { JSX } from '@solidjs/web';
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/solid/popover';
@@ -9,11 +10,12 @@ import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
 import { localize, type Resolved } from '../../resolve';
-import { first, productLinks, products, sites, starsIn, url } from '../../site';
+import { first, pathInProduct, productLinks, products, sites, starsIn, url } from '../../site';
 import { SiteLink } from '../Link';
 
 export interface ProductMenuProps {
 	lang: Lang;
+	pathname: string;
 	/** The current product's id. */
 	current: string;
 	/** The current product's name, which opens the menu. */
@@ -51,7 +53,11 @@ export function ProductMenu(props: ProductMenuProps): JSX.Element {
 		</span>
 	);
 	const item = (s: Resolved) => (
-		<SiteLink href={s.paths.home} aria-current={s.id === props.current ? 'page' : undefined} onClick={close}>
+		<SiteLink
+			href={s.id === props.current ? s.paths.home : pathInProduct(props.pathname, s.id)}
+			aria-current={s.id === props.current ? 'page' : undefined}
+			onClick={close}
+		>
 			<img class="product-logo" src={appIcon(s)} alt="" width={32} height={32} />
 			<span class="nav-text">
 				{heading(s.name, s.repo)}

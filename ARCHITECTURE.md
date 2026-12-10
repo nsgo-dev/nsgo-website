@@ -30,7 +30,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 
 ## Core flows
 
-**Paths.** A product id can be neither a language code nor a path of the site (`docs`, `community`, …). A link in a product's settings is the product's (`docs/`), the site's when it starts with `/` (`/community/`), or a part of its home page (`#features`). The theme and language choices are the site's, kept in `localStorage`; switching language swaps only the path's first segment.
+**Paths.** A product id can be neither a language code nor a path of the site (`docs`, `community`, …). A link in a product's settings is the product's (`docs/`), the site's when it starts with `/` (`/community/`), or a part of its home page (`#features`). The theme and language choices are the site's, kept in `localStorage`; switching language swaps only the path's first segment. Switching product from a docs page opens the same page when both products' docs have it, else the other's docs entry; from any other page, its home page.
 
 **Build.** From `source/`, `vite.config.ts` fetches each product's docs repository (a dev server reuses its clones), then `vite build` prerenders every product's pages in every language, promotes `dist/client/` into `dist/`, copies each product's `public/` under its path, writes static endpoints (`robots.txt`, sitemaps, NSGo's `llms.txt` and raw docs Markdown, localized RSS feeds) and runs Pagefind over the HTML.
 

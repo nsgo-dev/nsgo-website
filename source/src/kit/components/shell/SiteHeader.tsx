@@ -52,6 +52,7 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 					<Show when={products.length > 1}>
 						<ProductMenu
 							lang={props.lang}
+							pathname={props.pathname}
 							current={s().id}
 							name={s().name}
 							label={t().nav.products}

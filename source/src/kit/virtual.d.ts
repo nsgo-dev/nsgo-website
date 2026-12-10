@@ -6,6 +6,8 @@ declare module 'virtual:nsgo-website/options' {
 	export const stars: Record<string, number | undefined>;
 	/** Each product's share card per language, as a path of the site, by its id. */
 	export const shares: Record<string, Record<string, string>>;
+	/** The slugs of each product's docs pages that another product's docs have too, by its id. */
+	export const sharedDocs: Record<string, string[]>;
 }
 
 declare module 'virtual:nsgo-website/assets' {
