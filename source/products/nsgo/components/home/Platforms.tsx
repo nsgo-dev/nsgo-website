@@ -11,6 +11,7 @@ type PlatformWords = {
   runsOn: string;
   experimental: string;
   miniGame: string;
+  miniGameBadge: string;
   harmonyos: string;
   drawsWith: [string, string];
 };
@@ -18,99 +19,113 @@ type PlatformWords = {
 const allWords: Record<SiteLang, PlatformWords> = {
   en: {
     runsOn: 'Runs on',
-    experimental: 'Experimental: mini programs hold an app to 2 MB, which larger apps exceed for now.',
-    miniGame: 'Experimental: as a mini program, held to 2 MB, which larger apps exceed for now, and as a mini game.',
+    experimental: 'Experimental: Go apps run as mini programs, with large apps automatically split across subpackages to fit the 2 MB main package.',
+    miniGame: 'Experimental: runs as a mini program (automatically split across subpackages for the 2 MB main package) and as a mini game.',
+    miniGameBadge: 'Games',
     harmonyos: 'Experimental: ArkUI draws a first set of views, and you sign the package yourself to install it on a phone.',
     drawsWith: [' draws with ', ''],
   },
   zh: {
     runsOn: '运行于',
-    experimental: '试验性：小程序限制应用在 2 MB 以内，较大的应用暂时会超出。',
-    miniGame: '试验性：可做小程序，限制应用在 2 MB 以内，较大的应用暂时会超出；也可做小游戏。',
+    experimental: '试验性：Go 应用可作为小程序运行，较大应用会自动分包，不再受 2 MB 首包限制。',
+    miniGame: '试验性：可做小程序（自动分包解决 2 MB 首包限制），也可做小游戏。',
+    miniGameBadge: '小游戏',
     harmonyos: '试验性：ArkUI 只绘制首批视图，安装包需要自行签名才能装到手机上。',
     drawsWith: [' 上由 ', ' 绘制'],
   },
   'zh-tw': {
     runsOn: '執行於',
-    experimental: '實驗性：小程式限制應用在 2 MB 以內，較大的應用暫時會超出限制。',
-    miniGame: '實驗性：可做小程式，限制應用在 2 MB 以內，較大的應用暫時會超出限制；也可做小遊戲。',
+    experimental: '實驗性：Go 應用可作為小程式執行，較大的應用會自動分包，不再受 2 MB 主包限制。',
+    miniGame: '實驗性：可做小程式（自動分包解決 2 MB 主包限制），也可做小遊戲。',
+    miniGameBadge: '小遊戲',
     harmonyos: '實驗性：ArkUI 僅繪製首批視圖，安裝包需自行簽章才能安裝到手機上。',
     drawsWith: [' 上由 ', ' 繪製'],
   },
   ja: {
     runsOn: '対応プラットフォーム',
-    experimental: '実験的：ミニプログラムはアプリサイズの上限が 2 MB のため、大規模なアプリは現在超過します。',
-    miniGame: '実験的：ミニプログラム（アプリサイズの上限が 2 MB のため、大規模なアプリは現在超過します）とミニゲームとして動作します。',
+    experimental: '実験的：Go アプリをミニプログラムとして実行でき、大規模なアプリも自動サブパッケージ分割で 2 MB のメインパッケージ上限に収まります。',
+    miniGame: '実験的：ミニプログラム（自動サブパッケージ分割で 2 MB のメインパッケージ上限に対応）とミニゲームの両方として動作します。',
+    miniGameBadge: 'ゲーム',
     harmonyos: '実験的：ArkUI が初期ビュー群を描画します。端末へインストールするにはパッケージへの自己署名が必要です。',
     drawsWith: [' は ', ' で描画'],
   },
   ko: {
     runsOn: '지원 플랫폼',
-    experimental: '실험적: 미니 프로그램은 앱 크기를 2 MB로 제한하므로 큰 앱은 현재 이를 초과합니다.',
-    miniGame: '실험적: 미니 프로그램(앱 크기를 2 MB로 제한하므로 큰 앱은 현재 이를 초과합니다)과 미니 게임으로 실행됩니다.',
+    experimental: '실험적: Go 앱을 미니 프로그램으로 실행하며, 큰 앱도 자동 서브패키지 분할로 2 MB 메인 패키지 제한에 맞춥니다.',
+    miniGame: '실험적: 미니 프로그램(자동 서브패키지 분할로 2 MB 메인 패키지 제한 해결)과 미니 게임으로 모두 실행됩니다.',
+    miniGameBadge: '게임',
     harmonyos: '실험적: ArkUI가 초기 뷰 집합을 그리며, 휴대전화에 설치하려면 패키지에 직접 서명해야 합니다.',
     drawsWith: ['에서는 ', ' 사용'],
   },
   es: {
     runsOn: 'Se ejecuta en',
-    experimental: 'Experimental: los miniprogramas limitan la app a 2 MB, algo que las apps más grandes superan por ahora.',
-    miniGame: 'Experimental: como miniprograma, limitado a 2 MB, algo que las apps más grandes superan por ahora, y como minijuego.',
+    experimental: 'Experimental: las apps en Go funcionan como miniprogramas y las más grandes se dividen automáticamente en subpaquetes para cumplir el límite de 2 MB del paquete principal.',
+    miniGame: 'Experimental: funciona como miniprograma (con división automática en subpaquetes para el límite de 2 MB) y como minijuego.',
+    miniGameBadge: 'Juegos',
     harmonyos: 'Experimental: ArkUI dibuja un primer conjunto de vistas y debes firmar el paquete tú mismo para instalarlo en un teléfono.',
     drawsWith: [' dibuja con ', ''],
   },
   fr: {
     runsOn: 'Fonctionne sur',
-    experimental: 'Expérimental : les mini-programmes limitent une app à 2 Mo, ce que les plus grandes apps dépassent pour l’instant.',
-    miniGame: 'Expérimental : en mini-programme, limité à 2 Mo, ce que les plus grandes apps dépassent pour l’instant, et en mini-jeu.',
+    experimental: 'Expérimental : les apps Go tournent en mini-programmes, et les plus grandes sont découpées automatiquement en sous-paquets pour respecter la limite de 2 Mo du paquet principal.',
+    miniGame: 'Expérimental : fonctionne en mini-programme (découpage automatique en sous-paquets pour la limite de 2 Mo) et en mini-jeu.',
+    miniGameBadge: 'Jeux',
     harmonyos: 'Expérimental : ArkUI dessine un premier ensemble de vues et vous devez signer vous-même le paquet pour l’installer sur un téléphone.',
     drawsWith: [' s’affiche avec ', ''],
   },
   de: {
     runsOn: 'Läuft auf',
-    experimental: 'Experimentell: Mini-Programme begrenzen Apps auf 2 MB, was größere Apps derzeit überschreiten.',
-    miniGame: 'Experimentell: als Mini-Programm, auf 2 MB begrenzt, was größere Apps derzeit überschreiten, und als Mini-Spiel.',
+    experimental: 'Experimentell: Go-Apps laufen als Mini-Programme; größere Apps werden automatisch auf Unterpakete aufgeteilt, um das 2-MB-Hauptpaket-Limit einzuhalten.',
+    miniGame: 'Experimentell: läuft als Mini-Programm (mit automatischer Unterpaket-Aufteilung für das 2-MB-Limit) und als Mini-Spiel.',
+    miniGameBadge: 'Spiele',
     harmonyos: 'Experimentell: ArkUI zeichnet eine erste Auswahl an Views; zum Installieren auf einem Telefon signierst du das Paket selbst.',
     drawsWith: [' zeichnet mit ', ''],
   },
   pt: {
     runsOn: 'Roda em',
-    experimental: 'Experimental: miniprogramas limitam o app a 2 MB, o que apps maiores ultrapassam por enquanto.',
-    miniGame: 'Experimental: como miniprograma, limitado a 2 MB, o que apps maiores ultrapassam por enquanto, e como minijogo.',
+    experimental: 'Experimental: apps em Go rodam como miniprogramas, e apps maiores são divididos automaticamente em subpacotes para caber no pacote principal de 2 MB.',
+    miniGame: 'Experimental: roda como miniprograma (com divisão automática em subpacotes para o limite de 2 MB) e como minijogo.',
+    miniGameBadge: 'Jogos',
     harmonyos: 'Experimental: ArkUI desenha um primeiro conjunto de views e você mesmo assina o pacote para instalá-lo no celular.',
     drawsWith: [' desenha com ', ''],
   },
   ru: {
     runsOn: 'Работает на',
-    experimental: 'Экспериментально: мини-программы ограничивают размер приложения до 2 МБ, что крупные приложения пока превышают.',
-    miniGame: 'Экспериментально: как мини-программа с лимитом 2 МБ, который крупные приложения пока превышают, и как мини-игра.',
+    experimental: 'Экспериментально: приложения на Go работают как мини-программы, а крупные приложения автоматически разбиваются на подпакеты, чтобы уложиться в лимит 2 МБ основного пакета.',
+    miniGame: 'Экспериментально: работает как мини-программа (с автоматическим разбиением на подпакеты для лимита 2 МБ) и как мини-игра.',
+    miniGameBadge: 'Игры',
     harmonyos: 'Экспериментально: ArkUI отрисовывает первый набор представлений, а пакет для установки на телефон нужно подписывать самостоятельно.',
     drawsWith: [' рисует через ', ''],
   },
   it: {
     runsOn: 'Funziona su',
-    experimental: 'Sperimentale: i mini-programmi limitano le app a 2 MB, soglia che le app più grandi al momento superano.',
-    miniGame: 'Sperimentale: come mini-programma, limitato a 2 MB, soglia che le app più grandi al momento superano, e come mini-gioco.',
+    experimental: 'Sperimentale: le app in Go girano come mini-programmi e le app più grandi vengono suddivise automaticamente in sottopacchetti per restare nel limite di 2 MB del pacchetto principale.',
+    miniGame: 'Sperimentale: gira come mini-programma (con suddivisione automatica in sottopacchetti per il limite di 2 MB) e come mini-gioco.',
+    miniGameBadge: 'Giochi',
     harmonyos: 'Sperimentale: ArkUI disegna un primo insieme di viste e devi firmare tu il pacchetto per installarlo su un telefono.',
     drawsWith: [' disegna con ', ''],
   },
   vi: {
     runsOn: 'Chạy trên',
-    experimental: 'Thử nghiệm: ứng dụng mini giới hạn dung lượng 2 MB, mà các ứng dụng lớn hiện đang vượt quá.',
-    miniGame: 'Thử nghiệm: dưới dạng ứng dụng mini, giới hạn 2 MB mà các ứng dụng lớn hiện đang vượt quá, và dưới dạng mini game.',
+    experimental: 'Thử nghiệm: ứng dụng Go chạy như ứng dụng mini, tự động tách gói phụ cho các ứng dụng lớn để đáp ứng giới hạn 2 MB của gói chính.',
+    miniGame: 'Thử nghiệm: chạy như ứng dụng mini (tự động tách gói phụ cho giới hạn 2 MB của gói chính) và như mini game.',
+    miniGameBadge: 'Game',
     harmonyos: 'Thử nghiệm: ArkUI hiển thị tập giao diện đầu tiên và bạn cần tự ký gói cài đặt để đưa lên điện thoại.',
     drawsWith: [' vẽ bằng ', ''],
   },
   id: {
     runsOn: 'Berjalan di',
-    experimental: 'Eksperimental: program mini membatasi ukuran aplikasi hingga 2 MB, yang saat ini masih terlampaui oleh aplikasi besar.',
-    miniGame: 'Eksperimental: sebagai program mini, dibatasi 2 MB yang saat ini masih terlampaui oleh aplikasi besar, dan sebagai game mini.',
+    experimental: 'Eksperimental: aplikasi Go berjalan sebagai program mini, dengan pemecahan subpaket otomatis untuk aplikasi besar agar sesuai batas 2 MB paket utama.',
+    miniGame: 'Eksperimental: berjalan sebagai program mini (dengan pemecahan subpaket otomatis untuk batas 2 MB paket utama) dan sebagai game mini.',
+    miniGameBadge: 'Game',
     harmonyos: 'Eksperimental: ArkUI menggambar himpunan tampilan awal, dan Anda perlu menandatangani paketnya sendiri untuk memasangnya di ponsel.',
     drawsWith: [' digambar dengan ', ''],
   },
   tr: {
     runsOn: 'Çalıştığı platformlar',
-    experimental: 'Deneysel: mini programlar uygulamaları 2 MB ile sınırlar; daha büyük uygulamalar şimdilik bunu aşar.',
-    miniGame: 'Deneysel: 2 MB ile sınırlı bir mini program olarak (daha büyük uygulamalar şimdilik bunu aşar) ve bir mini oyun olarak.',
+    experimental: 'Deneysel: Go uygulamaları mini program olarak çalışır; büyük uygulamalar 2 MB ana paket sınırına uymak için otomatik olarak alt paketlere bölünür.',
+    miniGame: 'Deneysel: 2 MB ana paket sınırı için otomatik alt paket bölmeli bir mini program olarak ve bir mini oyun olarak çalışır.',
+    miniGameBadge: 'Oyun',
     harmonyos: 'Deneysel: ArkUI ilk görünüm kümesini çizer; telefona yüklemek için paketi kendiniz imzalarsınız.',
     drawsWith: [' ', ' ile çizer'],
   },
@@ -200,6 +215,12 @@ export function Platforms(props: { lang: string }): JSX.Element {
                       {(part, i) => (i() ? <><wbr />{part}</> : part)}
                     </For>
                   </span>
+                  <Show when={platform.miniGame}>
+                    <span class="tile__game">
+                      <Icon name="gamepad" size={12} />
+                      <span class="tile__game-text">{words().miniGameBadge}</span>
+                    </span>
+                  </Show>
                   <Show when={platform.experimental}>
                     <span class="tile__mark" />
                     <span class="tile__tip" role="tooltip" id={`tile-tip-${index()}`}>

@@ -77,7 +77,7 @@ const community: Support = {
   tr: 'Topluluk',
 };
 
-/** HarmonyOS, mini programs and mini games are not ready for most apps: mini programs hold an app to 2 MB, which NSGo's larger apps exceed. */
+/** HarmonyOS, mini programs and mini games are still experimental; mini programs split large apps across subpackages automatically. */
 const experimental: Support = {
   en: 'Experimental',
   zh: '试验性',
@@ -150,7 +150,7 @@ export const features: (LocalizedText & { rows: FeatureRow[] })[] = [
         tr: 'Dil',
         values: {
           nsgo: same('Go, TSX', { zh: 'Go、TSX', 'zh-tw': 'Go、TSX', ja: 'Go、TSX' }),
-          mygo: same('Go'),
+          mygo: same('Go, HTML', { zh: 'Go、HTML', 'zh-tw': 'Go、HTML', ja: 'Go、HTML' }),
           fyne: same('Go'),
           wails: same('Go, HTML', { zh: 'Go、HTML', 'zh-tw': 'Go、HTML', ja: 'Go、HTML' }),
           nsh: same('Rust, TSX', { zh: 'Rust、TSX', 'zh-tw': 'Rust、TSX', ja: 'Rust、TSX' }),
@@ -176,20 +176,20 @@ export const features: (LocalizedText & { rows: FeatureRow[] })[] = [
         values: {
           nsgo: nativeViews,
           mygo: {
-            en: 'Its own GPU renderer',
-            zh: '自绘 GPU 渲染',
-            'zh-tw': '自繪 GPU 算繪',
-            ja: '独自 GPU レンダラー',
-            ko: '자체 GPU 렌더러',
-            es: 'Renderizador GPU propio',
-            fr: 'Son propre moteur GPU',
-            de: 'Eigener GPU-Renderer',
-            pt: 'Renderizador GPU próprio',
-            ru: 'Собственный GPU-рендерер',
-            it: 'Renderer GPU proprio',
-            vi: 'Bộ dựng GPU riêng',
-            id: 'Perender GPU sendiri',
-            tr: 'Kendi GPU çizicisi',
+            en: 'Its own GPU renderer, or system webview',
+            zh: '自绘 GPU 渲染，或系统 WebView',
+            'zh-tw': '自繪 GPU 算繪，或系統 WebView',
+            ja: '独自 GPU レンダラーまたはシステム WebView',
+            ko: '자체 GPU 렌더러 또는 시스템 WebView',
+            es: 'Renderizador GPU propio o webview del sistema',
+            fr: 'Son propre moteur GPU ou la webview du système',
+            de: 'Eigener GPU-Renderer oder System-Webview',
+            pt: 'Renderizador GPU próprio ou webview do sistema',
+            ru: 'Собственный GPU-рендерер или системный WebView',
+            it: 'Renderer GPU proprio o webview di sistema',
+            vi: 'Bộ dựng GPU riêng hoặc WebView hệ thống',
+            id: 'Perender GPU sendiri atau webview sistem',
+            tr: 'Kendi GPU çizicisi veya sistem web görünümü',
           },
           fyne: {
             en: 'Its own widgets on OpenGL',
@@ -292,6 +292,23 @@ export const features: (LocalizedText & { rows: FeatureRow[] })[] = [
         tr: 'Çalışma zamanında yüklenen imzalı ekranlar',
         values: only('nsgo', 'nsh'),
       },
+      {
+        en: '2D & 3D game development',
+        zh: '多平台 2D / 3D 游戏开发',
+        'zh-tw': '多平台 2D / 3D 遊戲開發',
+        ja: 'マルチプラットフォーム 2D・3D ゲーム開発',
+        ko: '멀티 플랫폼 2D·3D 게임 개발',
+        es: 'Desarrollo de juegos 2D y 3D',
+        fr: 'Développement de jeux 2D et 3D',
+        de: '2D- & 3D-Spieleentwicklung',
+        pt: 'Desenvolvimento de jogos 2D e 3D',
+        ru: 'Разработка 2D- и 3D-игр',
+        it: 'Sviluppo di giochi 2D e 3D',
+        vi: 'Phát triển game 2D & 3D',
+        id: 'Pengembangan game 2D & 3D',
+        tr: '2D ve 3D oyun geliştirme',
+        values: only('nsgo'),
+      },
     ],
   },
   {
@@ -332,8 +349,8 @@ export const features: (LocalizedText & { rows: FeatureRow[] })[] = [
     tr: 'Masaüstünün ötesinde',
     rows: [
       { ...same('Web'), values: all(true) },
-      { ...same('iOS'), values: only('nsgo', 'fyne', 'wails', 'nsh') },
-      { ...same('Android'), values: only('nsgo', 'fyne', 'wails', 'nsh') },
+      { ...same('iOS'), values: { ...only('nsgo', 'mygo', 'fyne', 'nsh'), wails: experimental } },
+      { ...same('Android'), values: { ...only('nsgo', 'mygo', 'fyne', 'nsh'), wails: experimental } },
       { ...same('HarmonyOS', { zh: '鸿蒙', 'zh-tw': '鴻蒙' }), values: { ...only(), nsgo: experimental, nsh: community } },
       { ...same('App Clips', { zh: '轻 App', 'zh-tw': '輕 App' }), values: only('nsgo') },
       { ...same('tvOS'), values: only('nsgo') },
