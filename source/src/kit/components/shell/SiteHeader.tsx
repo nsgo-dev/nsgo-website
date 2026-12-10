@@ -105,7 +105,7 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 							value={shell.languageChoice()}
 							onSelect={(val) => shell.chooseLanguage(val, props.lang, props.pathname, Boolean(props.is404))}
 							class="hide-sm"
-							icon={<KIcon name="languages" size={18} color={colors.languages} />}
+							icon={<KIcon name="languages" size={17} color={colors.languages} />}
 						/>
 					</Show>
 					<HeaderMenu
@@ -118,13 +118,13 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 						icon={
 							<span class="theme-icon">
 								<span class="when-light">
-									<KIcon name="sun" size={18} color={colors.sun} />
+									<KIcon name="sun" size={17} color={colors.sun} />
 								</span>
 								<span class="when-dark">
-									<KIcon name="moon" size={18} color={colors.moon} />
+									<KIcon name="moon" size={17} color={colors.moon} />
 								</span>
 								<span class="when-auto">
-									<KIcon name="monitor" size={18} color={colors.monitor} />
+									<KIcon name="monitor" size={17} color={colors.monitor} />
 								</span>
 							</span>
 						}

@@ -118,20 +118,20 @@ const allWords: Record<SiteLang, PlatformWords> = {
 
 type Shape = 'window' | 'browser' | 'phone' | 'clip' | 'watch' | 'tv' | 'capsule';
 const tiles: Record<string, { shape: Shape; x: number; y: number; w: number; h: number; controls?: 'left' | 'right' }> = {
-  macOS: { shape: 'window', controls: 'left', x: 0, y: 0, w: 156, h: 92 },
-  Windows: { shape: 'window', controls: 'right', x: 0, y: 104, w: 156, h: 92 },
-  Linux: { shape: 'window', controls: 'right', x: 0, y: 208, w: 156, h: 92 },
-  iOS: { shape: 'phone', x: 168, y: 0, w: 72, h: 92 },
-  HarmonyOS: { shape: 'phone', x: 168, y: 104, w: 72, h: 92 },
-  Android: { shape: 'phone', x: 168, y: 208, w: 72, h: 92 },
-  tvOS: { shape: 'tv', x: 252, y: 0, w: 148, h: 84 },
-  watchOS: { shape: 'watch', x: 412, y: 0, w: 68, h: 92 },
-  'App Clips': { shape: 'clip', x: 254, y: 106, w: 88, h: 88 },
-  Web: { shape: 'browser', x: 356, y: 104, w: 124, h: 92 },
-  WeChat: { shape: 'capsule', x: 252, y: 208, w: 108, h: 40 },
-  QQ: { shape: 'capsule', x: 372, y: 208, w: 108, h: 40 },
-  Alipay: { shape: 'capsule', x: 252, y: 260, w: 108, h: 40 },
-  Douyin: { shape: 'capsule', x: 372, y: 260, w: 108, h: 40 },
+  macOS: { shape: 'window', controls: 'left', x: 0, y: 0, w: 196, h: 88 },
+  Windows: { shape: 'window', controls: 'right', x: 0, y: 100, w: 196, h: 88 },
+  Linux: { shape: 'window', controls: 'right', x: 0, y: 200, w: 196, h: 88 },
+  iOS: { shape: 'phone', x: 210, y: 0, w: 96, h: 88 },
+  HarmonyOS: { shape: 'phone', x: 210, y: 100, w: 96, h: 88 },
+  Android: { shape: 'phone', x: 210, y: 200, w: 96, h: 88 },
+  tvOS: { shape: 'tv', x: 320, y: 0, w: 212, h: 82 },
+  watchOS: { shape: 'watch', x: 544, y: 0, w: 96, h: 88 },
+  'App Clips': { shape: 'clip', x: 326, y: 100, w: 90, h: 88 },
+  Web: { shape: 'browser', x: 432, y: 100, w: 208, h: 88 },
+  WeChat: { shape: 'capsule', x: 320, y: 200, w: 154, h: 38 },
+  QQ: { shape: 'capsule', x: 486, y: 200, w: 154, h: 38 },
+  Alipay: { shape: 'capsule', x: 320, y: 250, w: 154, h: 38 },
+  Douyin: { shape: 'capsule', x: 486, y: 250, w: 154, h: 38 },
 };
 
 export function Platforms(props: { lang: string }): JSX.Element {

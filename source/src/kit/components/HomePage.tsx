@@ -44,7 +44,16 @@ export function HomePage(props: HomePageProps): JSX.Element {
 					}
 				/>
 				<For each={home().sections}>
-					{(section) => {
+					{(section, index) => {
+						const band = () => index() % 2 === 0;
+						const splitReversed = () => {
+							const list = home().sections;
+							let n = 0;
+							for (let i = 0; i <= index(); i++) {
+								if (list[i]?.type === 'split') n++;
+							}
+							return n % 2 === 0;
+						};
 						switch (section.type) {
 							case 'features':
 								return (
@@ -55,6 +64,7 @@ export function HomePage(props: HomePageProps): JSX.Element {
 										text={section.text}
 										items={section.items}
 										columns={section.columns}
+										band={band()}
 									/>
 								);
 							case 'cards':
@@ -66,6 +76,7 @@ export function HomePage(props: HomePageProps): JSX.Element {
 										text={section.text}
 										items={section.items}
 										columns={section.columns}
+										band={band()}
 									/>
 								);
 							case 'split': {
@@ -78,6 +89,8 @@ export function HomePage(props: HomePageProps): JSX.Element {
 										text={section.text}
 										items={section.items}
 										code={section.code}
+										band={band()}
+										reversed={splitReversed()}
 									>
 										{Comp && <Dynamic component={Comp} lang={props.lang} />}
 									</Split>

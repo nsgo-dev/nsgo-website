@@ -131,13 +131,13 @@ export function Workflow(props: { lang: string }): JSX.Element {
   );
 
   return (
-    <section class="section" id="workflow">
+    <section class="section section--band" id="workflow">
       <div class="container">
         <SectionHead eyebrow={words().eyebrow} title={words().title} text={words().text} />
         <ol class="workflow">
           <For each={steps()}>
             {(step, i) => (
-              <li class="workflow__step" data-kubai-trigger="">
+              <li class="workflow__step" style={{ '--item-color': step.color }} data-kubai-trigger="">
                 <div class="workflow__top">
                   <span class="workflow__icon">
                     <KIcon name={step.icon} size={22} color={step.color} />

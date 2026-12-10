@@ -78,18 +78,28 @@ export function Screens(props: { lang: string }): JSX.Element {
     });
 
   return (
-    <section class="screens">
+    <section class="section section--band screens">
       <div class="container">
         <div class="stage">
           <figure class="stage__desktop">
-            <For each={screens('desktop')}>
-              {({ theme, src }) => <img src={src} alt={alt().desktop} data-screen-theme={theme} loading="lazy" />}
-            </For>
+            <div class="stage__chrome" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <div class="stage__viewport">
+              <For each={screens('desktop')}>
+                {({ theme, src }) => <img src={src} alt={alt().desktop} data-screen-theme={theme} loading="lazy" />}
+              </For>
+            </div>
           </figure>
           <figure class="stage__phone">
-            <For each={screens('phone')}>
-              {({ theme, src }) => <img src={src} alt={alt().phone} data-screen-theme={theme} loading="lazy" />}
-            </For>
+            <div class="stage__island" aria-hidden="true" />
+            <div class="stage__phone-screen">
+              <For each={screens('phone')}>
+                {({ theme, src }) => <img src={src} alt={alt().phone} data-screen-theme={theme} loading="lazy" />}
+              </For>
+            </div>
           </figure>
         </div>
       </div>
