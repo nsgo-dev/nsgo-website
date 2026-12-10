@@ -1,7 +1,7 @@
 // A product's settings for one language, with every default filled in:
 // what the pages render. Pure, so the Vite plugin, the content loader and
 // the pages share it.
-import type { Action, BuiltinNav, HomeContent, Item, Lang, Link, Localized, Maintainer, NavItem, ProductOptions, Section, SiteOptions, Sponsor, SponsorTier, Strings } from './config';
+import type { Action, BuiltinNav, HomeContent, Item, Lang, Link, Localized, Maintainer, NavItem, ProductLink, ProductOptions, Section, SiteOptions, Sponsor, SponsorTier, Strings } from './config';
 import { isLang, locales, nsgoCommunity, type UI } from './locales';
 
 /** The site's languages, its first served at the root; English and Chinese unless set. */
@@ -293,6 +293,66 @@ export function pageInProduct(page: string, to: Pick<Resolved, 'paths'>, shared:
 	const slug = page.replace(/\/+$/, '');
 	if (!to.paths.docs || !/^docs(\/|$)/.test(slug)) return to.paths.home;
 	return shared.includes(slug) ? `${to.paths.home}${slug}/` : to.paths.docs;
+}
+
+/** Maximum total items shown in a single column before the header's product menu switches to two columns. */
+export const PRODUCT_MENU_SINGLE_COLUMN_LIMIT = 5;
+
+export type ProductMenuEntry =
+	| { kind: 'product'; id: string; group?: string }
+	| { kind: 'link'; link: Unlocalized<ProductLink>; group?: string };
+
+export interface ProductMenuGroup {
+	id: string;
+	label?: string;
+	items: ProductMenuEntry[];
+}
+
+export interface ProductMenuLayout {
+	groups: ProductMenuGroup[];
+	showGroupHeaders: boolean;
+	columns: 1 | 2;
+}
+
+/**
+ * The header's menu of products in one language: entries grouped by
+ * productGroups (empty groups omitted), with group headers shown only when
+ * more than one non-empty group exists, and two columns only when the total
+ * exceeds PRODUCT_MENU_SINGLE_COLUMN_LIMIT.
+ */
+export function resolveProductMenu(
+	site: Pick<SiteOptions, 'products' | 'productLinks' | 'productGroups' | 'languages'>,
+	lang: Lang,
+): ProductMenuLayout {
+	const first = languagesOf(site)[0];
+	const entries: ProductMenuEntry[] = [
+		...(site.products.length ? [{ kind: 'product' as const, id: site.products[0].id, group: site.products[0].group }] : []),
+		...(site.productLinks ?? []).map((p) => ({ kind: 'link' as const, link: localize(p, lang, first), group: p.group })),
+		...site.products.slice(1).map((p) => ({ kind: 'product' as const, id: p.id, group: p.group })),
+	];
+
+	let groups: ProductMenuGroup[];
+	if (site.productGroups?.length) {
+		const buckets: ProductMenuGroup[] = site.productGroups.map((g) => ({
+			id: g.id,
+			label: localize(g.label, lang, first),
+			items: [],
+		}));
+		const byId = new Map(buckets.map((b) => [b.id, b]));
+		for (const entry of entries) {
+			const target = (entry.group ? byId.get(entry.group) : undefined) ?? buckets[0];
+			target.items.push(entry);
+		}
+		groups = buckets.filter((b) => b.items.length > 0);
+	} else {
+		groups = entries.length ? [{ id: '', items: entries }] : [];
+	}
+
+	return {
+		groups,
+		showGroupHeaders: groups.length > 1,
+		columns: entries.length > PRODUCT_MENU_SINGLE_COLUMN_LIMIT ? 2 : 1,
+	};
 }
 
 /** Every file the settings name, by kind: components to render, images to import and Kubai icons to bundle. */

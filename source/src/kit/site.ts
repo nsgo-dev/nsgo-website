@@ -23,6 +23,8 @@ export const products = options.products;
 export const rootProduct = products[0].id;
 /** Products elsewhere, after the first product in the menu of products. */
 export const productLinks = options.productLinks ?? [];
+/** Groups of the header's menu of products, in their order. */
+export const productGroups = options.productGroups ?? [];
 
 /** Each product's content in each of the site's languages, by its id. */
 export const sites = Object.fromEntries(

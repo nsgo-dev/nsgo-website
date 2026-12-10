@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import site from '../../site.config';
-import { assetsOf, pageInProduct, resolveProduct } from '../kit/resolve';
+import { assetsOf, pageInProduct, resolveProduct, resolveProductMenu } from '../kit/resolve';
+import { SITE_LANGS } from '../locales';
 
 const at = (product, lang) => resolveProduct(site, product, lang, '/');
 const kind = (item) => (item.links ? 'menu' : item.href);
@@ -71,5 +72,85 @@ describe('switching products', () => {
 		expect(pageInProduct('', to('media'), ['docs'])).toBe('/zh/media/');
 		expect(pageInProduct('community/', to('media'), ['docs'])).toBe('/zh/media/');
 		expect(pageInProduct('docs/', { paths: { ...to('media').paths, docs: undefined } })).toBe('/zh/media/');
+	});
+});
+
+describe('product menu groups and columns', () => {
+	test('shows a single column without group headers for the current 5 libraries', () => {
+		const menu = resolveProductMenu(site, 'zh');
+		expect(menu.columns).toBe(1);
+		expect(menu.showGroupHeaders).toBe(false);
+		expect(menu.groups).toHaveLength(1);
+		expect(menu.groups[0].id).toBe('libraries');
+		expect(menu.groups[0].label).toBe('库');
+		expect(menu.groups[0].items.map((item) => (item.kind === 'product' ? item.id : item.link.name))).toEqual([
+			'nsgo',
+			'game',
+			'tsx',
+			'media',
+			'rich',
+		]);
+	});
+
+	test('defines localized group labels for every site language', () => {
+		expect(site.productGroups?.map((g) => g.id)).toEqual(['libraries', 'apps']);
+		for (const group of site.productGroups ?? []) {
+			for (const lang of SITE_LANGS) {
+				expect(typeof group.label === 'object' ? group.label[lang] : group.label).toBeTruthy();
+			}
+		}
+	});
+
+	test('shows group headers and two columns once an app is added beyond 5 total items', () => {
+		const menu = resolveProductMenu(
+			{
+				...site,
+				productLinks: [
+					{ name: 'Demo App', group: 'apps', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' },
+				],
+			},
+			'zh',
+		);
+		expect(menu.columns).toBe(2);
+		expect(menu.showGroupHeaders).toBe(true);
+		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, count: g.items.length }))).toEqual([
+			{ id: 'libraries', label: '库', count: 5 },
+			{ id: 'apps', label: '应用', count: 1 },
+		]);
+	});
+
+	test('uses two columns without headers when one group has more than 5 items', () => {
+		const menu = resolveProductMenu(
+			{
+				...site,
+				productLinks: [
+					{ name: 'Extra Lib', group: 'libraries', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' },
+				],
+			},
+			'en',
+		);
+		expect(menu.columns).toBe(2);
+		expect(menu.showGroupHeaders).toBe(false);
+		expect(menu.groups).toHaveLength(1);
+		expect(menu.groups[0].items).toHaveLength(6);
+	});
+
+	test('keeps a single column with headers when two groups have at most 5 items total', () => {
+		const menu = resolveProductMenu(
+			{
+				...site,
+				products: site.products.slice(0, 3),
+				productLinks: [
+					{ name: 'Demo App', group: 'apps', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' },
+				],
+			},
+			'en',
+		);
+		expect(menu.columns).toBe(1);
+		expect(menu.showGroupHeaders).toBe(true);
+		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, count: g.items.length }))).toEqual([
+			{ id: 'libraries', label: 'Libraries', count: 3 },
+			{ id: 'apps', label: 'Apps', count: 1 },
+		]);
 	});
 });

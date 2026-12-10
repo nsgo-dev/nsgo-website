@@ -43,6 +43,7 @@ const paint = <T,>(items: T[], colors: string[]) => items.map((item, i) => ({ ..
 export default defineProduct({
 	id: 'media',
 	name: 'NSGo Media',
+	group: 'libraries',
 	tagline: { en: 'A video player core, and NSGo Player built on it', zh: '视频播放器内核，以及基于它的 NSGo Player' },
 	title: { en: 'NSGo Player: a desktop video player on the NSGo Media core', zh: 'NSGo Player：基于 NSGo Media 内核的桌面视频播放器' },
 	description: {
