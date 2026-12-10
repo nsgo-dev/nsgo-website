@@ -1,6 +1,6 @@
 // NSGo TSX's product of the site, at /tsx/: its home page and the docs of
-// nsgo-dev/nsgo-tsx's docs/. Every fact comes from the project's README and
-// docs; keep both languages saying the same thing.
+// nsgo-dev/nsgo-tsx's docs/public/. Every fact comes from the project's README
+// and docs; keep both languages saying the same thing.
 import { defineProduct } from '../../src/kit/config';
 import { startBuilding } from '../nsgo/lib/start-building';
 
@@ -48,8 +48,6 @@ export default defineProduct({
 	favicon: 'icon.png',
 	appleTouchIcon: 'apple-touch-icon.png',
 	repo,
-	// The docs are one page, docs/<lang>/tsx.md; NSGo's guides cover the rest.
-	docs: { dir: 'docs', entry: 'docs/tsx/' },
 	footer: {
 		license: { label: 'Apache-2.0', href: `${repo}/blob/main/LICENSE` },
 	},
@@ -60,7 +58,7 @@ export default defineProduct({
 			zh: '用 TSX 写组件，用 Tailwind 类名设置样式，由各平台的原生视图绘制。TSX 提前编译，不需要 Node，发布的包里也不带编译器。',
 		},
 		actions: [
-			{ label: { en: 'Get started', zh: '开始使用' }, href: 'docs/tsx/' },
+			{ label: { en: 'Get started', zh: '开始使用' }, href: 'docs/getting-started/' },
 			{ label: 'GitHub', href: repo, icon: 'github', variant: 'secondary' },
 		],
 		// The targets NSGo TSX shares with NSGo; NSGo's mini programs take Go apps alone.

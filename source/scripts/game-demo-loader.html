@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>__TITLE__ · NSGo Game Demo</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="__URL__" />
+    <link rel="icon" href="../favicon.svg" />
+    <style>
+      :root {
+        --bg: #0b0c10;
+        --line: #23262e;
+        --text: #f3f4f6;
+        --muted: #9aa1ad;
+        --faint: #6b7280;
+        --accent: #2997ff;
+        --danger: #e58f95;
+        color-scheme: dark;
+      }
+      html[data-theme='light'] {
+        --bg: #f3f4f6;
+        --line: #dfe2e8;
+        --text: #1d1d1f;
+        --muted: #6e6e73;
+        --faint: #86868b;
+        --accent: #0071e3;
+        --danger: #b4444c;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        touch-action: none;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        overscroll-behavior: none;
+      }
+      body {
+        overflow: hidden;
+        color: var(--text);
+        font:
+          15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'SF Pro Text',
+          'Segoe UI',
+          Roboto,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      html[data-embed] .boot {
+        display: none;
+      }
+      .boot__card {
+        display: grid;
+        justify-items: center;
+        gap: 14px;
+        width: min(320px, 100%);
+        text-align: center;
+      }
+      .boot__name {
+        color: var(--accent);
+        font: 600 10px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .boot__title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .boot__bar {
+        width: 100%;
+        height: 3px;
+        border-radius: 99px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .boot__fill {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--accent);
+        transition: width 0.18s linear;
+      }
+      .boot__meta {
+        margin: 0;
+        min-height: 1.5em;
+        color: var(--faint);
+        font: 11px/1.5 ui-monospace, 'SF Mono', Menlo, monospace;
+      }
+      .boot__error {
+        max-width: 38ch;
+        color: var(--danger);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot__fill {
+          transition: none;
+        }
+      }
+    </style>
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get('theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          var stored = null;
+          try {
+            stored = localStorage.getItem('starlight-theme');
+          } catch (error) {}
+          var dark = stored === 'dark' || (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          theme = dark ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        if (params.get('embed') === '1') document.documentElement.setAttribute('data-embed', '');
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="boot" role="status" aria-live="polite">
+      <div class="boot__card">
+        <span class="boot__name">NSGo Game</span>
+        <h1 class="boot__title">Loading __TITLE__</h1>
+        <div class="boot__bar"><div class="boot__fill" id="boot-fill"></div></div>
+        <p class="boot__meta" id="boot-meta">Preparing WebAssembly…</p>
+      </div>
+    </div>
+
+    <script src="__EXEC__"></script>
+    <script type="module">
+      (function () {
+        'use strict';
+
+        document.addEventListener('gesturestart', function (e) {
+          e.preventDefault();
+        });
+
+        var EXAMPLE_ID = '__ID__';
+        var params = new URLSearchParams(location.search);
+        var embedded = params.get('embed') === '1';
+        var fill = document.getElementById('boot-fill');
+        var meta = document.getElementById('boot-meta');
+        var title = document.querySelector('.boot__title');
+        var theme = document.documentElement.dataset.theme;
+
+        if (embedded) {
+          try {
+            var parentTheme = parent && parent !== window && parent.document && parent.document.documentElement.dataset.theme;
+            if (parentTheme === 'light' || parentTheme === 'dark') {
+              theme = parentTheme;
+              document.documentElement.dataset.theme = theme;
+              document.documentElement.style.colorScheme = theme;
+            }
+          } catch (error) {}
+        }
+
+        var listeners = new Set();
+        var media = {
+          media: '(prefers-color-scheme: dark)',
+          matches: theme === 'dark',
+          onchange: null,
+          addEventListener: function (type, listener) {
+            if (type === 'change') listeners.add(listener);
+          },
+          removeEventListener: function (type, listener) {
+            if (type === 'change') listeners.delete(listener);
+          },
+          addListener: function (listener) {
+            listeners.add(listener);
+          },
+          removeListener: function (listener) {
+            listeners.delete(listener);
+          },
+          dispatchEvent: function () {
+            return false;
+          },
+        };
+        var nativeMatchMedia = window.matchMedia.bind(window);
+        window.matchMedia = function (query) {
+          return query === media.media ? media : nativeMatchMedia(query);
+        };
+
+        function applyTheme(next) {
+          theme = next === 'light' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          media.matches = theme === 'dark';
+          listeners.forEach(function (listener) {
+            try {
+              listener({ matches: media.matches, media: media.media });
+            } catch (error) {
+              console.error(error);
+            }
+          });
+        }
+
+        function send(event, data) {
+          if (!embedded) return;
+          parent.postMessage(Object.assign({ type: 'nsgo-game-demo', id: EXAMPLE_ID, event: event }, data), location.origin);
+        }
+
+        function setProgress(phase, percent, loaded, total, message) {
+          var value = Math.max(0, Math.min(100, Math.round(percent)));
+          if (fill) fill.style.width = value + '%';
+          if (meta) {
+            meta.className = 'boot__meta';
+            meta.textContent = message;
+          }
+          send('progress', { phase: phase, percent: value, loaded: loaded, total: total });
+        }
+
+        function fail(error) {
+          var message = String((error && error.message) || error || 'Unknown error');
+          console.error(error);
+          if (title) title.textContent = 'Could not start __TITLE__';
+          if (meta) {
+            meta.className = 'boot__meta boot__error';
+            meta.textContent = message;
+          }
+          send('error', { message: message });
+        }
+
+        window.addEventListener('message', function (event) {
+          if (event.origin !== location.origin) return;
+          if (event.data && event.data.type === 'nsgo-game-demo-theme') applyTheme(event.data.theme);
+        });
+
+        function waitUntilMounted() {
+          return new Promise(function (resolve) {
+            var started = performance.now();
+            function tick() {
+              var hasCanvas = Boolean(document.querySelector('canvas'));
+              var views = 0;
+              for (var i = 0; i < document.body.children.length; i++) {
+                var child = document.body.children[i];
+                if (child.tagName === 'DIV' && !child.classList.contains('boot')) views++;
+              }
+              if (hasCanvas || views >= 2 || performance.now() - started > 4000) {
+                requestAnimationFrame(function () {
+                  requestAnimationFrame(resolve);
+                });
+                return;
+              }
+              requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          });
+        }
+
+        function sharedModule() {
+          if (!embedded) return null;
+          try {
+            var map = parent && parent !== window && parent.__nsgoGameModules;
+            return (map && map[EXAMPLE_ID]) || null;
+          } catch (error) {
+            return null;
+          }
+        }
+
+        function boot(module, total, fromShared) {
+          setProgress('start', 94, total, total, 'Starting the Go runtime…');
+          var go = new Go();
+          params.forEach(function (value, key) {
+            if (key.indexOf('nsgo-') === 0) go.argv.push(value === '' ? '--' + key : '--' + key + '=' + value);
+          });
+          return WebAssembly.instantiate(module, go.importObject).then(function (instance) {
+            globalThis.nsgoResources = __RESOURCES__;
+            var beforeRun = fromShared
+              ? Promise.resolve()
+              : new Promise(function (resolve) {
+                  requestAnimationFrame(function () {
+                    setTimeout(resolve, 0);
+                  });
+                });
+            return beforeRun.then(function () {
+              setProgress('start', 96, total, total, 'Starting __TITLE__…');
+              var failed = false;
+              var running = go.run(instance);
+              if (running && typeof running.catch === 'function') {
+                running.catch(function (error) {
+                  failed = true;
+                  fail(error);
+                });
+              }
+              return waitUntilMounted().then(function () {
+                return { ready: !failed };
+              });
+            });
+          });
+        }
+
+        function start() {
+          var url = '__STREAM__';
+          var expected = __STREAM_SIZE__;
+          var wasmSize = __WASM_SIZE__;
+
+          if (typeof WebAssembly === 'undefined' || typeof Go === 'undefined') {
+            return Promise.reject(new Error('This browser cannot run WebAssembly.'));
+          }
+
+          var loadOwn = function () {
+            return import('__ENGINE__')
+              .then(function (engine) {
+                return engine.loadModule({
+                  url: url,
+                  expected: expected,
+                  wasmSize: wasmSize,
+                  onProgress: setProgress,
+                });
+              })
+              .then(function (compiled) {
+                return boot(compiled.module, compiled.total, false);
+              });
+          };
+
+          var shared = sharedModule();
+          var run = shared
+            ? Promise.resolve(shared).then(function (module) {
+                return boot(module, expected, true).catch(function () {
+                  return loadOwn();
+                });
+              })
+            : loadOwn();
+
+          return run
+            .then(function (result) {
+              if (!result || !result.ready) return;
+              setProgress('ready', 100, 0, 0, 'Ready');
+              send('ready', {});
+              var bootEl = document.querySelector('.boot');
+              if (bootEl) bootEl.remove();
+            })
+            .catch(fail);
+        }
+
+        start();
+      })();
+    </script>
+  </body>
+</html>

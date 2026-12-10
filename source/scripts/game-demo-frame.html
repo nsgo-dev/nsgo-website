@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-choice="auto" data-orientation="landscape">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Demos · NSGo Game</title>
+    <meta name="description" content="Play real NSGo Game 2D and 3D examples compiled from pure Go to WebAssembly, right in your browser." />
+    <link rel="canonical" href="__URL__" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NSGo Game" />
+    <meta property="og:title" content="Demos · NSGo Game" />
+    <meta property="og:description" content="Play real NSGo Game 2D and 3D examples compiled from pure Go to WebAssembly, right in your browser." />
+    <meta property="og:url" content="__URL__" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="__IMAGE__" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NSGo Game: Build 2D & 3D games in pure Go." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="__IMAGE__" />
+    <meta name="twitter:image:alt" content="NSGo Game: Build 2D & 3D games in pure Go." />
+    <link rel="icon" href="./favicon.svg" />
+    <style>
+      /* Matches the site's colors and Gallery frame (gallery-frame.html) so the
+         Game Demo hub feels natively part of nsgo.dev in light and dark modes. */
+      :root {
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --control: #f6f7f9;
+        --control-hover: #eef0f3;
+        --menu-bg: #ffffff;
+        --border: #e6e8ec;
+        --text: #0b0d12;
+        --muted: #5b6270;
+        --faint: #8a909b;
+        --blue: #007aff;
+        --danger: #b4444c;
+        --veil: rgb(246 247 249 / 84%);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --shadow-sm: 0 1px 2px rgb(16 24 40 / 8%);
+        --shadow-lg: 0 2px 6px rgb(16 24 40 / 5%), 0 36px 76px -28px rgb(16 24 40 / 28%);
+        --menu-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -8px rgb(0 0 0 / 0.2);
+        --app-bg: #0b0d13;
+        --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', Roboto, sans-serif;
+        --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+        color-scheme: light;
+      }
+      html[data-theme='dark'] {
+        --bg: #0b0c0f;
+        --surface: #14161b;
+        --control: #1d2027;
+        --control-hover: #262a32;
+        --menu-bg: #0a0b0d;
+        --border: #262a30;
+        --text: #f3f4f6;
+        --muted: #9aa1ad;
+        --faint: #6b7280;
+        --blue: #4da3ff;
+        --danger: #e58f95;
+        --veil: rgb(11 12 15 / 86%);
+        --shadow-sm: none;
+        --shadow-lg: 0 2px 6px rgb(0 0 0 / 0%), 0 40px 84px -28px rgb(0 0 0 / 82%);
+        --menu-shadow: 0 1px 2px rgb(0 0 0 / 0.16), 0 12px 32px -8px rgb(0 0 0 / 0.5);
+        --app-bg: #0b0d13;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        color: var(--text);
+        font: 14px/1.5 var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.2s, color 0.2s;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      /* ---- Toolbar ---- */
+      .toolbar {
+        position: relative;
+        z-index: 20;
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 12px;
+        height: 52px;
+        padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        transition: background-color 0.2s, border-color 0.2s;
+      }
+      .brand {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        color: inherit;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .brand img {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+      }
+      .brand:focus-visible,
+      .retry:focus-visible,
+      .icon-btn:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .examples {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 3px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--bg);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .examples::-webkit-scrollbar {
+        display: none;
+      }
+      .examples__pill {
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        left: 0;
+        border-radius: 7px;
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        pointer-events: none;
+        transform: translateX(0);
+        width: 0;
+        opacity: 0;
+        transition:
+          transform 0.36s var(--ease),
+          width 0.36s var(--ease),
+          opacity 0.16s,
+          background-color 0.2s;
+      }
+      .examples__pill.is-ready {
+        opacity: 1;
+      }
+      .examples__pill.is-instant {
+        transition: opacity 0.16s, background-color 0.2s;
+      }
+      .examples input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .examples label {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 11px;
+        border-radius: 7px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        user-select: none;
+        transition: color 0.2s;
+      }
+      .examples label:hover {
+        color: var(--text);
+      }
+      .examples input:checked + label {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .examples input:focus-visible + label {
+        outline: 2px solid var(--blue);
+        outline-offset: 1px;
+      }
+      .examples .tag-3d {
+        padding: 1px 5px;
+        border-radius: 999px;
+        background: rgb(41 151 255 / 0.14);
+        color: var(--blue);
+        font: 600 10px/1.3 var(--font-mono);
+      }
+
+      .toolbar__end {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 6px;
+      }
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--control);
+        color: var(--muted);
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      }
+      .icon-btn:hover {
+        background: var(--control-hover);
+        color: var(--text);
+      }
+
+      /* ---- Theme menu (matches gallery-frame.html) ---- */
+      .theme-menu {
+        position: relative;
+        flex: none;
+      }
+      .theme-trigger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--control);
+        color: var(--text);
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s;
+      }
+      .theme-trigger:hover {
+        background: var(--control-hover);
+      }
+      .theme-trigger:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .theme-icon {
+        display: inline-grid;
+        place-items: center;
+      }
+      .theme-icon > span {
+        display: none;
+        place-items: center;
+      }
+      html[data-theme-choice='auto'] .theme-icon .when-auto,
+      html[data-theme-choice='light'] .theme-icon .when-light,
+      html[data-theme-choice='dark'] .theme-icon .when-dark {
+        display: inline-grid;
+      }
+      .theme-list {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        z-index: 30;
+        display: none;
+        min-width: 150px;
+        padding: 6px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--menu-bg);
+        box-shadow: var(--menu-shadow);
+      }
+      .theme-menu.is-open .theme-list {
+        display: grid;
+        gap: 2px;
+      }
+      .theme-choice {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        padding: 7px 10px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--muted);
+        font: 500 13px/1.3 var(--font-sans);
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.15s, color 0.15s;
+      }
+      .theme-choice:hover {
+        background: var(--control-hover);
+        color: var(--text);
+      }
+      .theme-choice[aria-checked='true'] {
+        color: var(--text);
+      }
+      .theme-choice .check {
+        margin-left: auto;
+        color: var(--blue);
+        opacity: 0;
+      }
+      .theme-choice[aria-checked='true'] .check {
+        opacity: 1;
+      }
+
+      /* ---- Stage ---- */
+      .stage {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        overflow: hidden;
+      }
+      .viewport-shell {
+        position: relative;
+        width: var(--frame-w, 960px);
+        height: var(--frame-h, 540px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--app-bg);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        transition:
+          width 0.36s var(--ease),
+          height 0.36s var(--ease),
+          border-radius 0.36s var(--ease),
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      html[data-orientation='portrait'] .viewport-shell {
+        border-radius: 34px;
+        border-width: 6px;
+        border-color: #1f222a;
+      }
+      html[data-theme='light'][data-orientation='portrait'] .viewport-shell {
+        border-color: #252832;
+      }
+      .viewport-shell:fullscreen {
+        width: 100vw !important;
+        height: 100vh !important;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .screen {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: var(--app-bg);
+        overflow: hidden;
+      }
+      .screen iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: var(--app-bg);
+        opacity: 0;
+        transition: opacity 0.28s var(--ease);
+      }
+      .screen iframe.is-ready {
+        opacity: 1;
+      }
+
+      /* ---- Loading veil ---- */
+      .boot {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--veil);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        opacity: 1;
+        transition: opacity 0.28s var(--ease);
+      }
+      .boot.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .boot__card {
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+        width: min(320px, 100%);
+        text-align: center;
+      }
+      .boot__name {
+        color: var(--blue);
+        font: 600 10px/1 var(--font-mono);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .boot__title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .boot__bar {
+        width: 100%;
+        height: 3px;
+        border-radius: 99px;
+        background: var(--border);
+        overflow: hidden;
+      }
+      .boot__fill {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--blue);
+        transition: width 0.18s linear;
+      }
+      .boot__meta {
+        margin: 0;
+        min-height: 1.5em;
+        color: var(--muted);
+        font: 11px/1.5 var(--font-mono);
+      }
+      .boot__error {
+        color: var(--danger);
+      }
+      .retry {
+        display: none;
+        padding: 7px 14px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        font: 500 13px/1.2 var(--font-sans);
+        cursor: pointer;
+      }
+      .retry.is-visible {
+        display: inline-flex;
+      }
+
+      /* ---- Bottom Info Bar ---- */
+      .infobar {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 20px;
+        min-height: 44px;
+        padding: 8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 12.5px;
+        transition: background-color 0.2s, border-color 0.2s;
+      }
+      .infobar__main {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .infobar__genre {
+        flex: none;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgb(41 151 255 / 0.12);
+        color: var(--blue);
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+      .infobar__controls {
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .infobar__pkgs {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 5px;
+      }
+      .infobar__pkgs code {
+        padding: 2px 6px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        background: var(--bg);
+        color: var(--muted);
+        font: 11px/1.3 var(--font-mono);
+      }
+
+      @media (max-width: 820px) {
+        .brand span {
+          display: none;
+        }
+        .infobar__pkgs {
+          display: none;
+        }
+      }
+      @media (max-width: 640px) {
+        .stage {
+          padding: 0;
+        }
+        .viewport-shell,
+        html[data-orientation='portrait'] .viewport-shell {
+          width: 100% !important;
+          height: 100% !important;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+        .infobar {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .examples__pill,
+        .viewport-shell,
+        .screen iframe,
+        .boot,
+        .boot__fill {
+          transition: none;
+        }
+      }
+    </style>
+    <script>
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('starlight-theme');
+        } catch (error) {}
+        var choice = stored === 'light' || stored === 'dark' ? stored : 'auto';
+        var dark = choice === 'dark' || (choice === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.dataset.themeChoice = choice;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        root.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <script
+      defer
+      src="https://umami.oneo.me/script.js"
+      data-website-id="e8174058-eb31-40f8-bf9c-4ddc9ca5f4ac"
+      data-domains="nsgo.dev,nsgo-dev.github.io,nsgo.oneo.me"
+      data-auto-track="false"
+      data-tag="nsgo-game-demo-web"
+      onload="umami.track('load-game-demo')"></script>
+  </head>
+  <body>
+    <header class="toolbar">
+      <a class="brand" id="brand-link" href="/game/" title="NSGo Game">
+        <img src="./icon.png" alt="" width="24" height="24" />
+        <span>NSGo Game</span>
+      </a>
+
+      <fieldset class="examples" id="examples" role="radiogroup" aria-label="Examples">
+        <legend class="visually-hidden">Examples</legend>
+        <div class="examples__pill" id="examples-pill" aria-hidden="true"></div>
+        __EXAMPLE_TABS__
+      </fieldset>
+
+      <div class="toolbar__end">
+        <button class="icon-btn" id="restart-btn" type="button" title="Restart" aria-label="Restart">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="fullscreen-btn" type="button" title="Fullscreen" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+            <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+          </svg>
+        </button>
+        <a class="icon-btn" id="source-link" href="https://github.com/nsgo-dev/nsgo-game" target="_blank" rel="noopener noreferrer" title="View source on GitHub" aria-label="View source on GitHub">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .5Z" />
+          </svg>
+        </a>
+
+        <div class="theme-menu" id="theme-menu">
+          <button class="theme-trigger" id="theme-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme">
+            <span class="theme-icon" aria-hidden="true">
+              <span class="when-auto">__ICON_AUTO_18__</span>
+              <span class="when-light">__ICON_LIGHT_18__</span>
+              <span class="when-dark">__ICON_DARK_18__</span>
+            </span>
+          </button>
+          <div class="theme-list" id="theme-list" role="menu">
+            <button class="theme-choice" type="button" role="menuitemradio" data-choice="auto" aria-checked="true">
+              __ICON_AUTO_16__<span data-label="auto">Auto</span>__ICON_CHECK__
+            </button>
+            <button class="theme-choice" type="button" role="menuitemradio" data-choice="light" aria-checked="false">
+              __ICON_LIGHT_16__<span data-label="light">Light</span>__ICON_CHECK__
+            </button>
+            <button class="theme-choice" type="button" role="menuitemradio" data-choice="dark" aria-checked="false">
+              __ICON_DARK_16__<span data-label="dark">Dark</span>__ICON_CHECK__
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="viewport-shell" id="viewport-shell">
+        <div class="screen" id="screen">
+          <div class="boot" id="boot" role="status" aria-live="polite">
+            <div class="boot__card">
+              <span class="boot__name">NSGo Game</span>
+              <h1 class="boot__title" id="boot-title">Loading</h1>
+              <div class="boot__bar"><div class="boot__fill" id="boot-fill"></div></div>
+              <p class="boot__meta" id="boot-meta">Preparing WebAssembly…</p>
+              <button class="retry" id="retry" type="button">Try again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="infobar" id="infobar">
+      <div class="infobar__main">
+        <span class="infobar__genre" id="info-genre"></span>
+        <span class="infobar__controls" id="info-controls"></span>
+      </div>
+      <div class="infobar__pkgs" id="info-pkgs"></div>
+    </footer>
+
+    <script type="module" src="__ICONS_SCRIPT__"></script>
+    <script type="module">
+      import { formatBytes, loadModule } from '__ENGINE__';
+
+      (function () {
+        'use strict';
+
+        var EXAMPLES = __EXAMPLES__;
+        var THEME_LOCALES = __THEME_LOCALES__;
+        var byId = Object.fromEntries(EXAMPLES.map(function (e) { return [e.id, e]; }));
+        var root = document.documentElement;
+        var stage = document.getElementById('stage');
+        var shell = document.getElementById('viewport-shell');
+        var screen = document.getElementById('screen');
+        var boot = document.getElementById('boot');
+        var bootTitle = document.getElementById('boot-title');
+        var bootFill = document.getElementById('boot-fill');
+        var bootMeta = document.getElementById('boot-meta');
+        var retryBtn = document.getElementById('retry');
+        var pill = document.getElementById('examples-pill');
+        var examplesEl = document.getElementById('examples');
+        var restartBtn = document.getElementById('restart-btn');
+        var fullscreenBtn = document.getElementById('fullscreen-btn');
+        var sourceLink = document.getElementById('source-link');
+        var brandLink = document.getElementById('brand-link');
+        var infoGenre = document.getElementById('info-genre');
+        var infoControls = document.getElementById('info-controls');
+        var infoPkgs = document.getElementById('info-pkgs');
+
+        var coarsePointer = matchMedia('(pointer: coarse)').matches;
+        var systemDark = matchMedia('(prefers-color-scheme: dark)');
+
+        function detectLang() {
+          var q = new URLSearchParams(location.search).get('lang');
+          if (q) return q;
+          try {
+            var stored = localStorage.getItem('starlight-lang');
+            if (stored && stored !== 'auto') return stored;
+          } catch (error) {}
+          return (navigator.language || 'en').toLowerCase();
+        }
+        var userLang = detectLang();
+        var isZh = userLang.indexOf('zh') === 0;
+
+        if (isZh) {
+          brandLink.href = '/zh/game/';
+          restartBtn.title = '重新开始';
+          restartBtn.setAttribute('aria-label', '重新开始');
+          fullscreenBtn.title = '全屏';
+          fullscreenBtn.setAttribute('aria-label', '全屏');
+          sourceLink.title = '在 GitHub 查看源码';
+          sourceLink.setAttribute('aria-label', '在 GitHub 查看源码');
+          retryBtn.textContent = '重试';
+        }
+
+        // Theme menu (identical behavior to gallery-frame.html)
+        var themeMenu = document.getElementById('theme-menu');
+        var themeTrigger = document.getElementById('theme-trigger');
+        var themeChoices = Array.from(document.querySelectorAll('.theme-choice'));
+        var themeChoice = root.dataset.themeChoice || 'auto';
+
+        function applyThemeLabels() {
+          var lang = userLang.toLowerCase();
+          var found =
+            THEME_LOCALES.find(function (l) { return l.code === lang || l.tag.toLowerCase() === lang; }) ||
+            THEME_LOCALES.find(function (l) { return lang.indexOf(l.code) === 0; }) ||
+            THEME_LOCALES[0];
+          if (!found) return;
+          themeTrigger.setAttribute('aria-label', found.theme.name);
+          themeChoices.forEach(function (btn) {
+            var key = btn.dataset.choice;
+            var span = btn.querySelector('[data-label]');
+            if (span && found.theme[key]) span.textContent = found.theme[key];
+          });
+        }
+
+        function currentEffectiveTheme() {
+          return themeChoice === 'auto' ? (systemDark.matches ? 'dark' : 'light') : themeChoice;
+        }
+
+        function applyTheme(choice) {
+          themeChoice = choice === 'light' || choice === 'dark' ? choice : 'auto';
+          var eff = currentEffectiveTheme();
+          root.dataset.themeChoice = themeChoice;
+          root.dataset.theme = eff;
+          root.style.colorScheme = eff;
+          try {
+            if (themeChoice === 'auto') localStorage.removeItem('starlight-theme');
+            else localStorage.setItem('starlight-theme', themeChoice);
+          } catch (error) {}
+          themeChoices.forEach(function (btn) {
+            btn.setAttribute('aria-checked', btn.dataset.choice === themeChoice ? 'true' : 'false');
+          });
+          if (activeFrame && activeFrame.contentWindow) {
+            activeFrame.contentWindow.postMessage({ type: 'nsgo-game-demo-theme', theme: eff }, location.origin);
+          }
+        }
+
+        themeTrigger.addEventListener('click', function () {
+          var open = !themeMenu.classList.contains('is-open');
+          themeMenu.classList.toggle('is-open', open);
+          themeTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!themeMenu.contains(e.target)) {
+            themeMenu.classList.remove('is-open');
+            themeTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        themeChoices.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyTheme(btn.dataset.choice);
+            themeMenu.classList.remove('is-open');
+            themeTrigger.setAttribute('aria-expanded', 'false');
+          });
+        });
+        systemDark.addEventListener('change', function () {
+          if (themeChoice === 'auto') applyTheme('auto');
+        });
+
+        // Compiled module cache across example switches and restarts
+        window.__nsgoGameModules = window.__nsgoGameModules || {};
+        var modulePromises = {};
+
+        var currentId = null;
+        var activeFrame = null;
+        var pendingFrame = null;
+        var runToken = 0;
+
+        function initialExample() {
+          var q = new URLSearchParams(location.search).get('example');
+          if (q && byId[q]) return q;
+          return EXAMPLES[0].id;
+        }
+
+        function positionPill(animate) {
+          var input = examplesEl.querySelector('input:checked');
+          var label = input && examplesEl.querySelector('label[for="' + input.id + '"]');
+          if (!label) return;
+          pill.classList.toggle('is-instant', !animate);
+          pill.style.width = label.offsetWidth + 'px';
+          pill.style.transform = 'translateX(' + label.offsetLeft + 'px)';
+          pill.classList.add('is-ready');
+          if (!animate) {
+            pill.getBoundingClientRect();
+            pill.classList.remove('is-instant');
+          }
+        }
+
+        function fit() {
+          var ex = byId[currentId];
+          if (!ex) return;
+          var rect = stage.getBoundingClientRect();
+          var pad = window.innerWidth <= 640 ? 0 : 40;
+          var availW = Math.max(240, rect.width - pad);
+          var availH = Math.max(200, rect.height - pad);
+          var w, h;
+          if (ex.orientation === 'portrait') {
+            var maxH = Math.min(availH, 760);
+            var ratio = 9 / 16;
+            h = maxH;
+            w = Math.round(h * ratio);
+            if (w > availW) {
+              w = Math.round(availW);
+              h = Math.round(w / ratio);
+            }
+          } else {
+            var ratioL = 16 / 9;
+            w = Math.min(availW, 1120);
+            h = Math.round(w / ratioL);
+            if (h > availH) {
+              h = Math.round(availH);
+              w = Math.round(h * ratioL);
+            }
+          }
+          shell.style.setProperty('--frame-w', w + 'px');
+          shell.style.setProperty('--frame-h', h + 'px');
+        }
+
+        function showProgress(percent, message) {
+          boot.classList.remove('is-hidden');
+          retryBtn.classList.remove('is-visible');
+          bootFill.style.width = Math.max(0, Math.min(100, Math.round(percent))) + '%';
+          bootMeta.className = 'boot__meta';
+          bootMeta.textContent = message;
+        }
+
+        function showError(message) {
+          boot.classList.remove('is-hidden');
+          bootMeta.className = 'boot__meta boot__error';
+          bootMeta.textContent = message;
+          retryBtn.classList.add('is-visible');
+        }
+
+        function hideBoot() {
+          boot.classList.add('is-hidden');
+        }
+
+        function updateInfo(ex) {
+          root.dataset.orientation = ex.orientation;
+          document.title = ex.title + ' · NSGo Game';
+          infoGenre.textContent = isZh ? ex.genre.zh : ex.genre.en;
+          var ctrl = coarsePointer ? ex.controls.touch : ex.controls.desktop;
+          infoControls.textContent = isZh ? ctrl.zh : ctrl.en;
+          infoPkgs.innerHTML = ex.packages.map(function (p) { return '<code>' + p + '</code>'; }).join('');
+          sourceLink.href = ex.sourceUrl;
+          fit();
+        }
+
+        function focusFrame(frame) {
+          try {
+            frame.focus();
+            if (frame.contentWindow) frame.contentWindow.focus();
+          } catch (error) {}
+        }
+
+        function ensureModule(ex, token) {
+          if (window.__nsgoGameModules[ex.id]) {
+            return Promise.resolve(window.__nsgoGameModules[ex.id]);
+          }
+          if (!modulePromises[ex.id]) {
+            var streamUrl = './' + ex.id + '/' + ex.stream;
+            modulePromises[ex.id] = loadModule({
+              url: streamUrl,
+              expected: ex.streamSize,
+              wasmSize: ex.wasmSize,
+              onProgress: function (phase, percent, loaded, total, detail) {
+                if (token !== runToken) return;
+                showProgress(percent, detail || (formatBytes(loaded) + ' / ' + formatBytes(total)));
+              },
+            })
+              .then(function (compiled) {
+                window.__nsgoGameModules[ex.id] = compiled.module;
+                return compiled.module;
+              })
+              .catch(function (err) {
+                delete modulePromises[ex.id];
+                throw err;
+              });
+          }
+          return modulePromises[ex.id];
+        }
+
+        function launch(id, isRestart) {
+          var ex = byId[id];
+          if (!ex) return;
+          currentId = id;
+          var token = ++runToken;
+
+          var input = document.getElementById('ex-' + id);
+          if (input) input.checked = true;
+          positionPill(true);
+          updateInfo(ex);
+
+          var url = new URL(location.href);
+          url.searchParams.set('example', id);
+          history.replaceState(history.state, '', url);
+
+          bootTitle.textContent = (isZh ? '正在加载 ' : 'Loading ') + ex.title;
+          showProgress(window.__nsgoGameModules[id] ? 90 : 3, window.__nsgoGameModules[id] ? (isZh ? '正在启动…' : 'Starting…') : (isZh ? '正在准备 WebAssembly…' : 'Preparing WebAssembly…'));
+
+          if (pendingFrame) {
+            pendingFrame.remove();
+            pendingFrame = null;
+          }
+
+          ensureModule(ex, token)
+            .then(function () {
+              if (token !== runToken) return;
+              showProgress(94, isZh ? '正在启动游戏…' : 'Starting ' + ex.title + '…');
+              var frame = document.createElement('iframe');
+              frame.title = ex.title;
+              frame.allow = 'autoplay; fullscreen; gamepad';
+              frame.src = './' + id + '/app.html?embed=1&theme=' + encodeURIComponent(currentEffectiveTheme()) + '&run=' + token;
+              frame.__token = token;
+              frame.__id = id;
+              pendingFrame = frame;
+              screen.appendChild(frame);
+            })
+            .catch(function (error) {
+              if (token !== runToken) return;
+              showError(String((error && error.message) || error || 'Failed to load'));
+            });
+
+          if (!isRestart && window.umami) {
+            window.umami.track('switch-example', { example: id });
+          }
+        }
+
+        window.addEventListener('message', function (event) {
+          if (event.origin !== location.origin || !pendingFrame || event.source !== pendingFrame.contentWindow) return;
+          var data = event.data;
+          if (!data || data.type !== 'nsgo-game-demo') return;
+          if (pendingFrame.__token !== runToken) return;
+
+          if (data.event === 'progress') {
+            showProgress(data.percent, isZh ? '正在启动…' : 'Starting…');
+          } else if (data.event === 'ready') {
+            var next = pendingFrame;
+            var prev = activeFrame;
+            activeFrame = next;
+            pendingFrame = null;
+            next.classList.add('is-ready');
+            hideBoot();
+            focusFrame(next);
+            if (prev && prev !== next) {
+              setTimeout(function () {
+                prev.remove();
+              }, 300);
+            }
+          } else if (data.event === 'error') {
+            showError(String(data.message || 'Unknown error'));
+          }
+        });
+
+        examplesEl.addEventListener('change', function (e) {
+          if (e.target && e.target.value && e.target.value !== currentId) {
+            launch(e.target.value, false);
+          }
+        });
+
+        restartBtn.addEventListener('click', function () {
+          if (currentId) launch(currentId, true);
+        });
+
+        retryBtn.addEventListener('click', function () {
+          if (currentId) launch(currentId, true);
+        });
+
+        fullscreenBtn.addEventListener('click', function () {
+          if (document.fullscreenElement) {
+            document.exitFullscreen().catch(function () {});
+          } else if (shell.requestFullscreen) {
+            shell.requestFullscreen().catch(function () {});
+          }
+        });
+
+        shell.addEventListener('pointerdown', function () {
+          if (activeFrame) focusFrame(activeFrame);
+        });
+
+        if (window.ResizeObserver) {
+          new ResizeObserver(function () {
+            fit();
+            positionPill(false);
+          }).observe(stage);
+        } else {
+          window.addEventListener('resize', function () {
+            fit();
+            positionPill(false);
+          });
+        }
+
+        applyThemeLabels();
+        applyTheme(themeChoice);
+        var startId = initialExample();
+        var startInput = document.getElementById('ex-' + startId);
+        if (startInput) startInput.checked = true;
+        positionPill(false);
+        launch(startId, true);
+      })();
+    </script>
+  </body>
+</html>

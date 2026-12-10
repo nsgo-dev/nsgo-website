@@ -94,9 +94,9 @@ export function useSite(lang: () => Lang): Accessor<Resolved> {
 	return createMemo(() => sites[productOfPath(pathname())][lang()]);
 }
 
-/** Normalize a href for local dev when linking to a site-hosted gallery. */
+/** Normalize a href for local dev when linking to a site-hosted standalone app. */
 export function resolveDevHref(href: string): string {
-	if (import.meta.env?.DEV && href.startsWith(`${siteUrl}/gallery/`)) {
+	if (import.meta.env?.DEV && href.startsWith(`${siteUrl}/`)) {
 		return href.slice(siteUrl.length);
 	}
 	return href;
