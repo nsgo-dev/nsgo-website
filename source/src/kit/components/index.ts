@@ -2,7 +2,6 @@
 export { default as Page } from './Page';
 export { default as HomePage } from './HomePage';
 export { default as DocsPage } from './DocsPage';
-export { default as RoadmapPage } from './RoadmapPage';
 export { default as SponsorsPage } from './SponsorsPage';
 export { default as SponsorTier } from './sponsors/Tier';
 export { default as Hero } from './home/Hero';

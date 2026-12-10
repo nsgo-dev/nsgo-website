@@ -516,7 +516,6 @@ export async function allPrerenderPaths(site: SiteOptions, rootDir: string, base
 		for (const lang of langs) {
 			if (product.home) paths.push(at('', lang));
 			if (product.sponsors) paths.push(at('sponsors/', lang));
-			if (product.roadmap) paths.push(at('roadmap/', lang));
 			for (const page of product.pages ?? []) paths.push(at(page, lang));
 			for (const slug of rawDocs.keys()) paths.push(at(`${slug}/`, lang));
 		}

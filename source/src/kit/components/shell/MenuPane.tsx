@@ -8,7 +8,7 @@ import { images } from 'virtual:nsgo-website/assets';
 import nsgoLogo from '../../assets/nsgo.svg?url';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
-import { langs, starsIn, useSite } from '../../site';
+import { langs, products, sites, starsIn, useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import ChoiceGroup from './ChoiceGroup';
@@ -28,8 +28,9 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 	const [langOpen, setLangOpen] = createSignal(false);
 
 	const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
-	const current = (href: string) =>
-		!href.includes('#') && norm(href) !== norm(s().paths.home) && norm(props.pathname).startsWith(norm(href));
+	// Every page is below the first product's home, so a home page is never marked.
+	const isHome = (href: string) => products.some((p) => norm(href) === norm(sites[p.id][props.lang].paths.home));
+	const current = (href: string) => !href.includes('#') && !isHome(href) && norm(props.pathname).startsWith(norm(href));
 
 	const primaryLinks = createMemo(() => s().nav.flatMap((n) => (n.links ? [] : [n])));
 	const navGroups = createMemo(() => s().nav.flatMap((n) => (n.links ? [n] : [])));
@@ -63,7 +64,7 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 								<div class="menu-primary">
 									<For each={primaryLinks()}>
 										{(link) => {
-											const isSponsors = () => Boolean(s().sponsors && link.href === s().paths.sponsors);
+											const isSponsors = () => link.href === s().paths.sponsors;
 											return (
 												<SiteLink
 													href={link.href}

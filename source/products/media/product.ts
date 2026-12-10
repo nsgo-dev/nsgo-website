@@ -3,6 +3,7 @@
 // that repository's website/. Every fact comes from the project's README,
 // CHANGELOG, ARCHITECTURE and docs; keep both languages saying the same thing.
 import { defineProduct } from '../../src/kit/config';
+import { startBuilding } from '../nsgo/lib/start-building';
 
 const repo = 'https://github.com/nsgo-dev/nsgo-media';
 
@@ -57,10 +58,6 @@ export default defineProduct({
 	nav: [
 		{ label: { en: 'Player', zh: '播放器' }, href: '#features' },
 		{ label: { en: 'Core', zh: '内核' }, href: '#core' },
-		'docs',
-		'roadmap',
-		'community',
-		'feedback',
 	],
 	accounts: [{ label: 'ONEO', note: '@oneo666', href: 'https://x.com/oneo666', icon: 'x.com', avatar: './products/nsgo/assets/sponsors/oneo-me.jpg' }],
 	community: [
@@ -77,13 +74,6 @@ export default defineProduct({
 			{ label: { en: 'Guides', zh: '指南' }, items: ['docs/core/playback', 'docs/core/subtitles', 'docs/core/streams', 'docs/core/passthrough'] },
 			{ label: { en: 'Shipping', zh: '发布' }, items: ['docs/core/ffmpeg'] },
 		],
-	},
-	roadmap: {
-		tracking: 2,
-		description: {
-			en: 'The stages of NSGo Media, their tasks by area and their subtasks, with each one’s progress, pull requests and what it waits for, from its GitHub issues.',
-			zh: 'NSGo Media 的各个阶段、按领域分组的任务和子任务，以及每一项的进度、拉取请求和在等待什么，来自它的 GitHub issue。',
-		},
 	},
 	footer: { copyright: '© 2026 ONEO' },
 	// The page leads with NSGo Player, for its viewers, and puts the core beneath it, for developers.
@@ -198,16 +188,7 @@ export default defineProduct({
 						platformColors,
 					),
 				},
-				{
-					type: 'end',
-					logo: 'nsgo',
-					title: 'Built for NSGo',
-					text: 'NSGo Player and NSGo Media use only NSGo’s public API. NSGo is a cross-platform native UI engine with a Go backend.',
-					actions: [
-						{ label: 'NSGo website', href: '/' },
-						{ label: 'GitHub', href: 'https://github.com/nsgo-dev/nsgo', icon: 'github' },
-					],
-				},
+				startBuilding,
 			],
 			zh: [
 				{
@@ -302,16 +283,7 @@ export default defineProduct({
 						platformColors,
 					),
 				},
-				{
-					type: 'end',
-					logo: 'nsgo',
-					title: '为 NSGo 而建',
-					text: 'NSGo Player 和 NSGo Media 只使用 NSGo 的公开 API。NSGo 是以 Go 为后端的跨平台原生 UI 引擎。',
-					actions: [
-						{ label: 'NSGo 官网', href: '/' },
-						{ label: 'GitHub', href: 'https://github.com/nsgo-dev/nsgo', icon: 'github' },
-					],
-				},
+				startBuilding,
 			],
 		},
 	},

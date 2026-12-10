@@ -55,7 +55,7 @@ bun run dev
 
 | 变量 | 用途 |
 | --- | --- |
-| `GITHUB_TOKEN` 或 `GH_TOKEN` | 克隆私有的文档存储库，并从 GitHub 读取星标数和路线图；没有时改用 `gh auth token` |
+| `GITHUB_TOKEN` 或 `GH_TOKEN` | 克隆私有的文档存储库，并从 GitHub 读取星标数；没有时改用 `gh auth token` |
 | `NSGO_WEBSITE_REPOS` | 本地检出的存储库所在的文件夹，按 `<文件夹>/<所有者>/<名称>` 存放，直接读取其中的文档而不克隆 |
 
 站点的产品列在 [`source/site.config.ts`](../../source/site.config.ts) 里；每个产品的文字、导航和首页在它的 `source/products/<id>/product.ts` 里。

@@ -13,7 +13,6 @@ import { parseFrontmatter } from '../kit/markdown';
 const site = 'https://nsgo.dev';
 const repo = 'https://github.com/nsgo-dev/nsgo';
 const links = {
-  roadmap: `${repo}/blob/main/docs/roadmap.md`,
   releases: `${repo}/releases`,
   architecture: `${repo}/blob/main/ARCHITECTURE.md`,
 };
@@ -82,7 +81,6 @@ export function llmsIndex(docsDir: string, langs: Lang[]): string {
       '## Optional',
       '',
       `- [Live demo](${site}/gallery/): every component, running in the browser`,
-      `- [Roadmap](${links.roadmap}): what is not implemented yet, by target`,
       `- [Releases](${links.releases})`,
       `- [Architecture](${links.architecture}): how the engine works, for contributors`,
     ].join('\n'),

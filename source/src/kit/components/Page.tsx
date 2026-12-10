@@ -1,5 +1,5 @@
 // Every page's frame: the shared header and footer around the page's own
-// content (home, benchmarks, community, sponsors, roadmap, or docs).
+// content (home, benchmarks, community, sponsors, or docs).
 import type { JSX } from '@solidjs/web';
 import { Show } from 'solid-js';
 import { useRouterState } from '@tanstack/solid-router';

@@ -32,10 +32,10 @@ export interface Link {
 	avatar?: string;
 }
 
-/** The header's own links: the home page's #features, the docs, the roadmap, the community menu, feedback and the sponsors page. */
-export type BuiltinNav = 'features' | 'docs' | 'roadmap' | 'community' | 'feedback' | 'sponsors';
+/** Links whose words the kit has: the home page's #features and the site's benchmarks page. */
+export type BuiltinNav = 'features' | 'benchmarks';
 
-/** A link of the header's navigation, a menu of links when it has links, or one of the package's own by name. */
+/** A link of the header's navigation, a menu of links when it has links, or one of the kit's own by name. */
 export type NavItem = BuiltinNav | { label: Text; href: Text } | { label: Text; links: Link[] };
 
 /** A button of the hero or of the end card. */
@@ -156,22 +156,12 @@ export interface DocsOptions {
 	groups?: Record<string, Text>;
 }
 
-export interface RoadmapOptions {
-	/** The repository whose issues make the roadmap; defaults to the project's. */
-	owner?: string;
-	name?: string;
-	/** The tracking issue, whose sub-issues are the stages. */
-	tracking: number;
-	description?: Text;
-}
-
+/** The footer's words; its links are the same for every product: the docs, GitHub and the sponsors. */
 export interface FooterOptions {
 	/** Defaults to © the year and the project's name. */
 	copyright?: Text;
 	/** Defaults to MIT, linking the repository's LICENSE; false shows none. */
 	license?: { label: Text; href: string } | false;
-	/** Defaults to the docs, the roadmap, feedback, the changelog and GitHub. */
-	links?: Link[];
 }
 
 /** A sponsor of the project, as its tier shows it. */
@@ -223,12 +213,11 @@ export interface SponsorsOptions {
 
 /** Words of the site's frame, to change from the package's own. */
 export interface Strings {
-	nav?: Partial<Record<'label' | 'menu' | 'products' | 'docs' | 'roadmap' | 'features' | 'github' | 'community' | 'feedback' | 'changelog' | 'sponsors', string>>;
+	nav?: Partial<Record<'label' | 'menu' | 'products' | 'docs' | 'benchmarks' | 'features' | 'github' | 'community' | 'feedback' | 'sponsors', string>>;
 	theme?: Partial<Record<'name' | 'light' | 'dark' | 'auto', string>>;
 	language?: Partial<Record<'name' | 'auto', string>>;
 	start?: string;
 	license?: string;
-	other?: string;
 }
 
 /** A product of the site: its home page, docs and pages, under its own header and footer. */
@@ -253,14 +242,19 @@ export interface ProductOptions {
 	repo: string;
 	branch?: string;
 	editLink?: boolean;
+	/** Defaults to the repository's page for a new issue. */
 	feedback?: string | false;
-	changelog?: string | false;
+	/**
+	 * The header's links before the docs, the community, feedback and the
+	 * sponsors, which every product ends with: the parts of the home page come
+	 * first, then any other, whatever their order here. Defaults to 'features'.
+	 */
 	nav?: NavItem[];
 	community?: Link[] | false;
 	accounts?: Link[];
 	docs?: DocsOptions | false;
 	home: Localized<HomeContent> | false;
-	roadmap?: RoadmapOptions | false;
+	/** The product's own sponsors page; without one its links lead to the first product's. */
 	sponsors?: SponsorsOptions | false;
 	footer?: FooterOptions;
 	strings?: Localized<Strings>;

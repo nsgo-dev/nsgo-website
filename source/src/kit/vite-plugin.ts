@@ -17,8 +17,7 @@ import {
 	type StaticEndpoint,
 } from './content-loader';
 import { docsDirOf } from './repos';
-import { assetsOf, languagesOf, localize, productPrefix, productsOf, resolveProduct } from './resolve';
-import { loadRoadmap, type Roadmap } from './roadmap';
+import { assetsOf, languagesOf, localize, productPrefix, productsOf } from './resolve';
 import { loadStars } from './stars';
 
 const require = createRequire(import.meta.url);
@@ -73,9 +72,7 @@ function shareCards(site: SiteOptions, root: string): Record<string, Record<stri
 export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 	let root = process.cwd();
 	let base = '/';
-	let resolvedOptions = given;
 	let starsPromise: Promise<Record<string, number | undefined>> | undefined;
-	let roadmapPromise: Promise<Record<string, Roadmap | undefined>> | undefined;
 	let codeBlocksPromise: Promise<Record<string, string>> | undefined;
 	let endpointsPromise: Promise<Map<string, StaticEndpoint>> | undefined;
 	productsOf(given);
@@ -86,30 +83,10 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 				.flatMap((p) => (p.repo ? [p.repo.replace(/\/$/, '')] : []))
 				.map(async (repo) => [repo, await loadStars(repo)] as const),
 		).then(Object.fromEntries));
-	const getRoadmaps = () =>
-		(roadmapPromise ??= (async () => {
-			const first = languagesOf(given)[0];
-			const loaded: Record<string, Roadmap | undefined> = {};
-			const products = await Promise.all(
-				given.products.map(async (p) => {
-					const r = resolveProduct(given, p, first, base.replace(/\/$/, '')).roadmap;
-					if (!r) return p;
-					const roadmap = await loadRoadmap(r);
-					if (roadmap.status === 'missing') {
-						console.warn(`[roadmap] left out: ${r.owner}/${r.name}#${r.tracking} not found`);
-						return { ...p, roadmap: false as const };
-					}
-					loaded[p.id] = roadmap;
-					return p;
-				}),
-			);
-			resolvedOptions = { ...resolvedOptions, products };
-			return loaded;
-		})());
 
-	const getCodeBlocks = () => (codeBlocksPromise ??= compileCodeBlocks(resolvedOptions));
+	const getCodeBlocks = () => (codeBlocksPromise ??= compileCodeBlocks(given));
 	const getEndpoints = () =>
-		(endpointsPromise ??= buildStaticEndpoints(resolvedOptions, root, base).then(
+		(endpointsPromise ??= buildStaticEndpoints(given, root, base).then(
 			(list) => new Map(list.map((ep) => [ep.path, ep])),
 		));
 
@@ -157,7 +134,7 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 				// Serve per-page JSON data on demand for client-side navigation in dev.
 				if (pathname.startsWith(dataPrefix) && pathname.endsWith('.json')) {
 					const rel = pathname.slice(dataPrefix.length, -'.json'.length);
-					const store = getContentStore(resolvedOptions, root, base);
+					const store = getContentStore(given, root, base);
 					let payload: unknown;
 					let match: RegExpMatchArray | null;
 					if ((match = rel.match(/^sidebars\/([^/]+)\/([^/]+)$/))) {
@@ -225,19 +202,18 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 			if (!id.startsWith('\0')) return;
 			const name = id.slice(1);
 			if (name === MODULES.options) {
-				const [stars, roadmaps] = await Promise.all([getStars(), getRoadmaps()]);
+				const stars = await getStars();
 				return {
 					code: [
-						`export default ${JSON.stringify(resolvedOptions)};`,
+						`export default ${JSON.stringify(given)};`,
 						`export const stars = ${JSON.stringify(stars)};`,
-						`export const roadmaps = ${JSON.stringify(roadmaps)};`,
 						`export const shares = ${JSON.stringify(shareCards(given, root))};`,
 					].join('\n'),
 					map: EMPTY_MAP,
 				};
 			}
 			if (name === MODULES.assets) {
-				const { components, images } = assetsOf(resolvedOptions);
+				const { components, images } = assetsOf(given);
 				return {
 					code: [
 						...components.map((c, i) => `import c${i} from ${file(c)};`),
@@ -249,7 +225,7 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 				};
 			}
 			if (name === MODULES.icons) {
-				const { icons } = assetsOf(resolvedOptions);
+				const { icons } = assetsOf(given);
 				// Import toSvg directly from dist/icon.js instead of the package barrel
 				// (which re-exports all 3,000+ icons and bloats Vite dev pre-bundling).
 				const kubaiIconPath = path.join(path.dirname(require.resolve('kubai-icons/package.json')), 'dist', 'icon.js');
