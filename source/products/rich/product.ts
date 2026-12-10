@@ -59,6 +59,7 @@ const paint = <T,>(items: T[], colors: string[]) => items.map((item, i) => ({ ..
 export default defineProduct({
 	id: 'rich',
 	name: 'NSGo Rich',
+	group: 'libraries',
 	tagline: { en: 'Math formulas and Mermaid diagrams for NSGo apps', zh: 'NSGo 应用的数学公式和 Mermaid 图表' },
 	title: {
 		en: 'NSGo Rich: native math formulas and Mermaid diagrams for NSGo apps',

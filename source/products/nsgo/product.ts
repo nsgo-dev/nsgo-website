@@ -131,6 +131,7 @@ const docGroupNames: Record<string, Partial<Record<SiteLang, string>>> = {
 export default defineProduct({
   id: 'nsgo',
   name: 'NSGo',
+  group: 'libraries',
   tagline: {
     en: 'Native apps on every platform, written in Go',
     zh: '用 Go 写原生的跨平台应用',

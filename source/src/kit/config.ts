@@ -228,6 +228,8 @@ export interface ProductOptions {
 	/** The product's path: the first product is served at the site's root, every other under /<id>/. */
 	id: string;
 	name: string;
+	/** The id of a group in the site's productGroups, for the header's menu of products. */
+	group?: string;
 	/** A line under the product's name in the header's menu of products. */
 	tagline?: Text;
 	title: Text;
@@ -264,9 +266,17 @@ export interface ProductOptions {
 	pages?: string[];
 }
 
+/** A group in the header's menu of products, such as libraries or apps. */
+export interface ProductGroup {
+	id: string;
+	label: Text;
+}
+
 /** A product with a site of its own, listed after the first product in the header's menu of products and opened in a new tab. */
 export interface ProductLink {
 	name: string;
+	/** The id of a group in the site's productGroups, for the header's menu of products. */
+	group?: string;
 	tagline?: Text;
 	/** An image file from the project's root. */
 	logo: string;
@@ -282,6 +292,8 @@ export interface SiteOptions {
 	languages?: Lang[];
 	/** The products; the first is served at the site's root. */
 	products: ProductOptions[];
+	/** Groups of the header's menu of products, in their order. */
+	productGroups?: ProductGroup[];
 	/** Products elsewhere, after the first product in the menu of products. */
 	productLinks?: ProductLink[];
 	/** Community links shown in the header of every product. */
