@@ -95,10 +95,14 @@ const observer = new IntersectionObserver(
   { rootMargin: '400px 0px' },
 );
 
-document.querySelectorAll<HTMLElement>('.live').forEach((box) => {
-  box.dataset.status = box.dataset.loading ?? '';
-  observer.observe(box);
-});
+/** Mounts the page's boxes not mounted yet; DocsPage calls it again for a page reached by navigation. */
+export function mountBoxes() {
+  document.querySelectorAll<HTMLElement>('.live:not([data-status])').forEach((box) => {
+    box.dataset.status = box.dataset.loading ?? '';
+    observer.observe(box);
+  });
+}
+mountBoxes();
 
 new MutationObserver(() => {
   for (const player of players) player.setAppearance(currentTheme());

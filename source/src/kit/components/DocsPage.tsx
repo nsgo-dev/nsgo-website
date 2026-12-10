@@ -24,18 +24,14 @@ export function DocsPage(props: DocsPageProps): JSX.Element {
 	const hasToc = createMemo(() => props.doc.headings.length > 0);
 	let proseRef: HTMLDivElement | undefined;
 
-	// If a doc contains live-preview boxes and was reached via client-side
-	// navigation, dynamically execute /live/boxes.js so the boxes mount.
+	// Navigating to a doc runs none of the scripts in its HTML, so mount its
+	// live boxes here. The import is the module those scripts load, which runs
+	// once and compiles the boxes' app once for every page visited.
 	createEffect(
 		() => props.doc.html,
 		() => {
-			if (!proseRef) return;
-			const liveBoxes = proseRef.querySelectorAll('.live:not([data-status])');
-			if (!liveBoxes.length) return;
-			const script = document.createElement('script');
-			script.type = 'module';
-			script.src = `${base}/live/boxes.js?t=${Date.now()}`;
-			proseRef.append(script);
+			if (!proseRef?.querySelector('.live:not([data-status])')) return;
+			void import(/* @vite-ignore */ `${base}/live/boxes.js`).then((boxes: { mountBoxes(): void }) => boxes.mountBoxes());
 		},
 	);
 

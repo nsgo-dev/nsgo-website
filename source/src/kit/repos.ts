@@ -56,6 +56,9 @@ export function docsDirOf(product: ProductOptions, rootDir: string): string | un
 	return source && dir && path.join(dir, source.dir);
 }
 
+/** Among fetchDocs's folders, holds the whole repository, as building its code needs. */
+export const WHOLE_REPO = '.';
+
 function git(args: string[], cwd?: string) {
 	const auth = token();
 	// The token goes to this command alone, never into the clone's config.
@@ -66,7 +69,8 @@ function git(args: string[], cwd?: string) {
 /**
  * Clones or updates every product's docs repository. refresh fetches a
  * clone that is there already; without it only missing clones and folders
- * are made. folders names what else to hold of a repository, by product id.
+ * are made. folders names what else to hold of a repository, by product id,
+ * where WHOLE_REPO is all of it.
  */
 export function fetchDocs(
 	site: SiteOptions,
@@ -96,10 +100,10 @@ export function fetchDocs(
 			} else if (refresh) {
 				git(['fetch', '--quiet', '--depth', '1', 'origin', source.branch], dir);
 				git(['reset', '--quiet', '--hard', 'FETCH_HEAD'], dir);
-			} else if ([...dirs].every((d) => existsSync(path.join(dir, d)))) {
+			} else if (!dirs.has(WHOLE_REPO) && [...dirs].every((d) => existsSync(path.join(dir, d)))) {
 				continue;
 			}
-			git(['sparse-checkout', 'set', ...dirs], dir);
+			git(dirs.has(WHOLE_REPO) ? ['sparse-checkout', 'disable'] : ['sparse-checkout', 'set', ...dirs], dir);
 			console.log(`[docs] ${label}: ${[...dirs].join(', ')}`);
 		} catch (error) {
 			const message = error instanceof Error && 'stderr' in error ? String((error as { stderr: unknown }).stderr).trim() : String(error);

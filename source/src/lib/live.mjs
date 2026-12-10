@@ -76,7 +76,7 @@ export function livePreviews({ base }) {
         const param = live.kind === 'preview' ? `data-demo="${live.demo}"` : `data-program="${programId(node.value)}"`;
         ctx.insertBefore(node, {
           type: 'html',
-          value: `<div class="live live--${live.kind}" data-live="${base}live/" ${param} data-loading="${words.loading}" data-failed="${words.failed}" style="--live-height: ${live.height}px"></div><script type="module" src="${base}live/boxes.js"></script>`,
+          value: `<div class="live live--${live.kind} not-content" data-live="${base}live/" ${param} data-loading="${words.loading}" data-failed="${words.failed}" style="--live-height: ${live.height}px"></div><script type="module" src="${base}live/boxes.js"></script>`,
         });
       },
     };

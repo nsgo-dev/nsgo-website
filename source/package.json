@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 4321",
-    "build": "bun run typecheck && vite build",
+    "build": "bun run typecheck && bun scripts/build.mjs",
+    "gallery": "bun scripts/build-gallery.mjs",
+    "live": "bun scripts/build-live.mjs",
     "preview": "vite preview --port 4321",
     "test": "bun test",
     "typecheck": "tsc --noEmit"

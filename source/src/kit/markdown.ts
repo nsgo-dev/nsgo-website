@@ -190,7 +190,7 @@ export async function renderMarkdown(
 						const param = live.kind === 'preview' ? `data-demo="${escapeHtml(live.demo!)}"` : `data-program="${programId(child.value)}"`;
 						nextChildren.push({
 							type: 'html',
-							value: `<div class="live live--${live.kind}" data-live="${base}live/" ${param} data-loading="${escapeHtml(liveWords.loading)}" data-failed="${escapeHtml(liveWords.failed)}" style="--live-height: ${live.height}px"></div><script type="module" src="${base}live/boxes.js"></script>`,
+							value: `<div class="live live--${live.kind} not-content" data-live="${base}live/" ${param} data-loading="${escapeHtml(liveWords.loading)}" data-failed="${escapeHtml(liveWords.failed)}" style="--live-height: ${live.height}px"></div><script type="module" src="${base}live/boxes.js"></script>`,
 						});
 					}
 				}
