@@ -67,7 +67,6 @@ export default defineProduct({
 	footer: { copyright: '© 2026 ONEO' },
 	// The page leads with NSGo Player, for its viewers, and puts the core beneath it, for developers.
 	home: {
-		status: { en: 'In development · no release yet', zh: '开发中 · 尚未发布' },
 		headline: { en: ['A video player,', 'open to any source.'], zh: ['视频播放器，', '来源交给插件。'] },
 		lead: {
 			en: 'NSGo Player plays the videos in your folders with their subtitles, and every other source through a plugin of one file, sandboxed. Beneath it is NSGo Media, a video player core any NSGo app can build on.',

@@ -3,8 +3,8 @@ import { Dynamic, type JSX } from '@solidjs/web';
 import { createMemo, For, Show } from 'solid-js';
 import { components } from 'virtual:nsgo-website/assets';
 import type { Lang } from '../config';
-import type { ResolvedHome } from '../resolve';
-import { useSite } from '../site';
+import { releaseStatus, type ResolvedHome } from '../resolve';
+import { releases, useSite } from '../site';
 import Page from './Page';
 import Cards from './home/Cards';
 import End from './home/End';
@@ -28,13 +28,19 @@ export function HomePage(props: HomePageProps): JSX.Element {
 	const visualComp = createMemo(() => (home().visual ? components[home().visual!] : undefined));
 	const endIndex = createMemo(() => home().sections.findIndex((section) => section.type === 'end'));
 	const homeTiers = createMemo(() => (s().sponsors ? (s().sponsors as Exclude<ReturnType<typeof s>['sponsors'], false>).home : []));
+	const status = createMemo(() => {
+		const custom = home().status;
+		if (custom) return { label: custom, href: undefined };
+		return releaseStatus(releases[s().id], s().repo, s().t.inDevelopment);
+	});
 
 	return (
 		<Page lang={props.lang} title={s().title} description={s().description}>
 			<div class="home">
 				<Hero
 					lang={props.lang}
-					status={home().status}
+					status={status().label}
+					statusHref={status().href}
 					headline={home().headline}
 					lead={home().lead}
 					actions={home().actions}

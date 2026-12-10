@@ -10,6 +10,7 @@ export interface UI {
 	theme: Record<'name' | 'light' | 'dark' | 'auto', string>;
 	language: Record<'name' | 'auto', string>;
 	start: string;
+	inDevelopment: string;
 	license: string;
 	/** The notes of NSGo's places, the default community menu. */
 	community: { nsgo: string; telegram: string; awesome: string };
@@ -45,6 +46,7 @@ const en: UI = {
 	theme: { name: 'Theme', light: 'Light', dark: 'Dark', auto: 'Auto' },
 	language: { name: 'Language', auto: 'Auto' },
 	start: 'Get started',
+	inDevelopment: 'In development',
 	license: 'MIT',
 	community: { nsgo: 'The cross-platform native UI engine', telegram: 'NSGo Telegram', awesome: 'Apps, libraries and resources' },
 	sponsors: {
@@ -62,6 +64,7 @@ const zh: UI = {
 	theme: { name: '主题', light: '浅色', dark: '深色', auto: '自动' },
 	language: { name: '语言', auto: '自动' },
 	start: '入门指南',
+	inDevelopment: '开发中',
 	license: 'MIT',
 	community: { nsgo: '跨平台原生 UI 引擎', telegram: 'NSGo Telegram 群组', awesome: '应用、库和资源' },
 	sponsors: {
@@ -79,6 +82,7 @@ const zhTW: UI = {
 	theme: { name: '主題', light: '淺色', dark: '深色', auto: '自動' },
 	language: { name: '語言', auto: '自動' },
 	start: '入門指南',
+	inDevelopment: '開發中',
 	license: 'MIT',
 	community: { nsgo: '跨平台原生 UI 引擎', telegram: 'NSGo Telegram 群組', awesome: '應用程式、函式庫和資源' },
 	sponsors: {
@@ -96,6 +100,7 @@ const ja: UI = {
 	theme: { name: 'テーマ', light: 'ライト', dark: 'ダーク', auto: '自動' },
 	language: { name: '言語', auto: '自動' },
 	start: 'はじめる',
+	inDevelopment: '開発中',
 	license: 'MIT',
 	community: { nsgo: 'クロスプラットフォームのネイティブ UI エンジン', telegram: 'NSGo Telegram', awesome: 'アプリ、ライブラリ、リソース' },
 	sponsors: {
@@ -113,6 +118,7 @@ const ko: UI = {
 	theme: { name: '테마', light: '라이트', dark: '다크', auto: '자동' },
 	language: { name: '언어', auto: '자동' },
 	start: '시작하기',
+	inDevelopment: '개발 중',
 	license: 'MIT',
 	community: { nsgo: '크로스 플랫폼 네이티브 UI 엔진', telegram: 'NSGo Telegram', awesome: '앱, 라이브러리, 리소스' },
 	sponsors: {
@@ -130,6 +136,7 @@ const es: UI = {
 	theme: { name: 'Tema', light: 'Claro', dark: 'Oscuro', auto: 'Automático' },
 	language: { name: 'Idioma', auto: 'Automático' },
 	start: 'Empezar',
+	inDevelopment: 'En desarrollo',
 	license: 'MIT',
 	community: { nsgo: 'El motor de UI nativa multiplataforma', telegram: 'NSGo en Telegram', awesome: 'Apps, bibliotecas y recursos' },
 	sponsors: {
@@ -147,6 +154,7 @@ const fr: UI = {
 	theme: { name: 'Thème', light: 'Clair', dark: 'Sombre', auto: 'Automatique' },
 	language: { name: 'Langue', auto: 'Automatique' },
 	start: 'Commencer',
+	inDevelopment: 'En développement',
 	license: 'MIT',
 	community: { nsgo: 'Le moteur d’UI native multiplateforme', telegram: 'NSGo sur Telegram', awesome: 'Apps, bibliothèques et ressources' },
 	sponsors: {
@@ -164,6 +172,7 @@ const de: UI = {
 	theme: { name: 'Design', light: 'Hell', dark: 'Dunkel', auto: 'Automatisch' },
 	language: { name: 'Sprache', auto: 'Automatisch' },
 	start: 'Loslegen',
+	inDevelopment: 'In Entwicklung',
 	license: 'MIT',
 	community: { nsgo: 'Die plattformübergreifende native UI-Engine', telegram: 'NSGo auf Telegram', awesome: 'Apps, Bibliotheken und Ressourcen' },
 	sponsors: {
@@ -181,6 +190,7 @@ const pt: UI = {
 	theme: { name: 'Tema', light: 'Claro', dark: 'Escuro', auto: 'Automático' },
 	language: { name: 'Idioma', auto: 'Automático' },
 	start: 'Começar',
+	inDevelopment: 'Em desenvolvimento',
 	license: 'MIT',
 	community: { nsgo: 'O motor de UI nativa multiplataforma', telegram: 'NSGo no Telegram', awesome: 'Apps, bibliotecas e recursos' },
 	sponsors: {
@@ -198,6 +208,7 @@ const ru: UI = {
 	theme: { name: 'Тема', light: 'Светлая', dark: 'Тёмная', auto: 'Авто' },
 	language: { name: 'Язык', auto: 'Авто' },
 	start: 'Начать',
+	inDevelopment: 'В разработке',
 	license: 'MIT',
 	community: { nsgo: 'Кроссплатформенный нативный UI-движок', telegram: 'NSGo в Telegram', awesome: 'Приложения, библиотеки и ресурсы' },
 	sponsors: {
@@ -215,6 +226,7 @@ const it: UI = {
 	theme: { name: 'Tema', light: 'Chiaro', dark: 'Scuro', auto: 'Automatico' },
 	language: { name: 'Lingua', auto: 'Automatica' },
 	start: 'Inizia',
+	inDevelopment: 'In sviluppo',
 	license: 'MIT',
 	community: { nsgo: 'Il motore di UI nativa multipiattaforma', telegram: 'NSGo su Telegram', awesome: 'App, librerie e risorse' },
 	sponsors: {
@@ -232,6 +244,7 @@ const vi: UI = {
 	theme: { name: 'Giao diện', light: 'Sáng', dark: 'Tối', auto: 'Tự động' },
 	language: { name: 'Ngôn ngữ', auto: 'Tự động' },
 	start: 'Bắt đầu',
+	inDevelopment: 'Đang phát triển',
 	license: 'MIT',
 	community: { nsgo: 'Engine UI gốc đa nền tảng', telegram: 'NSGo trên Telegram', awesome: 'Ứng dụng, thư viện và tài nguyên' },
 	sponsors: {
@@ -249,6 +262,7 @@ const id: UI = {
 	theme: { name: 'Tema', light: 'Terang', dark: 'Gelap', auto: 'Otomatis' },
 	language: { name: 'Bahasa', auto: 'Otomatis' },
 	start: 'Mulai',
+	inDevelopment: 'Dalam pengembangan',
 	license: 'MIT',
 	community: { nsgo: 'Mesin UI native lintas platform', telegram: 'NSGo di Telegram', awesome: 'Aplikasi, pustaka, dan sumber daya' },
 	sponsors: {
@@ -266,6 +280,7 @@ const tr: UI = {
 	theme: { name: 'Tema', light: 'Açık', dark: 'Koyu', auto: 'Otomatik' },
 	language: { name: 'Dil', auto: 'Otomatik' },
 	start: 'Başlayın',
+	inDevelopment: 'Geliştirme aşamasında',
 	license: 'MIT',
 	community: { nsgo: 'Çapraz platform yerel UI motoru', telegram: 'Telegram’da NSGo', awesome: 'Uygulamalar, kütüphaneler ve kaynaklar' },
 	sponsors: {

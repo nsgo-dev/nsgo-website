@@ -273,6 +273,14 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 	};
 }
 
+/** The home page's top status pill: the latest release number linking to its GitHub release, or "In development" linking to the repo. */
+export function releaseStatus(release: string | undefined, repo: string, inDevelopment: string): { label: string; href: string } {
+	const base = repo.replace(/\/$/, '');
+	return release
+		? { label: release.replace(/^v/, ''), href: `${base}/releases/tag/${release}` }
+		: { label: inDevelopment, href: base };
+}
+
 /**
  * Where switching to a product leads from a page, given by its path below its
  * own product: from the docs to the same page of the product's docs when it is

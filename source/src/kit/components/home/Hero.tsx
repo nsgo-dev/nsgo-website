@@ -8,6 +8,7 @@ import ActionButton from './ActionButton';
 export interface HeroProps {
 	lang: Lang;
 	status?: string;
+	statusHref?: string;
 	headline: [string, string];
 	lead: string;
 	actions?: ResolvedAction[];
@@ -24,10 +25,22 @@ export function Hero(props: HeroProps): JSX.Element {
 				<div class="hero-copy">
 					<Show when={props.status}>
 						{(status) => (
-							<p class="status-pill rise" style={{ '--i': 0 }}>
-								<span class="dot" aria-hidden="true" />
-								{status()}
-							</p>
+							<Show
+								when={props.statusHref}
+								fallback={
+									<p class="status-pill rise" style={{ '--i': 0 }}>
+										<span class="dot" aria-hidden="true" />
+										{status()}
+									</p>
+								}
+							>
+								{(href) => (
+									<a class="status-pill rise" style={{ '--i': 0 }} href={href()} target="_blank" rel="noopener noreferrer">
+										<span class="dot" aria-hidden="true" />
+										{status()}
+									</a>
+								)}
+							</Show>
 						)}
 					</Show>
 					<h1 id="_top" class="headline rise" style={{ '--i': 0 }}>
