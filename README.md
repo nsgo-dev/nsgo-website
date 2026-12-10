@@ -65,6 +65,8 @@ The site's products are listed in [`source/site.config.ts`](source/site.config.t
 
 The site is prerendered into `source/dist/` and served as static files at the root of nsgo.dev on GitHub Pages.
 
+It is published by hand: run the [Website workflow](https://github.com/nsgo-dev/nsgo-website/actions/workflows/website.yml) on `main`, also to bring in new docs, benchmark results or gallery changes from the products' repositories. On another branch it only builds.
+
 ## Development
 
 From `source/`:
