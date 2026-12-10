@@ -5,7 +5,8 @@ import { NotFoundPage } from '../kit/components/NotFoundPage';
 import { ShellProvider } from '../kit/components/shell/ThemeLangContext';
 import { locales } from '../kit/locales';
 import { pickLanguage } from '../kit/scripts/language';
-import { base, langOfPath, langs } from '../kit/site';
+import { base, langOfPath, langs, products } from '../kit/site';
+import { buildTagScript, umamiScript } from '../lib/analytics';
 import appCss from '../styles/app.css?url';
 
 function buildBootScript(is404: boolean): string {
@@ -42,6 +43,8 @@ function buildBootScript(is404: boolean): string {
 	return `(${start.toString()})(${JSON.stringify(base)}, ${is404}, ${JSON.stringify(choices)}, ${pickLanguage.toString()});`;
 }
 
+const tagScript = buildTagScript(base, langs, products.map((p) => p.id));
+
 export const Route = createRootRoute({
 	head: () => ({
 		meta: [
@@ -71,6 +74,8 @@ function RootDocument(props: { children?: JSX.Element }): JSX.Element {
 			<head>
 				<HeadContent />
 				<script innerHTML={bootScript()} />
+				<script innerHTML={tagScript} />
+				<script defer {...umamiScript} />
 			</head>
 			<body>
 				<ShellProvider>

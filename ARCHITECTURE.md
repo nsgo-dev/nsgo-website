@@ -13,7 +13,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 | `source/products/nsgo/` | Also NSGo's Benchmarks page (`pages.tsx`) and the contract it reads nsgo's results by (`lib/benchmark-results.ts`) |
 | `source/src/kit/` | The shared kit: Solid + UI SDK shell and pages, Markdown/Shiki loader, docs fetching, Vite plugin, settings typed in `config.ts` and resolved in `resolve.ts` |
 | `source/src/routes/` | One splat route that resolves language, product and page (`-resolve.ts`) and renders its view (`-page.tsx`), plus the index and 404 routes |
-| `source/src/components/`, `source/src/lib/` | The site's own parts: community posts, RSS, `llms.txt`, versions, live-box Markdown helper |
+| `source/src/components/`, `source/src/lib/` | The site's own parts: community posts, RSS, `llms.txt`, versions, visit statistics, live-box Markdown helper |
 | `source/src/pages.ts` | The products' own pages, such as NSGo's benchmarks |
 | `source/src/scripts/live.ts` | The browser script that mounts the docs' live boxes |
 | `docs/community/` | Community posts, one folder per language, kept in this repository |
@@ -26,6 +26,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 - Benchmark results belong to nsgo: its runner writes `benchmark/results/<os>.json` and its `benchmark/README.md` describes them, while the site owns their names, colors, words and layout. The build reads them from nsgo's clone and stops on a format it does not know; a framework or case new to the site is left out with a warning until the page has words for it.
 - The settings must survive `JSON.stringify`: the Vite plugin hands them to pages as virtual modules, so components, images and icons are named by path.
 - Everything from GitHub, the docs and the results is compiled at build time; the browser fetches nothing but pages, per-page static JSON data under `assets/data/`, the Pagefind search index and any generated NSGo wasm.
+- Visits are counted in the Umami website NSGo's gallery shares, every product's together, each tagged with its product's id.
 - `source/public/gallery/` and `source/public/live/` are generated and ignored; never edit them.
 - Keep every interface word in all languages of `SITE_LANGS` together; a value a language leaves out falls back to English.
 
@@ -43,4 +44,4 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 
 ## Verification
 
-From `source/`, `bun test` covers versions, community posts, doc links and the benchmark contract. `bun run build` type-checks (`tsc --noEmit`), fetches the docs, prerenders every page, writes static endpoints and builds the Pagefind index. Look at the pages in a browser after changing components or styles.
+From `source/`, `bun test` covers versions, visit tags, community posts, doc links and the benchmark contract. `bun run build` type-checks (`tsc --noEmit`), fetches the docs, prerenders every page, writes static endpoints and builds the Pagefind index. Look at the pages in a browser after changing components or styles.
