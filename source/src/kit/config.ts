@@ -253,7 +253,6 @@ export interface ProductOptions {
 	 * product ends with. They lead to pages, never to parts of the home page.
 	 */
 	nav?: NavItem[];
-	community?: Link[] | false;
 	docs?: DocsOptions | false;
 	home: Localized<HomeContent> | false;
 	/** The product's own sponsors page; without one its links lead to the first product's. */
@@ -285,6 +284,8 @@ export interface SiteOptions {
 	products: ProductOptions[];
 	/** Products elsewhere, after the first product in the menu of products. */
 	productLinks?: ProductLink[];
+	/** Community links shown in the header of every product. */
+	community?: Link[] | false;
 	/** Social accounts shown in the header of every product. */
 	accounts?: Link[];
 }

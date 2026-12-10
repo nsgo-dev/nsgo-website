@@ -36,7 +36,13 @@ export function NavMenu(props: NavMenuProps): JSX.Element {
 						</PopoverTrigger>
 					)}
 				</Show>
-				<PopoverContent inline class="nav-list">
+				<PopoverContent
+					side="bottom"
+					align={props.icon ? 'end' : 'start'}
+					sideOffset={8}
+					class="nav-list"
+					data-icon={props.icon ? '' : undefined}
+				>
 					<For each={props.links}>
 						{(link) => (
 							<SiteLink href={link.href} external={link.external} onClick={() => setOpen(false)}>

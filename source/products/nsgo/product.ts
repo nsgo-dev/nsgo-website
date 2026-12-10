@@ -2,10 +2,9 @@
 // the home page, the docs of nsgo-dev/nsgo's docs/public/, the benchmarks
 // and the sponsors.
 import { defineProduct } from '../../src/kit/config';
-import { communityCopies } from '../../src/lib/community-copy';
 import { gallery } from '../../src/gallery';
 import { latestVersion } from '../../src/lib/version';
-import { SITE_LANGS, type SiteLang } from '../../src/locales';
+import type { SiteLang } from '../../src/locales';
 import { buildHomeSections } from './lib/home-sections';
 import { platforms } from './lib/platforms';
 import { goApp } from './lib/snippets';
@@ -14,9 +13,6 @@ const repo = 'https://github.com/nsgo-dev/nsgo';
 
 const platformCount = platforms.length;
 const version = latestVersion();
-
-const localizedCommunity = <K extends 'title' | 'navLabel' | 'navNote'>(key: K) =>
-  Object.fromEntries(SITE_LANGS.map((lang) => [lang, communityCopies[lang][key]])) as Record<SiteLang, string>;
 
 // The docs' sidebar groups in the languages whose docs leave them in English.
 const docGroupNames: Record<string, Partial<Record<SiteLang, string>>> = {
@@ -210,56 +206,6 @@ export default defineProduct({
         tr: 'Demo',
       },
       href: gallery,
-    },
-  ],
-  community: [
-    {
-      label: localizedCommunity('navLabel'),
-      note: localizedCommunity('navNote'),
-      href: '/community/',
-      icon: 'nsgo',
-    },
-    {
-      label: {
-        en: 'Telegram group',
-        zh: 'Telegram 群组',
-        'zh-tw': 'Telegram 群組',
-        ja: 'Telegram グループ',
-        ko: 'Telegram 그룹',
-        es: 'Grupo de Telegram',
-        fr: 'Groupe Telegram',
-        de: 'Telegram-Gruppe',
-        pt: 'Grupo no Telegram',
-        ru: 'Группа в Telegram',
-        it: 'Gruppo Telegram',
-        vi: 'Nhóm Telegram',
-        id: 'Grup Telegram',
-        tr: 'Telegram grubu',
-      },
-      note: '@nsgo_dev',
-      href: 'https://t.me/nsgo_dev',
-      icon: 'telegram',
-    },
-    {
-      label: 'Awesome NSGo',
-      note: {
-        en: 'Apps, libraries and resources',
-        zh: '应用、库和资源',
-        'zh-tw': '應用、函式庫與資源',
-        ja: 'アプリ・ライブラリ・リソース',
-        ko: '앱, 라이브러리 및 리소스',
-        es: 'Apps, bibliotecas y recursos',
-        fr: 'Apps, bibliothèques et ressources',
-        de: 'Apps, Bibliotheken und Ressourcen',
-        pt: 'Apps, bibliotecas e recursos',
-        ru: 'Приложения, библиотеки и ресурсы',
-        it: 'App, librerie e risorse',
-        vi: 'Ứng dụng, thư viện và tài nguyên',
-        id: 'Aplikasi, pustaka, dan sumber daya',
-        tr: 'Uygulamalar, kütüphaneler ve kaynaklar',
-      },
-      href: 'https://awesomensgo.dev/',
-      icon: 'awesome-nsgo',
     },
   ],
   docs: { groups: docGroupNames },

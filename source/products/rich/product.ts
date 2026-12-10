@@ -74,11 +74,6 @@ export default defineProduct({
 	favicon: 'icon.png',
 	appleTouchIcon: 'apple-touch-icon.png',
 	repo,
-	community: [
-		{ label: 'NSGo', note: { en: 'The UI engine NSGo Rich draws in', zh: 'NSGo Rich 所在的 UI 引擎' }, href: '/', icon: 'nsgo' },
-		{ label: { en: 'NSGo Telegram', zh: 'NSGo Telegram 群组' }, note: '@nsgo_dev', href: 'https://t.me/nsgo_dev', icon: 'telegram' },
-		{ label: 'Awesome NSGo', note: { en: 'Apps, libraries and resources', zh: '应用、库和资源' }, href: 'https://awesomensgo.dev/', icon: 'awesome-nsgo' },
-	],
 	footer: {
 		copyright: '© 2026 ONEO',
 		license: { label: 'Apache-2.0', href: `${repo}/blob/main/LICENSE` },
