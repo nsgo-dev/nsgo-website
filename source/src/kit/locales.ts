@@ -305,6 +305,6 @@ export function nsgoCommunity(ui: UI): Link[] {
 	return [
 		{ label: 'NSGo', note: ui.community.nsgo, href: 'https://nsgo.dev', icon: 'nsgo' },
 		{ label: ui.community.telegram, note: '@nsgo_dev', href: 'https://t.me/nsgo_dev', icon: 'telegram' },
-		{ label: 'Awesome NSGo', note: ui.community.awesome, href: 'https://awesomensgo.dev/', icon: 'star' },
+		{ label: 'Awesome NSGo', note: ui.community.awesome, href: 'https://awesomensgo.dev/', icon: 'awesome-nsgo' },
 	];
 }

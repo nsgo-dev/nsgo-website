@@ -63,7 +63,7 @@ export default defineProduct({
 	community: [
 		{ label: 'NSGo', note: { en: 'The UI engine NSGo Media plays in', zh: 'NSGo Media 所在的 UI 引擎' }, href: '/', icon: 'nsgo' },
 		{ label: { en: 'NSGo Telegram', zh: 'NSGo Telegram 群组' }, note: '@nsgo_dev', href: 'https://t.me/nsgo_dev', icon: 'telegram' },
-		{ label: 'Awesome NSGo', note: { en: 'Apps, libraries and resources', zh: '应用、库和资源' }, href: 'https://awesomensgo.dev/', icon: 'star' },
+		{ label: 'Awesome NSGo', note: { en: 'Apps, libraries and resources', zh: '应用、库和资源' }, href: 'https://awesomensgo.dev/', icon: 'awesome-nsgo' },
 	],
 	// Every docs page, by its English slug; Chinese pages take the same places.
 	docs: {

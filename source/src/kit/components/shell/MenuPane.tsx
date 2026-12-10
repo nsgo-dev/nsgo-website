@@ -5,7 +5,6 @@ import type { JSX } from '@solidjs/web';
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/solid/collapsible';
 import { images } from 'virtual:nsgo-website/assets';
-import nsgoLogo from '../../assets/nsgo.svg?url';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
 import { langs, products, sites, starsIn, useSite } from '../../site';
@@ -13,6 +12,7 @@ import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import ChoiceGroup from './ChoiceGroup';
 import { colors, languageChoices, themeChoices } from './choices';
+import LinkIcon from './LinkIcon';
 import { useShell, type ThemeChoice } from './ThemeLangContext';
 
 export interface MenuPaneProps {
@@ -101,17 +101,7 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 														aria-current={!link.external && current(link.href) ? 'page' : undefined}
 														onClick={close}
 													>
-														<Show when={link.avatar || link.icon}>
-															<span class={{ 'nav-icon': true, avatar: Boolean(link.avatar) }}>
-																{link.avatar ? (
-																	<img src={images[link.avatar]} alt="" width={28} height={28} />
-																) : link.icon === 'nsgo' ? (
-																	<img src={nsgoLogo} alt="" width={18} height={18} />
-																) : link.icon ? (
-																	<KitIcon name={link.icon} size="1.05rem" />
-																) : null}
-															</span>
-														</Show>
+														<LinkIcon link={link} />
 														<span class="nav-text">
 															<span>{link.label}</span>
 															<Show when={link.note}>
