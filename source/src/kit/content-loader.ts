@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import path from 'node:path';
 import { codeBlockKey } from './code-key';
 import type { HomeContent, Lang, ProductOptions, Section, SidebarItem, SiteOptions } from './config';
-import { frontMatterSidebar } from './docs-pages';
+import { docSchemas, frontMatterSidebar } from './docs-pages';
 import { highlightCode, parseFrontmatter, renderMarkdown, type Heading, type RenderedMarkdown } from './markdown';
 import { docsDirOf, docsRefOf, docsSourceOf } from './repos';
 import { languagesOf, localize, pagePath, productPrefix } from './resolve';
@@ -554,6 +554,8 @@ export interface StaticEndpoint {
 	path: string;
 	contentType: string;
 	body: string;
+	/** Whether to send Access-Control-Allow-Origin: * in dev/preview servers. */
+	cors?: boolean;
 }
 
 /** Generate all non-HTML static endpoints (sitemaps, robots.txt, llms.txt, RSS feeds, docs/*.md). */
@@ -583,20 +585,68 @@ export async function buildStaticEndpoints(options: SiteOptions, rootDir: string
 		{ path: '/robots.txt', contentType: 'text/plain; charset=utf-8', body: robotsTxt },
 	);
 
-	// llms.txt, llms-full.txt, and /docs/<slug>.md, of the first product's docs.
-	const docsDir = docsDirOf(home, rootDir);
-	const docs = docsDir && existsSync(docsDir) ? llmsDocs(docsDir) : [];
-	endpoints.push(
-		{ path: '/llms.txt', contentType: 'text/plain; charset=utf-8', body: llmsIndex(docsDir ?? '', languagesOf(options)) },
-		{ path: '/llms-full.txt', contentType: 'text/plain; charset=utf-8', body: llmsFull(docs) },
-	);
-	for (const doc of docs) {
-		const slug = doc.page.file.replace(/(.)\/index$/, '$1');
-		endpoints.push({
-			path: `/docs/${slug}.md`,
-			contentType: 'text/markdown; charset=utf-8',
-			body: pageMarkdown(doc),
-		});
+	// llms.txt, llms-full.txt, /<prefix>docs/<slug>.md, and /<prefix>schemas/<file> for each product.
+	const langs = languagesOf(options);
+	const first = langs[0];
+	for (const product of options.products) {
+		const prefix = productPrefix(options, product.id);
+		const docsDir = docsDirOf(product, rootDir);
+		const hasDocs = Boolean(docsDir && existsSync(docsDir));
+		const docs = hasDocs ? llmsDocs(docsDir!) : [];
+
+		// Schemas under docs/public/schemas/ (*.json, *.yaml), served with CORS.
+		for (const schema of docSchemas(docsDir)) {
+			endpoints.push({
+				path: `/${prefix}schemas/${schema.name}`,
+				contentType: schema.contentType,
+				body: readFileSync(schema.fullPath, 'utf8'),
+				cors: true,
+			});
+		}
+
+		// The root product always emits /llms.txt and /llms-full.txt; other products emit when their docs exist.
+		if (product === home) {
+			endpoints.push(
+				{ path: '/llms.txt', contentType: 'text/plain; charset=utf-8', body: llmsIndex(docsDir ?? '', langs) },
+				{ path: '/llms-full.txt', contentType: 'text/plain; charset=utf-8', body: llmsFull(docs) },
+			);
+			for (const doc of docs) {
+				const slug = doc.page.file.replace(/(.)\/index$/, '$1');
+				endpoints.push({
+					path: `/docs/${slug}.md`,
+					contentType: 'text/markdown; charset=utf-8',
+					body: pageMarkdown(doc),
+				});
+			}
+		} else if (docs.length > 0) {
+			const llmsProduct = {
+				name: product.name,
+				description: localize(product.description, first, first),
+				site: siteOrigin,
+				prefix,
+				repo: product.repo,
+			};
+			endpoints.push(
+				{
+					path: `/${prefix}llms.txt`,
+					contentType: 'text/plain; charset=utf-8',
+					body: llmsIndex(docsDir!, langs, llmsProduct),
+				},
+				{
+					path: `/${prefix}llms-full.txt`,
+					contentType: 'text/plain; charset=utf-8',
+					body: llmsFull(docs, llmsProduct),
+				},
+			);
+			for (const doc of docs) {
+				const slug = doc.page.file.replace(/(.)\/index$/, '$1');
+				endpoints.push({
+					path: `/${prefix}docs/${slug}.md`,
+					contentType: 'text/markdown; charset=utf-8',
+					body: pageMarkdown(doc, llmsProduct),
+				});
+			}
+		}
 	}
 
 	// Community RSS feeds for every language
