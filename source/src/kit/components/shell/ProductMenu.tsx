@@ -1,5 +1,5 @@
 // The header's menu of the site's products, opened from the current
-// product's name beside its logo: each product's app icon, name, stars and
+// product's logo and name: each product's app icon, name, stars and
 // tagline, leading to its home page in the page's language, or from the docs to
 // its docs. The products with sites of their own, opened in a new tab, come
 // right after the first one.
@@ -20,6 +20,8 @@ export interface ProductMenuProps {
 	current: string;
 	/** The current product's name, which opens the menu. */
 	name: string;
+	/** The address of the current product's logo, beside its name. */
+	logo: string;
 	label: string;
 	onNavigate?: () => void;
 }
@@ -73,6 +75,7 @@ export function ProductMenu(props: ProductMenuProps): JSX.Element {
 		<div class="nav-menu product-menu">
 			<Popover open={open()} onOpenChange={(next) => setOpen(next)}>
 				<PopoverTrigger class="product-trigger" title={props.label}>
+					<img class="logo" src={props.logo} alt="" width={28} height={28} />
 					<span>{props.name}</span>
 					<KitIcon name="down-caret" size="1rem" class="caret" />
 				</PopoverTrigger>

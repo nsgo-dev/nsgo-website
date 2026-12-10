@@ -191,7 +191,6 @@ export default defineProduct({
   appleTouchIcon: 'apple-touch-icon.png',
   repo,
   nav: [
-    'features',
     'benchmarks',
     {
       label: {

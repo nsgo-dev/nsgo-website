@@ -74,6 +74,13 @@ export function pathIn(pathname: string, lang: Lang): string {
 	return `${base}/${lang === first ? '' : `${lang}/`}${path}`;
 }
 
+/** Whether a link of the navigation leads to the page at a path or above it; every page is below a home page, so that is only itself. */
+export function isCurrent(href: string, pathname: string, lang: Lang): boolean {
+	const norm = (p: string) => p.replace(/\/*$/, '/');
+	const [link, page] = [norm(href), norm(pathname)];
+	return products.some((p) => norm(sites[p.id][lang].paths.home) === link) ? page === link : page.startsWith(link);
+}
+
 /** Where switching to another product leads from a path of the site, in its language. */
 export function pathInProduct(pathname: string, product: string): string {
 	const lang = langOfPath(pathname);

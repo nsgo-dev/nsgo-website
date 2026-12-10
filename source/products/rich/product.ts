@@ -60,12 +60,6 @@ export default defineProduct({
 	favicon: 'icon.png',
 	appleTouchIcon: 'apple-touch-icon.png',
 	repo,
-	nav: [
-		'features',
-		{ label: { en: 'Usage', zh: '用法' }, href: '#usage' },
-		{ label: 'TSX', href: '#tsx' },
-		{ label: { en: 'Platforms', zh: '平台' }, href: '#platforms' },
-	],
 	community: [
 		{ label: 'NSGo', note: { en: 'The UI engine NSGo Rich draws in', zh: 'NSGo Rich 所在的 UI 引擎' }, href: '/', icon: 'nsgo' },
 		{ label: { en: 'NSGo Telegram', zh: 'NSGo Telegram 群组' }, note: '@nsgo_dev', href: 'https://t.me/nsgo_dev', icon: 'telegram' },
