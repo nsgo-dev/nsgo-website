@@ -1,9 +1,12 @@
-// The Benchmarks page's data: the results benchmark/runner writes, one
-// file a desktop in benchmark/results/, and what the frameworks offer,
-// which the page compares in a table.
+// The Benchmarks page's data: nsgo's results, how the page names and
+// colors what they measure, and what the frameworks offer, which the page
+// compares in a table.
 import type { SiteLang } from '../../../src/locales';
+import type { DesktopId, FrameworkId } from './benchmark-results';
 
-export type FrameworkId = 'nsgo' | 'mygo' | 'fyne' | 'wails' | 'nsh' | 'gpui' | 'gpui-fast';
+export { results } from 'virtual:nsgo-website/benchmarks';
+export { caseIds } from './benchmark-results';
+export type { CaseId, DesktopId, FrameworkId, Measure, Results } from './benchmark-results';
 
 /**
  * The frameworks, each in a color of its own across the page's charts:
@@ -19,47 +22,11 @@ export const frameworks: { id: FrameworkId; name: string; url: string; color: st
   { id: 'gpui-fast', name: 'GPUI Fast', url: 'https://github.com/longbridge/gpui-fast', color: '#d8c39c' },
 ];
 
-export type CaseId = 'counter' | 'quotes' | 'list';
-export const caseIds: CaseId[] = ['counter', 'quotes', 'list'];
-
-/** A program's medians, as benchmark/runner writes them. */
-export interface Measure {
-  startup: number;
-  memory: number;
-  cpu: number;
-  compositor?: number;
-  fps?: number;
-  error?: string;
-}
-
-/** benchmark/results/<os>.json. */
-export interface Results {
-  date: string;
-  machine: { os: string; arch: string; cpu: string; memory: number };
-  runs: number;
-  seconds: number;
-  versions: Partial<Record<FrameworkId, string>>;
-  size: Partial<Record<FrameworkId, number>>;
-  cases: Partial<Record<CaseId, Partial<Record<FrameworkId, Measure>>>>;
-}
-
-export type DesktopId = 'darwin' | 'windows' | 'linux';
-
 export const desktops: { id: DesktopId; name: string }[] = [
   { id: 'darwin', name: 'macOS' },
   { id: 'windows', name: 'Windows' },
   { id: 'linux', name: 'Linux' },
 ];
-
-const files = import.meta.glob('../benchmark/results/*.json', {
-  eager: true,
-  import: 'default',
-}) as Record<string, Results>;
-
-/** The results by desktop, for those measured. */
-export const results: Partial<Record<DesktopId, Results>> = Object.fromEntries(
-  Object.entries(files).map(([path, data]) => [path.split('/').pop()!.replace(/\.json$/, ''), data]),
-);
 
 type LocalizedText = Record<SiteLang, string>;
 

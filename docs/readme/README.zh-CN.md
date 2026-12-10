@@ -35,7 +35,7 @@
 - 每个产品的首页都在这里设计；NSGo 的首页展示它支持的所有平台、Gallery 截图和工具的工作流程。
 - 基于 SolidJS、TanStack Start、UI SDK 与 Pagefind 构建的可搜索文档，构建时从各产品的存储库拉取。
 - 社区文章和版本日志来自 [`docs/community/`](../community/)，附带多语言 RSS 订阅。
-- NSGo 的性能页根据 [`source/products/nsgo/benchmark/results/`](../../source/products/nsgo/benchmark/results/) 绘制。
+- NSGo 的性能页，在网站构建时根据 [nsgo 的 `benchmark/results/`](https://github.com/nsgo-dev/nsgo/tree/main/benchmark/results) 绘制。
 - 赞助页和 `install.sh` 安装脚本。
 - 面向语言模型的 `llms.txt` 和 `llms-full.txt`。
 - 界面支持 14 种语言；文档和文章的语言取决于各自的存储库。
@@ -56,7 +56,7 @@ bun run dev
 | 变量 | 用途 |
 | --- | --- |
 | `GITHUB_TOKEN` 或 `GH_TOKEN` | 克隆私有的文档存储库，并从 GitHub 读取星标数；没有时改用 `gh auth token` |
-| `NSGO_WEBSITE_REPOS` | 本地检出的存储库所在的文件夹，按 `<文件夹>/<所有者>/<名称>` 存放，直接读取其中的文档而不克隆 |
+| `NSGO_WEBSITE_REPOS` | 本地检出的存储库所在的文件夹，按 `<文件夹>/<所有者>/<名称>` 存放，直接读取其中的文档和性能测试结果而不克隆 |
 
 站点的产品列在 [`source/site.config.ts`](../../source/site.config.ts) 里；每个产品的文字、导航和首页在它的 `source/products/<id>/product.ts` 里。
 

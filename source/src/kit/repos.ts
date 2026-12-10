@@ -1,7 +1,8 @@
 // The products' docs live in their own repositories: before the site builds,
 // each repository is cloned shallow and sparse into .cache/repos/, holding
-// only its docs folder. A build fetches them again; the dev server reuses a
-// clone it has. NSGO_WEBSITE_REPOS names a folder of local checkouts, as
+// only its docs folder and what else the site reads from it. A build
+// fetches them again; the dev server reuses a clone it has.
+// NSGO_WEBSITE_REPOS names a folder of local checkouts, as
 // <folder>/<owner>/<name>, read in place instead.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
@@ -42,11 +43,17 @@ function cloneDir(rootDir: string, source: DocsSource): string {
 	return path.join(rootDir, '.cache', 'repos', source.owner, source.name);
 }
 
+/** A product's docs repository on disk: the local checkout, or the clone. */
+export function repoDirOf(product: ProductOptions, rootDir: string): string | undefined {
+	const source = docsSourceOf(product);
+	return source && (localCheckout(source) ?? cloneDir(rootDir, source));
+}
+
 /** The folder of a product's docs on disk, holding a folder per language. */
 export function docsDirOf(product: ProductOptions, rootDir: string): string | undefined {
 	const source = docsSourceOf(product);
-	if (!source) return undefined;
-	return path.join(localCheckout(source) ?? cloneDir(rootDir, source), source.dir);
+	const dir = repoDirOf(product, rootDir);
+	return source && dir && path.join(dir, source.dir);
 }
 
 function git(args: string[], cwd?: string) {
@@ -58,9 +65,14 @@ function git(args: string[], cwd?: string) {
 
 /**
  * Clones or updates every product's docs repository. refresh fetches a
- * clone that is there already; without it only missing clones are made.
+ * clone that is there already; without it only missing clones and folders
+ * are made. folders names what else to hold of a repository, by product id.
  */
-export function fetchDocs(site: SiteOptions, rootDir: string, { refresh }: { refresh: boolean }): void {
+export function fetchDocs(
+	site: SiteOptions,
+	rootDir: string,
+	{ refresh, folders = {} }: { refresh: boolean; folders?: Record<string, string[]> },
+): void {
 	// Vite loads its config more than once a build, each time anew; fetch once a process.
 	if (process.env.NSGO_WEBSITE_DOCS_FETCHED) return;
 	process.env.NSGO_WEBSITE_DOCS_FETCHED = '1';
@@ -71,7 +83,7 @@ export function fetchDocs(site: SiteOptions, rootDir: string, { refresh }: { ref
 		if (!source || localCheckout(source)) continue;
 		const key = `${source.owner}/${source.name}@${source.branch}`;
 		const entry = byRepo.get(key) ?? { source, dirs: new Set() };
-		entry.dirs.add(source.dir);
+		for (const dir of [source.dir, ...(folders[product.id] ?? [])]) entry.dirs.add(dir);
 		byRepo.set(key, entry);
 	}
 	for (const { source, dirs } of byRepo.values()) {
@@ -84,7 +96,7 @@ export function fetchDocs(site: SiteOptions, rootDir: string, { refresh }: { ref
 			} else if (refresh) {
 				git(['fetch', '--quiet', '--depth', '1', 'origin', source.branch], dir);
 				git(['reset', '--quiet', '--hard', 'FETCH_HEAD'], dir);
-			} else {
+			} else if ([...dirs].every((d) => existsSync(path.join(dir, d)))) {
 				continue;
 			}
 			git(['sparse-checkout', 'set', ...dirs], dir);

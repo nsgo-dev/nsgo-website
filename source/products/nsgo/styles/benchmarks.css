@@ -37,11 +37,12 @@
   align-items: center;
   gap: 6px;
   height: 26px;
-  text-decoration: none;
   padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
   font-size: 12.5px;
   font-weight: 600;
   transition: border-color 0.15s ease;
@@ -224,7 +225,7 @@
 }
 
 .bench-bar__fill--second,
-.bench-legend__compositor {
+.bench-legend .bench-legend__compositor {
   background: repeating-linear-gradient(-45deg, var(--fw) 0 2px, transparent 2px 4px);
 }
 

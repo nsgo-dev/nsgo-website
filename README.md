@@ -35,7 +35,7 @@
 - A home page for each product, designed here, with every platform NSGo runs on, gallery screens and the tool's workflow on NSGo's.
 - Searchable docs, fetched from each product's repository when the site builds, built with SolidJS, TanStack Start, UI SDK and Pagefind.
 - Community posts and release notes from [`docs/community/`](docs/community/), with localized RSS feeds.
-- NSGo's benchmarks page drawn from [`source/products/nsgo/benchmark/results/`](source/products/nsgo/benchmark/results/).
+- NSGo's benchmarks page, drawn from the results in [nsgo's `benchmark/results/`](https://github.com/nsgo-dev/nsgo/tree/main/benchmark/results) when the site builds.
 - Sponsors page and the `install.sh` installer.
 - `llms.txt` and `llms-full.txt` for language models.
 - Fourteen interface languages; docs and posts in the languages their repositories have.
@@ -56,7 +56,7 @@ The site runs at <http://localhost:4321/>. Search works in `bun run build` follo
 | Variable | Used for |
 | --- | --- |
 | `GITHUB_TOKEN` or `GH_TOKEN` | Cloning private docs repositories and reading star counts from GitHub; falls back to `gh auth token` |
-| `NSGO_WEBSITE_REPOS` | A folder of local checkouts, as `<folder>/<owner>/<name>`, whose docs are read in place of a clone |
+| `NSGO_WEBSITE_REPOS` | A folder of local checkouts, as `<folder>/<owner>/<name>`, whose docs and benchmark results are read in place of a clone |
 
 The site's products are listed in [`source/site.config.ts`](source/site.config.ts); each product's words, navigation and home page live in its `source/products/<id>/product.ts`.
 
