@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-platform="web">
+<html lang="en" data-theme="light" data-theme-choice="auto" data-platform="web">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -22,19 +22,25 @@
     <meta name="twitter:image:alt" content="NSGo: Write it once in Go. Native on every platform." />
     <link rel="icon" href="__ICON__" />
     <style>
-      /* The site's colors (src/styles/global.css) for the page, and the loader's (gallery-loader.html) for the app's screen and the bars beside it. */
+      /* The site's colors (src/kit/styles/tokens.css) for the page and header controls, and the loader's (gallery-loader.html) for the app's screen and the bars beside it. */
       :root {
         --bg: #f6f7f9;
         --surface: #ffffff;
-        --border: #e7e8ec;
-        --text: #0c0d10;
-        --muted: #666a73;
-        --faint: #8d919a;
+        --control: #f6f7f9;
+        --control-hover: #eef0f3;
+        --menu-bg: #ffffff;
+        --border: #e6e8ec;
+        --text: #0b0d12;
+        --muted: #5b6270;
+        --faint: #8a909b;
         --blue: #007aff;
         --danger: #b4444c;
         --veil: rgb(246 247 249 / 82%);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
         --shadow-sm: 0 1px 2px rgb(16 24 40 / 8%);
         --shadow-lg: 0 2px 6px rgb(16 24 40 / 5%), 0 40px 80px -32px rgb(16 24 40 / 28%);
+        --shadow-none: 0 0 0 rgb(16 24 40 / 0%), 0 0 0 0 rgb(16 24 40 / 0%);
+        --menu-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -8px rgb(0 0 0 / 0.2);
         --app-bg: #f3f3f3;
         --app-text: #2b2b2b;
         --chrome: #e9e9eb;
@@ -47,15 +53,20 @@
       html[data-theme='dark'] {
         --bg: #0b0c0f;
         --surface: #14161b;
-        --border: #23262d;
+        --control: #1d2027;
+        --control-hover: #262a32;
+        --menu-bg: #0a0b0d;
+        --border: #262a30;
         --text: #f3f4f6;
-        --muted: #a0a4ad;
-        --faint: #7d818b;
-        --blue: #3d9bff;
+        --muted: #9aa1ad;
+        --faint: #6b7280;
+        --blue: #4da3ff;
         --danger: #e58f95;
         --veil: rgb(11 12 15 / 82%);
         --shadow-sm: none;
-        --shadow-lg: 0 40px 80px -32px rgb(0 0 0 / 80%);
+        --shadow-lg: 0 2px 6px rgb(0 0 0 / 0%), 0 40px 80px -32px rgb(0 0 0 / 80%);
+        --shadow-none: 0 0 0 rgb(0 0 0 / 0%), 0 0 0 0 rgb(0 0 0 / 0%);
+        --menu-shadow: 0 1px 2px rgb(0 0 0 / 0.16), 0 12px 32px -8px rgb(0 0 0 / 0.5);
         --app-bg: #181818;
         --app-text: #eaeaea;
         --chrome: #2b2b2e;
@@ -79,6 +90,9 @@
         color: var(--text);
         font: 14px/1.5 var(--font-sans);
         -webkit-font-smoothing: antialiased;
+        transition:
+          background-color 0.2s,
+          color 0.2s;
       }
       .visually-hidden {
         position: absolute;
@@ -91,6 +105,8 @@
 
       /* ---- Toolbar ---- */
       .toolbar {
+        position: relative;
+        z-index: 20;
         display: flex;
         flex: none;
         align-items: center;
@@ -99,6 +115,9 @@
         padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
         border-bottom: 1px solid var(--border);
         background: var(--surface);
+        transition:
+          background-color 0.2s,
+          border-color 0.2s;
       }
       .brand {
         display: flex;
@@ -116,12 +135,12 @@
         border-radius: 6px;
       }
       .brand:focus-visible,
-      .theme:focus-visible,
       .retry:focus-visible {
         outline: 2px solid var(--blue);
         outline-offset: 2px;
       }
       .platforms {
+        position: relative;
         display: flex;
         min-width: 0;
         margin: 0 auto;
@@ -132,8 +151,31 @@
         overflow-x: auto;
         scrollbar-width: none;
       }
+      .platforms__pill {
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        left: 0;
+        border-radius: 7px;
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        pointer-events: none;
+        opacity: 0;
+      }
+      html[data-theme='dark'] .platforms__pill {
+        background: #262a32;
+      }
+      .platforms.has-pill .platforms__pill {
+        opacity: 1;
+      }
+      .platforms.is-animated .platforms__pill {
+        transition:
+          transform 0.28s var(--ease),
+          width 0.28s var(--ease);
+      }
       .platforms label {
         position: relative;
+        z-index: 1;
         flex: none;
       }
       .platforms input {
@@ -151,46 +193,129 @@
         font-size: 13px;
         font-weight: 500;
         white-space: nowrap;
+        transition: color 0.18s;
       }
       .platforms input:hover + span {
         color: var(--text);
       }
       .platforms input:checked + span {
-        background: var(--surface);
-        box-shadow: var(--shadow-sm);
         color: var(--text);
       }
-      html[data-theme='dark'] .platforms input:checked + span {
+      .platforms:not(.has-pill) input:checked + span {
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+      }
+      html[data-theme='dark'] .platforms:not(.has-pill) input:checked + span {
         background: #262a32;
       }
       .platforms input:focus-visible + span {
         outline: 2px solid var(--blue);
         outline-offset: -2px;
       }
-      .theme {
-        display: grid;
+
+      /* ---- Theme menu (matching the home page's HeaderMenu) ---- */
+      .header-menu {
+        position: relative;
         flex: none;
+      }
+      .menu-trigger {
+        display: inline-grid;
         place-items: center;
-        width: 34px;
-        height: 34px;
+        width: 2.125rem;
+        height: 2.125rem;
         padding: 0;
-        border: 1px solid var(--border);
-        border-radius: 9px;
-        background: none;
-        color: var(--muted);
-        cursor: pointer;
-      }
-      .theme:hover {
+        border: 0;
+        border-radius: 0.625rem;
+        background-color: var(--control);
         color: var(--text);
+        cursor: pointer;
+        transition: background-color 0.2s;
       }
-      .theme svg {
-        width: 16px;
-        height: 16px;
+      .menu-trigger:hover,
+      .menu-trigger[aria-expanded='true'] {
+        background-color: var(--control-hover);
       }
-      html[data-theme='dark'] .theme__moon,
-      html:not([data-theme='dark']) .theme__sun {
+      .menu-trigger:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 1px;
+      }
+      .theme-icon {
+        display: grid;
+        place-items: center;
+      }
+      .theme-icon > span {
         display: none;
       }
+      html:not([data-theme-choice]) .theme-icon .when-auto,
+      html[data-theme-choice='auto'] .theme-icon .when-auto,
+      html[data-theme-choice='light'] .theme-icon .when-light,
+      html[data-theme-choice='dark'] .theme-icon .when-dark {
+        display: grid;
+      }
+      svg.kubai-icon {
+        display: block;
+        flex: none;
+      }
+      .menu-list {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        z-index: 60;
+        display: grid;
+        min-width: 9rem;
+        margin: 0;
+        padding: 0.25rem;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        background-color: var(--menu-bg);
+        color: var(--text);
+        box-shadow: var(--menu-shadow);
+        transform-origin: top right;
+        animation: menu-in 0.18s var(--ease);
+      }
+      .menu-list[hidden] {
+        display: none;
+      }
+      @keyframes menu-in {
+        from {
+          opacity: 0;
+          transform: scale(0.96) translateY(-4px);
+        }
+      }
+      .menu-list-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.3125rem 0.5rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: none;
+        color: var(--text);
+        font: inherit;
+        font-size: 0.8125rem;
+        line-height: 1.25rem;
+        text-align: start;
+        white-space: nowrap;
+        cursor: pointer;
+        outline: none;
+        transition: background-color 0.12s;
+      }
+      .menu-list-item:is(:hover, :focus-visible) {
+        background-color: var(--control-hover);
+      }
+      .menu-item-label {
+        flex: 1;
+      }
+      .menu-list-item .check {
+        flex: none;
+        color: var(--text);
+        opacity: 0;
+      }
+      .menu-list-item[aria-checked='true'] .check {
+        opacity: 1;
+      }
+
       @media (max-width: 600px) {
         .brand span {
           display: none;
@@ -221,6 +346,11 @@
         left: 50%;
         display: flex;
         flex-direction: column;
+        padding: 0;
+        border-radius: 0;
+        background-color: transparent;
+        box-shadow: var(--shadow-none);
+        outline: 1px solid transparent;
         transform-origin: center;
       }
       .display {
@@ -230,49 +360,154 @@
         flex-direction: column;
         min-height: 0;
         overflow: hidden;
+        border-radius: 0;
         background: var(--app-bg);
+        box-shadow: 0 0 0 0 transparent, var(--shadow-none);
       }
       .screen {
         position: relative;
         flex: 1;
         min-height: 0;
+        overflow: hidden;
+        background: var(--app-bg);
       }
       .screen iframe {
         position: absolute;
         inset: 0;
+        z-index: 1;
         display: block;
         width: 100%;
         height: 100%;
         border: 0;
         background: var(--app-bg);
       }
+      .screen iframe.frame--leaving {
+        inset: 50% auto auto 50%;
+        z-index: 1;
+        transform: translate(-50%, -50%);
+        opacity: 1;
+        pointer-events: none;
+        will-change: opacity;
+      }
+      .screen iframe.frame--leaving.frame--out {
+        opacity: 0;
+        transition: opacity 0.24s ease-out 0.1s;
+      }
+      .screen iframe.frame--leaving.frame--shrink.frame--out {
+        transition: opacity 0.2s ease-out 0.18s;
+      }
+      .screen iframe.frame--entering {
+        inset: 50% auto auto 50%;
+        z-index: 2;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        pointer-events: none;
+        will-change: opacity;
+      }
+      .screen iframe.frame--entering.frame--ready {
+        opacity: 1;
+        pointer-events: auto;
+        transition: opacity 0.3s var(--ease);
+      }
+      .screen iframe.frame--entering.frame--shrink.frame--ready {
+        transition: opacity 0.24s var(--ease) 0.12s;
+      }
+      /* Subtle top activity bar shown only if a platform switch takes noticeably long. */
+      .screen__busy {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 3;
+        height: 2px;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s;
+      }
+      .screen__busy.is-active {
+        opacity: 1;
+      }
+      .screen__busy::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        background: var(--blue);
+        border-radius: 99px;
+        animation: busy-slide 1s var(--ease) infinite;
+      }
+      @keyframes busy-slide {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(350%);
+        }
+      }
+
       .bar {
         position: relative;
         display: flex;
         flex: none;
         align-items: center;
+        height: 0;
+        overflow: hidden;
+        opacity: 0;
         pointer-events: none;
         user-select: none;
       }
-      .bar:empty {
-        display: none;
+      .bar.has-content {
+        opacity: 1;
+      }
+      .bar__inner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        animation: bar-in 0.22s var(--ease);
+      }
+      @keyframes bar-in {
+        from {
+          opacity: 0;
+        }
       }
       .bar svg {
         display: block;
         fill: currentColor;
       }
 
-      /* The web: the app fills the stage, as the gallery did before it had frames. */
-      html[data-platform='web'] .device {
-        inset: 0;
-        transform: none !important;
+      /* Smoothly morph the frame, bezel, shadow and system bars only while switching platforms, so window resizes stay immediate. */
+      .stage.is-switching .device {
+        transition:
+          width 0.38s var(--ease),
+          height 0.38s var(--ease),
+          transform 0.38s var(--ease),
+          padding 0.38s var(--ease),
+          border-radius 0.38s var(--ease),
+          background-color 0.32s var(--ease),
+          box-shadow 0.38s var(--ease),
+          outline-color 0.32s var(--ease);
+      }
+      .stage.is-switching .display {
+        transition:
+          border-radius 0.38s var(--ease),
+          box-shadow 0.38s var(--ease);
+      }
+      .stage.is-switching .bar {
+        transition:
+          height 0.38s var(--ease),
+          opacity 0.26s var(--ease),
+          background-color 0.28s var(--ease),
+          border-color 0.28s var(--ease),
+          color 0.28s var(--ease);
       }
 
       /* A desktop window. */
       .device--window .display {
-        border: 1px solid var(--chrome-line);
         border-radius: 10px;
-        box-shadow: var(--shadow-lg);
+        box-shadow: 0 0 0 1px var(--chrome-line), var(--shadow-lg);
       }
       .device--window .bar--top {
         border-bottom: 1px solid var(--chrome-line);
@@ -304,7 +539,7 @@
       .lights i:nth-child(3) {
         background: #28c840;
       }
-      html[data-platform='macos'] .bar--top {
+      html[data-platform='macos'] .bar--top .bar__inner {
         justify-content: center;
         font-weight: 600;
       }
@@ -312,11 +547,13 @@
         border-radius: 8px;
       }
       html[data-platform='windows'] .bar--top {
-        gap: 10px;
-        padding-left: 12px;
         border-bottom: 0;
         font-family: 'Segoe UI Variable Text', 'Segoe UI', var(--font-sans);
         font-size: 12px;
+      }
+      html[data-platform='windows'] .bar--top .bar__inner {
+        gap: 10px;
+        padding-left: 12px;
       }
       html[data-platform='windows'] .bar--top img {
         width: 16px;
@@ -336,9 +573,11 @@
         border-radius: 12px 12px 0 0;
       }
       html[data-platform='linux'] .bar--top {
-        justify-content: center;
         font-family: Cantarell, 'Noto Sans', 'Ubuntu', var(--font-sans);
         font-weight: 700;
+      }
+      html[data-platform='linux'] .bar--top .bar__inner {
+        justify-content: center;
       }
       .gnome-close {
         position: absolute;
@@ -351,14 +590,14 @@
         background: rgb(127 127 127 / 18%);
       }
 
-      /* A phone, its body as the home page's (.phone in src/styles/global.css). */
+      /* A phone, its body as the home page's (.phone in src/products/nsgo/styles/nsgo.css). */
       .device--phone {
         border-radius: 58px;
-        background: #0c0d10;
+        background-color: #0c0d10;
         box-shadow: var(--shadow-lg);
       }
       html[data-theme='dark'] .device--phone {
-        outline: 1px solid #31353e;
+        outline-color: #31353e;
       }
       .device--phone .bar {
         color: var(--app-text);
@@ -377,15 +616,15 @@
       html[data-platform='android'] .display {
         border-radius: 34px;
       }
-      .status {
+      .status .bar__inner {
         justify-content: space-between;
       }
-      html[data-platform='ios'] .status {
+      html[data-platform='ios'] .status .bar__inner {
         padding: 6px 30px 0 44px;
         font-size: 16px;
         font-weight: 600;
       }
-      html[data-platform='android'] .status {
+      html[data-platform='android'] .status .bar__inner {
         padding: 0 18px 0 22px;
         font-family: Roboto, 'Google Sans', var(--font-sans);
         font-size: 13px;
@@ -432,17 +671,23 @@
         opacity: 0.7;
       }
 
-      /* ---- Progress ---- */
+      /* ---- Progress (initial wasm load only) ---- */
       .boot {
         position: absolute;
         inset: 0;
-        z-index: 1;
+        z-index: 5;
         display: grid;
         place-items: center;
         padding: 24px;
         background: var(--veil);
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
+        opacity: 1;
+        transition: opacity 0.22s var(--ease);
+      }
+      .boot.is-fading {
+        opacity: 0;
+        pointer-events: none;
       }
       .boot[hidden] {
         display: none;
@@ -499,25 +744,42 @@
         font: inherit;
         cursor: pointer;
       }
+
       @media (prefers-reduced-motion: reduce) {
-        .boot__fill {
-          transition: none;
+        .boot,
+        .boot__fill,
+        .menu-list,
+        .platforms.is-animated .platforms__pill,
+        .stage.is-switching .device,
+        .stage.is-switching .display,
+        .stage.is-switching .bar,
+        .bar__inner,
+        .screen iframe.frame--leaving.frame--out,
+        .screen iframe.frame--entering.frame--ready,
+        .screen__busy::before {
+          transition: none !important;
+          animation: none !important;
         }
       }
     </style>
     <script>
-      // The theme comes from the URL, otherwise from the site's stored preference (Starlight's starlight-theme): light, dark or, when there is none, the system's, as the loader's does, so the page and the app never disagree before the app starts.
+      // The theme choice comes from the URL, otherwise from the site's stored preference (Starlight's starlight-theme): auto (when empty), light or dark, matching the main site's boot script so the toolbar and app never disagree before start.
       (function () {
         var params = new URLSearchParams(location.search);
-        var theme = params.get('theme');
-        if (theme !== 'light' && theme !== 'dark') {
+        var urlTheme = params.get('theme');
+        var choice = 'auto';
+        if (urlTheme === 'light' || urlTheme === 'dark') {
+          choice = urlTheme;
+        } else {
           var stored = null;
           try {
             stored = localStorage.getItem('starlight-theme');
           } catch (error) {}
-          var dark = stored === 'dark' || (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-          theme = dark ? 'dark' : 'light';
+          choice = stored === 'light' || stored === 'dark' ? stored : 'auto';
         }
+        var theme =
+          choice === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : choice;
+        document.documentElement.dataset.themeChoice = choice;
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
       })();
@@ -537,6 +799,7 @@
       <a class="brand" href="../"><img src="__ICON__" alt="" /><span>NSGo Gallery</span></a>
       <fieldset class="platforms" id="platforms">
         <legend class="visually-hidden">Platform</legend>
+        <div class="platforms__pill" id="platforms-pill" aria-hidden="true"></div>
         <label><input type="radio" name="platform" value="macos" /><span>macOS</span></label>
         <label><input type="radio" name="platform" value="windows" /><span>Windows</span></label>
         <label><input type="radio" name="platform" value="linux" /><span>Linux</span></label>
@@ -544,16 +807,49 @@
         <label><input type="radio" name="platform" value="android" /><span>Android</span></label>
         <label><input type="radio" name="platform" value="web" /><span>Web</span></label>
       </fieldset>
-      <button class="theme" id="theme" type="button" aria-label="Dark appearance" aria-pressed="false">
-        <svg class="theme__moon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.5 10.1A5.8 5.8 0 0 1 5.9 2.5a.5.5 0 0 0-.7-.6 6.8 6.8 0 1 0 8.9 8.9.5.5 0 0 0-.6-.7Z" /></svg>
-        <svg class="theme__sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor" /><path stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3" /></svg>
-      </button>
+      <div class="header-menu" id="theme-menu" data-name="theme" data-selected="auto">
+        <button
+          class="menu-trigger"
+          id="theme-trigger"
+          type="button"
+          aria-label="Theme"
+          title="Theme"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="theme-list"
+          data-kubai-trigger="">
+          <span class="theme-icon">
+            <span class="when-light">__ICON_LIGHT_18__</span>
+            <span class="when-dark">__ICON_DARK_18__</span>
+            <span class="when-auto">__ICON_AUTO_18__</span>
+          </span>
+        </button>
+        <div class="menu-list" id="theme-list" role="menu" aria-label="Theme" hidden>
+          <button class="menu-list-item" type="button" role="menuitemradio" data-value="auto" aria-checked="true" data-kubai-trigger="">
+            __ICON_AUTO_16__
+            <span class="menu-item-label">Auto</span>
+            __ICON_CHECK__
+          </button>
+          <button class="menu-list-item" type="button" role="menuitemradio" data-value="light" aria-checked="false" data-kubai-trigger="">
+            __ICON_LIGHT_16__
+            <span class="menu-item-label">Light</span>
+            __ICON_CHECK__
+          </button>
+          <button class="menu-list-item" type="button" role="menuitemradio" data-value="dark" aria-checked="false" data-kubai-trigger="">
+            __ICON_DARK_16__
+            <span class="menu-item-label">Dark</span>
+            __ICON_CHECK__
+          </button>
+        </div>
+      </div>
     </header>
     <main class="stage" id="stage">
       <div class="device" id="device">
         <div class="display">
           <div class="bar bar--top" id="bar-top" aria-hidden="true"></div>
-          <div class="screen" id="screen"></div>
+          <div class="screen" id="screen">
+            <div class="screen__busy" id="screen-busy" aria-hidden="true"></div>
+          </div>
           <div class="bar bar--bottom" id="bar-bottom" aria-hidden="true"></div>
         </div>
       </div>
@@ -568,7 +864,10 @@
       </div>
     </main>
 
-    <script>
+    <script type="module" src="__ICONS_SCRIPT__"></script>
+    <script type="module">
+      import { formatBytes, loadModule } from '__ENGINE__';
+
       (function () {
         'use strict';
 
@@ -629,6 +928,8 @@
         var names = { macos: 'macOS', windows: 'Windows', linux: 'Linux', ios: 'iOS', android: 'Android', web: 'the web' };
         var storageKey = 'nsgo-gallery-platform';
         var systemDark = matchMedia('(prefers-color-scheme: dark)');
+        var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        var themeLocales = __THEME_LOCALES__;
 
         var root = document.documentElement;
         var params = new URLSearchParams(location.search);
@@ -637,21 +938,37 @@
         var barTop = document.getElementById('bar-top');
         var barBottom = document.getElementById('bar-bottom');
         var screen = document.getElementById('screen');
+        var screenBusy = document.getElementById('screen-busy');
         var boot = document.getElementById('boot');
         var bootTitle = document.getElementById('boot-title');
         var fill = document.getElementById('boot-fill');
         var meta = document.getElementById('boot-meta');
         var retry = document.getElementById('retry');
-        var themeButton = document.getElementById('theme');
+        var platformsEl = document.getElementById('platforms');
+        var platformsPill = document.getElementById('platforms-pill');
         var radios = document.querySelectorAll('#platforms input');
-        var frame = null;
+        var themeMenu = document.getElementById('theme-menu');
+        var themeTrigger = document.getElementById('theme-trigger');
+        var themeList = document.getElementById('theme-list');
+        var themeItems = Array.prototype.slice.call(themeList.querySelectorAll('.menu-list-item'));
+
+        var activeFrame = null;
+        var pendingFrame = null;
+        var compiledModule = null;
+        var modulePromise = null;
+        var switchToken = 0;
         var settle = function () {};
         var lastMessage = 0;
         var watch = 0;
+        var switchAnimTimer = 0;
+        var cleanupTimer = 0;
+        var busyTimer = 0;
+        var bootFadeTimer = 0;
 
         // The platforms and the app URL's debugging flags are constants: the URL an iframe
         // loads is built from them, never from the page's own text.
         var THEMES = ['light', 'dark'];
+        var CHOICES = ['auto', 'light', 'dark'];
         var PLATFORMS = ['macos', 'windows', 'linux', 'ios', 'android', 'web'];
         var LANGS = ['en', 'en-GB', 'en-XA', 'zh-Hans', 'zh-Hant', 'zh-CN', 'zh-TW', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'pt-BR', 'ru', 'it', 'vi', 'id', 'tr', 'ar', 'he'];
         var APPEARANCES = ['light', 'dark', 'system'];
@@ -661,6 +978,60 @@
           return i >= 0 ? PLATFORMS[i] : null;
         }
 
+        // Match the site's language choice (src/kit/scripts/language.ts) so the theme menu uses the reader's language.
+        function resolveThemeLocale() {
+          var stored = null;
+          try {
+            stored = localStorage.getItem('site-language');
+          } catch (error) {}
+          if (stored && stored !== 'auto') {
+            for (var i = 0; i < themeLocales.length; i++) {
+              if (themeLocales[i].code === stored) return themeLocales[i].theme;
+            }
+          }
+          var preferred = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+          var has = function (code) {
+            return themeLocales.some(function (l) {
+              return l.code === code;
+            });
+          };
+          for (var p = 0; p < preferred.length; p++) {
+            var tag = String(preferred[p] || '').toLowerCase();
+            for (var e = 0; e < themeLocales.length; e++) {
+              if (themeLocales[e].tag.toLowerCase() === tag) return themeLocales[e].theme;
+            }
+            var primary = tag.split('-')[0];
+            if (primary === 'zh') {
+              var order = /^zh-(tw|hk|mo|hant)/.test(tag) ? ['zh-tw', 'zh'] : ['zh', 'zh-tw'];
+              for (var z = 0; z < order.length; z++) {
+                if (has(order[z])) {
+                  return themeLocales.find(function (l) {
+                    return l.code === order[z];
+                  }).theme;
+                }
+              }
+              continue;
+            }
+            for (var s = 0; s < themeLocales.length; s++) {
+              if (themeLocales[s].tag.toLowerCase().split('-')[0] === primary) return themeLocales[s].theme;
+            }
+          }
+          return themeLocales[0].theme;
+        }
+
+        function applyThemeLabels() {
+          var labels = resolveThemeLocale();
+          themeTrigger.setAttribute('aria-label', labels.name);
+          themeTrigger.title = labels.name;
+          themeList.setAttribute('aria-label', labels.name);
+          for (var i = 0; i < themeItems.length; i++) {
+            var item = themeItems[i];
+            var value = item.dataset.value;
+            var labelEl = item.querySelector('.menu-item-label');
+            if (labelEl && labels[value]) labelEl.textContent = labels[value];
+          }
+        }
+
         var platform = known(params.get('platform'));
         if (!platform) {
           try {
@@ -668,34 +1039,149 @@
           } catch (error) {}
         }
         platform = platform || 'web';
+        var displayedPlatform = platform;
 
+        var themeChoice = CHOICES.indexOf(root.dataset.themeChoice) >= 0 ? root.dataset.themeChoice : 'auto';
         var currentTheme = THEMES[Math.max(0, THEMES.indexOf(root.dataset.theme))];
 
         function theme() {
           return currentTheme;
         }
 
-        // preference is the theme the page follows: the URL's, otherwise the site's stored light or dark, the system's when there is none.
-        function preference() {
-          var value = params.get('theme');
-          if (value === 'light' || value === 'dark') return value;
-          try {
-            value = localStorage.getItem('starlight-theme');
-          } catch (error) {
-            value = null;
-          }
-          return value === 'dark' || value === 'light' ? value : 'system';
+        function resolveTheme(choice) {
+          if (choice === 'light' || choice === 'dark') return choice;
+          return systemDark.matches ? 'dark' : 'light';
         }
 
-        // setTheme shows the theme and tells the running app, which follows without a reload.
-        function setTheme(next) {
-          var i = THEMES.indexOf(next);
-          currentTheme = i >= 0 ? THEMES[i] : THEMES[0];
+        function notifyTheme(f) {
+          if (f && f.contentWindow) {
+            f.contentWindow.postMessage({ type: 'nsgo-gallery-theme', theme: currentTheme }, location.origin);
+          }
+        }
+
+        function showTheme() {
+          themeMenu.dataset.selected = themeChoice;
+          for (var i = 0; i < themeItems.length; i++) {
+            themeItems[i].setAttribute('aria-checked', String(themeItems[i].dataset.value === themeChoice));
+          }
+        }
+
+        // applyTheme updates the page and tells every running or booting app without reloading.
+        function applyTheme(choice) {
+          themeChoice = CHOICES.indexOf(choice) >= 0 ? choice : 'auto';
+          currentTheme = resolveTheme(themeChoice);
+          root.dataset.themeChoice = themeChoice;
           root.dataset.theme = currentTheme;
           root.style.colorScheme = currentTheme;
           showTheme();
-          if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: 'nsgo-gallery-theme', theme: currentTheme }, location.origin);
+          notifyTheme(activeFrame);
+          if (pendingFrame && pendingFrame !== activeFrame) notifyTheme(pendingFrame);
         }
+
+        function chooseTheme(choice) {
+          var next = CHOICES.indexOf(choice) >= 0 ? choice : 'auto';
+          try {
+            localStorage.setItem('starlight-theme', next === 'auto' ? '' : next);
+          } catch (error) {}
+          if (params.has('theme')) {
+            var url = new URL(location.href);
+            if (next === 'auto') {
+              params.delete('theme');
+              url.searchParams.delete('theme');
+            } else {
+              params.set('theme', next);
+              url.searchParams.set('theme', next);
+            }
+            history.replaceState(history.state, '', url);
+          }
+          applyTheme(next);
+        }
+
+        // ---- Theme dropdown menu (HeaderMenu behavior) ----
+        var menuOpen = false;
+
+        function setMenuOpen(open, restoreFocus) {
+          if (menuOpen === open) return;
+          menuOpen = open;
+          themeTrigger.setAttribute('aria-expanded', String(open));
+          themeList.hidden = !open;
+          if (!open && restoreFocus) themeTrigger.focus();
+        }
+
+        themeTrigger.addEventListener('click', function (event) {
+          event.stopPropagation();
+          setMenuOpen(!menuOpen, false);
+        });
+
+        themeTrigger.addEventListener('keydown', function (event) {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            setMenuOpen(true, false);
+            var target =
+              event.key === 'ArrowUp'
+                ? themeItems[themeItems.length - 1]
+                : themeItems.find(function (el) {
+                    return el.dataset.value === themeChoice;
+                  }) || themeItems[0];
+            if (target) target.focus();
+          }
+        });
+
+        themeList.addEventListener('click', function (event) {
+          var item = event.target.closest('.menu-list-item');
+          if (!item) return;
+          chooseTheme(item.dataset.value);
+          setMenuOpen(false, true);
+        });
+
+        themeList.addEventListener('keydown', function (event) {
+          var index = themeItems.indexOf(document.activeElement);
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            setMenuOpen(false, true);
+          } else if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            themeItems[(index + 1 + themeItems.length) % themeItems.length].focus();
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            themeItems[(index - 1 + themeItems.length) % themeItems.length].focus();
+          } else if (event.key === 'Home') {
+            event.preventDefault();
+            themeItems[0].focus();
+          } else if (event.key === 'End') {
+            event.preventDefault();
+            themeItems[themeItems.length - 1].focus();
+          } else if (event.key === 'Tab') {
+            setMenuOpen(false, false);
+          }
+        });
+
+        document.addEventListener('pointerdown', function (event) {
+          if (menuOpen && !themeMenu.contains(event.target)) setMenuOpen(false, false);
+        });
+        document.addEventListener('keydown', function (event) {
+          if (menuOpen && event.key === 'Escape') {
+            event.preventDefault();
+            setMenuOpen(false, true);
+          }
+        });
+        // Clicking inside an iframe moves focus out of the parent document without firing pointerdown here.
+        window.addEventListener('blur', function () {
+          if (menuOpen) setMenuOpen(false, false);
+        });
+
+        // Follow system appearance changes in auto mode, and theme changes made in another tab.
+        systemDark.addEventListener('change', function () {
+          if (themeChoice === 'auto') applyTheme('auto');
+        });
+        window.addEventListener('storage', function (event) {
+          if (event.key === 'starlight-theme' && !params.has('theme')) {
+            var stored = event.newValue;
+            applyTheme(stored === 'light' || stored === 'dark' ? stored : 'auto');
+          } else if (event.key === 'site-language') {
+            applyThemeLabels();
+          }
+        });
 
         // Every load passes on the URL's debugging flags, so a switch or a retry starts the app as the URL asks. Every part comes from a constant list, so the address the frame loads holds nothing the page did not put there.
         function appURL() {
@@ -709,10 +1195,25 @@
           return 'app.html?' + parts.join('&');
         }
 
-        // fit scales a frame to the stage, never above its own size, so the app keeps its CSS size and with it its layout and media queries.
-        function fit() {
-          var f = frames[platform];
-          if (!f.kind) return;
+        // targetScreenSize is the app screen's exact inner CSS size for p, so a booting iframe lays out once at its final dimensions without resizing mid-transition.
+        function targetScreenSize(p) {
+          var f = frames[p];
+          if (!f.kind) return { width: Math.max(1, stage.clientWidth), height: Math.max(1, stage.clientHeight) };
+          return {
+            width: f.width,
+            height: f.height - (f.top || 0) - (f.bottom || 0),
+          };
+        }
+
+        // fit positions and scales the device frame for every platform (web included), keeping one coordinate system so switching between any two platforms transitions smoothly.
+        function fit(p) {
+          var f = frames[p || displayedPlatform];
+          if (!f.kind) {
+            device.style.width = stage.clientWidth + 'px';
+            device.style.height = stage.clientHeight + 'px';
+            device.style.transform = 'translate(-50%, -50%) scale(1)';
+            return;
+          }
           var border = f.border || 0;
           var width = f.width + 2 * border;
           var height = f.height + 2 * border;
@@ -723,16 +1224,78 @@
           device.style.transform = 'translate(-50%, -50%) scale(' + Math.max(scale, 0.1) + ')';
         }
 
+        function setBar(el, html, height, extraClass) {
+          el.className = 'bar ' + extraClass + (html ? ' has-content' : '');
+          el.innerHTML = html ? '<div class="bar__inner">' + html + '</div>' : '';
+          el.style.height = height ? height + 'px' : '0px';
+        }
+
+        function applyChrome(targetPlatform, animate) {
+          displayedPlatform = targetPlatform;
+          var f = frames[displayedPlatform];
+          clearTimeout(switchAnimTimer);
+          if (animate && !reducedMotion.matches) {
+            stage.classList.add('is-switching');
+            // Force style flush so transitions always start from the previous platform's box.
+            void device.offsetWidth;
+          } else {
+            stage.classList.remove('is-switching');
+          }
+          root.dataset.platform = displayedPlatform;
+          device.className = 'device' + (f.kind ? ' device--' + f.kind : '');
+          setBar(barTop, f.top_html || '', f.top || 0, 'bar--top' + (f.kind === 'phone' ? ' status' : ''));
+          setBar(barBottom, f.bottom_html || '', f.bottom || 0, 'bar--bottom');
+          fit(displayedPlatform);
+          if (animate && !reducedMotion.matches) {
+            switchAnimTimer = setTimeout(function () {
+              stage.classList.remove('is-switching');
+            }, 420);
+          }
+        }
+
+        function positionPill(animate) {
+          var checked = platformsEl.querySelector('input:checked');
+          if (!checked) return;
+          var label = checked.parentElement;
+          if (!label || !label.offsetWidth) return;
+          if (!animate) platformsEl.classList.remove('is-animated');
+          else platformsEl.classList.add('is-animated');
+          platformsPill.style.width = label.offsetWidth + 'px';
+          platformsPill.style.transform = 'translateX(' + label.offsetLeft + 'px)';
+          platformsEl.classList.add('has-pill');
+        }
+
         function showProgress(percent, message) {
           fill.style.width = Math.max(0, Math.min(100, percent)) + '%';
           meta.className = 'boot__meta';
           meta.textContent = message;
         }
 
-        function formatBytes(bytes) {
-          if (!Number.isFinite(bytes) || bytes <= 0) return '0 MB';
-          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
-          return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        function hideBoot() {
+          clearTimeout(bootFadeTimer);
+          if (boot.hidden) return;
+          if (reducedMotion.matches) {
+            boot.hidden = true;
+            boot.classList.remove('is-fading');
+            return;
+          }
+          boot.classList.add('is-fading');
+          bootFadeTimer = setTimeout(function () {
+            boot.hidden = true;
+            boot.classList.remove('is-fading');
+          }, 230);
+        }
+
+        function showError(message) {
+          clearTimeout(busyTimer);
+          screenBusy.classList.remove('is-active');
+          clearTimeout(bootFadeTimer);
+          boot.classList.remove('is-fading');
+          boot.hidden = false;
+          bootTitle.textContent = 'The gallery could not start';
+          meta.className = 'boot__meta boot__meta--error';
+          meta.textContent = message;
+          retry.hidden = false;
         }
 
         function progressText(data) {
@@ -752,79 +1315,33 @@
           }
         }
 
-        // load starts the app as the chosen platform in a new frame: the OS is a start flag, and a Go program cannot be stopped, so a switch replaces the frame and with it the old program. A new frame's first page adds no entry to the session history, as a changed src would. The frame's data-nsgo-history gives the app the page's history, so the browser's back goes back through the app's pages. The wasm comes from the HTTP cache after the first load.
-        function load() {
-          var f = frames[platform];
-          root.dataset.platform = platform;
-          device.className = 'device' + (f.kind ? ' device--' + f.kind : '');
-          barTop.className = 'bar bar--top' + (f.kind === 'phone' ? ' status' : '');
-          barTop.innerHTML = f.top_html || '';
-          barTop.style.height = f.top ? f.top + 'px' : '';
-          barBottom.innerHTML = f.bottom_html || '';
-          barBottom.style.height = f.bottom ? f.bottom + 'px' : '';
-          if (!f.kind) {
-            device.style.width = device.style.height = device.style.transform = '';
+        // ensureModule downloads, decompresses and compiles the gallery wasm once per page visit. Subsequent platform switches reuse this compiled WebAssembly.Module directly.
+        function ensureModule() {
+          if (compiledModule) return Promise.resolve(compiledModule);
+          if (!modulePromise) {
+            modulePromise = loadModule({
+              url: '__STREAM__',
+              expected: __STREAM_SIZE__,
+              wasmSize: __WASM_SIZE__,
+              onProgress: function (phase, percent, loaded, total, message) {
+                lastMessage = Date.now();
+                showProgress(percent, message || progressText({ phase: phase, loaded: loaded, total: total }));
+              },
+            })
+              .then(function (result) {
+                compiledModule = result.module;
+                window.__nsgoGalleryModule = compiledModule;
+                return compiledModule;
+              })
+              .catch(function (error) {
+                modulePromise = null;
+                throw error;
+              });
           }
-          fit();
-
-          bootTitle.textContent = 'Loading the gallery';
-          retry.hidden = true;
-          showProgress(0, 'Preparing WebAssembly…');
-          boot.hidden = false;
-
-          var next = document.createElement('iframe');
-          next.title = 'NSGo gallery as ' + names[platform];
-          next.allow = 'autoplay; clipboard-read; clipboard-write; fullscreen; picture-in-picture';
-          next.setAttribute('data-nsgo-history', '');
-          next.src = appURL();
-          var answered = false;
-          lastMessage = Date.now();
-          clearInterval(watch);
-          settle = function (ok) {
-            answered = ok;
-            clearInterval(watch);
-          };
-          // A hidden page is not a stalled load: the loader keeps its bytes
-          // and continues when the page is visible.
-          watch = setInterval(function () {
-            if (answered || frame !== next) return;
-            if (document.visibilityState === 'hidden') {
-              lastMessage = Date.now();
-              return;
-            }
-            if (Date.now() - lastMessage < 45000) return;
-            clearInterval(watch);
-            bootTitle.textContent = 'The gallery could not start';
-            meta.className = 'boot__meta boot__meta--error';
-            meta.textContent = 'The gallery did not load. Check the connection and try again.';
-            retry.hidden = false;
-          }, 5000);
-          next.addEventListener('error', function () {
-            settle(false);
-            bootTitle.textContent = 'The gallery could not start';
-            meta.className = 'boot__meta boot__meta--error';
-            meta.textContent = 'The gallery did not load. Check the connection and try again.';
-            retry.hidden = false;
-          });
-          var depth = pushed(frame);
-          if (frame) frame.remove();
-          screen.appendChild(next);
-          frame = next;
-          if (depth > 0) {
-            // The removed app's entries are still on the history: stepping back
-            // over them replaces the address, so restore the chosen platform
-            // once the step is done.
-            window.addEventListener('popstate', function restore() {
-              window.removeEventListener('popstate', restore);
-              var url = new URL(location.href);
-              url.searchParams.set('platform', platform);
-              history.replaceState(history.state, '', url);
-            });
-            history.go(-depth);
-          }
+          return modulePromise;
         }
 
-        // pushed is how many entries the app in f pushed (its history.state.nsgo, internal/platform/web/history.go). The browser keeps a removed frame's entries, and Back would stop at each without a visible change, so load goes back over them once the old app is gone and can no longer follow the back.
+        // pushed is how many entries the app in f pushed (its history.state.nsgo, internal/platform/web/history.go). The browser keeps a removed frame's entries, and Back would stop at each without a visible change, so we step back over them once the old app is gone.
         function pushed(f) {
           try {
             var state = f && f.contentWindow.history.state;
@@ -832,6 +1349,147 @@
           } catch (error) {
             return 0;
           }
+        }
+
+        function unwindHistory(depth, done) {
+          if (depth <= 0) {
+            done();
+            return;
+          }
+          var finished = false;
+          var finish = function () {
+            if (finished) return;
+            finished = true;
+            window.removeEventListener('popstate', onPop);
+            clearTimeout(fallback);
+            var url = new URL(location.href);
+            url.searchParams.set('platform', platform);
+            history.replaceState(history.state, '', url);
+            done();
+          };
+          var onPop = function () {
+            finish();
+          };
+          window.addEventListener('popstate', onPop);
+          var fallback = setTimeout(finish, 180);
+          history.go(-depth);
+        }
+
+        function focusApp(f) {
+          var active = document.activeElement;
+          if (!active || active === document.body || active.name === 'platform') {
+            f.focus();
+            if (f.contentWindow) f.contentWindow.focus();
+          }
+        }
+
+        // mountFrame starts app.html as the chosen platform using the already-compiled WebAssembly.Module. On switches after the first load, the current platform stays steady while the new one finishes booting off-screen; once ready (and the main thread is idle), the device frame morphs and both screens crossfade in one 60fps transition with no blank flash.
+        function mountFrame(isSwitch) {
+          var token = ++switchToken;
+          var targetPlatform = platform;
+          clearTimeout(cleanupTimer);
+          clearTimeout(busyTimer);
+          screenBusy.classList.remove('is-active');
+
+          // Discard any superseded incoming or leaving iframes from rapid switches.
+          if (pendingFrame && pendingFrame !== activeFrame) {
+            pendingFrame.remove();
+            pendingFrame = null;
+          }
+          var stale = screen.querySelectorAll('iframe.frame--leaving');
+          for (var i = 0; i < stale.length; i++) stale[i].remove();
+
+          var oldFrame = activeFrame;
+          var depth = pushed(oldFrame);
+          var target = targetScreenSize(targetPlatform);
+
+          if (!isSwitch) applyChrome(targetPlatform, false);
+
+          var startNext = function (leaving) {
+            if (token !== switchToken) return;
+            var next = document.createElement('iframe');
+            next.title = 'NSGo gallery as ' + names[targetPlatform];
+            next.allow = 'autoplay; clipboard-read; clipboard-write; fullscreen; picture-in-picture';
+            next.setAttribute('data-nsgo-history', '');
+            if (isSwitch) {
+              next.className = 'frame--entering';
+              next.style.width = target.width + 'px';
+              next.style.height = target.height + 'px';
+              // Only show the subtle top bar if instantiating takes noticeably long.
+              busyTimer = setTimeout(function () {
+                if (token === switchToken && pendingFrame === next) screenBusy.classList.add('is-active');
+              }, 450);
+            }
+            next.src = appURL();
+
+            var answered = false;
+            lastMessage = Date.now();
+            clearInterval(watch);
+            settle = function (ok) {
+              answered = ok;
+              clearInterval(watch);
+            };
+            watch = setInterval(function () {
+              if (answered || pendingFrame !== next) return;
+              if (document.visibilityState === 'hidden') {
+                lastMessage = Date.now();
+                return;
+              }
+              if (Date.now() - lastMessage < 45000) return;
+              clearInterval(watch);
+              showError('The gallery did not load. Check the connection and try again.');
+            }, 5000);
+
+            next.addEventListener('error', function () {
+              if (token !== switchToken) return;
+              settle(false);
+              showError('The gallery did not load. Check the connection and try again.');
+            });
+
+            pendingFrame = next;
+            next.__leaving = leaving || null;
+            next.__token = token;
+            next.__isSwitch = isSwitch;
+            next.__platform = targetPlatform;
+            screen.appendChild(next);
+          };
+
+          if (oldFrame && depth > 0) {
+            oldFrame.remove();
+            activeFrame = null;
+            unwindHistory(depth, function () {
+              startNext(null);
+            });
+          } else if (oldFrame && isSwitch) {
+            startNext(oldFrame);
+          } else {
+            if (oldFrame) {
+              oldFrame.remove();
+              activeFrame = null;
+            }
+            startNext(null);
+          }
+        }
+
+        function bootInitial() {
+          clearTimeout(bootFadeTimer);
+          boot.classList.remove('is-fading');
+          bootTitle.textContent = 'Loading the gallery';
+          retry.hidden = true;
+          showProgress(2, 'Preparing WebAssembly…');
+          boot.hidden = false;
+          applyChrome(platform, false);
+
+          var token = ++switchToken;
+          ensureModule()
+            .then(function () {
+              if (token !== switchToken) return;
+              mountFrame(false);
+            })
+            .catch(function (error) {
+              if (token !== switchToken) return;
+              showError(String((error && error.message) || error || 'The gallery did not load.'));
+            });
         }
 
         function select(value) {
@@ -848,79 +1506,126 @@
           var url = new URL(location.href);
           url.searchParams.set('platform', platform);
           history.replaceState(history.state, '', url);
+          positionPill(true);
           if (window.umami) window.umami.track('switch-platform', { platform: platform });
-          load();
-        }
 
-        function showTheme() {
-          var dark = theme() === 'dark';
-          themeButton.setAttribute('aria-pressed', String(dark));
-        }
-
-        // The theme switch is the site's: it keeps an explicit light or dark as the site does, in the URL when it has one.
-        themeButton.addEventListener('click', function () {
-          var next = theme() === 'dark' ? 'light' : 'dark';
-          try {
-            localStorage.setItem('starlight-theme', next);
-          } catch (error) {}
-          if (params.has('theme')) {
-            params.set('theme', next);
-            var url = new URL(location.href);
-            url.searchParams.set('theme', next);
-            history.replaceState(history.state, '', url);
+          if (compiledModule) {
+            mountFrame(true);
+          } else {
+            // Still downloading/compiling the single wasm: smoothly update the frame preview now and let the ongoing load boot this platform once ready.
+            applyChrome(platform, true);
           }
-          setTheme(next);
-        });
-
-        // A system preference follows the system's appearance as it changes.
-        systemDark.addEventListener('change', function () {
-          if (preference() === 'system') setTheme(systemDark.matches ? 'dark' : 'light');
-        });
+        }
 
         document.getElementById('platforms').addEventListener('change', function (event) {
           choose(event.target.value);
         });
 
-        retry.addEventListener('click', load);
+        retry.addEventListener('click', function () {
+          if (compiledModule) {
+            hideBoot();
+            mountFrame(false);
+          } else {
+            bootInitial();
+          }
+        });
 
-        // Returning to the page restarts the stall timer; the loader resumes
-        // on its own.
+        // Returning to the page restarts the stall timer; the loader resumes on its own.
         document.addEventListener('visibilitychange', function () {
           if (document.visibilityState !== 'hidden') lastMessage = Date.now();
         });
 
         // The loader in the frame reports its progress (gallery-loader.html, embedded); messages of a frame already replaced are dropped.
         window.addEventListener('message', function (event) {
-          if (event.origin !== location.origin || !frame || event.source !== frame.contentWindow) return;
+          if (event.origin !== location.origin || !pendingFrame || event.source !== pendingFrame.contentWindow) return;
           var data = event.data;
           if (!data || data.type !== 'nsgo-gallery') return;
+          var targetFrame = pendingFrame;
           lastMessage = Date.now();
           if (data.event === 'ready' || data.event === 'error') settle(true);
+
           if (data.event === 'progress') {
-            showProgress(data.percent, progressText(data));
+            if (!targetFrame.__isSwitch) showProgress(data.percent, progressText(data));
           } else if (data.event === 'ready') {
-            showProgress(100, 'Ready');
-            boot.hidden = true;
-            // Keys go to the app unless the visitor is elsewhere on the page; arrow keys left on the platforms would switch again.
-            var active = document.activeElement;
-            if (!active || active === document.body || active.name === 'platform') {
-              frame.focus();
-              frame.contentWindow.focus();
+            clearTimeout(busyTimer);
+            screenBusy.classList.remove('is-active');
+            if (!targetFrame.__isSwitch) {
+              showProgress(100, 'Ready');
+              hideBoot();
+              activeFrame = targetFrame;
+              pendingFrame = null;
+              focusApp(targetFrame);
+              return;
             }
+            // Now that the new platform has finished booting and the main thread is idle, freeze the old frame's box and run the frame morph + crossfade together on a clean animation frame.
+            var token = targetFrame.__token;
+            var leaving = targetFrame.__leaving;
+            var nextPlatform = targetFrame.__platform || platform;
+            activeFrame = targetFrame;
+            pendingFrame = null;
+            var finalize = function () {
+              if (token !== switchToken) return;
+              if (leaving && leaving !== targetFrame) leaving.remove();
+              targetFrame.classList.remove('frame--entering', 'frame--shrink', 'frame--ready');
+              targetFrame.style.width = '';
+              targetFrame.style.height = '';
+            };
+            if (reducedMotion.matches) {
+              applyChrome(nextPlatform, false);
+              targetFrame.classList.add('frame--ready');
+              focusApp(targetFrame);
+              finalize();
+              return;
+            }
+            var shrinking = false;
+            if (leaving && leaving !== targetFrame && leaving.isConnected) {
+              var oldScreenW = parseFloat(leaving.style.width) || screen.clientWidth;
+              var oldScreenH = parseFloat(leaving.style.height) || screen.clientHeight;
+              var nextScreenW = parseFloat(targetFrame.style.width) || targetScreenSize(nextPlatform).width;
+              shrinking = nextScreenW < oldScreenW - 40;
+              leaving.className = 'frame--leaving' + (shrinking ? ' frame--shrink' : '');
+              leaving.style.width = oldScreenW + 'px';
+              leaving.style.height = oldScreenH + 'px';
+              if (shrinking) targetFrame.classList.add('frame--shrink');
+            }
+            // Start the transition on the next frame so the browser paints the initial state cleanly before interpolating.
+            requestAnimationFrame(function () {
+              if (token !== switchToken) return;
+              applyChrome(nextPlatform, true);
+              targetFrame.classList.add('frame--ready');
+              if (leaving && leaving !== targetFrame && leaving.isConnected) {
+                leaving.classList.add('frame--out');
+              }
+              focusApp(targetFrame);
+              cleanupTimer = setTimeout(finalize, 420);
+            });
           } else if (data.event === 'error') {
-            bootTitle.textContent = 'The gallery could not start';
-            meta.className = 'boot__meta boot__meta--error';
-            meta.textContent = String(data.message || 'Unknown error');
-            retry.hidden = false;
+            showError(String(data.message || 'Unknown error'));
           }
         });
 
-        if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
-        else window.addEventListener('resize', fit);
+        if (window.ResizeObserver) {
+          new ResizeObserver(function () {
+            fit();
+            positionPill(false);
+          }).observe(stage);
+        } else {
+          window.addEventListener('resize', function () {
+            fit();
+            positionPill(false);
+          });
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            positionPill(false);
+          });
+        }
 
+        applyThemeLabels();
         select(platform);
+        positionPill(false);
         showTheme();
-        load();
+        bootInitial();
       })();
     </script>
   </body>
