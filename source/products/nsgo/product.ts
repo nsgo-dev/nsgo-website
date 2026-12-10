@@ -18,23 +18,6 @@ const version = latestVersion();
 const localizedCommunity = <K extends 'title' | 'navLabel' | 'navNote'>(key: K) =>
   Object.fromEntries(SITE_LANGS.map((lang) => [lang, communityCopies[lang][key]])) as Record<SiteLang, string>;
 
-const benchmarksLabel = {
-  en: 'Benchmarks',
-  zh: '性能',
-  'zh-tw': '效能',
-  ja: 'ベンチマーク',
-  ko: '벤치마크',
-  es: 'Benchmarks',
-  fr: 'Benchmarks',
-  de: 'Benchmarks',
-  pt: 'Benchmarks',
-  ru: 'Бенчмарки',
-  it: 'Benchmark',
-  vi: 'Hiệu năng',
-  id: 'Tolok ukur',
-  tr: 'Kıyaslamalar',
-};
-
 // The docs' sidebar groups in the languages whose docs leave them in English.
 const docGroupNames: Record<string, Partial<Record<SiteLang, string>>> = {
   'Get started': {
@@ -207,12 +190,9 @@ export default defineProduct({
   favicon: 'icon.png',
   appleTouchIcon: 'apple-touch-icon.png',
   repo,
-  changelog: '/community/?category=release',
-  // The home page's parts first, then the benchmarks, docs, demo, community, feedback and sponsors.
   nav: [
     'features',
-    { label: benchmarksLabel, href: 'benchmarks/' },
-    'docs',
+    'benchmarks',
     {
       label: {
         en: 'Demo',
@@ -232,9 +212,6 @@ export default defineProduct({
       },
       href: gallery,
     },
-    'community',
-    'feedback',
-    'sponsors',
   ],
   community: [
     {
@@ -386,49 +363,6 @@ export default defineProduct({
   footer: {
     copyright: '© 2026 NSGO',
     license: { label: 'Apache-2.0', href: `${repo}/blob/main/LICENSE` },
-    links: [
-      {
-        label: {
-          en: 'Docs',
-          zh: '文档',
-          'zh-tw': '文件',
-          ja: 'ドキュメント',
-          ko: '문서',
-          es: 'Documentación',
-          fr: 'Docs',
-          de: 'Doku',
-          pt: 'Docs',
-          ru: 'Документация',
-          it: 'Documentazione',
-          vi: 'Tài liệu',
-          id: 'Dokumentasi',
-          tr: 'Belgeler',
-        },
-        href: 'docs/',
-      },
-      { label: benchmarksLabel, href: 'benchmarks/' },
-      { label: localizedCommunity('title'), href: '/community/' },
-      {
-        label: {
-          en: 'Changelog',
-          zh: '更新日志',
-          'zh-tw': '更新紀錄',
-          ja: '変更履歴',
-          ko: '변경 이력',
-          es: 'Cambios',
-          fr: 'Nouveautés',
-          de: 'Änderungen',
-          pt: 'Novidades',
-          ru: 'Изменения',
-          it: 'Modifiche',
-          vi: 'Thay đổi',
-          id: 'Perubahan',
-          tr: 'Değişiklikler',
-        },
-        href: '/community/?category=release',
-      },
-      { label: 'GitHub', href: repo },
-    ],
   },
   // The icons of the workflow's steps, which its component draws.
   icons: ['folder-plus', 'play', 'test-tube', 'package-check'],
@@ -522,6 +456,6 @@ export default defineProduct({
       },
     ],
     visual: './products/nsgo/components/home/Platforms.tsx',
-    sections: buildHomeSections(repo, gallery, goApp),
+    sections: buildHomeSections(goApp),
   },
 });

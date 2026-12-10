@@ -64,7 +64,7 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 						{(item) =>
 							item.links ? (
 								<NavMenu label={item.label} links={item.links} />
-							) : s().sponsors && item.href === s().paths.sponsors ? (
+							) : item.href === s().paths.sponsors ? (
 								<SiteLink
 									class="nav-sponsors"
 									href={item.href}
@@ -88,16 +88,18 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 					</For>
 				</nav>
 				<div class="actions">
-					<Show when={s().sponsors}>
-						<SiteLink
-							class="icon-button sponsor-button"
-							href={s().paths.sponsors}
-							aria-current={current(s().paths.sponsors) ? 'page' : undefined}
-							data-kubai-trigger=""
-						>
-							<KIcon name="heart" size={15} color="#ec4899" />
-							{t().nav.sponsors}
-						</SiteLink>
+					<Show when={s().paths.sponsors}>
+						{(href) => (
+							<SiteLink
+								class="icon-button sponsor-button"
+								href={href()}
+								aria-current={current(href()) ? 'page' : undefined}
+								data-kubai-trigger=""
+							>
+								<KIcon name="heart" size={15} color="#ec4899" />
+								{t().nav.sponsors}
+							</SiteLink>
+						)}
 					</Show>
 					<SiteSearch lang={props.lang} />
 					<Show when={langs.length > 1}>

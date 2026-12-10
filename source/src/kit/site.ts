@@ -4,12 +4,12 @@
 // then its product's id, unless it is the first product.
 import { useRouterState } from '@tanstack/solid-router';
 import { createMemo, type Accessor } from 'solid-js';
-import options, { roadmaps, shares, stars } from 'virtual:nsgo-website/options';
+import options, { shares, stars } from 'virtual:nsgo-website/options';
 import type { Lang } from './config';
 import { languagesOf, productPrefix, resolveHref, resolveProduct, type Resolved } from './resolve';
 import { locales } from './locales';
 
-export { options, roadmaps, shares, stars };
+export { options, shares, stars };
 
 export const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
 export const siteUrl = (options.siteUrl ?? 'https://nsgo.dev').replace(/\/$/, '');

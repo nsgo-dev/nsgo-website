@@ -2,6 +2,7 @@
 // nsgo-dev/nsgo-tsx's docs/. Every fact comes from the project's README and
 // docs; keep both languages saying the same thing.
 import { defineProduct } from '../../src/kit/config';
+import { startBuilding } from '../nsgo/lib/start-building';
 
 const repo = 'https://github.com/nsgo-dev/nsgo-tsx';
 
@@ -47,14 +48,10 @@ export default defineProduct({
 	favicon: 'icon.png',
 	appleTouchIcon: 'apple-touch-icon.png',
 	repo,
-	// The home page's parts first, then the docs, community and feedback.
 	nav: [
 		'features',
 		{ label: { en: 'Packages', zh: '签名包' }, href: '#packages' },
 		{ label: { en: 'Templates', zh: '模板' }, href: '#templates' },
-		'docs',
-		'community',
-		'feedback',
 	],
 	community: [
 		{ label: 'NSGo', note: { en: 'The UI engine TSX apps run on', zh: 'TSX 应用运行的 UI 引擎' }, href: '/', icon: 'nsgo' },
@@ -151,16 +148,7 @@ export default defineProduct({
 						templateColors,
 					),
 				},
-				{
-					type: 'end',
-					logo: 'nsgo',
-					title: 'Built on NSGo',
-					text: 'NSGo TSX is a Go module beside NSGo. NSGo’s guides cover everything TSX shares with Go apps: layout, styles, building and publishing.',
-					actions: [
-						{ label: 'NSGo', href: '/' },
-						{ label: 'NSGo docs', href: '/docs/' },
-					],
-				},
+				startBuilding,
 			],
 			zh: [
 				{
@@ -230,16 +218,7 @@ export default defineProduct({
 						templateColors,
 					),
 				},
-				{
-					type: 'end',
-					logo: 'nsgo',
-					title: '基于 NSGo',
-					text: 'NSGo TSX 是 NSGo 旁边的一个 Go 模块。TSX 与 Go 应用共通的内容，布局、样式、构建和发布，都在 NSGo 的指南里。',
-					actions: [
-						{ label: 'NSGo', href: '/' },
-						{ label: 'NSGo 文档', href: '/docs/' },
-					],
-				},
+				startBuilding,
 			],
 		},
 	},

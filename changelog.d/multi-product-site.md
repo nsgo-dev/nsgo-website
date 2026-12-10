@@ -6,5 +6,4 @@
 ### Changed
 
 - Fetch each product's docs from its own repository when the site builds. (#13 by @oneo-me)
-- Lead the header with links to the home page's sections, then the benchmarks, docs, demo, community, feedback and sponsors. (#13 by @oneo-me)
 - Load documentation and community pages on demand as per-page JSON instead of bundling every page into the client script. (#13 by @oneo-me)

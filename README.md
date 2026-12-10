@@ -55,7 +55,7 @@ The site runs at <http://localhost:4321/>. Search works in `bun run build` follo
 
 | Variable | Used for |
 | --- | --- |
-| `GITHUB_TOKEN` or `GH_TOKEN` | Cloning private docs repositories and reading star counts and roadmaps from GitHub; falls back to `gh auth token` |
+| `GITHUB_TOKEN` or `GH_TOKEN` | Cloning private docs repositories and reading star counts from GitHub; falls back to `gh auth token` |
 | `NSGO_WEBSITE_REPOS` | A folder of local checkouts, as `<folder>/<owner>/<name>`, whose docs are read in place of a clone |
 
 The site's products are listed in [`source/site.config.ts`](source/site.config.ts); each product's words, navigation and home page live in its `source/products/<id>/product.ts`.

@@ -7,8 +7,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import type { ProductOptions, SiteOptions } from './config';
+import { token } from './github';
 import { repoOf } from './resolve';
-import { token } from './roadmap';
 
 export interface DocsSource {
 	owner: string;

@@ -1,5 +1,6 @@
 import type { Section } from '../../../src/kit/config';
 import type { SiteLang } from '../../../src/locales';
+import { startBuilding } from './start-building';
 
 interface SectionCopy {
   features: {
@@ -12,12 +13,6 @@ interface SectionCopy {
     title: string;
     text: string;
     items: [string, string][];
-  };
-  end: {
-    title: string;
-    text: string;
-    getStarted: string;
-    liveDemo: string;
   };
 }
 
@@ -48,12 +43,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['Embeds anywhere', 'Put an NSGo view inside an iOS, Android, desktop or web app.'],
       ],
     },
-    end: {
-      title: 'Start building with NSGo.',
-      text: 'Follow the guide to install the tool and create your first app.',
-      getStarted: 'Get started',
-      liveDemo: 'Try the live demo',
-    },
   },
   zh: {
     features: {
@@ -77,12 +66,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['细粒度更新', '按下按钮，只有读取计数的那段文本会变。'],
         ['随处嵌入', '把 NSGo 视图放进 iOS、Android、桌面或 Web 应用。'],
       ],
-    },
-    end: {
-      title: '开始用 NSGo 构建',
-      text: '跟着指南安装工具，创建你的第一个应用。',
-      getStarted: '快速开始',
-      liveDemo: '在线体验',
     },
   },
   'zh-tw': {
@@ -108,12 +91,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['隨處嵌入', '可將 NSGo 視圖嵌入 iOS、Android、桌面或 Web 應用中。'],
       ],
     },
-    end: {
-      title: '開始用 NSGo 打造應用',
-      text: '跟著指南安裝工具，建立你的第一個應用。',
-      getStarted: '快速開始',
-      liveDemo: '線上體驗',
-    },
   },
   ja: {
     features: {
@@ -137,12 +114,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['きめ細かな更新', 'ボタンを押しても、カウントを読むテキスト 1 箇所だけが更新されます。'],
         ['どこにでも埋め込み可能', 'iOS、Android、デスクトップ、Web アプリの中に NSGo ビューを配置できます。'],
       ],
-    },
-    end: {
-      title: 'NSGo で開発を始めよう。',
-      text: 'ガイドに沿ってツールをインストールし、最初のアプリを作りましょう。',
-      getStarted: 'はじめる',
-      liveDemo: 'ライブデモを試す',
     },
   },
   ko: {
@@ -168,12 +139,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['어디서나 임베드', 'iOS, Android, 데스크톱, 웹 앱 안에 NSGo 뷰를 바로 넣을 수 있습니다.'],
       ],
     },
-    end: {
-      title: 'NSGo로 시작해 보세요.',
-      text: '가이드를 따라 도구를 설치하고 첫 앱을 만들어 보세요.',
-      getStarted: '시작하기',
-      liveDemo: '라이브 데모 체험',
-    },
   },
   es: {
     features: {
@@ -197,12 +162,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['Actualizaciones precisas', 'Al pulsar solo cambia el texto que lee el contador.'],
         ['Incrústalo donde quieras', 'Coloca una vista NSGo dentro de una app de iOS, Android, escritorio o web.'],
       ],
-    },
-    end: {
-      title: 'Empieza a construir con NSGo.',
-      text: 'Sigue la guía para instalar la herramienta y crear tu primera app.',
-      getStarted: 'Comenzar',
-      liveDemo: 'Probar demo en vivo',
     },
   },
   fr: {
@@ -228,12 +187,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['Intégrable partout', 'Insérez une vue NSGo dans une app iOS, Android, bureau ou web.'],
       ],
     },
-    end: {
-      title: 'Commencez à construire avec NSGo.',
-      text: 'Suivez le guide pour installer l’outil et créer votre première app.',
-      getStarted: 'Démarrer',
-      liveDemo: 'Essayer la démo',
-    },
   },
   de: {
     features: {
@@ -257,12 +210,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['Feingranulare Updates', 'Ein Klick ändert genau den einen Text, der den Zähler liest.'],
         ['Überall einbettbar', 'Setze eine NSGo-View in jede iOS-, Android-, Desktop- oder Web-App ein.'],
       ],
-    },
-    end: {
-      title: 'Starte dein Projekt mit NSGo.',
-      text: 'Folge dem Leitfaden, installiere das Tool und erstelle deine erste App.',
-      getStarted: 'Loslegen',
-      liveDemo: 'Live-Demo testen',
     },
   },
   pt: {
@@ -288,12 +235,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['Embuta em qualquer lugar', 'Coloque uma view NSGo dentro de um app iOS, Android, desktop ou web.'],
       ],
     },
-    end: {
-      title: 'Comece a criar com NSGo.',
-      text: 'Siga o guia para instalar a ferramenta e criar seu primeiro app.',
-      getStarted: 'Começar',
-      liveDemo: 'Testar demo ao vivo',
-    },
   },
   ru: {
     features: {
@@ -317,12 +258,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['Точечные обновления', 'Нажатие обновляет только тот текст, который читает счётчик.'],
         ['Встраивается куда угодно', 'Поместите NSGo-представление внутрь iOS-, Android-, десктопного или веб-приложения.'],
       ],
-    },
-    end: {
-      title: 'Начните разработку с NSGo.',
-      text: 'Следуйте руководству, чтобы установить инструмент и создать первое приложение.',
-      getStarted: 'Начать',
-      liveDemo: 'Открыть демо',
     },
   },
   it: {
@@ -348,12 +283,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['Integrabile ovunque', 'Inserisci una vista NSGo in un’app iOS, Android, desktop o web.'],
       ],
     },
-    end: {
-      title: 'Inizia a creare con NSGo.',
-      text: 'Segui la guida per installare lo strumento e creare la tua prima app.',
-      getStarted: 'Inizia',
-      liveDemo: 'Prova la demo dal vivo',
-    },
   },
   vi: {
     features: {
@@ -377,12 +306,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['Cập nhật chi tiết', 'Nhấn nút chỉ làm thay đổi đúng đoạn chữ đang đọc bộ đếm.'],
         ['Nhúng ở mọi nơi', 'Đặt giao diện NSGo vào bên trong ứng dụng iOS, Android, máy tính hoặc web.'],
       ],
-    },
-    end: {
-      title: 'Bắt đầu xây dựng với NSGo.',
-      text: 'Làm theo hướng dẫn để cài đặt công cụ và tạo ứng dụng đầu tiên.',
-      getStarted: 'Bắt đầu',
-      liveDemo: 'Thử bản demo trực tiếp',
     },
   },
   id: {
@@ -408,12 +331,6 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['Mudah disematkan di mana saja', 'Masukkan tampilan NSGo ke dalam aplikasi iOS, Android, desktop, atau web.'],
       ],
     },
-    end: {
-      title: 'Mulai membangun dengan NSGo.',
-      text: 'Ikuti panduan untuk memasang alat dan membuat aplikasi pertama Anda.',
-      getStarted: 'Mulai',
-      liveDemo: 'Coba demo langsung',
-    },
   },
   tr: {
     features: {
@@ -438,16 +355,10 @@ const COPY: Record<SiteLang, SectionCopy> = {
         ['Her yere gömülebilir', 'Bir NSGo görünümünü iOS, Android, masaüstü veya web uygulamasına yerleştirin.'],
       ],
     },
-    end: {
-      title: 'NSGo ile geliştirmeye başlayın.',
-      text: 'Aracı kurmak ve ilk uygulamanızı oluşturmak için kılavuzu izleyin.',
-      getStarted: 'Başlayın',
-      liveDemo: 'Canlı demoyu deneyin',
-    },
   },
 };
 
-export function buildHomeSections(repo: string, gallery: string, goApp: string): Record<SiteLang, Section[]> {
+export function buildHomeSections(goApp: string): Record<SiteLang, Section[]> {
   return Object.fromEntries(
     (Object.entries(COPY) as [SiteLang, SectionCopy][]).map(([lang, c]) => [
       lang,
@@ -470,17 +381,7 @@ export function buildHomeSections(repo: string, gallery: string, goApp: string):
           code: { lang: 'go', code: goApp },
         },
         { type: 'component', component: './products/nsgo/components/home/Workflow.tsx' },
-        {
-          type: 'end',
-          logo: 'nsgo',
-          title: c.end.title,
-          text: c.end.text,
-          actions: [
-            { label: c.end.getStarted, href: 'docs/getting-started/' },
-            { label: c.end.liveDemo, href: gallery },
-            { label: 'GitHub', href: repo, icon: 'github' },
-          ],
-        },
+        startBuilding,
       ] satisfies Section[],
     ]),
   ) as Record<SiteLang, Section[]>;

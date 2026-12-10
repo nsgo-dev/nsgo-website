@@ -1,7 +1,7 @@
-// The repository's star count for the header, read once per build like the
-// roadmap; the header falls back to its label when GitHub cannot answer.
+// The repository's star count for the header, read once per build;
+// the header falls back to its label when GitHub cannot answer.
+import { token } from './github';
 import { repoOf } from './resolve';
-import { token } from './roadmap';
 
 async function fetchStars(repo: string): Promise<number | undefined> {
 	const { owner, name } = repoOf(repo);

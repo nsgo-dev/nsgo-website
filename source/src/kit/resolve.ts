@@ -44,7 +44,7 @@ export function localize<T>(value: T, lang: Lang, fallback: Lang = lang): Unloca
 }
 
 /** Words that cannot be a product's id, being paths of the site. */
-const RESERVED = new Set(['docs', 'community', 'benchmarks', 'roadmap', 'sponsors', 'share', 'pagefind', 'gallery', 'live', 'assets', '404']);
+const RESERVED = new Set(['docs', 'community', 'benchmarks', 'sponsors', 'share', 'pagefind', 'gallery', 'live', 'assets', '404']);
 
 /** The site's products, checked: the first is served at the root. */
 export function productsOf(options: SiteOptions): ProductOptions[] {
@@ -107,15 +107,6 @@ export interface ResolvedHome extends Omit<Unlocalized<HomeContent>, 'actions' |
 	sections: ResolvedSection[];
 }
 
-export interface ResolvedRoadmap {
-	owner: string;
-	name: string;
-	tracking: number;
-	url: string;
-	ref: string;
-	description: string;
-}
-
 export type ResolvedSponsor = Unlocalized<Sponsor>;
 
 export interface ResolvedSponsors {
@@ -169,8 +160,7 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 	const t: UI = merge(locale.ui, loc(options.strings as Localized<Strings> | undefined));
 	const branch = options.branch ?? 'main';
 	const repo = options.repo.replace(/\/$/, '');
-	const feedback = options.feedback === false ? undefined : (options.feedback ?? `${repo}/issues`);
-	const changelog = options.changelog === false ? undefined : (options.changelog ?? `${repo}/blob/${branch}/CHANGELOG.md`);
+	const feedback = options.feedback === false ? undefined : (options.feedback ?? `${repo}/issues/new/choose`);
 	const docsEntry = options.docs === false ? undefined : (options.docs?.entry ?? 'docs/');
 
 	const link = (l: Link): ResolvedLink => {
@@ -186,22 +176,6 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 			{ label: 'GitHub', href: repo, icon: 'github' },
 		];
 		return { ...h, actions, sections: (h.sections ?? []) as ResolvedSection[] };
-	})();
-
-	const roadmap: ResolvedRoadmap | false = (() => {
-		if (!options.roadmap) return false;
-		const r = options.roadmap;
-		const own = repoOf(repo);
-		const owner = r.owner ?? own.owner;
-		const name = r.name ?? own.name;
-		return {
-			owner,
-			name,
-			tracking: r.tracking,
-			url: `https://github.com/${owner}/${name}/issues/${r.tracking}`,
-			ref: `${name}#${r.tracking}`,
-			description: r.description ? loc(r.description) : t.roadmap.description(options.name),
-		};
 	})();
 
 	const sponsors: ResolvedSponsors | false = (() => {
@@ -227,18 +201,28 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 	const accounts = (options.accounts ?? []).map(link);
 
 	const hasFeatures = home && home.sections.some((s) => 'id' in s && s.id === 'features');
-	// The package's own links by name; each is left out where the site has no such part.
+	// The benchmarks and the sponsors are the site's: products without a page of their own share the first product's.
+	const main = site.products[0];
+	const benchmarksPath = main.pages?.includes('benchmarks/') ? '/benchmarks/' : undefined;
+	const sponsorsPath = sponsors ? 'sponsors/' : main.sponsors ? '/sponsors/' : undefined;
+	const docsLink = docsEntry ? [link({ label: t.nav.docs, href: docsEntry })] : [];
+	const sponsorsLink = sponsorsPath ? link({ label: t.nav.sponsors, href: sponsorsPath }) : undefined;
+
 	const builtin: Record<BuiltinNav, ResolvedNav[]> = {
 		features: hasFeatures ? [link({ label: t.nav.features, href: '#features' })] : [],
-		docs: docsEntry ? [link({ label: t.nav.docs, href: docsEntry })] : [],
-		roadmap: roadmap ? [link({ label: t.nav.roadmap, href: 'roadmap/' })] : [],
-		community: community.length ? [{ label: t.nav.community, links: community }] : [],
-		feedback: feedback ? [link({ label: t.nav.feedback, href: feedback })] : [],
-		sponsors: sponsors ? [link({ label: t.nav.sponsors, href: 'sponsors/' })] : [],
+		benchmarks: benchmarksPath ? [link({ label: t.nav.benchmarks, href: benchmarksPath })] : [],
 	};
-	const nav: ResolvedNav[] = (options.nav ?? (Object.keys(builtin) as BuiltinNav[])).flatMap((n: NavItem): ResolvedNav[] =>
-		typeof n === 'string' ? builtin[n] : 'links' in n ? [{ label: loc(n.label), links: n.links.map(link) }] : [link({ label: n.label, href: n.href })],
-	);
+	const isJump = (n: NavItem) => n === 'features' || (typeof n !== 'string' && 'href' in n && typeof n.href === 'string' && n.href.startsWith('#'));
+	const own = options.nav ?? ['features'];
+	const nav: ResolvedNav[] = [
+		...[...own.filter(isJump), ...own.filter((n) => !isJump(n))].flatMap((n: NavItem): ResolvedNav[] =>
+			typeof n === 'string' ? builtin[n] : 'links' in n ? [{ label: loc(n.label), links: n.links.map(link) }] : [link({ label: n.label, href: n.href })],
+		),
+		...docsLink,
+		...(community.length ? [{ label: t.nav.community, links: community }] : []),
+		...(feedback ? [link({ label: t.nav.feedback, href: feedback })] : []),
+		...(sponsorsLink ? [sponsorsLink] : []),
+	];
 
 	const f = options.footer ?? {};
 	const footer = {
@@ -249,17 +233,9 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 				: f.license
 					? { label: loc(f.license.label), href: f.license.href }
 					: { label: t.license, href: `${repo}/blob/${branch}/LICENSE` },
-		links: (
-			f.links ?? [
-				...(docsEntry ? [{ label: t.nav.docs, href: docsEntry }] : []),
-				...(roadmap ? [{ label: t.nav.roadmap, href: 'roadmap/' }] : []),
-				...(feedback ? [{ label: t.nav.feedback, href: feedback }] : []),
-				...(changelog ? [{ label: t.nav.changelog, href: changelog }] : []),
-				{ label: 'GitHub', href: repo },
-			]
-		).map(link),
-		/** At the end of the row, after the links, whatever they are. */
-		sponsors: sponsors ? link({ label: t.nav.sponsors, href: 'sponsors/' }) : undefined,
+		links: [...docsLink, link({ label: 'GitHub', href: repo })],
+		/** At the end of the row, with its heart. */
+		sponsors: sponsorsLink,
 	};
 
 	const root = base.replace(/\/$/, '');
@@ -282,19 +258,17 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 		branch,
 		editLink: options.editLink ?? true,
 		feedback,
-		changelog,
 		nav,
 		community,
 		accounts,
 		home,
-		roadmap,
 		sponsors,
 		footer,
 		paths: {
 			home: at(''),
 			docs: docsEntry ? at(docsEntry) : undefined,
-			roadmap: at('roadmap/'),
-			sponsors: at('sponsors/'),
+			/** The sponsors page its links open: its own, or the first product's. */
+			sponsors: sponsorsLink?.href,
 		},
 	};
 }

@@ -2,6 +2,7 @@
 // nsgo-dev/nsgo-rich's docs/public/. Every fact comes from the project's
 // README, NOTICE and docs; keep both languages saying the same thing.
 import { defineProduct } from '../../src/kit/config';
+import { startBuilding } from '../nsgo/lib/start-building';
 
 const repo = 'https://github.com/nsgo-dev/nsgo-rich';
 const reference = 'https://pkg.go.dev/github.com/nsgo-dev/nsgo-rich';
@@ -61,12 +62,9 @@ export default defineProduct({
 	repo,
 	nav: [
 		'features',
-		'docs',
 		{ label: { en: 'Usage', zh: '用法' }, href: '#usage' },
 		{ label: 'TSX', href: '#tsx' },
 		{ label: { en: 'Platforms', zh: '平台' }, href: '#platforms' },
-		'community',
-		'feedback',
 	],
 	community: [
 		{ label: 'NSGo', note: { en: 'The UI engine NSGo Rich draws in', zh: 'NSGo Rich 所在的 UI 引擎' }, href: '/', icon: 'nsgo' },
@@ -178,16 +176,7 @@ export default defineProduct({
 						platformColors,
 					),
 				},
-				{
-					type: 'end',
-					logo: 'nsgo',
-					title: 'Built for NSGo',
-					text: 'NSGo Rich plugs into NSGo’s text views and TSX. NSGo is a cross-platform native UI engine with a Go backend.',
-					actions: [
-						{ label: 'NSGo website', href: '/' },
-						{ label: 'GitHub', href: repo, icon: 'github' },
-					],
-				},
+				startBuilding,
 			],
 			zh: [
 				{
@@ -273,16 +262,7 @@ export default defineProduct({
 						platformColors,
 					),
 				},
-				{
-					type: 'end',
-					logo: 'nsgo',
-					title: '为 NSGo 而建',
-					text: 'NSGo Rich 接入 NSGo 的文本视图和 TSX。NSGo 是以 Go 为后端的跨平台原生 UI 引擎。',
-					actions: [
-						{ label: 'NSGo 官网', href: '/' },
-						{ label: 'GitHub', href: repo, icon: 'github' },
-					],
-				},
+				startBuilding,
 			],
 		},
 	},

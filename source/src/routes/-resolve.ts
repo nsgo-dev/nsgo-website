@@ -19,7 +19,7 @@ import { pageHead } from '../seo';
 import { communityPostJsonLd } from './-helpers';
 
 export type PageData = { product: string; lang: SiteLang; pathname: string } & (
-	| { kind: 'home' | 'roadmap' | 'sponsors' }
+	| { kind: 'home' | 'sponsors' }
 	| { kind: 'docs'; doc: DocPageData; sidebar: SidebarEntry[] }
 	| { kind: 'page'; page: string; title: string; description: string }
 	| { kind: 'community'; posts: CommunityPostSummary[] }
@@ -45,7 +45,6 @@ export async function resolvePage(path: string): Promise<PageData> {
 		if (!loaded) throw notFound();
 		return { ...at, kind: 'docs', doc: loaded.doc, sidebar: loaded.sidebar };
 	}
-	if (rest === 'roadmap' && s.roadmap) return { ...at, kind: 'roadmap' };
 	if (rest === 'sponsors' && s.sponsors) return { ...at, kind: 'sponsors' };
 	const loadMeta = productPageMeta[product]?.[rest];
 	if (loadMeta) {
@@ -73,8 +72,6 @@ export function headOf(data: PageData) {
 			return pageHead({ ...base, title: s.title, description: s.description, kind: 'home' });
 		case 'docs':
 			return pageHead({ ...base, title: data.doc.title, description: data.doc.description, kind: 'docs' });
-		case 'roadmap':
-			return pageHead({ ...base, title: s.t.roadmap.title, description: s.roadmap ? s.roadmap.description : s.description });
 		case 'sponsors':
 			return pageHead({ ...base, title: s.t.sponsors.title, description: s.sponsors ? s.sponsors.description : s.description });
 		case 'page':
