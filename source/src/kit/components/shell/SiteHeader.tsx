@@ -3,8 +3,8 @@ import type { JSX } from '@solidjs/web';
 import { createMemo, For, Show } from 'solid-js';
 import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
-import { locales, type Lang } from '../../locales';
-import { langs, products, stars, useSite } from '../../site';
+import type { Lang } from '../../locales';
+import { langs, products, starsIn, useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import { colors, languageChoices, themeChoices } from './choices';
@@ -31,9 +31,7 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 	const current = (href: string) =>
 		!href.includes('#') && norm(href) !== norm(s().paths.home) && norm(props.pathname).startsWith(norm(href));
 
-	const starLabel = createMemo(() =>
-		stars[s().id] === undefined ? undefined : new Intl.NumberFormat(locales[props.lang].tag, { notation: 'compact' }).format(stars[s().id]!),
-	);
+	const starLabel = createMemo(() => starsIn(s().repo, props.lang));
 
 	return (
 		<header class="site-header" data-scrolled={shell.scrolled() ? '' : undefined}>

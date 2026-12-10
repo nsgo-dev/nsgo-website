@@ -2,7 +2,7 @@
 declare module 'virtual:nsgo-website/options' {
 	const options: import('./config').SiteOptions;
 	export default options;
-	/** Each product's repository's stars, by its id. */
+	/** The stars of each product's repository, by its address without a trailing slash. */
 	export const stars: Record<string, number | undefined>;
 	/** Each product's roadmap, by its id. */
 	export const roadmaps: Record<string, import('./roadmap').Roadmap | undefined>;

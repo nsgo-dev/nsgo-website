@@ -1,15 +1,15 @@
 // The header's menu of the site's products, opened from the current
-// product's name beside its logo: each product's logo, name and tagline,
-// leading to its home page in the page's language, then the products with
-// sites of their own, opened in a new tab.
+// product's name beside its logo: each product's app icon, name, stars and
+// tagline, leading to its home page in the page's language. The products with
+// sites of their own, opened in a new tab, come right after the first one.
 import type { JSX } from '@solidjs/web';
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/solid/popover';
 import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
-import { localize } from '../../resolve';
-import { first, productLinks, products, sites } from '../../site';
+import { localize, type Resolved } from '../../resolve';
+import { first, productLinks, products, sites, starsIn, url } from '../../site';
 import { SiteLink } from '../Link';
 
 export interface ProductMenuProps {
@@ -22,6 +22,12 @@ export interface ProductMenuProps {
 	onNavigate?: () => void;
 }
 
+/** The product's app icon, or its logo when it has none. */
+function appIcon(s: Resolved): string {
+	const icon = products.find((p) => p.id === s.id)?.appleTouchIcon;
+	return icon ? url(`${s.prefix}${icon.replace(/^\//, '')}`) : images[s.logo];
+}
+
 export function ProductMenu(props: ProductMenuProps): JSX.Element {
 	const [open, setOpen] = createSignal(false);
 	const items = createMemo(() => products.map((p) => sites[p.id][props.lang]));
@@ -31,6 +37,32 @@ export function ProductMenu(props: ProductMenuProps): JSX.Element {
 		props.onNavigate?.();
 	};
 
+	const heading = (name: string, repo?: string) => (
+		<span class="product-heading">
+			<span class="product-name">{name}</span>
+			<Show when={repo && starsIn(repo, props.lang)}>
+				{(count) => (
+					<span class="product-stars">
+						<KitIcon name="star" size="0.75rem" />
+						{count()}
+					</span>
+				)}
+			</Show>
+		</span>
+	);
+	const item = (s: Resolved) => (
+		<SiteLink href={s.paths.home} aria-current={s.id === props.current ? 'page' : undefined} onClick={close}>
+			<img class="product-logo" src={appIcon(s)} alt="" width={32} height={32} />
+			<span class="nav-text">
+				{heading(s.name, s.repo)}
+				<Show when={s.tagline}>{(tagline) => <span class="nav-note">{tagline()}</span>}</Show>
+			</span>
+			<Show when={s.id === props.current}>
+				<KitIcon name="approve-check" size="1rem" class="product-check" />
+			</Show>
+		</SiteLink>
+	);
+
 	return (
 		<div class="nav-menu product-menu">
 			<Popover open={open()} onOpenChange={(next) => setOpen(next)}>
@@ -39,37 +71,20 @@ export function ProductMenu(props: ProductMenuProps): JSX.Element {
 					<KitIcon name="down-caret" size="1rem" class="caret" />
 				</PopoverTrigger>
 				<PopoverContent inline class="nav-list product-list">
-					<p class="product-list-label">{props.label}</p>
-					<For each={items()}>
-						{(s) => (
-							<SiteLink
-								href={s.paths.home}
-								aria-current={s.id === props.current ? 'page' : undefined}
-								onClick={close}
-							>
-								<img class="product-logo" src={images[s.logo]} alt="" width={32} height={32} />
-								<span class="nav-text">
-									<span class="product-name">{s.name}</span>
-									<Show when={s.tagline}>{(tagline) => <span class="nav-note">{tagline()}</span>}</Show>
-								</span>
-								<Show when={s.id === props.current}>
-									<KitIcon name="approve-check" size="1rem" class="product-check" />
-								</Show>
-							</SiteLink>
-						)}
-					</For>
+					{item(items()[0])}
 					<For each={links()}>
 						{(p) => (
 							<SiteLink href={p.href} external onClick={close}>
 								<img class="product-logo" src={images[p.logo]} alt="" width={32} height={32} />
 								<span class="nav-text">
-									<span class="product-name">{p.name}</span>
+									{heading(p.name, p.repo)}
 									<Show when={p.tagline}>{(tagline) => <span class="nav-note">{tagline()}</span>}</Show>
 								</span>
 								<KitIcon name="external" size="0.8rem" class="external" />
 							</SiteLink>
 						)}
 					</For>
+					<For each={items().slice(1)}>{item}</For>
 				</PopoverContent>
 			</Popover>
 		</div>
