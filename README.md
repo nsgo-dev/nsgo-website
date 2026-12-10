@@ -76,6 +76,7 @@ bun run build        # typecheck, build the gallery and live previews, prerender
 bun run gallery      # build only the gallery
 bun run live         # build only the docs' live previews
 bun run screenshots  # retake the home page's gallery screenshots after bun run gallery, needs macOS and Chrome
+bun run share-cards  # redraw every product's 1200×630 share cards, needs Chrome
 bun run preview      # preview the built static dist/ locally
 bun test             # unit tests
 sh scripts/test-install.sh  # install.sh against fake releases, needs python3

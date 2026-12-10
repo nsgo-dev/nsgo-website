@@ -15,7 +15,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 | `source/src/routes/` | One splat route that resolves language, product and page (`-resolve.ts`) and renders its view (`-page.tsx`), plus the index and 404 routes |
 | `source/src/components/`, `source/src/lib/` | The site's own parts: community posts, RSS, `llms.txt`, versions, visit statistics, live-box Markdown helper |
 | `source/src/pages.ts` | The products' own pages, such as NSGo's benchmarks |
-| `source/scripts/` | The build: NSGo's gallery and the docs' live app compiled to wasm from nsgo's clone, the gallery's loader and platform frame, then the pages; also the home page's gallery screenshots |
+| `source/scripts/` | The build: NSGo's gallery and the docs' live app compiled to wasm from nsgo's clone, the gallery's loader and platform frame, then the pages; also the home page's gallery screenshots and every product's share cards |
 | `source/src/scripts/live.ts` | The browser script that mounts the docs' live boxes |
 | `docs/community/` | Community posts, one folder per language, kept in this repository |
 
