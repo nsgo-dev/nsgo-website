@@ -198,7 +198,7 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 	})();
 
 	const community = (options.community === false ? [] : (options.community ?? nsgoCommunity(t))).map(link);
-	const accounts = (options.accounts ?? []).map(link);
+	const accounts = (site.accounts ?? []).map(link);
 
 	// The benchmarks and the sponsors are the site's: products without a page of their own share the first product's.
 	const main = site.products[0];
@@ -291,10 +291,11 @@ export function assetsOf(site: SiteOptions): { components: string[]; images: str
 	const images = new Set<string>();
 	const icons = new Set<string>(['languages', 'globe', 'sun', 'moon', 'monitor']);
 	for (const p of site.productLinks ?? []) images.add(p.logo);
+	for (const a of site.accounts ?? []) if (a.avatar) images.add(a.avatar);
 	for (const options of site.products) {
 		images.add(options.logo);
 		for (const i of options.icons ?? []) icons.add(i);
-		const links: Link[] = [...(options.accounts ?? []), ...(options.community || [])];
+		const links: Link[] = [...(options.community || [])];
 		for (const n of options.nav ?? []) if (typeof n !== 'string' && 'links' in n) links.push(...n.links);
 		for (const l of links) if (l.avatar) images.add(l.avatar);
 		if (options.sponsors) {
