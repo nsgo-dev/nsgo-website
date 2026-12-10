@@ -20,7 +20,7 @@ export const website = path.resolve(path.dirname(fileURLToPath(import.meta.url))
 // previews, game for its playable examples), fetched once per build process.
 const WHOLE_REPOS = { nsgo: [WHOLE_REPO], game: [WHOLE_REPO] };
 
-// fetchProductRepo returns a product's checkout, whole at its latest release:
+// fetchProductRepo returns a product's checkout, whole at its latest commit:
 // the one in NSGO_WEBSITE_REPOS, else the clone the docs come from, so the
 // built web apps and the pages showing them are of one commit.
 export function fetchProductRepo(id) {
@@ -28,7 +28,7 @@ export function fetchProductRepo(id) {
   return repoDirOf(site.products.find((p) => p.id === id), website);
 }
 
-// fetchNsgo returns nsgo's checkout, whole at its latest release.
+// fetchNsgo returns nsgo's checkout, whole at its latest commit.
 export function fetchNsgo() {
   return fetchProductRepo('nsgo');
 }

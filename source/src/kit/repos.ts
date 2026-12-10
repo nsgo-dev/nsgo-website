@@ -1,8 +1,8 @@
 // The products' docs live in their own repositories: before the site builds,
 // each repository is cloned shallow and sparse into .cache/repos/, holding
-// only its docs folder and what else the site reads from it, at its latest
-// release, or its branch's latest commit while it has none. A build fetches
-// them again; the dev server reuses a clone it has.
+// only its docs folder and what else the site reads from it, at its branch's
+// latest commit. A build fetches them again; the dev server reuses a clone it
+// has.
 // NSGO_WEBSITE_REPOS names a folder of local checkouts, as
 // <folder>/<owner>/<name>, read in place instead.
 import { execFileSync } from 'node:child_process';
@@ -78,26 +78,24 @@ export function releaseTag(refs: string): string | undefined {
 	return pickLatestVersion(tags) ?? undefined;
 }
 
-/** The tag or branch a product's docs are at, for links to its files: the clone's release, else its branch. */
-export function docsRefOf(source: DocsSource, rootDir: string): string {
-	if (localCheckout(source)) return source.branch;
-	try {
-		return releaseTag(git(['show-ref', '--tags'], cloneDir(rootDir, source))) ?? source.branch;
-	} catch {
-		// show-ref fails when there are no tags.
-		return source.branch;
-	}
+/** The branch a product's docs are at, for links to its files. */
+export function docsRefOf(source: DocsSource): string {
+	return source.branch;
 }
 
-/** The latest stable release tag (vX.Y.Z) of a product's repository on disk, or undefined when it has none. */
+/** The latest stable release tag (vX.Y.Z) of a product's repository, or undefined when it has none. */
 export function releaseOf(product: ProductOptions, rootDir: string): string | undefined {
 	const dir = repoDirOf(product, rootDir);
 	if (!dir) return undefined;
 	try {
-		return releaseTag(git(['show-ref', '--tags'], dir));
+		return releaseTag(git(['ls-remote', '--tags', 'origin'], dir));
 	} catch {
-		// show-ref fails when the clone is missing or has no tags.
-		return undefined;
+		try {
+			return releaseTag(git(['show-ref', '--tags'], dir));
+		} catch {
+			// show-ref fails when the clone is missing or has no tags.
+			return undefined;
+		}
 	}
 }
 
@@ -129,21 +127,18 @@ export function fetchDocs(
 		const dir = cloneDir(rootDir, source);
 		const label = `${source.owner}/${source.name}`;
 		const url = `https://github.com/${label}.git`;
-		const latest = () => releaseTag(git(['ls-remote', '--tags', url])) ?? source.branch;
 		try {
 			if (!existsSync(path.join(dir, '.git'))) {
 				mkdirSync(path.dirname(dir), { recursive: true });
-				git(['clone', '--quiet', '--depth', '1', '--filter=blob:none', '--sparse', '--branch', latest(), url, dir]);
+				git(['clone', '--quiet', '--depth', '1', '--filter=blob:none', '--sparse', '--branch', source.branch, url, dir]);
 			} else if (refresh) {
-				const ref = latest();
-				// The tag is kept, as docsRefOf reads it.
-				git(['fetch', '--quiet', '--depth', '1', '--force', 'origin', ref === source.branch ? ref : `refs/tags/${ref}:refs/tags/${ref}`], dir);
+				git(['fetch', '--quiet', '--depth', '1', 'origin', source.branch], dir);
 				git(['reset', '--quiet', '--hard', 'FETCH_HEAD'], dir);
 			} else if (!dirs.has(WHOLE_REPO) && [...dirs].every((d) => existsSync(path.join(dir, d)))) {
 				continue;
 			}
 			git(dirs.has(WHOLE_REPO) ? ['sparse-checkout', 'disable'] : ['sparse-checkout', 'set', ...dirs], dir);
-			console.log(`[docs] ${label}@${docsRefOf(source, rootDir)}: ${[...dirs].join(', ')}`);
+			console.log(`[docs] ${label}@${docsRefOf(source)}: ${[...dirs].join(', ')}`);
 		} catch (error) {
 			const message = error instanceof Error && 'stderr' in error ? String((error as { stderr: unknown }).stderr).trim() : String(error);
 			throw new Error(`nsgo-website: could not fetch the docs of ${label}: ${message}`);

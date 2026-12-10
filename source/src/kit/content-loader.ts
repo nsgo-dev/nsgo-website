@@ -290,7 +290,7 @@ export class ContentStore {
 		}
 		const rawDocs = scanDocs(dir, this.langs);
 		const repoUrl = `https://github.com/${source.owner}/${source.name}`;
-		const ref = docsRefOf(source, this.rootDir);
+		const ref = docsRefOf(source);
 		const repo = `${repoUrl}/blob/${ref}/${source.dir}`;
 		const sidebarItems =
 			(product.docs && product.docs.sidebar) ||
