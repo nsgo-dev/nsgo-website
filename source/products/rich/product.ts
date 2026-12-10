@@ -1,7 +1,6 @@
-// NSGo Rich's product of the site, at /rich/: its home page, with no docs of
-// its own, since the repository keeps everything in its README. Every fact
-// comes from nsgo-dev/nsgo-rich's README and NOTICE; keep both languages
-// saying the same thing.
+// NSGo Rich's product of the site, at /rich/: its home page and the docs of
+// nsgo-dev/nsgo-rich's docs/public/. Every fact comes from the project's
+// README, NOTICE and docs; keep both languages saying the same thing.
 import { defineProduct } from '../../src/kit/config';
 
 const repo = 'https://github.com/nsgo-dev/nsgo-rich';
@@ -62,6 +61,7 @@ export default defineProduct({
 	repo,
 	nav: [
 		'features',
+		'docs',
 		{ label: { en: 'Usage', zh: '用法' }, href: '#usage' },
 		{ label: 'TSX', href: '#tsx' },
 		{ label: { en: 'Platforms', zh: '平台' }, href: '#platforms' },
@@ -73,8 +73,6 @@ export default defineProduct({
 		{ label: { en: 'NSGo Telegram', zh: 'NSGo Telegram 群组' }, note: '@nsgo_dev', href: 'https://t.me/nsgo_dev', icon: 'telegram' },
 		{ label: 'Awesome NSGo', note: { en: 'Apps, libraries and resources', zh: '应用、库和资源' }, href: 'https://awesomensgo.dev/', icon: 'star' },
 	],
-	// The README is the documentation.
-	docs: false,
 	footer: {
 		copyright: '© 2026 ONEO',
 		license: { label: 'Apache-2.0', href: `${repo}/blob/main/LICENSE` },
@@ -86,7 +84,8 @@ export default defineProduct({
 			zh: '为 NSGo 应用绘制 TeX 和 Typst 公式以及 Mermaid 图表，可以放在文本视图的 Markdown 里、单独的视图里，也能在 TSX 中使用。应用只链接实际导入的渲染器。',
 		},
 		actions: [
-			{ label: 'GitHub', href: repo, icon: 'github' },
+			{ label: { en: 'Get started', zh: '开始使用' }, href: 'docs/getting-started/' },
+			{ label: 'GitHub', href: repo, icon: 'github', variant: 'secondary' },
 			{ label: { en: 'Go reference', zh: 'Go 参考文档' }, href: reference, variant: 'secondary' },
 		],
 		chips: {
