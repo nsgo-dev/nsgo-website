@@ -77,6 +77,7 @@ bun run gallery      # 只编译 Gallery
 bun run live         # 只编译文档的实时预览
 bun run preview      # 本地预览构建后的静态 dist/
 bun test             # 单元测试
+sh scripts/test-install.sh  # 用模拟的发布版本测试 install.sh，需要 python3
 ```
 
 改代码前先读 [ARCHITECTURE.md](../../ARCHITECTURE.md)，协作方式见 [AGENTS.md](../../AGENTS.md)。

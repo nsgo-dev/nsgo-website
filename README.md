@@ -77,6 +77,7 @@ bun run gallery      # build only the gallery
 bun run live         # build only the docs' live previews
 bun run preview      # preview the built static dist/ locally
 bun test             # unit tests
+sh scripts/test-install.sh  # install.sh against fake releases, needs python3
 ```
 
 Read [ARCHITECTURE.md](ARCHITECTURE.md) before changing code and [AGENTS.md](AGENTS.md) for how work is done here.

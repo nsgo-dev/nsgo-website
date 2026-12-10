@@ -1,0 +1,42 @@
+name: Install script
+
+# Lints and tests install.sh, served at nsgo.dev/install.sh, when it or its test changes.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - source/products/nsgo/public/install.sh
+      - source/scripts/test-install.sh
+      - .github/workflows/install-script.yml
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: install-script-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test
+    strategy:
+      fail-fast: false
+      matrix:
+        # Linux runs it with dash and macOS with its own sh, BSD tar and shasum.
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint
+        if: runner.os == 'Linux'
+        run: shellcheck source/products/nsgo/public/install.sh source/scripts/test-install.sh
+
+      - name: Install from fake releases served locally
+        run: sh source/scripts/test-install.sh
