@@ -65,6 +65,8 @@ bun run dev
 
 站点预渲染到 `source/dist/`，作为静态文件部署在 GitHub Pages 上 nsgo.dev 的根路径。
 
+发布需手动进行：在 `main` 上运行 [Website 工作流](https://github.com/nsgo-dev/nsgo-website/actions/workflows/website.yml)；各产品存储库的文档、基准测试结果或 Gallery 有更新时，也要再运行一次才会上线。在其他分支上运行只构建，不部署。
+
 ## 开发
 
 在 `source/` 目录运行：

@@ -41,7 +41,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 
 ## Open questions
 
-- How the site is deployed now that the nsgo repository's website workflow no longer builds it.
+None at present.
 
 ## Verification
 
