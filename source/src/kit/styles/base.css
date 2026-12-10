@@ -521,7 +521,7 @@ code {
 	margin-top: 0.5rem;
 }
 
-/* Expressive Code & Shiki dual themes */
+/* Code blocks & Shiki GitHub dual themes */
 .expressive-code {
 	position: relative;
 	font-family: var(--font-mono);
@@ -537,6 +537,9 @@ code {
 }
 
 .expressive-code .frame.has-title .header {
+	display: flex;
+	align-items: center;
+	min-height: 2.5rem;
 	border-bottom: 1px solid var(--border);
 	background-color: var(--surface);
 	color: var(--muted);
@@ -544,7 +547,7 @@ code {
 
 .expressive-code .frame.has-title .title {
 	display: inline-block;
-	padding: 0.5rem 1.25rem;
+	padding: 0.5rem 2.75rem 0.5rem 1.25rem;
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
 	line-height: 1.5;
@@ -587,26 +590,43 @@ code {
 	top: 0.5rem;
 	right: 0.5rem;
 	z-index: 2;
+	display: flex;
+	margin: 0;
 	opacity: 0;
+	pointer-events: none;
 	transition: opacity 0.15s;
+}
+
+.expressive-code .frame.has-title .copy {
+	top: 0.3125rem;
 }
 
 .expressive-code .frame:hover .copy,
 .expressive-code .copy:focus-within,
-.expressive-code .copy button[data-copied] {
+.expressive-code .copy:has(button[data-copied]) {
 	opacity: 1;
+	pointer-events: auto;
+}
+
+@media (hover: none) {
+	.expressive-code .copy {
+		opacity: 1;
+		pointer-events: auto;
+	}
 }
 
 .expressive-code .copy button {
 	position: relative;
 	display: inline-grid;
 	place-items: center;
-	width: 1.75rem;
-	height: 1.75rem;
+	width: 1.875rem;
+	height: 1.875rem;
 	padding: 0;
 	border: 0;
 	border-radius: 0.5rem;
-	background: transparent;
+	background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
 	color: var(--muted);
 	cursor: pointer;
 	transition: background-color 0.15s, color 0.15s;
@@ -614,15 +634,28 @@ code {
 
 .expressive-code .copy button:hover,
 .expressive-code .copy button:focus-visible {
-	background-color: color-mix(in srgb, var(--text) 12%, transparent);
+	background-color: color-mix(in srgb, var(--surface-2) 85%, transparent);
 	color: var(--text);
+}
+
+.expressive-code .copy button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.expressive-code .copy button[data-copied] {
+	color: #3fb950;
+}
+
+:root[data-theme='light'] .expressive-code .copy button[data-copied] {
+	color: #1a7f37;
 }
 
 .expressive-code .copy button::after {
 	content: '';
 	display: block;
-	width: 0.9rem;
-	height: 0.9rem;
+	width: 0.9375rem;
+	height: 0.9375rem;
 	background-color: currentColor;
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M9 9h11v11H9zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center / contain no-repeat;
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M9 9h11v11H9zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center / contain no-repeat;

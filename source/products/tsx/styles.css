@@ -147,20 +147,20 @@
   white-space: pre;
 }
 
-/* One Dark Pro / One Light syntax colors */
-.tsx-mock .is-k { color: #c678dd; }
-.tsx-mock .is-s { color: #98c379; }
-.tsx-mock .is-f { color: #61afef; }
-.tsx-mock .is-t { color: #e06c75; }
-.tsx-mock .is-a { color: #d19a66; }
-.tsx-mock .is-c { color: #d19a66; }
+/* GitHub Dark Default / GitHub Light Default syntax colors */
+.tsx-mock .is-k { color: #ff7b72; }
+.tsx-mock .is-s { color: #a5d6ff; }
+.tsx-mock .is-f { color: #d2a8ff; }
+.tsx-mock .is-t { color: #7ee787; }
+.tsx-mock .is-a,
+.tsx-mock .is-c { color: #79c0ff; }
 
-:root[data-theme='light'] .tsx-mock .is-k { color: #a626a4; }
-:root[data-theme='light'] .tsx-mock .is-s { color: #50a14f; }
-:root[data-theme='light'] .tsx-mock .is-f { color: #4078f2; }
-:root[data-theme='light'] .tsx-mock .is-t { color: #e45649; }
+:root[data-theme='light'] .tsx-mock .is-k { color: #cf222e; }
+:root[data-theme='light'] .tsx-mock .is-s { color: #0a3069; }
+:root[data-theme='light'] .tsx-mock .is-f { color: #8250df; }
+:root[data-theme='light'] .tsx-mock .is-t { color: #116329; }
 :root[data-theme='light'] .tsx-mock .is-a,
-:root[data-theme='light'] .tsx-mock .is-c { color: #986801; }
+:root[data-theme='light'] .tsx-mock .is-c { color: #0550ae; }
 
 /* Titanium iPhone preview beside the editor */
 .tsx-mock__device-wrap {

@@ -109,18 +109,23 @@ export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
 		document.addEventListener('keydown', onKeyDown);
 
 		// Global click handler for markdown code block copy buttons.
+		const copyTimers = new WeakMap<HTMLButtonElement, number>();
 		const onDocClick = (e: MouseEvent) => {
 			const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-copy-code]');
 			if (!btn) return;
 			const code = btn.dataset.copyCode ?? '';
 			void navigator.clipboard?.writeText(code).then(() => {
+				const prevTimer = copyTimers.get(btn);
+				if (prevTimer) window.clearTimeout(prevTimer);
 				btn.setAttribute('data-copied', '');
-				const prevTitle = btn.title;
+				const copyLabel = btn.getAttribute('aria-label') ?? btn.title;
 				if (btn.dataset.copiedLabel) btn.title = btn.dataset.copiedLabel;
-				window.setTimeout(() => {
+				const timer = window.setTimeout(() => {
 					btn.removeAttribute('data-copied');
-					btn.title = prevTitle;
+					btn.title = copyLabel;
+					copyTimers.delete(btn);
 				}, 1500);
+				copyTimers.set(btn, timer);
 			});
 		};
 		document.addEventListener('click', onDocClick);
