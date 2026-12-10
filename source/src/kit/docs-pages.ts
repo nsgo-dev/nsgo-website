@@ -111,3 +111,30 @@ export function frontMatterSidebar(dir: string, langs: Lang[], names?: Record<st
 	const { pages, groups } = docGroups(dir, langs, names);
 	return [...pages.map((page) => page.slug), ...groups.map((group) => ({ label: group.label, items: group.pages.map((page) => page.slug) }))];
 }
+
+export interface DocSchemaFile {
+	/** File name under schemas/, e.g. 'game.v2.json' or 'accounts-openapi.v1.yaml'. */
+	name: string;
+	fullPath: string;
+	contentType: string;
+}
+
+const SCHEMA_MIME: Record<string, string> = {
+	'.json': 'application/json; charset=utf-8',
+	'.yaml': 'application/yaml; charset=utf-8',
+};
+
+/** Schema files (*.json, *.yaml) in <docsDir>/schemas/, ignoring non-schema files like go.mod. */
+export function docSchemas(docsDir: string | undefined): DocSchemaFile[] {
+	if (!docsDir) return [];
+	const schemasDir = path.join(docsDir, 'schemas');
+	if (!existsSync(schemasDir)) return [];
+	return readdirSync(schemasDir, { withFileTypes: true })
+		.filter((entry) => entry.isFile() && Object.hasOwn(SCHEMA_MIME, path.extname(entry.name).toLowerCase()))
+		.map((entry) => ({
+			name: entry.name,
+			fullPath: path.join(schemasDir, entry.name),
+			contentType: SCHEMA_MIME[path.extname(entry.name).toLowerCase()],
+		}))
+		.sort((a, b) => a.name.localeCompare(b.name));
+}

@@ -39,10 +39,10 @@ const EMPTY_MAP = { mappings: '' } as const;
 function isStaticEndpointPath(pathname: string): boolean {
 	return (
 		pathname === '/robots.txt' ||
-		pathname === '/llms.txt' ||
-		pathname === '/llms-full.txt' ||
+		/(?:^|\/)llms(?:-full)?\.txt$/.test(pathname) ||
 		/^\/sitemap[^/]*\.xml$/.test(pathname) ||
-		/^\/docs\/.+\.md$/.test(pathname) ||
+		/(?:^|\/)docs\/.+\.md$/.test(pathname) ||
+		/(?:^|\/)schemas\/[^/]+\.(?:json|yaml)$/.test(pathname) ||
 		/\/community\/rss\.xml$/.test(pathname)
 	);
 }
@@ -162,12 +162,14 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 					return;
 				}
 
-				// Serve static XML/TXT/MD endpoints directly in dev mode.
+				// Serve static XML/TXT/MD/schema endpoints directly in dev mode.
 				if (isStaticEndpointPath(pathname)) {
 					const endpoints = await getEndpoints();
 					const ep = endpoints.get(pathname);
 					if (ep) {
-						res.writeHead(200, { 'Content-Type': ep.contentType });
+						const headers: Record<string, string> = { 'Content-Type': ep.contentType };
+						if (ep.cors) headers['Access-Control-Allow-Origin'] = '*';
+						res.writeHead(200, headers);
 						res.end(ep.body);
 						return;
 					}
@@ -177,8 +179,18 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 				const rel = pathname.slice(base.length);
 				for (const { prefix, dir } of productPublic) {
 					if (!rel.startsWith(prefix)) continue;
-					const target = path.join(dir, rel.slice(prefix.length));
-					if (target.startsWith(dir) && existsSync(target) && statSync(target).isFile()) {
+					let target = path.join(dir, rel.slice(prefix.length));
+					if (!target.startsWith(dir) || !existsSync(target)) continue;
+					if (statSync(target).isDirectory()) {
+						const indexFile = path.join(target, 'index.html');
+						if (!existsSync(indexFile)) continue;
+						if (!pathname.endsWith('/')) {
+							res.writeHead(301, { Location: `${pathname}/${url.search}` }).end();
+							return;
+						}
+						target = indexFile;
+					}
+					if (statSync(target).isFile()) {
 						res.setHeader('Content-Type', MIME_TYPES[path.extname(target).toLowerCase()] ?? 'application/octet-stream');
 						createReadStream(target).pipe(res);
 						return;
@@ -324,6 +336,7 @@ const MIME_TYPES: Record<string, string> = {
 	'.mjs': 'application/javascript; charset=utf-8',
 	'.css': 'text/css; charset=utf-8',
 	'.json': 'application/json; charset=utf-8',
+	'.yaml': 'application/yaml; charset=utf-8',
 	'.svg': 'image/svg+xml',
 	'.png': 'image/png',
 	'.jpg': 'image/jpeg',
@@ -436,6 +449,9 @@ export function nsgoStaticOutputPlugin(given: SiteOptions): Plugin {
 					if (existsSync(target) && statSync(target).isFile()) {
 						const ext = path.extname(target).toLowerCase();
 						res.setHeader('Content-Type', MIME_TYPES[ext] ?? 'application/octet-stream');
+						if (/(?:^|\/)schemas\/[^/]+\.(?:json|yaml)$/.test(url.pathname)) {
+							res.setHeader('Access-Control-Allow-Origin', '*');
+						}
 						createReadStream(target).pipe(res);
 						return;
 					}
