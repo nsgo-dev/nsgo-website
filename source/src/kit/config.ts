@@ -254,7 +254,6 @@ export interface ProductOptions {
 	 */
 	nav?: NavItem[];
 	community?: Link[] | false;
-	accounts?: Link[];
 	docs?: DocsOptions | false;
 	home: Localized<HomeContent> | false;
 	/** The product's own sponsors page; without one its links lead to the first product's. */
@@ -286,6 +285,8 @@ export interface SiteOptions {
 	products: ProductOptions[];
 	/** Products elsewhere, after the first product in the menu of products. */
 	productLinks?: ProductLink[];
+	/** Social accounts shown in the header of every product. */
+	accounts?: Link[];
 }
 
 /** The settings, typed; for a site.config.ts that vite.config.ts imports. */

@@ -21,4 +21,8 @@ export default defineSite({
 			repo: 'https://github.com/nsgo-dev/nsgo-game',
 		},
 	],
+	accounts: [
+		{ label: 'ONEO', note: '@oneo666', href: 'https://x.com/oneo666', icon: 'x.com', avatar: './products/nsgo/assets/sponsors/oneo-me.jpg' },
+		{ label: '小莫', note: '@suzukaze_haduki', href: 'https://x.com/suzukaze_haduki', icon: 'x.com', avatar: './products/nsgo/assets/sponsors/houko.png' },
+	],
 });

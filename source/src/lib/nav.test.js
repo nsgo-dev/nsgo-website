@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import site from '../../site.config';
-import { pageInProduct, resolveProduct } from '../kit/resolve';
+import { assetsOf, pageInProduct, resolveProduct } from '../kit/resolve';
 
 const at = (product, lang) => resolveProduct(site, product, lang, '/');
 const kind = (item) => (item.links ? 'menu' : item.href);
@@ -14,6 +14,15 @@ describe.each(site.products.map((p) => [p.id, p]))('the frame of %s', (_, produc
 		expect(hrefs.slice(-4)).toEqual([s.paths.docs, 'menu', `${s.repo}/issues/new/choose`, '/zh/sponsors/']);
 		expect(hrefs[0]).toBe(home);
 		expect(hrefs.filter((href) => href.includes('#'))).toEqual([]);
+	});
+
+	test('the header shares the same X accounts across every product', () => {
+		expect(s.accounts.map(({ label, note, href }) => ({ label, note, href }))).toEqual([
+			{ label: 'ONEO', note: '@oneo666', href: 'https://x.com/oneo666' },
+			{ label: '小莫', note: '@suzukaze_haduki', href: 'https://x.com/suzukaze_haduki' },
+		]);
+		const images = assetsOf(site).images;
+		for (const account of s.accounts) expect(images).toContain(account.avatar);
 	});
 
 	test('the footer links the docs, GitHub and sponsors', () => {

@@ -55,7 +55,6 @@ export default defineProduct({
 	favicon: 'favicon.svg',
 	appleTouchIcon: 'apple-touch-icon.png',
 	repo,
-	accounts: [{ label: 'ONEO', note: '@oneo666', href: 'https://x.com/oneo666', icon: 'x.com', avatar: './products/nsgo/assets/sponsors/oneo-me.jpg' }],
 	community: [
 		{ label: 'NSGo', note: { en: 'The UI engine NSGo Media plays in', zh: 'NSGo Media 所在的 UI 引擎' }, href: '/', icon: 'nsgo' },
 		{ label: { en: 'NSGo Telegram', zh: 'NSGo Telegram 群组' }, note: '@nsgo_dev', href: 'https://t.me/nsgo_dev', icon: 'telegram' },
