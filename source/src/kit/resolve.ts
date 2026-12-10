@@ -220,7 +220,6 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 		}),
 		...docsLink,
 		...(community.length ? [{ label: t.nav.community, links: community }] : []),
-		...(feedback ? [link({ label: t.nav.feedback, href: feedback })] : []),
 		...(sponsorsLink ? [sponsorsLink] : []),
 	];
 
@@ -233,7 +232,11 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 				: f.license
 					? { label: loc(f.license.label), href: f.license.href }
 					: { label: t.license, href: `${repo}/blob/${branch}/LICENSE` },
-		links: [...docsLink, link({ label: 'GitHub', href: repo })],
+		links: [
+			...docsLink,
+			link({ label: 'GitHub', href: repo }),
+			...(feedback ? [link({ label: t.nav.feedback, href: feedback })] : []),
+		],
 		/** At the end of the row, with its heart. */
 		sponsors: sponsorsLink,
 	};
