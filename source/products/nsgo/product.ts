@@ -3,7 +3,6 @@
 // and the sponsors.
 import { defineProduct } from '../../src/kit/config';
 import { gallery } from '../../src/gallery';
-import { latestVersion } from '../../src/lib/version';
 import type { SiteLang } from '../../src/locales';
 import { buildHomeSections } from './lib/home-sections';
 import { platforms } from './lib/platforms';
@@ -12,7 +11,6 @@ import { goApp } from './lib/snippets';
 const repo = 'https://github.com/nsgo-dev/nsgo';
 
 const platformCount = platforms.length;
-const version = latestVersion();
 
 // The docs' sidebar groups in the languages whose docs leave them in English.
 const docGroupNames: Record<string, Partial<Record<SiteLang, string>>> = {
@@ -264,22 +262,6 @@ export default defineProduct({
   // The icons of the workflow's steps, which its component draws.
   icons: ['folder-plus', 'play', 'test-tube', 'package-check'],
   home: {
-    status: {
-      en: `${version} · Open source`,
-      zh: `${version} · 开源`,
-      'zh-tw': `${version} · 開源`,
-      ja: `${version} · オープンソース`,
-      ko: `${version} · 오픈소스`,
-      es: `${version} · Código abierto`,
-      fr: `${version} · Open source`,
-      de: `${version} · Open Source`,
-      pt: `${version} · Código aberto`,
-      ru: `${version} · Открытый код`,
-      it: `${version} · Open source`,
-      vi: `${version} · Mã nguồn mở`,
-      id: `${version} · Sumber terbuka`,
-      tr: `${version} · Açık kaynak`,
-    },
     headline: {
       en: ['Write it once in Go.', 'Native on every platform.'],
       zh: ['用 Go 写一次，', '在每个平台原生运行'],

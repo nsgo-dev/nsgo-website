@@ -89,6 +89,18 @@ export function docsRefOf(source: DocsSource, rootDir: string): string {
 	}
 }
 
+/** The latest stable release tag (vX.Y.Z) of a product's repository on disk, or undefined when it has none. */
+export function releaseOf(product: ProductOptions, rootDir: string): string | undefined {
+	const dir = repoDirOf(product, rootDir);
+	if (!dir) return undefined;
+	try {
+		return releaseTag(git(['show-ref', '--tags'], dir));
+	} catch {
+		// show-ref fails when the clone is missing or has no tags.
+		return undefined;
+	}
+}
+
 /**
  * Clones or updates every product's docs repository. refresh fetches a
  * clone that is there already; without it only missing clones and folders

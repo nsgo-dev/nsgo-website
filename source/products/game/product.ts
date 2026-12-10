@@ -443,7 +443,6 @@ export default defineProduct({
 		license: { label: 'Apache-2.0', href: `${repo}/blob/main/LICENSE` },
 	},
 	home: {
-		status: { en: 'Pure Go · 2D & 3D · Open source', zh: '纯 Go · 2D 与 3D · 开源' },
 		headline: { en: ['Build 2D & 3D games', 'in pure Go.'], zh: ['用纯 Go，', '打造 2D 与 3D 游戏。'] },
 		lead: {
 			en: 'Draw your world at 60 fps in a Canvas or GPU view while HUDs, menus and dialogs stay native NSGo views. One pure-Go codebase across macOS, iOS, Windows, Linux, Android and the web.',

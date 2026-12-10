@@ -110,7 +110,7 @@ export interface ComponentSection {
 export type Section = FeaturesSection | CardsSection | SplitSection | EndSection | ComponentSection;
 
 export interface HomeContent {
-	/** The small pill above the headline, as 'In development'. */
+	/** The small pill above the headline. Defaults to the latest release number (linking to its GitHub release) or "In development" (linking to the repo). */
 	status?: Text;
 	/** Two lines; the second takes the accent. */
 	headline: Localized<[string, string]>;

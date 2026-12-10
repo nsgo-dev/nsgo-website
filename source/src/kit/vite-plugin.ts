@@ -17,7 +17,7 @@ import {
 	sharedDocs,
 	type StaticEndpoint,
 } from './content-loader';
-import { docsDirOf } from './repos';
+import { docsDirOf, releaseOf } from './repos';
 import { assetsOf, languagesOf, localize, productPrefix, productsOf } from './resolve';
 import { loadStars } from './stars';
 
@@ -50,6 +50,11 @@ function isStaticEndpointPath(pathname: string): boolean {
 /** Each product's public folder on disk, with the path it is served under. */
 function publicDirs(site: SiteOptions, root: string): { prefix: string; dir: string }[] {
 	return site.products.flatMap((p) => (p.public ? [{ prefix: productPrefix(site, p.id), dir: resolve(root, p.public) }] : []));
+}
+
+/** Each product's latest stable release tag (vX.Y.Z) from its repository on disk, by product id. */
+function releasesOf(site: SiteOptions, root: string): Record<string, string | undefined> {
+	return Object.fromEntries(site.products.map((p) => [p.id, releaseOf(p, root)]));
 }
 
 /** Each product's share card per language, as a path of the site: its own, else its first language's. */
@@ -207,6 +212,7 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 				return {
 					code: [
 						`export default ${JSON.stringify(given)};`,
+						`export const releases = ${JSON.stringify(releasesOf(given, root))};`,
 						`export const stars = ${JSON.stringify(stars)};`,
 						`export const shares = ${JSON.stringify(shareCards(given, root))};`,
 						`export const sharedDocs = ${JSON.stringify(sharedDocs(given, root))};`,

@@ -2,6 +2,8 @@
 declare module 'virtual:nsgo-website/options' {
 	const options: import('./config').SiteOptions;
 	export default options;
+	/** Each product's latest stable release tag (vX.Y.Z), by its id, or undefined when unreleased. */
+	export const releases: Record<string, string | undefined>;
 	/** The stars of each product's repository, by its address without a trailing slash. */
 	export const stars: Record<string, number | undefined>;
 	/** Each product's share card per language, as a path of the site, by its id. */
