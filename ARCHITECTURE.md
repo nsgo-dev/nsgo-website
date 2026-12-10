@@ -10,7 +10,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 | `source/site.config.ts` | The site's address, languages and products, in their order, and the products with sites of their own its menu of products links to |
 | `source/links/` | The logos of those linked products |
 | `source/products/<id>/` | A product: `product.ts` settings, home page components and styles, assets, and its `public/` folder served under its path (favicon, share cards) |
-| `source/products/nsgo/` | Also NSGo's Benchmarks page (`pages.tsx`) and its results in `benchmark/results/` |
+| `source/products/nsgo/` | Also NSGo's Benchmarks page (`pages.tsx`) and the contract it reads nsgo's results by (`lib/benchmark-results.ts`) |
 | `source/src/kit/` | The shared kit: Solid + UI SDK shell and pages, Markdown/Shiki loader, docs fetching, Vite plugin, settings typed in `config.ts` and resolved in `resolve.ts` |
 | `source/src/routes/` | One splat route that resolves language, product and page (`-resolve.ts`) and renders its view (`-page.tsx`), plus the index and 404 routes |
 | `source/src/components/`, `source/src/lib/` | The site's own parts: community posts, RSS, `llms.txt`, versions, live-box Markdown helper |
@@ -23,6 +23,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 - `source/src/kit/` names no product; products reach it only through their settings. Keep anything another product's site would need in the kit, behind a setting.
 - Every product shares one frame, so products read as one site: the kit fixes the header's order and the footer's links, and each home page closes with NSGo's card (`source/products/nsgo/lib/start-building.ts`).
 - Docs belong to each product's repository: the build clones them shallow into `source/.cache/repos/` and never keeps a copy here.
+- Benchmark results belong to nsgo: its runner writes `benchmark/results/<os>.json` and its `benchmark/README.md` describes them, while the site owns their names, colors, words and layout. The build reads them from nsgo's clone and stops on a format it does not know; a framework or case new to the site is left out with a warning until the page has words for it.
 - The settings must survive `JSON.stringify`: the Vite plugin hands them to pages as virtual modules, so components, images and icons are named by path.
 - Everything from GitHub, the docs and the results is compiled at build time; the browser fetches nothing but pages, per-page static JSON data under `assets/data/`, the Pagefind search index and any generated NSGo wasm.
 - `source/public/gallery/` and `source/public/live/` are generated and ignored; never edit them.
@@ -32,15 +33,14 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 
 **Paths.** A product id can be neither a language code nor a path of the site (`docs`, `community`, …). A link in a product's settings is the product's (`docs/`), the site's when it starts with `/` (`/community/`), or a part of its home page (`#features`). The theme and language choices are the site's, kept in `localStorage`; switching language swaps only the path's first segment. Switching product from a docs page opens the same page when both products' docs have it, else the other's docs entry; from any other page, its home page.
 
-**Build.** From `source/`, `vite.config.ts` fetches each product's docs repository (a dev server reuses its clones), then `vite build` prerenders every product's pages in every language, promotes `dist/client/` into `dist/`, copies each product's `public/` under its path, writes static endpoints (`robots.txt`, sitemaps, NSGo's `llms.txt` and raw docs Markdown, localized RSS feeds) and runs Pagefind over the HTML.
+**Build.** From `source/`, `vite.config.ts` fetches each product's docs repository, nsgo's with its benchmark results (a dev server reuses its clones), then `vite build` prerenders every product's pages in every language, promotes `dist/client/` into `dist/`, copies each product's `public/` under its path, writes static endpoints (`robots.txt`, sitemaps, NSGo's `llms.txt` and raw docs Markdown, localized RSS feeds) and runs Pagefind over the HTML.
 
 **Content & search.** `source/src/kit/vite-plugin.ts` compiles Markdown once per file on demand with unified/remark/rehype and Shiki dual themes (`one-dark-pro` / `one-light`), serving it in memory during SSR and as per-page JSON under `assets/data/` for client navigation, while home code blocks live in `virtual:nsgo-website/code-blocks`. A product's sidebar is its setting or else its pages' front matter (`group`, `order`); links between its pages become site paths and links to other files of its repository lead to GitHub. Pages carry their product as a Pagefind filter, so search stays within the product it is opened in.
 
 ## Open questions
 
 - How the site is deployed now that the nsgo repository's website workflow no longer builds it.
-- How `source/products/nsgo/benchmark/results/` is kept in step with nsgo's benchmark runner.
 
 ## Verification
 
-From `source/`, `bun test` covers versions, community posts and doc links. `bun run build` type-checks (`tsc --noEmit`), fetches the docs, prerenders every page, writes static endpoints and builds the Pagefind index. Look at the pages in a browser after changing components or styles.
+From `source/`, `bun test` covers versions, community posts, doc links and the benchmark contract. `bun run build` type-checks (`tsc --noEmit`), fetches the docs, prerenders every page, writes static endpoints and builds the Pagefind index. Look at the pages in a browser after changing components or styles.
