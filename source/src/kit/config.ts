@@ -35,8 +35,8 @@ export interface Link {
 	avatar?: string;
 }
 
-/** Links whose words the kit has: the home page's #features and the site's benchmarks page. */
-export type BuiltinNav = 'features' | 'benchmarks';
+/** Links whose words the kit has: the site's benchmarks page. */
+export type BuiltinNav = 'benchmarks';
 
 /** A link of the header's navigation, a menu of links when it has links, or one of the kit's own by name. */
 export type NavItem = BuiltinNav | { label: Text; href: Text } | { label: Text; links: Link[] };
@@ -216,7 +216,7 @@ export interface SponsorsOptions {
 
 /** Words of the site's frame, to change from the package's own. */
 export interface Strings {
-	nav?: Partial<Record<'label' | 'menu' | 'products' | 'docs' | 'benchmarks' | 'features' | 'github' | 'community' | 'feedback' | 'sponsors', string>>;
+	nav?: Partial<Record<'label' | 'menu' | 'products' | 'home' | 'docs' | 'benchmarks' | 'github' | 'community' | 'feedback' | 'sponsors', string>>;
 	theme?: Partial<Record<'name' | 'light' | 'dark' | 'auto', string>>;
 	language?: Partial<Record<'name' | 'auto', string>>;
 	start?: string;
@@ -248,9 +248,9 @@ export interface ProductOptions {
 	/** Defaults to the repository's page for a new issue. */
 	feedback?: string | false;
 	/**
-	 * The header's links before the docs, the community, feedback and the
-	 * sponsors, which every product ends with: the parts of the home page come
-	 * first, then any other, whatever their order here. Defaults to 'features'.
+	 * The header's links between the home page, which every product starts
+	 * with, and the docs, the community, feedback and the sponsors, which every
+	 * product ends with. They lead to pages, never to parts of the home page.
 	 */
 	nav?: NavItem[];
 	community?: Link[] | false;

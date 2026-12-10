@@ -12,9 +12,8 @@ describe.each(site.products.map((p) => [p.id, p]))('the frame of %s', (_, produc
 	test('the header leads with the home page, then ends with the docs, community, feedback and sponsors', () => {
 		const hrefs = s.nav.map(kind);
 		expect(hrefs.slice(-4)).toEqual([s.paths.docs, 'menu', `${s.repo}/issues/new/choose`, '/zh/sponsors/']);
-		const own = hrefs.slice(0, -4).map((href) => href.startsWith(`${home}#`));
-		expect(own[0]).toBe(true);
-		expect(own).toEqual([...own].sort((a, b) => Number(b) - Number(a)));
+		expect(hrefs[0]).toBe(home);
+		expect(hrefs.filter((href) => href.includes('#'))).toEqual([]);
 	});
 
 	test('the footer links the docs, GitHub and sponsors', () => {

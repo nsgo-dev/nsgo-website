@@ -200,7 +200,6 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 	const community = (options.community === false ? [] : (options.community ?? nsgoCommunity(t))).map(link);
 	const accounts = (options.accounts ?? []).map(link);
 
-	const hasFeatures = home && home.sections.some((s) => 'id' in s && s.id === 'features');
 	// The benchmarks and the sponsors are the site's: products without a page of their own share the first product's.
 	const main = site.products[0];
 	const benchmarksPath = main.pages?.includes('benchmarks/') ? '/benchmarks/' : undefined;
@@ -209,15 +208,16 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 	const sponsorsLink = sponsorsPath ? link({ label: t.nav.sponsors, href: sponsorsPath }) : undefined;
 
 	const builtin: Record<BuiltinNav, ResolvedNav[]> = {
-		features: hasFeatures ? [link({ label: t.nav.features, href: '#features' })] : [],
 		benchmarks: benchmarksPath ? [link({ label: t.nav.benchmarks, href: benchmarksPath })] : [],
 	};
-	const isJump = (n: NavItem) => n === 'features' || (typeof n !== 'string' && 'href' in n && typeof n.href === 'string' && n.href.startsWith('#'));
-	const own = options.nav ?? ['features'];
 	const nav: ResolvedNav[] = [
-		...[...own.filter(isJump), ...own.filter((n) => !isJump(n))].flatMap((n: NavItem): ResolvedNav[] =>
-			typeof n === 'string' ? builtin[n] : 'links' in n ? [{ label: loc(n.label), links: n.links.map(link) }] : [link({ label: n.label, href: n.href })],
-		),
+		...(home ? [link({ label: t.nav.home, href: '' })] : []),
+		...(options.nav ?? []).flatMap((n: NavItem): ResolvedNav[] => {
+			if (typeof n === 'string') return builtin[n];
+			if ('links' in n) return [{ label: loc(n.label), links: n.links.map(link) }];
+			if (loc(n.href).startsWith('#')) throw new Error(`nsgo-website: the header of "${options.id}" cannot link to ${loc(n.href)}, a part of its home page`);
+			return [link({ label: n.label, href: n.href })];
+		}),
 		...docsLink,
 		...(community.length ? [{ label: t.nav.community, links: community }] : []),
 		...(feedback ? [link({ label: t.nav.feedback, href: feedback })] : []),

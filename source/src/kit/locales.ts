@@ -6,7 +6,7 @@
 import type { Link } from './config';
 
 export interface UI {
-	nav: Record<'label' | 'menu' | 'products' | 'docs' | 'benchmarks' | 'features' | 'github' | 'community' | 'feedback' | 'sponsors', string>;
+	nav: Record<'label' | 'menu' | 'products' | 'home' | 'docs' | 'benchmarks' | 'github' | 'community' | 'feedback' | 'sponsors', string>;
 	theme: Record<'name' | 'light' | 'dark' | 'auto', string>;
 	language: Record<'name' | 'auto', string>;
 	start: string;
@@ -41,7 +41,7 @@ export interface Locale {
 }
 
 const en: UI = {
-	nav: { label: 'Main', menu: 'Menu', products: 'Products', docs: 'Docs', benchmarks: 'Benchmarks', features: 'Features', github: 'GitHub', community: 'Community', feedback: 'Feedback', sponsors: 'Sponsors' },
+	nav: { label: 'Main', menu: 'Menu', products: 'Products', home: 'Home', docs: 'Docs', benchmarks: 'Benchmarks', github: 'GitHub', community: 'Community', feedback: 'Feedback', sponsors: 'Sponsors' },
 	theme: { name: 'Theme', light: 'Light', dark: 'Dark', auto: 'Auto' },
 	language: { name: 'Language', auto: 'Auto' },
 	start: 'Get started',
@@ -58,7 +58,7 @@ const en: UI = {
 };
 
 const zh: UI = {
-	nav: { label: '主导航', menu: '菜单', products: '产品', docs: '文档', benchmarks: '性能', features: '功能', github: 'GitHub', community: '社区', feedback: '反馈', sponsors: '赞助' },
+	nav: { label: '主导航', menu: '菜单', products: '产品', home: '首页', docs: '文档', benchmarks: '性能', github: 'GitHub', community: '社区', feedback: '反馈', sponsors: '赞助' },
 	theme: { name: '主题', light: '浅色', dark: '深色', auto: '自动' },
 	language: { name: '语言', auto: '自动' },
 	start: '入门指南',
@@ -75,7 +75,7 @@ const zh: UI = {
 };
 
 const zhTW: UI = {
-	nav: { label: '主導覽', menu: '選單', products: '產品', docs: '文件', benchmarks: '效能', features: '功能', github: 'GitHub', community: '社群', feedback: '意見回饋', sponsors: '贊助' },
+	nav: { label: '主導覽', menu: '選單', products: '產品', home: '首頁', docs: '文件', benchmarks: '效能', github: 'GitHub', community: '社群', feedback: '意見回饋', sponsors: '贊助' },
 	theme: { name: '主題', light: '淺色', dark: '深色', auto: '自動' },
 	language: { name: '語言', auto: '自動' },
 	start: '入門指南',
@@ -92,7 +92,7 @@ const zhTW: UI = {
 };
 
 const ja: UI = {
-	nav: { label: 'メイン', menu: 'メニュー', products: '製品', docs: 'ドキュメント', benchmarks: 'ベンチマーク', features: '機能', github: 'GitHub', community: 'コミュニティ', feedback: 'フィードバック', sponsors: 'スポンサー' },
+	nav: { label: 'メイン', menu: 'メニュー', products: '製品', home: 'ホーム', docs: 'ドキュメント', benchmarks: 'ベンチマーク', github: 'GitHub', community: 'コミュニティ', feedback: 'フィードバック', sponsors: 'スポンサー' },
 	theme: { name: 'テーマ', light: 'ライト', dark: 'ダーク', auto: '自動' },
 	language: { name: '言語', auto: '自動' },
 	start: 'はじめる',
@@ -109,7 +109,7 @@ const ja: UI = {
 };
 
 const ko: UI = {
-	nav: { label: '주요', menu: '메뉴', products: '제품', docs: '문서', benchmarks: '벤치마크', features: '기능', github: 'GitHub', community: '커뮤니티', feedback: '피드백', sponsors: '후원' },
+	nav: { label: '주요', menu: '메뉴', products: '제품', home: '홈', docs: '문서', benchmarks: '벤치마크', github: 'GitHub', community: '커뮤니티', feedback: '피드백', sponsors: '후원' },
 	theme: { name: '테마', light: '라이트', dark: '다크', auto: '자동' },
 	language: { name: '언어', auto: '자동' },
 	start: '시작하기',
@@ -126,7 +126,7 @@ const ko: UI = {
 };
 
 const es: UI = {
-	nav: { label: 'Principal', menu: 'Menú', products: 'Productos', docs: 'Documentación', benchmarks: 'Benchmarks', features: 'Funciones', github: 'GitHub', community: 'Comunidad', feedback: 'Comentarios', sponsors: 'Patrocinadores' },
+	nav: { label: 'Principal', menu: 'Menú', products: 'Productos', home: 'Inicio', docs: 'Documentación', benchmarks: 'Benchmarks', github: 'GitHub', community: 'Comunidad', feedback: 'Comentarios', sponsors: 'Patrocinadores' },
 	theme: { name: 'Tema', light: 'Claro', dark: 'Oscuro', auto: 'Automático' },
 	language: { name: 'Idioma', auto: 'Automático' },
 	start: 'Empezar',
@@ -143,7 +143,7 @@ const es: UI = {
 };
 
 const fr: UI = {
-	nav: { label: 'Principal', menu: 'Menu', products: 'Produits', docs: 'Documentation', benchmarks: 'Benchmarks', features: 'Fonctionnalités', github: 'GitHub', community: 'Communauté', feedback: 'Retours', sponsors: 'Sponsors' },
+	nav: { label: 'Principal', menu: 'Menu', products: 'Produits', home: 'Accueil', docs: 'Documentation', benchmarks: 'Benchmarks', github: 'GitHub', community: 'Communauté', feedback: 'Retours', sponsors: 'Sponsors' },
 	theme: { name: 'Thème', light: 'Clair', dark: 'Sombre', auto: 'Automatique' },
 	language: { name: 'Langue', auto: 'Automatique' },
 	start: 'Commencer',
@@ -160,7 +160,7 @@ const fr: UI = {
 };
 
 const de: UI = {
-	nav: { label: 'Haupt', menu: 'Menü', products: 'Produkte', docs: 'Dokumentation', benchmarks: 'Benchmarks', features: 'Funktionen', github: 'GitHub', community: 'Community', feedback: 'Feedback', sponsors: 'Sponsoren' },
+	nav: { label: 'Haupt', menu: 'Menü', products: 'Produkte', home: 'Startseite', docs: 'Dokumentation', benchmarks: 'Benchmarks', github: 'GitHub', community: 'Community', feedback: 'Feedback', sponsors: 'Sponsoren' },
 	theme: { name: 'Design', light: 'Hell', dark: 'Dunkel', auto: 'Automatisch' },
 	language: { name: 'Sprache', auto: 'Automatisch' },
 	start: 'Loslegen',
@@ -177,7 +177,7 @@ const de: UI = {
 };
 
 const pt: UI = {
-	nav: { label: 'Principal', menu: 'Menu', products: 'Produtos', docs: 'Documentação', benchmarks: 'Benchmarks', features: 'Recursos', github: 'GitHub', community: 'Comunidade', feedback: 'Feedback', sponsors: 'Patrocinadores' },
+	nav: { label: 'Principal', menu: 'Menu', products: 'Produtos', home: 'Início', docs: 'Documentação', benchmarks: 'Benchmarks', github: 'GitHub', community: 'Comunidade', feedback: 'Feedback', sponsors: 'Patrocinadores' },
 	theme: { name: 'Tema', light: 'Claro', dark: 'Escuro', auto: 'Automático' },
 	language: { name: 'Idioma', auto: 'Automático' },
 	start: 'Começar',
@@ -194,7 +194,7 @@ const pt: UI = {
 };
 
 const ru: UI = {
-	nav: { label: 'Основное', menu: 'Меню', products: 'Продукты', docs: 'Документация', benchmarks: 'Бенчмарки', features: 'Возможности', github: 'GitHub', community: 'Сообщество', feedback: 'Отзывы', sponsors: 'Спонсоры' },
+	nav: { label: 'Основное', menu: 'Меню', products: 'Продукты', home: 'Главная', docs: 'Документация', benchmarks: 'Бенчмарки', github: 'GitHub', community: 'Сообщество', feedback: 'Отзывы', sponsors: 'Спонсоры' },
 	theme: { name: 'Тема', light: 'Светлая', dark: 'Тёмная', auto: 'Авто' },
 	language: { name: 'Язык', auto: 'Авто' },
 	start: 'Начать',
@@ -211,7 +211,7 @@ const ru: UI = {
 };
 
 const it: UI = {
-	nav: { label: 'Principale', menu: 'Menu', products: 'Prodotti', docs: 'Documentazione', benchmarks: 'Benchmark', features: 'Funzionalità', github: 'GitHub', community: 'Community', feedback: 'Feedback', sponsors: 'Sponsor' },
+	nav: { label: 'Principale', menu: 'Menu', products: 'Prodotti', home: 'Home', docs: 'Documentazione', benchmarks: 'Benchmark', github: 'GitHub', community: 'Community', feedback: 'Feedback', sponsors: 'Sponsor' },
 	theme: { name: 'Tema', light: 'Chiaro', dark: 'Scuro', auto: 'Automatico' },
 	language: { name: 'Lingua', auto: 'Automatica' },
 	start: 'Inizia',
@@ -228,7 +228,7 @@ const it: UI = {
 };
 
 const vi: UI = {
-	nav: { label: 'Chính', menu: 'Menu', products: 'Sản phẩm', docs: 'Tài liệu', benchmarks: 'Hiệu năng', features: 'Tính năng', github: 'GitHub', community: 'Cộng đồng', feedback: 'Góp ý', sponsors: 'Nhà tài trợ' },
+	nav: { label: 'Chính', menu: 'Menu', products: 'Sản phẩm', home: 'Trang chủ', docs: 'Tài liệu', benchmarks: 'Hiệu năng', github: 'GitHub', community: 'Cộng đồng', feedback: 'Góp ý', sponsors: 'Nhà tài trợ' },
 	theme: { name: 'Giao diện', light: 'Sáng', dark: 'Tối', auto: 'Tự động' },
 	language: { name: 'Ngôn ngữ', auto: 'Tự động' },
 	start: 'Bắt đầu',
@@ -245,7 +245,7 @@ const vi: UI = {
 };
 
 const id: UI = {
-	nav: { label: 'Utama', menu: 'Menu', products: 'Produk', docs: 'Dokumentasi', benchmarks: 'Tolok ukur', features: 'Fitur', github: 'GitHub', community: 'Komunitas', feedback: 'Masukan', sponsors: 'Sponsor' },
+	nav: { label: 'Utama', menu: 'Menu', products: 'Produk', home: 'Beranda', docs: 'Dokumentasi', benchmarks: 'Tolok ukur', github: 'GitHub', community: 'Komunitas', feedback: 'Masukan', sponsors: 'Sponsor' },
 	theme: { name: 'Tema', light: 'Terang', dark: 'Gelap', auto: 'Otomatis' },
 	language: { name: 'Bahasa', auto: 'Otomatis' },
 	start: 'Mulai',
@@ -262,7 +262,7 @@ const id: UI = {
 };
 
 const tr: UI = {
-	nav: { label: 'Ana', menu: 'Menü', products: 'Ürünler', docs: 'Belgeler', benchmarks: 'Kıyaslamalar', features: 'Özellikler', github: 'GitHub', community: 'Topluluk', feedback: 'Geri bildirim', sponsors: 'Sponsorlar' },
+	nav: { label: 'Ana', menu: 'Menü', products: 'Ürünler', home: 'Ana sayfa', docs: 'Belgeler', benchmarks: 'Kıyaslamalar', github: 'GitHub', community: 'Topluluk', feedback: 'Geri bildirim', sponsors: 'Sponsorlar' },
 	theme: { name: 'Tema', light: 'Açık', dark: 'Koyu', auto: 'Otomatik' },
 	language: { name: 'Dil', auto: 'Otomatik' },
 	start: 'Başlayın',

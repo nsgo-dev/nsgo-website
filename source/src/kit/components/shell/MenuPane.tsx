@@ -7,7 +7,7 @@ import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/solid
 import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
-import { langs, products, sites, starsIn, useSite } from '../../site';
+import { isCurrent, langs, starsIn, useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import ChoiceGroup from './ChoiceGroup';
@@ -27,10 +27,7 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 	const t = createMemo(() => s().t);
 	const [langOpen, setLangOpen] = createSignal(false);
 
-	const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
-	// Every page is below the first product's home, so a home page is never marked.
-	const isHome = (href: string) => products.some((p) => norm(href) === norm(sites[p.id][props.lang].paths.home));
-	const current = (href: string) => !href.includes('#') && !isHome(href) && norm(props.pathname).startsWith(norm(href));
+	const current = (href: string) => isCurrent(href, props.pathname, props.lang);
 
 	const primaryLinks = createMemo(() => s().nav.flatMap((n) => (n.links ? [] : [n])));
 	const navGroups = createMemo(() => s().nav.flatMap((n) => (n.links ? [n] : [])));

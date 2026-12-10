@@ -4,7 +4,7 @@ import { createMemo, For, Show } from 'solid-js';
 import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
-import { langs, products, starsIn, useSite } from '../../site';
+import { isCurrent, langs, products, starsIn, useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import { colors, languageChoices, themeChoices } from './choices';
@@ -27,39 +27,33 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 	const languages = createMemo(() => languageChoices(t()));
 	const themes = createMemo(() => themeChoices(t()));
 
-	const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
-	const current = (href: string) =>
-		!href.includes('#') && norm(href) !== norm(s().paths.home) && norm(props.pathname).startsWith(norm(href));
+	const current = (href: string) => isCurrent(href, props.pathname, props.lang);
 
 	const starLabel = createMemo(() => starsIn(s().repo, props.lang));
 
 	return (
 		<header class="site-header" data-scrolled={shell.scrolled() ? '' : undefined}>
 			<div class="container header-row">
-				{/* The logo leads home; with several products, the name opens the menu of products. */}
-				<div class="brand-group">
-					<SiteLink
-						class="brand"
-						href={s().paths.home}
-						aria-label={products.length > 1 ? s().name : undefined}
-						onClick={() => shell.setMenuOpen(false)}
-					>
-						<img class="logo" src={images[s().logo]} alt="" width={28} height={28} />
-						<Show when={products.length < 2}>
+				{/* With several products, the logo and name open the menu of products; alone, they lead home. */}
+				<Show
+					when={products.length > 1}
+					fallback={
+						<SiteLink class="brand" href={s().paths.home} onClick={() => shell.setMenuOpen(false)}>
+							<img class="logo" src={images[s().logo]} alt="" width={28} height={28} />
 							<span>{s().name}</span>
-						</Show>
-					</SiteLink>
-					<Show when={products.length > 1}>
-						<ProductMenu
-							lang={props.lang}
-							pathname={props.pathname}
-							current={s().id}
-							name={s().name}
-							label={t().nav.products}
-							onNavigate={() => shell.setMenuOpen(false)}
-						/>
-					</Show>
-				</div>
+						</SiteLink>
+					}
+				>
+					<ProductMenu
+						lang={props.lang}
+						pathname={props.pathname}
+						current={s().id}
+						name={s().name}
+						logo={images[s().logo]}
+						label={t().nav.products}
+						onNavigate={() => shell.setMenuOpen(false)}
+					/>
+				</Show>
 				<nav class="nav" aria-label={t().nav.label}>
 					<For each={s().nav}>
 						{(item) =>
