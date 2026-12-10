@@ -9,7 +9,7 @@ import { communityHref } from '../lib/community-core';
 import { LANG_LABELS, communityCopies } from '../lib/community-copy';
 import Icon from './Icon';
 
-const REPO = 'https://github.com/nsgo-dev/nsgo';
+const REPO = 'https://github.com/nsgo-dev/nsgo-website';
 
 export function CommunityPostView(props: { lang: SiteLang; post: CommunityPostData }): JSX.Element {
   const copy = createMemo(() => communityCopies[props.lang]);
