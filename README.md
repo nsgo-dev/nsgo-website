@@ -65,7 +65,7 @@ The site's products are listed in [`source/site.config.ts`](source/site.config.t
 
 The site is prerendered into `source/dist/` and served as static files at the root of nsgo.dev on GitHub Pages.
 
-It is published by hand: run the [Website workflow](https://github.com/nsgo-dev/nsgo-website/actions/workflows/website.yml) on `main`, also to bring in new docs, benchmark results or gallery changes from the products' repositories. On another branch it only builds.
+It is published by hand: run the [Website workflow](https://github.com/nsgo-dev/nsgo-website/actions/workflows/website.yml) on `main`, also after a product's release: each build takes the docs, benchmark results and gallery of the products' latest releases, or of `main` for a product without one. On another branch it only builds.
 
 ## Development
 
@@ -75,6 +75,7 @@ From `source/`:
 bun run build        # typecheck, build the gallery and live previews, prerender dist/ and index it
 bun run gallery      # build only the gallery
 bun run live         # build only the docs' live previews
+bun run screenshots  # retake the home page's gallery screenshots after bun run gallery, needs macOS and Chrome
 bun run preview      # preview the built static dist/ locally
 bun test             # unit tests
 sh scripts/test-install.sh  # install.sh against fake releases, needs python3

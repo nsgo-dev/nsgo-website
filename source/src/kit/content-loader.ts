@@ -8,7 +8,7 @@ import { codeBlockKey } from './code-key';
 import type { HomeContent, Lang, ProductOptions, Section, SidebarItem, SiteOptions } from './config';
 import { frontMatterSidebar } from './docs-pages';
 import { highlightCode, parseFrontmatter, renderMarkdown, type Heading, type RenderedMarkdown } from './markdown';
-import { docsDirOf, docsSourceOf } from './repos';
+import { docsDirOf, docsRefOf, docsSourceOf } from './repos';
 import { languagesOf, localize, pagePath, productPrefix } from './resolve';
 import { DATE_LOCALES, SITE_LANGS, type SiteLang } from '../locales';
 import { gallery } from '../gallery';
@@ -283,7 +283,7 @@ export class ContentStore {
 		}
 		const rawDocs = scanDocs(dir, this.langs);
 		const repoUrl = `https://github.com/${source.owner}/${source.name}`;
-		const repo = `${repoUrl}/blob/${source.branch}/${source.dir}`;
+		const repo = `${repoUrl}/blob/${docsRefOf(source, this.rootDir)}/${source.dir}`;
 		const sidebarItems =
 			(product.docs && product.docs.sidebar) ||
 			frontMatterSidebar(dir, this.langs, product.docs ? product.docs.groups : undefined);

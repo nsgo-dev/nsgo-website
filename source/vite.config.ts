@@ -12,7 +12,7 @@ const rootDir = process.cwd();
 const nsgo = site.products.find((p) => p.id === 'nsgo')!;
 
 export default defineConfig(async ({ command }) => {
-	// A build reads the docs' latest commits; the dev server keeps the clones it has.
+	// A build reads the docs' latest releases; the dev server keeps the clones it has.
 	fetchDocs(site, rootDir, { refresh: command === 'build', folders: { nsgo: [BENCHMARK_DIR] } });
 	const pagePaths = command === 'build' ? await allPrerenderPaths(site, rootDir, base) : [];
 	const pages =
