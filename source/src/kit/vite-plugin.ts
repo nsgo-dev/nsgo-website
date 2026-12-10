@@ -14,6 +14,7 @@ import {
 	compileCodeBlocks,
 	getContentStore,
 	invalidateContentStore,
+	sharedDocs,
 	type StaticEndpoint,
 } from './content-loader';
 import { docsDirOf } from './repos';
@@ -208,6 +209,7 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 						`export default ${JSON.stringify(given)};`,
 						`export const stars = ${JSON.stringify(stars)};`,
 						`export const shares = ${JSON.stringify(shareCards(given, root))};`,
+						`export const sharedDocs = ${JSON.stringify(sharedDocs(given, root))};`,
 					].join('\n'),
 					map: EMPTY_MAP,
 				};

@@ -273,6 +273,17 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 	};
 }
 
+/**
+ * Where switching to a product leads from a page, given by its path below its
+ * own product: from the docs to the same page of the product's docs when it is
+ * one of the pages they share, else to their entry; from any other page home.
+ */
+export function pageInProduct(page: string, to: Pick<Resolved, 'paths'>, shared: string[] = []): string {
+	const slug = page.replace(/\/+$/, '');
+	if (!to.paths.docs || !/^docs(\/|$)/.test(slug)) return to.paths.home;
+	return shared.includes(slug) ? `${to.paths.home}${slug}/` : to.paths.docs;
+}
+
 /** Every file the settings name, by kind: components to render, images to import and Kubai icons to bundle. */
 export function assetsOf(site: SiteOptions): { components: string[]; images: string[]; icons: string[] } {
 	const langs = languagesOf(site);

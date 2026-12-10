@@ -4,9 +4,9 @@
 // then its product's id, unless it is the first product.
 import { useRouterState } from '@tanstack/solid-router';
 import { createMemo, type Accessor } from 'solid-js';
-import options, { shares, stars } from 'virtual:nsgo-website/options';
+import options, { shares, sharedDocs, stars } from 'virtual:nsgo-website/options';
 import type { Lang } from './config';
-import { languagesOf, productPrefix, resolveHref, resolveProduct, type Resolved } from './resolve';
+import { languagesOf, pageInProduct, productPrefix, resolveHref, resolveProduct, type Resolved } from './resolve';
 import { locales } from './locales';
 
 export { options, shares, stars };
@@ -72,6 +72,13 @@ export function pathIn(pathname: string, lang: Lang): string {
 	let path = pathname.slice(base.length).replace(/^\//, '');
 	if (from !== first) path = path.slice(from.length).replace(/^\//, '');
 	return `${base}/${lang === first ? '' : `${lang}/`}${path}`;
+}
+
+/** Where switching to another product leads from a path of the site, in its language. */
+export function pathInProduct(pathname: string, product: string): string {
+	const lang = langOfPath(pathname);
+	const from = sites[productOfPath(pathname)][lang];
+	return pageInProduct(pathname.slice(from.paths.home.length), sites[product][lang], sharedDocs[product]);
 }
 
 /** The current page's product in a language, by the router's path. */

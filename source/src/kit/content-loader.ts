@@ -502,6 +502,14 @@ export function invalidateContentStore(rootDir: string, base = '/') {
 	storeRegistry().get(`${rootDir}\0${base}`)?.invalidate();
 }
 
+/** The slugs of each product's docs pages that another product's docs have too, by its id. */
+export function sharedDocs(site: SiteOptions, rootDir: string): Record<string, string[]> {
+	const slugs = site.products.map((p) => [...scanDocs(docsDirOf(p, rootDir), languagesOf(site)).keys()]);
+	return Object.fromEntries(
+		site.products.map((p, i) => [p.id, slugs[i].filter((slug) => slugs.some((other, j) => j !== i && other.includes(slug)))]),
+	);
+}
+
 /** Collect every HTML page path to prerender and include in sitemap-0.xml. */
 export async function allPrerenderPaths(site: SiteOptions, rootDir: string, base = '/'): Promise<string[]> {
 	const langs = languagesOf(site);
