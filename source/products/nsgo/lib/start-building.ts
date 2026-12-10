@@ -1,4 +1,4 @@
-// The card that closes every product's home page: an invitation to build with NSGo.
+// The card that closes NSGo's home page: an invitation to build with NSGo.
 import { gallery } from '../../../src/gallery';
 import type { EndSection } from '../../../src/kit/config';
 

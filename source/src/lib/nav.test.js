@@ -40,10 +40,17 @@ describe.each(site.products.map((p) => [p.id, p]))('the frame of %s', (_, produc
 		expect([...s.footer.links, s.footer.sponsors].map(kind)).toEqual([s.paths.docs, s.repo, '/zh/sponsors/']);
 	});
 
-	test('the home page closes with the card to start building with NSGo', () => {
+	test('only NSGo closes with the card to start building with NSGo', () => {
 		const end = s.home.sections.at(-1);
-		expect([end.type, end.title, end.actions[0].href]).toEqual(['end', '开始用 NSGo 构建', '/docs/getting-started/']);
-		expect(s.home.sections.filter((x) => x.type === 'end')).toHaveLength(1);
+		if (product.id === 'nsgo') {
+			expect([end.type, end.title, end.actions[0].href]).toEqual(['end', '开始用 NSGo 构建', '/docs/getting-started/']);
+			expect(s.home.sections.filter((x) => x.type === 'end')).toHaveLength(1);
+		} else {
+			expect(end.title).not.toBe('开始用 NSGo 构建');
+			if (end.type === 'end') {
+				expect(end.actions[0].href).not.toBe('/docs/getting-started/');
+			}
+		}
 	});
 });
 

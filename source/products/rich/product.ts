@@ -2,7 +2,6 @@
 // nsgo-dev/nsgo-rich's docs/public/. Every fact comes from the project's
 // README, NOTICE and docs; keep both languages saying the same thing.
 import { defineProduct } from '../../src/kit/config';
-import { startBuilding } from '../nsgo/lib/start-building';
 
 const repo = 'https://github.com/nsgo-dev/nsgo-rich';
 
@@ -178,7 +177,16 @@ export default defineProduct({
 						platformColors,
 					),
 				},
-				startBuilding,
+				{
+					type: 'end',
+					logo: './products/rich/assets/logo.png',
+					title: 'Start building with NSGo Rich.',
+					text: 'Add TeX, Typst formulas and Mermaid diagrams to your text views, standalone views or TSX — linking only what you import.',
+					actions: [
+						{ label: 'Get started', href: 'docs/getting-started/' },
+						{ label: 'GitHub', href: repo, icon: 'github' },
+					],
+				},
 			],
 			zh: [
 				{
@@ -264,7 +272,16 @@ export default defineProduct({
 						platformColors,
 					),
 				},
-				startBuilding,
+				{
+					type: 'end',
+					logo: './products/rich/assets/logo.png',
+					title: '开始使用 NSGo Rich',
+					text: '把 TeX、Typst 公式和 Mermaid 图表接入文本视图、独立视图或 TSX，只链接你导入的渲染器。',
+					actions: [
+						{ label: '开始使用', href: 'docs/getting-started/' },
+						{ label: 'GitHub', href: repo, icon: 'github' },
+					],
+				},
 			],
 		},
 	},

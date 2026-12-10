@@ -2,7 +2,6 @@
 // nsgo-dev/nsgo-tsx's docs/public/. Every fact comes from the project's README
 // and docs; keep both languages saying the same thing.
 import { defineProduct } from '../../src/kit/config';
-import { startBuilding } from '../nsgo/lib/start-building';
 
 const repo = 'https://github.com/nsgo-dev/nsgo-tsx';
 
@@ -136,7 +135,16 @@ export default defineProduct({
 						templateColors,
 					),
 				},
-				startBuilding,
+				{
+					type: 'end',
+					logo: './products/tsx/assets/logo.png',
+					title: 'Start building with NSGo TSX.',
+					text: 'Create a starter app from a template or add the TSX plugin to an existing NSGo project.',
+					actions: [
+						{ label: 'Get started', href: 'docs/getting-started/' },
+						{ label: 'GitHub', href: repo, icon: 'github' },
+					],
+				},
 			],
 			zh: [
 				{
@@ -206,7 +214,16 @@ export default defineProduct({
 						templateColors,
 					),
 				},
-				startBuilding,
+				{
+					type: 'end',
+					logo: './products/tsx/assets/logo.png',
+					title: '开始用 NSGo TSX 构建',
+					text: '从模板创建入门应用，或把 TSX 插件加进已有的 NSGo 项目。',
+					actions: [
+						{ label: '开始使用', href: 'docs/getting-started/' },
+						{ label: 'GitHub', href: repo, icon: 'github' },
+					],
+				},
 			],
 		},
 	},
