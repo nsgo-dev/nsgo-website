@@ -1,6 +1,6 @@
 // Build-time Markdown compiler: parses YAML frontmatter, rewrites relative .md
 // links, injects docs live-preview boxes, renders Starlight-style asides and
-// heading anchor links, and highlights code with Shiki (one-dark-pro + one-light).
+// heading anchor links, and highlights code with Shiki (github-dark-default + github-light-default).
 import { pathToFileURL } from 'node:url';
 import GithubSlugger from 'github-slugger';
 import { createHighlighter, type Highlighter } from 'shiki';
@@ -58,7 +58,7 @@ let highlighterPromise: Promise<Highlighter> | undefined;
 async function getHighlighter(): Promise<Highlighter> {
 	if (!highlighterPromise) {
 		highlighterPromise = createHighlighter({
-			themes: ['one-dark-pro', 'one-light'],
+			themes: ['github-dark-default', 'github-light-default'],
 			langs: ['go', 'sh', 'bash', 'shell', 'ts', 'tsx', 'js', 'jsx', 'json', 'yaml', 'html', 'css', 'markdown', 'md', 'rust', 'swift', 'kotlin', 'c', 'cpp', 'xml', 'toml', 'text'],
 		});
 	}
@@ -100,7 +100,7 @@ export async function highlightCode(code: string, lang: string, options?: { titl
 	}
 	const shikiHtml = hl.codeToHtml(code, {
 		lang: effectiveLang,
-		themes: { dark: 'one-dark-pro', light: 'one-light' },
+		themes: { dark: 'github-dark-default', light: 'github-light-default' },
 		defaultColor: false,
 	});
 	const title = options?.title;
@@ -108,7 +108,7 @@ export async function highlightCode(code: string, lang: string, options?: { titl
 	const copiedLabel = escapeHtml(options?.copiedLabel ?? 'Copied!');
 	const titleHtml = title ? `<figcaption class="header"><span class="title">${escapeHtml(title)}</span></figcaption>` : '';
 	const frameClass = title ? 'frame has-title' : 'frame';
-	return `<div class="expressive-code"><figure class="${frameClass}">${titleHtml}${shikiHtml}<div class="copy"><button type="button" title="${copyLabel}" aria-label="${copyLabel}" data-copy-code="${escapeHtml(code)}" data-copied-label="${copiedLabel}"><div></div></button></div></figure></div>`;
+	return `<div class="expressive-code not-content"><figure class="${frameClass}">${titleHtml}${shikiHtml}<div class="copy"><button type="button" title="${copyLabel}" aria-label="${copyLabel}" data-copy-code="${escapeHtml(code)}" data-copied-label="${copiedLabel}"></button></div></figure></div>`;
 }
 
 function extractText(node: any): string {
