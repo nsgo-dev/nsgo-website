@@ -5,7 +5,6 @@ import { defineProduct } from '../../src/kit/config';
 import { startBuilding } from '../nsgo/lib/start-building';
 
 const repo = 'https://github.com/nsgo-dev/nsgo-rich';
-const reference = 'https://pkg.go.dev/github.com/nsgo-dev/nsgo-rich';
 
 /** The README's text view with both plugins. */
 const textView = `import (
@@ -17,11 +16,21 @@ const textView = `import (
 textview.TextView{Markdown: source, Plugins: rich.Plugins()}`;
 
 /** The README's formula that streams in with a reply. */
-const streaming = `streamingMath := textview.Plugin{RenderMath: func(cx *core.Scope, m textview.Math) core.Node {
-	return formula.View{Source: m.TeX, Display: m.Display, StreamingFunc: streaming.Get}
-}}
+const streaming = `streamingMath := textview.Plugin{
+	RenderMath: func(cx *core.Scope, m textview.Math) core.Node {
+		return formula.View{
+			Source:        m.TeX,
+			Display:       m.Display,
+			StreamingFunc: streaming.Get,
+		}
+	},
+}
 
-ui.TextView{MarkdownFunc: reply.Get, Options: textview.Options{Streaming: true}, Plugins: []textview.Plugin{streamingMath}}`;
+ui.TextView{
+	MarkdownFunc: reply.Get,
+	Options:      textview.Options{Streaming: true},
+	Plugins:      []textview.Plugin{streamingMath},
+}`;
 
 /** The README's TSX. */
 const tsx = `import { TextView } from "nsgo/base";
@@ -30,8 +39,13 @@ import { Diagram, Formula } from "nsgo-rich";
 <TextView
   markdown={source}
   plugins={[
-    { renderMath: (math) => <Formula source={math.tex} display={math.display} /> },
-    { codeLanguage: "mermaid", renderCode: (code) => <Diagram source={code.code} /> },
+    {
+      renderMath: (m) => <Formula source={m.tex} display={m.display} />,
+    },
+    {
+      codeLanguage: "mermaid",
+      renderCode: (c) => <Diagram source={c.code} />,
+    },
   ]}
 />`;
 
@@ -78,7 +92,6 @@ export default defineProduct({
 		actions: [
 			{ label: { en: 'Get started', zh: '开始使用' }, href: 'docs/getting-started/' },
 			{ label: 'GitHub', href: repo, icon: 'github', variant: 'secondary' },
-			{ label: { en: 'Go reference', zh: 'Go 参考文档' }, href: reference, variant: 'secondary' },
 		],
 		chips: {
 			en: ['macOS', 'Windows', 'Linux', 'iOS', 'iPadOS', 'Android', 'watchOS', 'Web', 'HarmonyOS', 'WeChat'],

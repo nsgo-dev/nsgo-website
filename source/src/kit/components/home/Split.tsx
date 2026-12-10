@@ -16,6 +16,8 @@ export interface SplitProps {
 	text?: string;
 	items?: ResolvedItem[];
 	code?: { code: string; lang: string };
+	band?: boolean;
+	reversed?: boolean;
 	children?: JSX.Element;
 }
 
@@ -26,34 +28,53 @@ export function Split(props: SplitProps): JSX.Element {
 	});
 
 	return (
-		<section class="section" id={props.id}>
-			<div class="container usage-row">
+		<section class={{ section: true, 'section--band': Boolean(props.band) }} id={props.id}>
+			<div class={{ container: true, 'usage-row': true, 'is-reversed': Boolean(props.reversed) }}>
 				<div class="usage-copy">
 					<SectionHead eyebrow={props.eyebrow} title={props.title} text={props.text} left />
 					<Show when={(props.items?.length ?? 0) > 0}>
 						<ul class="points">
 							<For each={props.items ?? []}>
-								{(f, i) => (
-									<li class="point" data-kubai-trigger="">
-										<Show when={f.icon}>
-											{(icon) => (
-												<span class="point-icon">
-													<KIcon name={icon()} size={22} color={f.color ?? COLORS[i() % COLORS.length]} />
-												</span>
-											)}
-										</Show>
-										<div>
-											<h3>{f.title}</h3>
-											<p>{f.text}</p>
-										</div>
-									</li>
-								)}
+								{(f, i) => {
+									const tone = () => f.color ?? COLORS[i() % COLORS.length];
+									return (
+										<li class="point" style={{ '--item-color': tone() }} data-kubai-trigger="">
+											<Show when={f.icon}>
+												{(icon) => (
+													<span class="point-icon">
+														<KIcon name={icon()} size={20} color={tone()} />
+													</span>
+												)}
+											</Show>
+											<div>
+												<h3>{f.title}</h3>
+												<p>{f.text}</p>
+											</div>
+										</li>
+									);
+								}}
 							</For>
 						</ul>
 					</Show>
 				</div>
 				<div class="usage-code">
-					<Show when={codeHtml()}>{(html) => <div innerHTML={html()} />}</Show>
+					<Show when={codeHtml()}>
+						{(html) => (
+							<div class="home-code-window">
+								<div class="home-code-bar" aria-hidden="true">
+									<span class="home-code-dots">
+										<span />
+										<span />
+										<span />
+									</span>
+									<Show when={props.code?.lang}>
+										{(lang) => <span class="home-code-lang">{lang()}</span>}
+									</Show>
+								</div>
+								<div innerHTML={html()} />
+							</div>
+						)}
+					</Show>
 					{props.children}
 				</div>
 			</div>

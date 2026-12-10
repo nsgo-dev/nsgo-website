@@ -33,7 +33,7 @@
 @media (min-width: 64rem) {
   :root:not([lang='en']):not([lang|='zh']):not([lang='ko']) .site-header button[data-open-modal] {
     justify-content: center;
-    width: 2.125rem;
+    width: 2rem;
     padding: 0;
   }
 
@@ -42,8 +42,8 @@
   }
 
   :root:not([lang='en']):not([lang|='zh']):not([lang='ko']) .site-header button[data-open-modal] > svg {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.0625rem;
+    height: 1.0625rem;
   }
 }
 
@@ -66,7 +66,7 @@
 @media (min-width: 50rem) and (max-width: 75.99rem) {
   .site-header .actions button[data-open-modal] {
     justify-content: center;
-    width: 2.125rem;
+    width: 2rem;
     padding: 0;
   }
 
@@ -75,8 +75,8 @@
   }
 
   .site-header .actions button[data-open-modal] > svg {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.0625rem;
+    height: 1.0625rem;
   }
 }
 
