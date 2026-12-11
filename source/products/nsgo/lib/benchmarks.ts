@@ -387,7 +387,7 @@ export const features: (LocalizedText & { rows: FeatureRow[] })[] = [
         vi: 'Terminal',
         id: 'Terminal',
         tr: 'Terminaller',
-        values: only('nsh'),
+        values: only('nsgo', 'nsh'),
       },
     ],
   },
