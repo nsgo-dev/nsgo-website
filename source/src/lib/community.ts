@@ -10,6 +10,7 @@ import {
 	resolveCommunityPosts,
 	type CommunityCategory,
 	type CommunityEntryLike,
+	type CommunityMediaValue,
 	type ResolvedCommunityPost,
 } from './community-core';
 
@@ -17,7 +18,27 @@ export type CommunityEntry = CommunityEntryLike;
 export type CommunityPost = ResolvedCommunityPost<CommunityEntry>;
 
 const CATEGORY_SET = new Set<string>(COMMUNITY_CATEGORIES);
+const SITE_LANG_SET = new Set<string>(SITE_LANGS);
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
+
+function parseMediaField(raw: unknown): CommunityMediaValue | undefined {
+	if (typeof raw === 'string') {
+		const trimmed = raw.trim();
+		return trimmed || undefined;
+	}
+	if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+		const map: Partial<Record<SiteLang, string>> = {};
+		let count = 0;
+		for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+			if (SITE_LANG_SET.has(k) && typeof v === 'string' && v.trim()) {
+				map[k as SiteLang] = v.trim();
+				count += 1;
+			}
+		}
+		return count > 0 ? map : undefined;
+	}
+	return undefined;
+}
 
 /** Read all Markdown entries from docs/community/<lang>/ on disk. */
 export function loadCommunityEntries(rootDir = repoRoot): CommunityEntry[] {
@@ -53,6 +74,8 @@ export function loadCommunityEntries(rootDir = repoRoot): CommunityEntry[] {
 					authorUrl: typeof data.authorUrl === 'string' ? data.authorUrl : undefined,
 					tags,
 					version: typeof data.version === 'string' ? data.version : undefined,
+					cover: parseMediaField(data.cover),
+					video: parseMediaField(data.video),
 					draft: Boolean(data.draft),
 				},
 			});

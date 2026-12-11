@@ -78,6 +78,8 @@ export interface CommunityPostSummary {
 	authorUrl?: string;
 	tags: string[];
 	version?: string;
+	cover?: string;
+	video?: string;
 }
 
 export interface CommunityPostData extends CommunityPostSummary {
@@ -417,6 +419,8 @@ export class ContentStore {
 			authorUrl: post.entry.data.authorUrl,
 			tags: post.entry.data.tags,
 			version: post.entry.data.version,
+			cover: post.cover,
+			video: post.video,
 		};
 	}
 

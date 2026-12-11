@@ -85,6 +85,8 @@ declare module 'virtual:nsgo-website/content' {
 		authorUrl?: string;
 		tags: string[];
 		version?: string;
+		cover?: string;
+		video?: string;
 	}
 
 	export interface CommunityPostData extends CommunityPostSummary {

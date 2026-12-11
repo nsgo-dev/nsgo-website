@@ -1,6 +1,6 @@
 ---
-title: Introducing NSGo Community
-description: A dedicated space on nsgo.dev for community articles, project updates, and release notes, with built-in RSS feeds.
+title: Welcome to the NSGo Community
+description: A new home on nsgo.dev for release highlights, practical guides, and project showcases—with full RSS support.
 date: 2026-12-07
 category: update
 author: NSGo Team
@@ -8,20 +8,20 @@ authorUrl: https://github.com/nsgo-dev
 tags: [community, announcement]
 ---
 
-We have added the **Community** section to `nsgo.dev` as the home for long-form writing, project news, and release notes alongside the [documentation](../../public/en/index.md).
+We've launched the **Community** section on `nsgo.dev` alongside the [official docs](../../public/en/index.md) as a dedicated space for updates, walkthroughs, and real-world stories.
 
-## What you will find here
+## What You'll Find Here
 
-Posts are organized into three categories so you can filter directly to what you need:
+Use the filter bar at the top to browse three categories:
 
-- **Articles**: Technical deep dives, architecture notes, and guides from the maintainers and community contributors.
-- **Updates**: Project milestones, ecosystem news, and platform support progress.
-- **Releases**: Curated release highlights and upgrade notes for every NSGo release, from [NSGo 0.1.0](nsgo-0-1-0.md) through [NSGo 0.5.0](nsgo-0-5-0.md).
+- **Articles**: Practical guides, ecosystem deep dives, and app showcases.
+- **Updates**: Project news, milestones, and platform progress.
+- **Releases**: Clear highlights and upgrade notes for every version since [NSGo 0.1.0](nsgo-0-1-0.md).
 
-## Subscribe via RSS
+## Follow via RSS
 
-Every site language exposes an RSS 2.0 feed — for English at `/community/rss.xml`, and under `/<lang>/community/rss.xml` for other locales. Articles that have not yet been translated into a locale fall back to English automatically so nothing is missed.
+Every language has its own RSS feed (`/community/rss.xml` for English, `/zh/community/rss.xml` for Chinese). If a post hasn't been translated yet, we fall back to English so you never miss an update.
 
-## Contribute an article
+## Share Your Story
 
-All community posts live as Markdown files in [`docs/community/`](https://github.com/nsgo-dev/nsgo-website/tree/main/docs/community). If you have built an app with NSGo, explored a platform backend, or written a guide worth sharing, open a pull request adding a post under `docs/community/en/` (or your language folder) following [`docs/community/README.md`](https://github.com/nsgo-dev/nsgo-website/blob/main/docs/community/README.md).
+All posts live as Markdown in [`docs/community/`](https://github.com/nsgo-dev/nsgo-website/tree/main/docs/community). Built something with NSGo or want to share what you learned? Check [`docs/community/README.md`](https://github.com/nsgo-dev/nsgo-website/blob/main/docs/community/README.md) and open a Pull Request.

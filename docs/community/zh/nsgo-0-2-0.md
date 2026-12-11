@@ -1,6 +1,6 @@
 ---
-title: NSGo 0.2.0 发布
-description: 新增鸿蒙预览目标、Apple StoreKit 2 应用内购买、透明与鼠标穿透桌面窗口、RGBA 原始像素图像源与 WebView Cookie 写入。
+title: NSGo 0.2.0：鸿蒙预览支持、Apple 内购与透明悬浮窗
+description: 新增鸿蒙应用实验性构建、Apple StoreKit 2 应用内购买，以及适合桌面小工具的无边框透明与鼠标穿透窗口。
 date: 2026-11-19
 category: release
 author: NSGo Team
@@ -9,19 +9,22 @@ version: v0.2.0
 tags: [release, 鸿蒙, storekit, desktop, webview]
 ---
 
-NSGo 0.2.0 引入了鸿蒙实验性目标、Apple 平台 StoreKit 2 应用内购买、适用于悬浮窗与桌面工具的高级窗口控制能力，以及多项渲染与交互细节优化。
+NSGo 0.2.0 开启了鸿蒙平台的实验性支持，内置了 Apple 应用内购买，并加入了做桌面悬浮窗、桌宠和效率工具非常实用的透明窗口控制。
 
-## 核心亮点
+## 本次主要更新
 
-- **鸿蒙预览目标**：支持通过 `nsgo build`、`nsgo run` 与 `nsgo test -target harmonyos` 构建和运行鸿蒙应用，由 ArkTS 宿主在 ArkWeb 中运行引擎并驱动原生 ArkUI 视图渲染。
-- **Apple StoreKit 2 应用内购买**：在 `nsgo.yaml` 中启用 `apple.purchases` 后，可在 macOS、iOS 与 tvOS 上查询商品价格、发起购买并获取签名交易、监听外部更新、读取当前权益与恢复购买，同时覆盖 Go、TSX 与 `nsgotest`。
-- **透明、悬浮与穿透桌面窗口**：支持无边框透明窗口（`WindowOptions.Transparent` / `NoShadow` / `SkipTaskbar`）、自适应内容尺寸的透明面板（`PanelOptions.Transparent` / `FitContent`）、鼠标事件穿透（`SetWindowPointerEvents`）、跨桌面空间显示（`SetWindowWorkspaces`）以及前台应用监听（`desktop.FrontmostApp`）。
-- **实时像素图像与 WebView Cookie**：`ImageSource.Pixels` 支持在 Apple、Windows 与 Linux 上直接更新 `image.RGBA` 像素帧而无需重复编解码；`Scope.SetWebCookies` 支持向共享 WebView 存储写入包含 `HttpOnly` 在内的 Cookie，并新增 `WebView.PinchZoom` 与结构化 `WebError`。
+### 鸿蒙预览支持
+现在可以通过命令行构建、运行和测试鸿蒙应用，底层驱动原生 ArkUI 视图渲染。
 
-## 其他改进与修复
+### Apple StoreKit 2 应用内购买
+在配置中开启内购后，macOS、iOS 和 tvOS 应用可以直接查询商品价格、发起支付、恢复购买并监听订单变化，Go、TSX 与自动化测试全面支持。
 
-- **Windows 拖拽缩放实时重绘**：窗口拖拽调整尺寸时逐帧重新布局绘制，不再拉伸旧帧。
-- **渲染与组件细节**：Apple 平台外阴影与描边遵循 CSS 规则保留在 `Overflow: Hidden` 裁剪外；`Select` 与 `DatePicker` 输入区对齐 `Style` 尺寸；修复画布与着色器内联图像缓存复用问题；本地带透明通道视频在后端不支持时通过 `MediaErrorAlphaUnsupported` 明确回调。
-- **聊天、终端与 CLI 优化**：新增 `chat.Composer.AutoFocus`、`chat.QuotaRow.Pace`、可配置 `ContentWidth`，修复 `base/terminal` 高速输出自动跟随，并统一 `nsgo check`、`build` 与 `test` 的目标平台写法。
+### 透明悬浮窗与鼠标穿透
+- 支持创建无边框、无阴影、不在任务栏显示的透明窗口和自适应大小面板。
+- 支持鼠标事件穿透、跨桌面空间常驻显示以及监听当前前台应用，非常适合做桌面宠物、提词器和轻量浮窗工具。
 
-完整变更列表请参阅 [GitHub v0.2.0 Release](https://github.com/nsgo-dev/nsgo/releases/tag/v0.2.0)。
+### 实时像素画面与更流畅的缩放
+- 支持直接向界面推送实时像素帧，无需反复图片编解码。
+- Windows 拖拽缩放窗口时实时重绘，不再出现旧画面拉伸；WebView 新增 Cookie 写入和双指缩放控制。
+
+完整变更列表请查看 [GitHub v0.2.0 Release](https://github.com/nsgo-dev/nsgo/releases/tag/v0.2.0)。

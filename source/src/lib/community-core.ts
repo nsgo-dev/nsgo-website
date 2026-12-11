@@ -3,6 +3,8 @@ import { SITE_LANGS, asSiteLang, type SiteLang } from '../locales';
 export const COMMUNITY_CATEGORIES = ['article', 'update', 'release'] as const;
 export type CommunityCategory = (typeof COMMUNITY_CATEGORIES)[number];
 
+export type CommunityMediaValue = string | Partial<Record<SiteLang, string>>;
+
 export interface CommunityPostData {
   title: string;
   description: string;
@@ -12,7 +14,74 @@ export interface CommunityPostData {
   authorUrl?: string;
   tags: string[];
   version?: string;
+  cover?: CommunityMediaValue;
+  video?: CommunityMediaValue;
   draft: boolean;
+}
+
+export type ParsedCommunityVideo =
+  | { kind: 'file'; src: string }
+  | { kind: 'embed'; provider: 'youtube' | 'bilibili' | 'vimeo'; embedUrl: string; poster?: string };
+
+/** Classify a post's video URL into an embeddable player or direct video file. */
+export function parseCommunityVideo(rawUrl: string): ParsedCommunityVideo {
+  const src = rawUrl.trim();
+  try {
+    const u = new URL(src);
+    const host = u.hostname.replace(/^www\./, '').toLowerCase();
+
+    if (host === 'youtu.be') {
+      const id = u.pathname.replace(/^\/+/, '').split('/')[0];
+      if (id) {
+        return {
+          kind: 'embed',
+          provider: 'youtube',
+          embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(id)}`,
+          poster: `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`,
+        };
+      }
+    }
+
+    if (host === 'youtube.com' || host === 'm.youtube.com') {
+      const id =
+        u.searchParams.get('v') ??
+        u.pathname.match(/^\/(?:embed|shorts)\/([^/?#]+)/)?.[1];
+      if (id) {
+        return {
+          kind: 'embed',
+          provider: 'youtube',
+          embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(id)}`,
+          poster: `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`,
+        };
+      }
+    }
+
+    if (host === 'bilibili.com' || host === 'm.bilibili.com') {
+      const bvid = u.pathname.match(/\/video\/(BV[0-9A-Za-z]+)/)?.[1];
+      if (bvid) {
+        return {
+          kind: 'embed',
+          provider: 'bilibili',
+          embedUrl: `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&high_quality=1&danmaku=0`,
+        };
+      }
+    }
+
+    if (host === 'vimeo.com') {
+      const id = u.pathname.match(/^\/(\d+)/)?.[1];
+      if (id) {
+        return {
+          kind: 'embed',
+          provider: 'vimeo',
+          embedUrl: `https://player.vimeo.com/video/${encodeURIComponent(id)}`,
+        };
+      }
+    }
+  } catch {
+    // Relative URLs (e.g. /videos/demo.mp4) fall through to direct video playback.
+  }
+
+  return { kind: 'file', src };
 }
 
 export interface CommunityEntryLike {
@@ -37,6 +106,10 @@ export interface ResolvedCommunityPost<T extends CommunityEntryLike = CommunityE
   repoPath: string;
   /** Estimated reading time in minutes (at least 1). */
   readingMinutes: number;
+  /** Resolved cover image URL for `lang`, falling back across translations. */
+  cover?: string;
+  /** Resolved video URL for `lang`, falling back across translations. */
+  video?: string;
   entry: T;
 }
 
@@ -95,6 +168,51 @@ function repoPathOf(entry: CommunityEntryLike, sourceLang: SiteLang, slug: strin
   return `docs/community/${sourceLang}/${slug}.md`;
 }
 
+function pickMediaValue(value: CommunityMediaValue | undefined, lang: SiteLang): string | undefined {
+  if (!value) return undefined;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    return trimmed || undefined;
+  }
+  const candidates: (string | undefined)[] = [
+    value[lang],
+    lang === 'zh-tw' ? value.zh : undefined,
+    value.en,
+    value.zh,
+    ...Object.values(value),
+  ];
+  for (const c of candidates) {
+    if (typeof c === 'string' && c.trim()) return c.trim();
+  }
+  return undefined;
+}
+
+function resolvePostMedia<T extends CommunityEntryLike>(
+  translations: Map<SiteLang, T>,
+  lang: SiteLang,
+  sourceLang: SiteLang,
+  availableLangs: SiteLang[],
+  field: 'cover' | 'video',
+): string | undefined {
+  const order: SiteLang[] = [
+    lang,
+    ...(lang === 'zh-tw' ? (['zh'] as const) : []),
+    sourceLang,
+    'en',
+    'zh',
+    ...availableLangs,
+  ];
+  const seen = new Set<SiteLang>();
+  for (const l of order) {
+    if (seen.has(l)) continue;
+    seen.add(l);
+    const entry = translations.get(l);
+    const picked = pickMediaValue(entry?.data[field], lang);
+    if (picked) return picked;
+  }
+  return undefined;
+}
+
 /**
  * Resolve every non-draft community post for `lang`, falling back to `en` (or
  * the first available language if no English version exists), sorted newest first.
@@ -134,6 +252,8 @@ export function resolveCommunityPosts<T extends CommunityEntryLike>(
       availableLangs,
       repoPath: repoPathOf(entry, sourceLang, slug),
       readingMinutes: estimateReadingMinutes(entry.body ?? ''),
+      cover: resolvePostMedia(translations, lang, sourceLang, availableLangs, 'cover'),
+      video: resolvePostMedia(translations, lang, sourceLang, availableLangs, 'video'),
       entry,
     });
   }

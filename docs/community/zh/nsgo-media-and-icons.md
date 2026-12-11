@@ -1,6 +1,6 @@
 ---
-title: NSGo 生态中的媒体播放、原生图标库与可拷贝组件
-description: 介绍基于 FFmpeg 的播放器核心 nsgo-media、零 JS 原生图标库 nsgo-icons-kubai 与 nsgo-icons-flags，以及内置 nsgo add 组件注册表。
+title: 给应用加上视频播放、图标和现成组件
+description: 介绍生态里三个最常用的工具：自定义视频播放器核心、近三千枚原生图标，以及能直接拷进项目修改的复杂组件。
 date: 2026-12-03
 category: article
 author: NSGo Team
@@ -8,14 +8,13 @@ authorUrl: https://github.com/nsgo-dev
 tags: [nsgo-media, 图标, 组件, cli, 生态]
 ---
 
-在核心 UI 基础控件之外，`nsgo-dev` 还维护了多组专注细分场景的纯 Go 库与源码级组件注册表，均直接接入 NSGo 的原生渲染管线。
+除了基础的按钮和输入框，NSGo 生态还准备了几套开箱即用的工具，帮你省去从零造轮子的时间。
 
-## NSGo Media：基于 FFmpeg 的视频播放器核心
+## 1. NSGo Media：自己定制界面的视频播放器
 
-[NSGo Media](https://github.com/nsgo-dev/nsgo-media)（`github.com/nsgo-dev/nsgo-media`）为 **macOS、Windows、Linux 与 iOS** 上的 NSGo 应用提供可组合的视频播放核心。
+[NSGo Media](https://github.com/nsgo-dev/nsgo-media) 基于 FFmpeg，支持 **macOS、Windows、Linux 和 iOS**。
 
-- **解耦画面与控制栏**：负责 FFmpeg 解码、音画同步、进度跳转、字幕与硬件解码，并通过 `player.View` 直接绘制画面，所有播放按钮、进度条和皮肤样式完全交由应用自由构建。
-- **简洁接入**：
+它把「播放内核」和「界面外观」完全分开：解码、音画同步、拖动进度、字幕和硬件加速都由它搞定，而播放按钮、进度条和外观皮肤完全由你自己用 NSGo 组件自由设计。
 
 ```go
 func Root(cx *core.Scope) core.Node {
@@ -28,35 +27,33 @@ func Root(cx *core.Scope) core.Node {
 }
 ```
 
-仓库内同时提供基于 `nsgo build` 打包的桌面参考播放器 **NSGo Player**。
+仓库里还附带了一个完整的桌面播放器示例 **NSGo Player** 可供参考。
 
-## 零运行时 JS 的原生图标库
+## 2. 两套原生图标库，流畅且零 JS
 
-- **[NSGo Kubai Icons](https://github.com/nsgo-dev/nsgo-icons-kubai)**：收录 2,945 枚分层 [Kubai 图标](https://github.com/kubai087/kubai-icons)，支持跟随应用强调色着色、渐变、阴影与角标；悬停动效在编译期展开，运行时零 JavaScript，直接沿平台帧时钟流畅播放。
-- **[NSGo Flag Icons](https://github.com/nsgo-dev/nsgo-icons-flags)**：收录 271 面来自 `flag-icons` 的国家与地区旗帜，提供 `4:3` 与 `1:1` 两种比例，在 NSGo 全平台原生绘制 SVG。
+- **[NSGo Kubai Icons](https://github.com/nsgo-dev/nsgo-icons-kubai)**：包含 2,945 枚精致图标，支持自动跟随主题色、渐变、阴影和角标，悬停动效直接按屏幕刷新率流畅播放。
+- **[NSGo Flag Icons](https://github.com/nsgo-dev/nsgo-icons-flags)**：收录 271 面国家和地区旗帜，提供 `4:3` 和 `1:1` 两种比例，全平台原生渲染。
 
-## 内置可拷贝复杂组件（`nsgo add`）
+## 3. 一键把复杂组件拷进自己项目
 
-自 [NSGo 0.4.0](nsgo-0-4-0.md) 起，`nsgo` 内置了一套组件注册表（`cmd/nsgo/registry.yaml`），适合团队按业务深度定制的复杂界面模块：
+聊天界面、代码编辑器、终端、文件选择器这类复杂模块，往往需要根据业务深度修改。通过 `nsgo add`，你可以直接把它们的源码拷贝到项目里，想怎么改就怎么改：
 
-| 组件名 | 基于模块 | 用途 |
-| --- | --- | --- |
-| `chat` | `ui/chat` | 对话列表、输入框、消息操作栏与页内查找 |
-| `code-editor` | `base/editor` | `ui` 风格代码编辑器 |
-| `commit-graph` | `base/commitgraph` | 带提交历史分支图的列表视图 |
-| `diff-view` | `base/diff` | 支持行级批注的代码差异视图 |
-| `file-picker` | `ui` | 带侧边栏与面包屑的弹窗文件选择器 |
-| `flow-diagram` | `base/flow` | 可交互有向流程图与节点卡片 |
-| `rich-editor` | `base/richeditor` | `ui` 风格富文本编辑器 |
-| `terminal` | `base/terminal` | `ui` 风格终端模拟器视图 |
-
-可直接将源码拷贝至项目目录，并随时对比上游变更或安全移除：
+| 组件 | 适合用来做什么 |
+| --- | --- |
+| `chat` | 完整的对话列表、输入框和消息操作栏 |
+| `code-editor` | 代码高亮编辑器 |
+| `diff-view` | 带批注的代码对比视图 |
+| `commit-graph` | Git 提交历史分支图 |
+| `file-picker` | 带侧边栏的文件选择弹窗 |
+| `flow-diagram` | 可拖拽连线的流程图 |
+| `rich-editor` | 富文本编辑器 |
+| `terminal` | 应用内置终端窗口 |
 
 ```sh
-nsgo add -list
-nsgo add code-editor
-nsgo diff
+nsgo add -list         # 查看可用组件
+nsgo add code-editor   # 拷贝到当前项目
+nsgo diff              # 对比上游更新
 nsgo remove code-editor
 ```
 
-自定义注册表与许可证追踪说明请参阅[拷贝组件文档](../../public/zh/copying-components.md)。
+更多用法请查看[拷贝组件文档](../../public/zh/copying-components.md)。

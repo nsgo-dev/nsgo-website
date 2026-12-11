@@ -1,6 +1,6 @@
 ---
-title: NSGo 0.3.4
-description: Prebuilt nsgo CLI binaries and curl installer, Go-module project templates, themed ui/terminal, web FPS overlay, and Android touch and GPU fixes.
+title: NSGo 0.3.4: One-Line Installer & Faster Setup
+description: Prebuilt binaries with a one-line install script, template-based project setup, a themed terminal component, and a live Web FPS overlay.
 date: 2026-11-26
 category: release
 author: NSGo Team
@@ -9,20 +9,27 @@ version: v0.3.4
 tags: [release, cli, web, android, gpu]
 ---
 
-NSGo 0.3.4 streamlines getting started with prebuilt `nsgo` binaries and a one-line installer, adds themed terminal styling and web performance overlays, and fixes Android touch zoom and GPU correctness issues.
+NSGo 0.3.4 streamlines getting started with prebuilt binaries, smoother project initialization, built-in diagnostics, and key stability fixes.
 
-## Highlights
+## What's New
 
-- **Prebuilt `nsgo` binaries & installer**: Every release now attaches checksum-verified `nsgo` binaries for macOS, Linux, and Windows (`arm64` and `amd64`), alongside `curl -fsSL https://nsgo.dev/install.sh | sh` on macOS and Linux.
-- **Richer `nsgo init`**: Select named project templates directly from Go modules (`nsgo init -template <module>[@version]#<name>`, `-list`) and generate a complete `go.mod` / `go.sum` setup ready for immediate `nsgo dev`.
-- **Themed terminal view**: New `ui/terminal` styles `base/terminal`'s context menu and touch key bar in `ui`'s theme and appearance.
-- **Web performance overlay**: Pass `--nsgo-fps` or `?nsgo-fps` on web builds to inspect live frame timings, main-thread work, and batch hop latency.
-- **Desktop launch file parsing**: `nsgo.LaunchFiles(parse)` lets Windows and Linux apps control which command-line arguments open as files, and arguments after `--` are no longer treated as files.
+### Prebuilt Binaries & One-Line Install
+Every release now ships prebuilt `nsgo` binaries for macOS, Linux, and Windows with checksum verification. On macOS and Linux, install in one line:
 
-## Key fixes
+```sh
+curl -fsSL https://nsgo.dev/install.sh | sh
+```
 
-- **Android zoom & embedded video**: Fixed pinch-to-zoom jumpiness and minimum finger distance on zoomed Android scroll views, prevented off-target clickable views from stealing touches, and kept embedded Android video playback alive while a retained view is hidden.
-- **GPU & Metal correctness**: Freed closed GPU resources from scope cleanup and device restore lists, fixed software rasterizer triangle clipping and top-left edge fill, aligned Metal `vec3` struct padding to WGSL rules, and restored surface depth format matching for default depth attachments.
-- **TSX & Windows reliability**: Reported `ErrBudget` when `Limits.Call` cuts a Go-settled promise slice, and preserved files/links sent over a named pipe by a second Windows launch before the listener starts.
+### Faster Project Setup with Templates
+`nsgo init` can now pick named templates from any Go module and automatically writes complete dependency files so `nsgo dev` works immediately.
 
-For the full list of changes, see the [v0.3.4 release on GitHub](https://github.com/nsgo-dev/nsgo/releases/tag/v0.3.4).
+### Themed Terminal & Web FPS Overlay
+- Added a themed terminal view whose context menus and touch shortcut bars follow your app's light and dark theme.
+- Append `?nsgo-fps` to Web builds to inspect live frame rate and main-thread render timings.
+
+## Key Fixes
+
+- Fixed Android pinch-to-zoom jitter, tap hit-testing, and embedded video playback when views are hidden.
+- Fixed GPU resource cleanup, Metal alignment edge cases, and Windows single-instance file/link passing.
+
+See the full changelog in the [GitHub v0.3.4 Release](https://github.com/nsgo-dev/nsgo/releases/tag/v0.3.4).
