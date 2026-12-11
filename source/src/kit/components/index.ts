@@ -13,4 +13,5 @@ export { default as SectionHead } from './home/SectionHead';
 export { default as ActionButton } from './home/ActionButton';
 export { default as KIcon } from './KIcon';
 export { default as AsciiField } from './AsciiField';
+export { default as LinkIcon } from './shell/LinkIcon';
 export { SiteLink } from './Link';

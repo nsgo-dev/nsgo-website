@@ -198,6 +198,7 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 	})();
 
 	const community = (site.community === false ? [] : (site.community ?? nsgoCommunity(t))).map(link);
+	const communityPage = community.find((item) => !item.external);
 	const accounts = (site.accounts ?? []).map(link);
 
 	// The benchmarks and the sponsors are the site's: products without a page of their own share the first product's.
@@ -206,6 +207,11 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 	const sponsorsPath = sponsors ? 'sponsors/' : main.sponsors ? '/sponsors/' : undefined;
 	const docsLink = docsEntry ? [link({ label: t.nav.docs, href: docsEntry })] : [];
 	const sponsorsLink = sponsorsPath ? link({ label: t.nav.sponsors, href: sponsorsPath }) : undefined;
+	const communityNav: ResolvedNav[] = communityPage
+		? [{ label: t.nav.community, href: communityPage.href, external: false }]
+		: community.length
+			? [{ label: t.nav.community, links: community }]
+			: [];
 
 	const builtin: Record<BuiltinNav, ResolvedNav[]> = {
 		benchmarks: benchmarksPath ? [link({ label: t.nav.benchmarks, href: benchmarksPath })] : [],
@@ -219,7 +225,7 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 			return [link({ label: n.label, href: n.href })];
 		}),
 		...docsLink,
-		...(community.length ? [{ label: t.nav.community, links: community }] : []),
+		...communityNav,
 		...(sponsorsLink ? [sponsorsLink] : []),
 	];
 

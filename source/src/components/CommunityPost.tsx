@@ -2,20 +2,25 @@
 import type { JSX } from '@solidjs/web';
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import type { CommunityPostData } from 'virtual:nsgo-website/content';
-import { Page, SiteLink } from '../kit/components';
-import { base } from '../kit/site';
+import { LinkIcon, Page, SiteLink } from '../kit/components';
+import { KitIcon } from '../kit/icons';
+import { base, useSite } from '../kit/site';
 import { DATE_LOCALES, type SiteLang } from '../locales';
-import { communityHref } from '../lib/community-core';
+import { communityHref, communityRssHref, parseCommunityVideo } from '../lib/community-core';
 import { LANG_LABELS, communityCopies } from '../lib/community-copy';
 import Icon from './Icon';
 
 const REPO = 'https://github.com/nsgo-dev/nsgo-website';
 
 export function CommunityPostView(props: { lang: SiteLang; post: CommunityPostData }): JSX.Element {
+  const s = useSite(() => props.lang);
   const copy = createMemo(() => communityCopies[props.lang]);
   const tocHeadings = createMemo(() => props.post.headings.filter((h) => h.depth === 2 || h.depth === 3));
   const editHref = createMemo(() => `${REPO}/edit/main/${props.post.repoPath}`);
   const listHref = createMemo(() => communityHref(props.lang, undefined, `${base}/`));
+  const rssHref = createMemo(() => communityRssHref(props.lang, `${base}/`));
+  const externalLinks = createMemo(() => s().community.filter((item) => item.external));
+  const video = createMemo(() => (props.post.video ? parseCommunityVideo(props.post.video) : undefined));
   const formattedDate = createMemo(() =>
     new Date(props.post.date).toLocaleDateString(DATE_LOCALES[props.lang], {
       year: 'numeric',
@@ -51,13 +56,30 @@ export function CommunityPostView(props: { lang: SiteLang; post: CommunityPostDa
     <Page lang={props.lang} title={props.post.title} description={props.post.description} search>
       <article class="comm-post">
         <div class="container">
+          <div class="comm-toolbar comm-post__toolbar">
+            <SiteLink class="comm-action comm-back-pill" href={listHref()}>
+              <Icon name="arrow-left" size={14} />
+              <span>{copy().back}</span>
+            </SiteLink>
+            <div class="comm-actions">
+              <For each={externalLinks()}>
+                {(link) => (
+                  <SiteLink class="comm-action" href={link.href} external>
+                    <LinkIcon link={link} />
+                    <span>{link.label}</span>
+                    <KitIcon name="external" size="0.72rem" class="comm-action__ext" />
+                  </SiteLink>
+                )}
+              </For>
+              <a class="comm-action comm-rss" href={rssHref()} aria-label={copy().rss}>
+                <Icon name="rss" size={14} />
+                <span>{copy().rss}</span>
+              </a>
+            </div>
+          </div>
+
           <div class={{ 'comm-post__grid': true, 'comm-post__grid--single': tocHeadings().length === 0 }}>
             <div class="comm-post__main">
-              <SiteLink class="comm-back" href={listHref()}>
-                <Icon name="arrow-left" size={15} />
-                <span>{copy().back}</span>
-              </SiteLink>
-
               <Show when={props.post.isFallback}>
                 <p class="comm-notice" role="note">
                   {copy().fallbackNotice(LANG_LABELS[props.post.sourceLang])}
@@ -65,35 +87,59 @@ export function CommunityPostView(props: { lang: SiteLang; post: CommunityPostDa
               </Show>
 
               <header class="comm-post__head">
-                <div class="comm-post__meta">
-                  <span class={`comm-badge comm-badge--${props.post.category}`}>
-                    {copy().categories[props.post.category]}
-                  </span>
-                  <Show when={props.post.version}>{(v) => <span class="comm-version">{v()}</span>}</Show>
-                  <time datetime={props.post.date.slice(0, 10)}>{formattedDate()}</time>
-                </div>
                 <h1>{props.post.title}</h1>
-                <p class="comm-post__lead">{props.post.description}</p>
-                <div class="comm-post__byline">
-                  <Show
-                    when={props.post.authorUrl}
-                    fallback={<span class="comm-post__author">{props.post.author}</span>}
-                  >
-                    {(authorUrl) => (
-                      <a class="comm-post__author" href={authorUrl()} target="_blank" rel="noopener noreferrer">
-                        {props.post.author}
-                      </a>
-                    )}
-                  </Show>
-                  <span aria-hidden="true">·</span>
-                  <span>{copy().readingTime(props.post.readingMinutes)}</span>
+                <div class="comm-post__meta-bar">
+                  <div class="comm-post__byline">
+                    <span class={`comm-badge comm-badge--${props.post.category}`}>
+                      {copy().categories[props.post.category]}
+                    </span>
+                    <Show
+                      when={props.post.authorUrl}
+                      fallback={<span class="comm-post__author">{props.post.author}</span>}
+                    >
+                      {(authorUrl) => (
+                        <a class="comm-post__author" href={authorUrl()} target="_blank" rel="noopener noreferrer">
+                          {props.post.author}
+                        </a>
+                      )}
+                    </Show>
+                    <span aria-hidden="true">·</span>
+                    <time datetime={props.post.date.slice(0, 10)}>{formattedDate()}</time>
+                    <span aria-hidden="true">·</span>
+                    <span class="comm-post__reading">{copy().readingTime(props.post.readingMinutes)}</span>
+                  </div>
                 </div>
-                <Show when={props.post.tags.length > 0}>
-                  <ul class="comm-tags">
-                    <For each={props.post.tags}>{(tag) => <li>{tag}</li>}</For>
-                  </ul>
-                </Show>
               </header>
+
+              <Show when={video()}>
+                {(v) => (
+                  <div class="comm-post__media">
+                    <Show
+                      when={v().kind === 'embed'}
+                      fallback={
+                        <video
+                          class="comm-post__video"
+                          src={(v() as { kind: 'file'; src: string }).src}
+                          poster={props.post.cover}
+                          controls
+                          playsinline
+                          preload="metadata"
+                        />
+                      }
+                    >
+                      <div class="comm-post__embed">
+                        <iframe
+                          src={(v() as { kind: 'embed'; embedUrl: string }).embedUrl}
+                          title={props.post.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowfullscreen
+                          loading="lazy"
+                        />
+                      </div>
+                    </Show>
+                  </div>
+                )}
+              </Show>
 
               <div
                 class="sl-markdown-content comm-prose"

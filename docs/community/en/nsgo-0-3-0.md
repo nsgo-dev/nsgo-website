@@ -1,23 +1,35 @@
 ---
-title: NSGo 0.3.0
-description: Cross-platform audio and Picture in Picture, cameras and sensors, app-store publishing, terminal targets, expanded MCP/DevTools, and major component and memory upgrades.
+title: NSGo 0.3.0: Audio, Picture-in-Picture, Sensors & Terminal Apps
+description: Full cross-platform audio and PiP, QR scanning and sensors, terminal app targets, broader packaging formats, and complete memory cleanup.
 date: 2026-11-23
 category: release
 author: NSGo Team
 authorUrl: https://github.com/nsgo-dev
 version: v0.3.0
-tags: [release, media, publishing, terminal, mcp, components]
+tags: [release, audio, video, publish, terminal, mcp]
 ---
 
-NSGo 0.3.0 is a major release expanding NSGo across media, hardware sensors, store publishing, terminal rendering, agent automation, components, and resource cleanup.
+NSGo 0.3.0 is a major release that expands multimedia, hardware sensors, terminal rendering, store packaging, and memory lifecycle management across platforms.
 
-## Highlights
+## What's New
 
-- **Sound & media across desktops, phones, and web**: `audio.Sound` and `audio.Player` now play on Windows, Linux, Android, and the web with per-playback control, gapless loops, scheduled playback, and pull-based PCM via `audio.NewOutput`; microphone recording arrives on Windows and Linux, and native Picture in Picture lands on macOS, tvOS, Android, and the web.
-- **Cameras, sensors & device discovery**: `Scope.ScanCode` scans barcodes on macOS, Windows, Linux, and Android; `Scope.TakePhoto` opens desktop cameras; speech recognition reaches Android and Windows; and apps can inspect mobile browser motion, network state, thermal pressure, display refresh rates, foldable hinges, and local DNS-SD services.
-- **Store & package publishing**: `nsgo publish` uploads directly to App Store Connect (TestFlight) and Google Play with pre-upload checks; `nsgo build` emits Flatpak bundles, signed MSIX packages, AppImage updates, Homebrew casks, winget manifests, universal macOS and dual-ABI Android builds, Play Asset Delivery, and Background Assets packs.
-- **Agents & debugging**: `nsgo dev -automation` and `nsgo mcp` now drive Linux, web, and mini program targets and support app-registered MCP tools; `nsgo dev` gains `-debug` (Delve), `-profile`, `-preview`, `-android-host`, and multi-surface DevTools overlays across windows, panels, embedded views, and sheets.
-- **Terminal targets & views**: NSGo apps can now render directly inside terminal cells on macOS, Windows, and Linux, while `base/terminal` gains Kitty images, OSC 52 clipboard support, mouse protocols, search, and browser remote sessions via `libghostty-vt`.
-- **Components & platform fidelity**: Adds `ui/editor`, localized `EmojiPicker`, `base/dragdrop`, vertical sliders/progress bars, Android 12+ backdrop filters, Android shader effects, Material 3 app bars and launcher widgets, Liquid Glass on the web, RTL control mirroring across desktops and phones, and lifecycle memory reclamation for closed windows, views, overlays, and shaders.
+### Cross-Platform Audio & Picture-in-Picture
+- Audio playback and seamless looping now span Windows, Linux, Android, and Web, with microphone recording on Windows and Linux.
+- Native Picture-in-Picture is supported on macOS, tvOS, Android, and Web.
 
-For the complete changelog, see the [v0.3.0 release on GitHub](https://github.com/nsgo-dev/nsgo/releases/tag/v0.3.0).
+### Camera, Sensors & Discovery
+- Added QR/barcode scanning on macOS, Windows, Linux, and Android, photo capture on desktop, and speech recognition on Android and Windows.
+- Added APIs for network status, thermal state, refresh rate, foldable hinges, and local network service discovery.
+
+### Multi-Format Packaging & Store Uploads
+- `nsgo publish` can validate and upload builds to App Store Connect (TestFlight) and Google Play.
+- Added Flatpak, signed MSIX, AppImage, Homebrew Cask, winget manifests, and universal macOS packages.
+
+### Run NSGo Apps in the Terminal
+NSGo apps can now run directly inside macOS, Windows, and Linux terminals, and the built-in terminal view supports images, clipboard, mouse input, and search.
+
+### Richer Components & Complete Memory Cleanup
+- Added a code editor, localized emoji picker, drag-and-drop, Android blur, and Web Liquid Glass effects.
+- Closed windows, popovers, navigation stacks, and shaders now release memory cleanly.
+
+See the full changelog in the [GitHub v0.3.0 Release](https://github.com/nsgo-dev/nsgo/releases/tag/v0.3.0).

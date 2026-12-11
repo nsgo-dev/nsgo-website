@@ -1,6 +1,6 @@
 ---
-title: NSGo 0.5.0 发布
-description: 新增微信与抖音小游戏目标、TSX 切换至 moejs 运行时、MCP 录制导出 nsgotest 测试、桌面文件拖出，以及公式与图表模块化拆分。
+title: NSGo 0.5.0：支持微信与抖音小游戏，TSX 提速最高 7 倍
+description: 新增微信和抖音小游戏构建目标，TSX 运行速度大幅提升，并支持把 AI 操作直接录制成自动化测试。
 date: 2026-12-04
 category: release
 author: NSGo Team
@@ -9,27 +9,31 @@ version: v0.5.0
 tags: [release, 小游戏, tsx, mcp, desktop]
 ---
 
-NSGo 0.5.0 带来了微信与抖音小游戏两个实验性构建目标、更快的 TSX 运行时、`nsgo mcp` 测试录制与导出、更完善的桌面端窗口与文件交互，以及更精简的核心包结构。
+NSGo 0.5.0 拓展了小游戏平台支持，大幅提升了 TSX 运行性能，并让自动化测试和桌面端交互更省心。
 
-## 核心亮点
+## 本次主要更新
 
-- **微信与抖音小游戏目标**：新增 `minigame_wechat` 与 `minigame_douyin`，可将全部视图绘制到小游戏画布上，支持分组透明与混合、圆角与着色图片、扩散阴影、音频、着色器、网络、键盘、分包以及 `nsgo publish miniprogram` 发布流程。
-- **TSX 运行时迁移至 moejs**：TSX 应用由 `goja` 切换为 `moejs`，执行速度提升 2 至 7 倍并大幅降低内存分配；`tsx.Limits.Memory` 现在能够覆盖对象、闭包与定长内置对象的内存上限控制。
-- **将 `nsgo mcp` 操作录制为 `nsgotest` 测试**：Agent 通过 `nsgo mcp` 驱动运行中的应用时，可逐步记录操作并将 `view:` 引用转为稳定选择器，最终导出可通过 `go tool nsgo test` 无头回放的 `_test.go` 测试文件。
-- **桌面端能力增强**：支持通过 `core.View.Desktop.DragFiles` 与 `OnDragFilesEnd` 向 Finder、资源管理器或 Linux 文件管理器拖出文件，支持剪贴板文件写入、默认与应用融合的桌面标题栏，以及无跳动恢复窗口尺寸位置。
-- **公式与图表插件化拆分**：数学公式和 Mermaid 图表迁出为独立模块 `nsgo-formula` 与 `nsgo-diagram`（后续已合并至 [NSGo Rich](https://github.com/nsgo-dev/nsgo-rich)），通过 `textview.Plugin` 接入 `TextView`。
+### 支持微信与抖音小游戏
+新增微信小游戏和抖音小游戏两个实验性目标。界面会完整绘制到小游戏画布上，支持音频、网络、键盘、分包加载，也可以直接通过命令行发布。
 
-## 其他重要改进
+### TSX 运行速度提升 2–7 倍
+TSX 底层引擎从 `goja` 升级为 `moejs`，执行速度快了 2 到 7 倍，内存分配大幅减少，同时能更准确地限制脚本的内存上限。
 
-- **电量与摄像头预览 API**：`Env.Battery` 与 `Scope.OnBatteryChange` 覆盖桌面、移动、watchOS 与 Web 的电量状态；macOS 新增 `core.CameraPreview`、`Env.Cameras` 与 `Env.CanPreviewCamera` 用于应用内实时摄像头画面预览。
-- **多键序列快捷键**：`core.Scope.OnKeySequence` 与 `OnKeySequenceWith` 为全平台提供带超时、取消与冲突处理的有序多键快捷键支持。
-- **滚动与渲染性能**：macOS 鼠标滚轮单格滚动调整为 40 点以对齐 Safari/Chrome，Windows 滚轮增加平滑缓动；Apple 平台文本排版移除反射并减少内存分配；无头软件 GPU 渲染器利用全部 CPU 核心，3D 光照场景渲染速度提升约 7 倍。
+### 把操作直接录制成自动化测试
+当 AI 助手通过 `nsgo mcp` 操作运行中的应用时，可以自动记录每一步交互，并导出一份可直接运行的 Go 自动化测试文件，方便后续反复回归验证。
 
-## 主要破坏性变更
+### 更自然的桌面端体验
+- 支持把应用里的文件直接拖到系统文件管理器（Finder、资源管理器等），也支持往剪贴板写入文件。
+- 桌面窗口默认采用与内容融合的标题栏，重新打开时可平滑恢复上次的位置和大小。
+- 新增电量状态监听、macOS 应用内摄像头预览，以及多键组合快捷键。
+- 滚轮滚动手感优化，无头软件 3D 渲染速度提升约 7 倍。
 
-- **桌面标题栏默认样式**：默认与内容区域融合；如需保留系统不透明标题栏，请调用 `desktop.SetTitleBar(cx, desktop.TitleBarSystem, 0)`。
-- **`core.Style.FlexShrink` 类型变更**：改为 `core.FlexShrink`，可伸缩容器、`core.Scroll` 与 `core.List` 默认允许收缩；需禁止收缩处请改为 `core.NoShrink`。
-- **`TextView` 公式与图表插件**：引入 `github.com/nsgo-dev/nsgo-formula` 与 `github.com/nsgo-dev/nsgo-diagram` 后，用 `Plugins: []textview.Plugin{formula.Plugin(), diagram.Plugin()}` 替代原有的 `RenderMath` / `RenderDiagram`。
-- **`core.SuggestOptions` 触发器字段**：改为 `Triggers: []core.SuggestTrigger{{Text: "#", AllowSpaces: true}}`。
+### 公式与图表拆成独立插件
+数学公式和 Mermaid 图表从核心库拆出，合并到 [NSGo Rich](https://github.com/nsgo-dev/nsgo-rich) 中，按需引入即可，不再拖累普通应用的体积。
 
-完整变更列表、安全修复与迁移说明请参阅 [GitHub v0.5.0 Release](https://github.com/nsgo-dev/nsgo/releases/tag/v0.5.0)，或查阅[快速开始文档](../../public/zh/getting-started.md)。
+## 升级时需要注意
+
+- 桌面窗口默认使用融合标题栏；如需保留传统系统标题栏，可在窗口设置中切换回系统样式。
+- 需要渲染数学公式或 Mermaid 图表的项目，请改为按需引入 [NSGo Rich](https://github.com/nsgo-dev/nsgo-rich) 插件。
+
+完整变更与迁移说明请查看 [GitHub v0.5.0 Release](https://github.com/nsgo-dev/nsgo/releases/tag/v0.5.0)，上手教程见[快速开始文档](../../public/zh/getting-started.md)。

@@ -1,6 +1,6 @@
 ---
-title: NSGo 0.4.0
-description: Copyable component registry (nsgo add, diff, remove), watchOS Digital Crown and App Store packaging, macOS QuickLook extensions, HarmonyOS tab bar, and variable fonts and 3D GPU textures.
+title: NSGo 0.4.0: Copy & Own Complex Components
+description: Copy customizable components into your repo with nsgo add, package standalone watchOS apps, and add macOS QuickLook and HarmonyOS tabs.
 date: 2026-11-28
 category: release
 author: NSGo Team
@@ -9,21 +9,25 @@ version: v0.4.0
 tags: [release, cli, watchos, macos, harmonyos, gpu]
 ---
 
-NSGo 0.4.0 introduces the copy-component workflow (`nsgo add`, `nsgo diff`, and `nsgo remove`), expands watchOS, macOS, and HarmonyOS platform support, and brings richer typography and GPU rendering capabilities.
+NSGo 0.4.0 introduces source-level component copying so you can customize complex UI blocks freely, alongside standalone watchOS packaging, macOS QuickLook support, and HarmonyOS improvements.
 
-## Highlights
+## What's New
 
-- **Copyable components & registries**: Copy components directly into your app and keep them updated with `nsgo add`, `nsgo diff`, and `nsgo remove`, using the built-in registry index (`nsgo add -list`) or custom team registries, with metadata tracked in `nsgo-copy.yaml` and license notices written to `THIRD_PARTY_NOTICES.txt`.
-- **watchOS App Store & Digital Crown**: Package watch-only App Store `.ipa` bundles via `nsgo build -target watchos`, route Digital Crown rotation to panning and increment/decrement views alongside native `ScrollView` scrolling, pin sticky headers, and speak text.
-- **macOS QuickLook & Finder thumbnails**: Ship QuickLook preview extensions (`quicklook` in `nsgo.yaml` and `nsgo.RunQuickLook`) and Finder thumbnails directly alongside macOS apps.
-- **HarmonyOS improvements**: Native tab bar support and persistent WebView cookies and settings.
-- **Typography & GPU rendering**: Support for variable fonts and OpenType features, canvas shaders, resolution-scaled canvases, and 3D GPU textures.
+### Copy Components Directly Into Your Project
+With `nsgo add`, `nsgo diff`, and `nsgo remove`, you can copy rich components (like chat views, code editors, and terminals) from the built-in registry or your own team registry straight into your codebase, while automatically rewriting imports and tracking upstream updates.
 
-## Key breaking changes
+### Standalone watchOS Apps & Digital Crown
+Build standalone watchOS `.ipa` packages ready for the App Store, with Digital Crown support for custom controls alongside native scrolling and VoiceOver.
 
-- **Strict `nsgo.yaml` keys**: Unknown keys in `nsgo.yaml` are now rejected instead of silently ignored. Run `nsgo check` to locate and fix or remove them.
-- **Standalone `nsgo game` tool**: `nsgo game` is no longer built in and `NSGO_GAME_VERSION` has been removed. Declare the game tool in your module with `go get -tool github.com/nsgo-dev/game/packages/game/cmd/game@v0.1.0` or install `nsgo-game` on `PATH`.
-- **`nsgo test` package patterns**: Non-app directories now follow standard Go package pattern semantics; pass `./dir/...` to test subtrees recursively.
-- **`base/toast` `Manager.Visible`**: `Visible()` no longer takes a limit argument — configure `Manager.Limit` once on the manager instead.
+### macOS QuickLook, HarmonyOS & Graphics
+- **macOS QuickLook**: Provide Finder thumbnails and Spacebar previews for your app's document types.
+- **HarmonyOS**: Added native tab bars and persistent WebView cookies.
+- **Fonts & GPU**: Added variable font support, canvas shaders, and 3D GPU textures.
 
-For the full list of changes and migration notes, see the [v0.4.0 release on GitHub](https://github.com/nsgo-dev/nsgo/releases/tag/v0.4.0).
+## Upgrade Notes
+
+- `nsgo.yaml` now rejects unknown keys so typos are caught early with `nsgo check`.
+- The game CLI now lives in its own standalone `nsgo-game` tool instead of being bundled in `nsgo`.
+- `nsgo test` follows standard Go package patterns—pass `./...` to test subdirectories recursively.
+
+See the full changelog in the [GitHub v0.4.0 Release](https://github.com/nsgo-dev/nsgo/releases/tag/v0.4.0).

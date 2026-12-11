@@ -7,6 +7,7 @@ import {
   countCategories,
   estimateReadingMinutes,
   parseCommunityId,
+  parseCommunityVideo,
   resolveCommunityPosts,
 } from './community-core';
 import { docLinks } from './doc-links.mjs';
@@ -77,6 +78,40 @@ describe('resolveCommunityPosts', () => {
     const counts = countCategories(resolveCommunityPosts(entries, 'en'));
     expect(counts).toEqual({ all: 3, article: 1, update: 1, release: 1 });
   });
+
+  test('resolves bilingual, zh-only, and localized-object video and cover URLs', () => {
+    const mediaEntries = [
+      makeEntry('en/bilingual', { video: 'https://cdn.example.com/en.mp4', cover: 'https://cdn.example.com/en.jpg' }),
+      makeEntry('zh/bilingual', { video: 'https://cdn.example.com/zh.mp4', cover: 'https://cdn.example.com/zh.jpg' }),
+      makeEntry('en/zh-only-video', {}),
+      makeEntry('zh/zh-only-video', { video: 'https://cdn.example.com/only-zh.mp4' }),
+      makeEntry('en/object-video', {
+        video: { en: 'https://cdn.example.com/obj-en.mp4', zh: 'https://cdn.example.com/obj-zh.mp4' },
+      }),
+      makeEntry('en/no-media', {}),
+    ];
+
+    const zh = new Map(resolveCommunityPosts(mediaEntries, 'zh').map((p) => [p.slug, p]));
+    const zhTw = new Map(resolveCommunityPosts(mediaEntries, 'zh-tw').map((p) => [p.slug, p]));
+    const en = new Map(resolveCommunityPosts(mediaEntries, 'en').map((p) => [p.slug, p]));
+    const ja = new Map(resolveCommunityPosts(mediaEntries, 'ja').map((p) => [p.slug, p]));
+
+    expect(zh.get('bilingual')?.video).toBe('https://cdn.example.com/zh.mp4');
+    expect(en.get('bilingual')?.video).toBe('https://cdn.example.com/en.mp4');
+    expect(zhTw.get('bilingual')?.video).toBe('https://cdn.example.com/zh.mp4');
+    expect(ja.get('bilingual')?.video).toBe('https://cdn.example.com/en.mp4');
+
+    expect(zh.get('zh-only-video')?.video).toBe('https://cdn.example.com/only-zh.mp4');
+    expect(en.get('zh-only-video')?.video).toBe('https://cdn.example.com/only-zh.mp4');
+    expect(ja.get('zh-only-video')?.video).toBe('https://cdn.example.com/only-zh.mp4');
+
+    expect(zh.get('object-video')?.video).toBe('https://cdn.example.com/obj-zh.mp4');
+    expect(zhTw.get('object-video')?.video).toBe('https://cdn.example.com/obj-zh.mp4');
+    expect(en.get('object-video')?.video).toBe('https://cdn.example.com/obj-en.mp4');
+
+    expect(en.get('no-media')?.video).toBeUndefined();
+    expect(en.get('no-media')?.cover).toBeUndefined();
+  });
 });
 
 describe('estimateReadingMinutes', () => {
@@ -144,5 +179,43 @@ describe('docLinks for community posts', () => {
     plugin.link({ url: 'https://github.com/nsgo-dev/nsgo' }, ctx);
 
     expect(rewritten).toEqual(['/zh/community/nsgo-0-5-0/#highlights', '/zh/docs/getting-started/']);
+  });
+});
+
+describe('parseCommunityVideo', () => {
+  test('recognizes direct video URLs and relative paths as file playback', () => {
+    expect(parseCommunityVideo('https://cdn.example.com/demo.mp4')).toEqual({
+      kind: 'file',
+      src: 'https://cdn.example.com/demo.mp4',
+    });
+    expect(parseCommunityVideo('/videos/demo.webm')).toEqual({
+      kind: 'file',
+      src: '/videos/demo.webm',
+    });
+  });
+
+  test('recognizes YouTube, Bilibili and Vimeo links as embeds', () => {
+    expect(parseCommunityVideo('https://youtu.be/dQw4w9WgXcQ')).toEqual({
+      kind: 'embed',
+      provider: 'youtube',
+      embedUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      poster: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg',
+    });
+    expect(parseCommunityVideo('https://www.youtube.com/shorts/abc123XYZ')).toEqual({
+      kind: 'embed',
+      provider: 'youtube',
+      embedUrl: 'https://www.youtube.com/embed/abc123XYZ',
+      poster: 'https://i.ytimg.com/vi/abc123XYZ/hqdefault.jpg',
+    });
+    expect(parseCommunityVideo('https://www.bilibili.com/video/BV1xx411c7mD/')).toEqual({
+      kind: 'embed',
+      provider: 'bilibili',
+      embedUrl: 'https://player.bilibili.com/player.html?bvid=BV1xx411c7mD&high_quality=1&danmaku=0',
+    });
+    expect(parseCommunityVideo('https://vimeo.com/123456789')).toEqual({
+      kind: 'embed',
+      provider: 'vimeo',
+      embedUrl: 'https://player.vimeo.com/video/123456789',
+    });
   });
 });

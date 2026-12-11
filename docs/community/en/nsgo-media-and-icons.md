@@ -1,6 +1,6 @@
 ---
-title: Media Playback, Native Icons, and Copyable Components in NSGo
-description: Explore nsgo-media for FFmpeg video playback, nsgo-icons-kubai and nsgo-icons-flags for zero-JS native icons, and NSGo's built-in nsgo add component registry.
+title: Add Video Playback, Icons & Ready-Made Components
+description: Meet three practical building blocks in the NSGo ecosystem: a customizable video player core, nearly 3,000 native icons, and copy-in UI modules.
 date: 2026-12-03
 category: article
 author: NSGo Team
@@ -8,14 +8,13 @@ authorUrl: https://github.com/nsgo-dev
 tags: [nsgo-media, icons, components, cli, ecosystem]
 ---
 
-Beyond core UI primitives, `nsgo-dev` maintains focused Go libraries for media playback, icons, and copyable rich components that integrate directly into NSGo's native rendering pipeline.
+Beyond standard buttons and inputs, the NSGo ecosystem includes ready-to-use libraries and copyable UI modules so you can ship faster without reinventing the hard parts.
 
-## NSGo Media: FFmpeg video player core
+## 1. NSGo Media: Custom-Styled Video Playback
 
-[NSGo Media](https://github.com/nsgo-dev/nsgo-media) (`github.com/nsgo-dev/nsgo-media`) provides a headless, composable video player core for NSGo apps on **macOS, Windows, Linux, and iOS**.
+[NSGo Media](https://github.com/nsgo-dev/nsgo-media) brings FFmpeg-powered video playback to **macOS, Windows, Linux, and iOS**.
 
-- **Decoupled from chrome**: Handles FFmpeg decoding, audio-video synchronization, seeking, subtitles, and hardware decoding, then paints video frames into `player.View` — leaving playback controls, transport bars, and layout entirely to your app.
-- **Simple integration**:
+It handles decoding, audio/video sync, seeking, subtitles, and hardware acceleration while leaving the controls and chrome entirely up to you:
 
 ```go
 func Root(cx *core.Scope) core.Node {
@@ -28,29 +27,27 @@ func Root(cx *core.Scope) core.Node {
 }
 ```
 
-The repository also includes **NSGo Player**, a reference desktop player packaged directly with `nsgo build`.
+A full reference desktop app, **NSGo Player**, is included in the repository.
 
-## Native icon packs with zero runtime JavaScript
+## 2. Crisp Native Icons with Zero Runtime JS
 
-- **[NSGo Kubai Icons](https://github.com/nsgo-dev/nsgo-icons-kubai)**: 2,945 layered [Kubai Icons](https://github.com/kubai087/kubai-icons) tinted in your app's accent color with gradients, shadows, and badges. Hover animations are compiled ahead of time to native drawing instructions — zero JavaScript at runtime, animated smoothly on each platform's own frame clock.
-- **[NSGo Flag Icons](https://github.com/nsgo-dev/nsgo-icons-flags)**: 271 country flags from `flag-icons` in both `4:3` and `1:1` ratios, drawn natively from SVG across every platform NSGo supports.
+- **[NSGo Kubai Icons](https://github.com/nsgo-dev/nsgo-icons-kubai)**: 2,945 layered icons with accent tinting, gradients, shadows, badges, and smooth native hover animations.
+- **[NSGo Flag Icons](https://github.com/nsgo-dev/nsgo-icons-flags)**: 271 country and region flags in `4:3` and `1:1` ratios, rendered natively everywhere.
 
-## Copyable complex components (`nsgo add`)
+## 3. Copy Complex Components Into Your Own Code
 
-Starting in [NSGo 0.4.0](nsgo-0-4-0.md), `nsgo` ships a built-in component registry (`cmd/nsgo/registry.yaml`) for rich components that teams frequently customize in-house:
+Complex views like chat threads, code editors, and terminals almost always need custom tweaks. With `nsgo add`, you copy the source directly into your project and own it completely:
 
-| Component | Built on | Purpose |
-| --- | --- | --- |
-| `chat` | `ui/chat` | Conversation view, composer, turn actions, and find bar |
-| `code-editor` | `base/editor` | Styled code editor in `ui`'s look |
-| `commit-graph` | `base/commitgraph` | Git commit list beside a revision graph |
-| `diff-view` | `base/diff` | Unified/split diff viewer with line annotations |
-| `file-picker` | `ui` | Modal file and folder picker with sidebar and breadcrumbs |
-| `flow-diagram` | `base/flow` | Interactive directed flow diagram and cards |
-| `rich-editor` | `base/richeditor` | Styled rich-text editor |
-| `terminal` | `base/terminal` | Styled terminal emulator view |
-
-Copy any component into your own source tree, inspect upstream diffs, or remove it cleanly with:
+| Component | What it's for |
+| --- | --- |
+| `chat` | Message list, composer, actions, and search |
+| `code-editor` | Syntax-highlighted code editor |
+| `diff-view` | Code diff viewer with inline annotations |
+| `commit-graph` | Git history branch graph |
+| `file-picker` | Modal file picker with sidebar and breadcrumbs |
+| `flow-diagram` | Interactive node-and-edge flow diagram |
+| `rich-editor` | Rich text editor |
+| `terminal` | Embedded terminal emulator |
 
 ```sh
 nsgo add -list
@@ -59,4 +56,4 @@ nsgo diff
 nsgo remove code-editor
 ```
 
-See [Copying components](../../public/en/copying-components.md) for registry configuration and license tracking details.
+See [Copying Components](../../public/en/copying-components.md) for custom registries and license tracking.
