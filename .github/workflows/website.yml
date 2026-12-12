@@ -1,7 +1,16 @@
 name: Website
 
-# Builds the site and deploys it to nsgo.dev on GitHub Pages. Run by hand only (Actions › Website › Run workflow): a run takes the latest docs, benchmark results and code from each product's main branch, so run it again to publish changes there. A run on another branch than main only builds.
+# Builds the site and deploys it to nsgo.dev on GitHub Pages on pushes to main that affect the site, daily at 00:00 UTC+8 (16:00 UTC), or by hand (Actions › Website › Run workflow). Each run takes the latest docs, benchmark results and code from each product's main branch. A manual run on another branch only builds.
 on:
+  push:
+    branches: [main]
+    paths:
+      - source/**
+      - docs/community/**
+      - .github/workflows/website.yml
+  schedule:
+    # 00:00 UTC+8 (16:00 UTC)
+    - cron: "0 16 * * *"
   workflow_dispatch:
 
 permissions:
