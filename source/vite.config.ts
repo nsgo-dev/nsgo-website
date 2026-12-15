@@ -41,6 +41,11 @@ export default defineConfig(async ({ command }) => {
 					crawlLinks: false,
 					failOnError: true,
 					concurrency: 8,
+					// A long page, such as Kiln's command reference, can hold the server past
+					// its keep-alive timeout, so a request on an idle connection is reset;
+					// retrying sends it on a new one.
+					retryCount: 2,
+					retryDelay: 1000,
 				},
 				pages,
 			}),
