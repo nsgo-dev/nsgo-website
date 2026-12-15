@@ -12,6 +12,7 @@ import {
 	type SidebarEntry,
 } from 'virtual:nsgo-website/content';
 import { hasMultipleProducts, langOfPath, productOfPath, rootProduct, siteOrg, sites } from '../kit/site';
+import { PageHtml, type WithPageHtml } from '../kit/page-html';
 import { communityCopies } from '../lib/community-copy';
 import type { SiteLang } from '../locales';
 import { productPageMeta } from '../pages';
@@ -20,10 +21,10 @@ import { communityPostJsonLd } from './-helpers';
 
 export type PageData = { product: string; lang: SiteLang; pathname: string } & (
 	| { kind: 'home' | 'sponsors' | 'projects' }
-	| { kind: 'docs'; doc: DocPageData; sidebar: SidebarEntry[] }
+	| { kind: 'docs'; doc: WithPageHtml<DocPageData>; sidebar: SidebarEntry[] }
 	| { kind: 'page'; page: string; title: string; description: string }
 	| { kind: 'community'; posts: CommunityPostSummary[] }
-	| { kind: 'post'; post: CommunityPostData }
+	| { kind: 'post'; post: WithPageHtml<CommunityPostData> }
 );
 
 /** The page at a path below the base, as /zh/media/docs/core/; throws notFound for none. */
@@ -43,7 +44,7 @@ export async function resolvePage(path: string): Promise<PageData> {
 	if (rest === 'docs' || rest.startsWith('docs/')) {
 		const loaded = await loadDoc(product, lang, rest);
 		if (!loaded) throw notFound();
-		return { ...at, kind: 'docs', doc: loaded.doc, sidebar: loaded.sidebar };
+		return { ...at, kind: 'docs', doc: { ...loaded.doc, html: new PageHtml(loaded.doc.html) }, sidebar: loaded.sidebar };
 	}
 	if (rest === 'sponsors' && s.sponsors) return { ...at, kind: 'sponsors' };
 	if (product === rootProduct && rest === 'projects' && hasMultipleProducts) return { ...at, kind: 'projects' };
@@ -59,7 +60,7 @@ export async function resolvePage(path: string): Promise<PageData> {
 	if (product === rootProduct && rest.startsWith('community/')) {
 		const post = await loadCommunityPost(lang, rest.slice('community/'.length));
 		if (!post) throw notFound();
-		return { ...at, kind: 'post', post };
+		return { ...at, kind: 'post', post: { ...post, html: new PageHtml(post.html) } };
 	}
 	throw notFound();
 }
