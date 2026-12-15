@@ -2,6 +2,7 @@
 import type { JSX } from '@solidjs/web';
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import type { CommunityPostData } from 'virtual:nsgo-website/content';
+import type { WithPageHtml } from '../kit/page-html';
 import { LinkIcon, Page, SiteLink } from '../kit/components';
 import { KitIcon } from '../kit/icons';
 import { base, useSite } from '../kit/site';
@@ -12,7 +13,7 @@ import Icon from './Icon';
 
 const REPO = 'https://github.com/nsgo-dev/nsgo-website';
 
-export function CommunityPostView(props: { lang: SiteLang; post: CommunityPostData }): JSX.Element {
+export function CommunityPostView(props: { lang: SiteLang; post: WithPageHtml<CommunityPostData> }): JSX.Element {
   const s = useSite(() => props.lang);
   const copy = createMemo(() => communityCopies[props.lang]);
   const tocHeadings = createMemo(() => props.post.headings.filter((h) => h.depth === 2 || h.depth === 3));
@@ -144,7 +145,8 @@ export function CommunityPostView(props: { lang: SiteLang; post: CommunityPostDa
               <div
                 class="sl-markdown-content comm-prose"
                 lang={DATE_LOCALES[props.post.sourceLang]}
-                innerHTML={props.post.html}
+                data-page-html
+                innerHTML={props.post.html.html}
               />
 
               <footer class="comm-post__foot">

@@ -1,9 +1,9 @@
-import type { CommunityPostData } from 'virtual:nsgo-website/content';
+import type { CommunityPostSummary } from 'virtual:nsgo-website/content';
 import { base, siteUrl } from '../kit/site';
 import { communityHref } from '../lib/community-core';
 import { DATE_LOCALES, type SiteLang } from '../locales';
 
-export function communityPostJsonLd(lang: SiteLang, post: CommunityPostData) {
+export function communityPostJsonLd(lang: SiteLang, post: CommunityPostSummary) {
 	const canonicalUrl = `${siteUrl}${communityHref(lang, post.slug, `${base}/`)}`;
 	return {
 		'@context': 'https://schema.org',

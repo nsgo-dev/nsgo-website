@@ -7,6 +7,7 @@ import type { DocPageData, SidebarEntry } from 'virtual:nsgo-website/content';
 import { docsUI } from '../docs-ui';
 import { KitIcon } from '../icons';
 import { locales } from '../locales';
+import type { WithPageHtml } from '../page-html';
 import { base, sites } from '../site';
 import { SiteLink } from './Link';
 import Page from './Page';
@@ -14,7 +15,7 @@ import DocPicker from './shell/DocPicker';
 import TableOfContents from './shell/TableOfContents';
 
 export interface DocsPageProps {
-	doc: DocPageData;
+	doc: WithPageHtml<DocPageData>;
 	sidebar: SidebarEntry[];
 }
 
@@ -95,7 +96,8 @@ export function DocsPage(props: DocsPageProps): JSX.Element {
 									ref={(el) => (proseRef = el)}
 									class="sl-markdown-content"
 									lang={locales[props.doc.sourceLang].tag}
-									innerHTML={props.doc.html}
+									data-page-html
+									innerHTML={props.doc.html.html}
 								/>
 
 								<footer class="docs-footer">
