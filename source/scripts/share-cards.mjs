@@ -27,6 +27,7 @@ const MIME = {
 	'.jpg': 'image/jpeg',
 	'.jpeg': 'image/jpeg',
 	'.webp': 'image/webp',
+	'.gif': 'image/gif',
 };
 
 const dataUriCache = new Map();
@@ -459,6 +460,24 @@ const themes = {
 				? ['AI 助手', '.scenra', 'macOS · Windows · Linux']
 				: ['AI assistant', '.scenra', 'macOS · Windows · Linux'],
 		visual: (lang) => appShots('scenra', lang === 'zh' ? 'zh' : 'en', 'app', 'flow'),
+	},
+	kiln: {
+		icon: './products/kiln/assets/logo.png',
+		urlLabel: 'nsgo.dev/kiln',
+		accent: '#c2410c',
+		accentSoft: 'rgba(234, 88, 12, 0.09)',
+		accentBorder: 'rgba(234, 88, 12, 0.24)',
+		gradient: 'linear-gradient(100deg, #ea580c 6%, #c2410c 50%, #be123c 96%)',
+		glow1: 'rgba(234, 88, 12, 0.16)',
+		glow2: 'rgba(190, 18, 60, 0.1)',
+		chips: (lang) => (lang === 'zh' ? ['命令行', 'MCP', 'Go 库'] : ['CLI', 'MCP', 'Go library']),
+		// kiln-preview's window, and over its corner the pelican GIF's first frame.
+		visual: () => `
+			<div class="v-app">
+				<img class="v-app__main" src="${dataUri('./products/kiln/assets/preview-pelican.webp')}" alt="">
+				<img class="v-app__sub" src="${dataUri('./products/kiln/assets/pelican.gif')}" alt="">
+			</div>
+		`,
 	},
 };
 

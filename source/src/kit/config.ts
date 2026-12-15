@@ -368,6 +368,8 @@ export interface SiteOptions {
 	productGroups?: ProductGroup[];
 	/** Products elsewhere, after the first product in the menu of products. */
 	productLinks?: ProductLink[];
+	/** GitHub repositories of the organization the projects page leaves out, such as the site's own. */
+	hiddenRepos?: string[];
 	/** Community links shown in the header of every product. */
 	community?: Link[] | false;
 	/** Social accounts shown in the header of every product. */

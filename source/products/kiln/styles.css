@@ -1,0 +1,109 @@
+/* Kiln's own parts: the hero's loop, a terminal of kiln check's finding beside
+   the pelican GIF kiln renders. The terminal stays dark in both themes. */
+
+.kiln-loop {
+	display: grid;
+	gap: 1rem;
+	align-items: center;
+	width: min(100%, 64rem);
+	margin: 0 auto;
+}
+
+@media (min-width: 56rem) {
+	.kiln-loop {
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: 1.25rem;
+	}
+}
+
+.kiln-loop__term {
+	overflow: hidden;
+	border: 1px solid rgb(255 255 255 / 0.1);
+	border-radius: 1rem;
+	background: #121214;
+	box-shadow: var(--shadow-lg);
+	text-align: left;
+}
+
+.kiln-loop__bar {
+	display: flex;
+	gap: 0.4375rem;
+	padding: 0.75rem 0.875rem;
+	border-bottom: 1px solid rgb(255 255 255 / 0.07);
+}
+
+.kiln-loop__bar span {
+	width: 0.6875rem;
+	height: 0.6875rem;
+	border-radius: 50%;
+	background: #ff5f57;
+}
+
+.kiln-loop__bar span:nth-child(2) {
+	background: #febc2e;
+}
+
+.kiln-loop__bar span:nth-child(3) {
+	background: #28c840;
+}
+
+.kiln-loop__term pre {
+	margin: 0;
+	padding: 1rem 1.125rem 1.25rem;
+	color: #e4e4e7;
+	font-family: var(--font-mono);
+	font-size: 0.78125rem;
+	line-height: 1.65;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.kiln-loop__prompt {
+	color: #71717a;
+}
+
+.kiln-loop__file {
+	color: #a1a1aa;
+}
+
+.kiln-loop__warn {
+	color: #fbbf24;
+}
+
+.kiln-loop__fix {
+	color: #4ade80;
+}
+
+.kiln-loop__render {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid var(--hairline-strong);
+	border-radius: 1rem;
+	box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme='light'] .kiln-loop__render,
+:root[data-theme='light'] .kiln-loop__term {
+	box-shadow:
+		0 2px 6px rgb(0 0 0 / 0.05),
+		0 32px 72px -28px rgb(194 65 12 / 0.35);
+}
+
+.kiln-loop__render img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.kiln-loop__badge {
+	position: absolute;
+	left: 0.75rem;
+	bottom: 0.75rem;
+	padding: 0.25rem 0.625rem;
+	border-radius: 999px;
+	background: rgb(0 0 0 / 0.55);
+	color: #fafafa;
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	backdrop-filter: blur(8px);
+}
