@@ -3,6 +3,7 @@
 // that its menu of products links to. vite.config.ts reads this file.
 import agio from './products/agio/product';
 import game from './products/game/product';
+import kiln from './products/kiln/product';
 import media from './products/media/product';
 import nsgo from './products/nsgo/product';
 import rich from './products/rich/product';
@@ -18,7 +19,7 @@ const localizedCommunity = <K extends 'navLabel' | 'navNote'>(key: K) =>
 export default defineSite({
 	siteUrl: 'https://nsgo.dev',
 	languages: [...SITE_LANGS],
-	products: [nsgo, game, tsx, media, rich, agio, scenra],
+	products: [nsgo, game, tsx, media, rich, kiln, agio, scenra],
 	productGroups: [
 		{
 			id: 'libraries',
@@ -61,6 +62,8 @@ export default defineSite({
 			},
 		},
 	],
+	// The site's own repository is not a project of its own.
+	hiddenRepos: ['https://github.com/nsgo-dev/nsgo-website'],
 	community: [
 		{
 			label: localizedCommunity('navLabel'),

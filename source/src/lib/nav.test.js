@@ -84,18 +84,18 @@ describe('product menu groups and columns', () => {
 	const grouped = { ...libraries, productGroups: site.productGroups.map((g) => ({ ...g, menu: true })) };
 	const ids = (group) => group.items.map((item) => (item.kind === 'product' ? item.id : item.link.name));
 
-	test('lists only the libraries, in one column without headers, keeping the apps out', () => {
+	test('lists only the libraries, in two columns without headers, keeping the apps out', () => {
 		const menu = resolveProductMenu(site, 'zh');
-		expect(menu.columns).toBe(1);
+		expect(menu.columns).toBe(2);
 		expect(menu.showGroupHeaders).toBe(false);
 		expect(menu.groups.map((g) => g.id)).toEqual(['libraries']);
-		expect(ids(menu.groups[0])).toEqual(['nsgo', 'game', 'tsx', 'media', 'rich']);
+		expect(ids(menu.groups[0])).toEqual(['nsgo', 'game', 'tsx', 'media', 'rich', 'kiln']);
 	});
 
 	test('lists the apps too for the projects page', () => {
 		const menu = resolveProductMenu(site, 'zh', { all: true });
 		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, items: ids(g) }))).toEqual([
-			{ id: 'libraries', label: '库', items: ['nsgo', 'game', 'tsx', 'media', 'rich'] },
+			{ id: 'libraries', label: '库', items: ['nsgo', 'game', 'tsx', 'media', 'rich', 'kiln'] },
 			{ id: 'apps', label: '应用', items: ['agio', 'scenra'] },
 		]);
 	});
@@ -122,7 +122,7 @@ describe('product menu groups and columns', () => {
 		expect(menu.columns).toBe(2);
 		expect(menu.showGroupHeaders).toBe(true);
 		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, count: g.items.length }))).toEqual([
-			{ id: 'libraries', label: '库', count: 5 },
+			{ id: 'libraries', label: '库', count: 6 },
 			{ id: 'apps', label: '应用', count: 1 },
 		]);
 	});
@@ -140,7 +140,7 @@ describe('product menu groups and columns', () => {
 		expect(menu.columns).toBe(2);
 		expect(menu.showGroupHeaders).toBe(false);
 		expect(menu.groups).toHaveLength(1);
-		expect(menu.groups[0].items).toHaveLength(6);
+		expect(menu.groups[0].items).toHaveLength(7);
 	});
 
 	test('keeps a single column with headers when two groups have at most 5 items total', () => {

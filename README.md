@@ -31,7 +31,7 @@
 
 ## Features
 
-- NSGo at the root and each other product at `/<id>/`: NSGo Game at `/game/`, NSGo TSX at `/tsx/`, NSGo Media at `/media/`, NSGo Rich at `/rich/`, and the apps Agio at `/agio/` and Scenra at `/scenra/`, sharing one language and theme setting. The libraries are listed in a desktop top bar and a narrow-screen menu; `/projects/` lists them with the apps and every other public `nsgo-dev` repository, filtered by kind.
+- NSGo at the root and each other product at `/<id>/`: NSGo Game at `/game/`, NSGo TSX at `/tsx/`, NSGo Media at `/media/`, NSGo Rich at `/rich/`, Kiln at `/kiln/`, and the apps Agio at `/agio/` and Scenra at `/scenra/`, sharing one language and theme setting. The libraries are listed in a desktop top bar and a narrow-screen menu; `/projects/` lists them with the apps and every other public `nsgo-dev` repository but the site's own, filtered by kind.
 - A home page for each product, designed here, with every platform NSGo runs on, gallery screens and the tool's workflow on NSGo's.
 - NSGo's gallery at `/gallery/`, NSGo Game's playable examples at `/game/demo/` and live previews in NSGo's docs, compiled to WebAssembly when the site builds.
 - Searchable docs, fetched from each product's repository when the site builds, built with SolidJS, TanStack Start, UI SDK and Pagefind.

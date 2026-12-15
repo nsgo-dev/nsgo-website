@@ -97,7 +97,7 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 			const org = orgOf(given);
 			if (!org) return Promise.resolve([]);
 			const configuredRepos = [...given.products, ...(given.productLinks ?? [])].flatMap((p) => (p.repo ? [p.repo] : []));
-			return loadOrgRepos(org.owner, configuredRepos);
+			return loadOrgRepos(org.owner, [...configuredRepos, ...(given.hiddenRepos ?? [])]);
 		})());
 
 	const getCodeBlocks = () => (codeBlocksPromise ??= compileCodeBlocks(given));
