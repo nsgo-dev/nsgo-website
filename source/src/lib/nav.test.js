@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import site from '../../site.config';
-import { assetsOf, pageInProduct, resolveProduct, resolveProductMenu, resolveTheme } from '../kit/resolve';
+import { assetsOf, orgOf, pageInProduct, resolveProduct, resolveProductMenu, resolveTheme, shortProductName } from '../kit/resolve';
+import { filterOrgRepos } from '../kit/org-repos';
+import { locales } from '../kit/locales';
 import { SITE_LANGS } from '../locales';
 
 const at = (product, lang) => resolveProduct(site, product, lang, '/');
@@ -13,6 +15,7 @@ describe.each(site.products.map((p) => [p.id, p]))('the frame of %s', (_, produc
 	test('the header leads with the home page, then ends with the docs, community and sponsors', () => {
 		const hrefs = s.nav.map(kind);
 		expect(hrefs.slice(-3)).toEqual([s.paths.docs, '/zh/community/', '/zh/sponsors/']);
+		expect(s.paths.projects).toBe('/zh/projects/');
 		expect(hrefs).not.toContain(`${s.repo}/issues/new/choose`);
 		expect(hrefs[0]).toBe(home);
 		expect(hrefs.filter((href) => href.includes('#'))).toEqual([]);
@@ -151,6 +154,44 @@ describe('product menu groups and columns', () => {
 		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, count: g.items.length }))).toEqual([
 			{ id: 'libraries', label: 'Libraries', count: 3 },
 			{ id: 'apps', label: 'Apps', count: 1 },
+		]);
+	});
+
+	test('derives the organization page from the first product repository and localizes projects copy in every language', () => {
+		expect(orgOf(site)).toEqual({ owner: 'nsgo-dev', href: 'https://github.com/nsgo-dev' });
+		expect(orgOf({ products: [] })).toBeUndefined();
+		for (const lang of SITE_LANGS) {
+			expect(locales[lang].ui.nav.projects).toBeTruthy();
+			expect(locales[lang].ui.nav.allProjects).toBeTruthy();
+			expect(locales[lang].ui.projects.title).toBeTruthy();
+			expect(locales[lang].ui.projects.description('nsgo-dev')).toContain('nsgo-dev');
+		}
+	});
+
+	test('strips the root product prefix on sibling products for the compact top bar', () => {
+		expect(shortProductName('NSGo', 'NSGo')).toBe('NSGo');
+		expect(shortProductName('NSGo Game', 'NSGo')).toBe('Game');
+		expect(shortProductName('NSGo TSX', 'NSGo')).toBe('TSX');
+		expect(shortProductName('Jimo', 'NSGo')).toBe('Jimo');
+	});
+
+	test('filters, normalizes and sorts organization repositories for the projects directory', () => {
+		const repos = filterOrgRepos(
+			[
+				{ name: 'nsgo', html_url: 'https://github.com/nsgo-dev/nsgo', stargazers_count: 1000, description: 'core' },
+				{ name: '.cirun', html_url: 'https://github.com/nsgo-dev/.cirun', stargazers_count: 0 },
+				{ name: 'archived-one', html_url: 'https://github.com/nsgo-dev/archived-one', stargazers_count: 50, archived: true },
+				{ name: 'forked-one', html_url: 'https://github.com/nsgo-dev/forked-one', stargazers_count: 50, fork: true },
+				{ name: 'jimo', html_url: 'https://github.com/nsgo-dev/jimo/', homepage: 'https://jimo.nsgo.dev/', description: 'Markdown editor', stargazers_count: 14, language: 'Go', topics: ['nsgo', 'macos'] },
+				{ name: 'nsgo-scenra', html_url: 'https://github.com/nsgo-dev/nsgo-scenra', homepage: 'https://scenra.nsgo.dev/', description: 'App designer', stargazers_count: 38, language: 'Go', topics: ['nsgo'] },
+				{ name: 'alpha-tool', html_url: 'https://github.com/nsgo-dev/alpha-tool', homepage: 'not-a-url', stargazers_count: 14, language: 'Go' },
+			],
+			['https://github.com/nsgo-dev/nsgo/'],
+		);
+		expect(repos).toEqual([
+			{ name: 'nsgo-scenra', url: 'https://github.com/nsgo-dev/nsgo-scenra', homepage: 'https://scenra.nsgo.dev/', description: 'App designer', stars: 38, language: 'Go', topics: ['nsgo'] },
+			{ name: 'alpha-tool', url: 'https://github.com/nsgo-dev/alpha-tool', homepage: undefined, description: undefined, stars: 14, language: 'Go', topics: [] },
+			{ name: 'jimo', url: 'https://github.com/nsgo-dev/jimo', homepage: 'https://jimo.nsgo.dev/', description: 'Markdown editor', stars: 14, language: 'Go', topics: ['nsgo', 'macos'] },
 		]);
 	});
 });

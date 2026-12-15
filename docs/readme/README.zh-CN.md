@@ -31,7 +31,7 @@
 
 ## 功能
 
-- NSGo 位于根路径，其他产品各在 `/<id>/` 下：NSGo Game 在 `/game/`，NSGo TSX 在 `/tsx/`，NSGo Media 在 `/media/`，NSGo Rich 在 `/rich/`，点产品名称打开菜单切换，共用一套语言和主题设置。
+- NSGo 位于根路径，其他产品各在 `/<id>/` 下：NSGo Game 在 `/game/`，NSGo TSX 在 `/tsx/`，NSGo Media 在 `/media/`，NSGo Rich 在 `/rich/`，大屏在顶部项目栏展示、小屏通过产品切换菜单展开，并在 `/projects/` 独立页面汇总 `nsgo-dev` 下的全部项目与仓库，共用一套语言和主题设置。
 - 每个产品的首页都在这里设计；NSGo 的首页展示它支持的所有平台、Gallery 截图和工具的工作流程。
 - `/gallery/` 的 NSGo Gallery、`/game/demo/` 的 NSGo Game 示例和文档里的实时预览，在网站构建时编译为 WebAssembly。
 - 基于 SolidJS、TanStack Start、UI SDK 与 Pagefind 构建的可搜索文档，构建时从各产品的存储库拉取。

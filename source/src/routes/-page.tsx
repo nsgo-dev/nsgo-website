@@ -1,7 +1,7 @@
 // Renders any non-root page view from its resolved PageData. Imported only by
 // the splat route's component so TanStack Start code-splits it away from /.
 import type { JSX } from '@solidjs/web';
-import { DocsPage, HomePage, SponsorsPage } from '../kit/components';
+import { DocsPage, HomePage, ProjectsPage, SponsorsPage } from '../kit/components';
 import CommunityList from '../components/CommunityList';
 import CommunityPostView from '../components/CommunityPost';
 import { pages as nsgo } from '../../products/nsgo/pages';
@@ -19,6 +19,8 @@ export function renderPage(d: PageData): JSX.Element {
 			return <DocsPage doc={d.doc} sidebar={d.sidebar} />;
 		case 'sponsors':
 			return <SponsorsPage lang={d.lang} />;
+		case 'projects':
+			return <ProjectsPage lang={d.lang} />;
 		case 'page': {
 			const Page = productPageViews[d.product][d.page];
 			return <Page lang={d.lang} />;

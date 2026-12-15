@@ -11,8 +11,9 @@ import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
 import { resolveProductMenu, type ProductMenuEntry, type Resolved } from '../../resolve';
-import { options, pathInProduct, products, sites, starsIn, url } from '../../site';
+import { options, pathInProduct, sites, starsIn } from '../../site';
 import { SiteLink } from '../Link';
+import { productAppIcon } from './product-icon';
 
 export interface ProductMenuProps {
 	lang: Lang;
@@ -24,13 +25,9 @@ export interface ProductMenuProps {
 	/** The address of the current product's logo, beside its name. */
 	logo: string;
 	label: string;
+	allProjectsLabel: string;
+	projectsHref?: string;
 	onNavigate?: () => void;
-}
-
-/** The product's app icon, or its logo when it has none. */
-function appIcon(s: Resolved): string {
-	const icon = products.find((p) => p.id === s.id)?.appleTouchIcon;
-	return icon ? url(`${s.prefix}${icon.replace(/^\//, '')}`) : images[s.logo];
 }
 
 export function ProductMenu(props: ProductMenuProps): JSX.Element {
@@ -60,7 +57,7 @@ export function ProductMenu(props: ProductMenuProps): JSX.Element {
 			aria-current={s.id === props.current ? 'page' : undefined}
 			onClick={close}
 		>
-			<img class="product-logo" src={appIcon(s)} alt="" width={32} height={32} />
+			<img class="product-logo" src={productAppIcon(s)} alt="" width={32} height={32} />
 			<span class="nav-text">
 				{heading(s.name, s.repo)}
 				<Show when={s.tagline}>{(tagline) => <span class="nav-note">{tagline()}</span>}</Show>
@@ -91,7 +88,7 @@ export function ProductMenu(props: ProductMenuProps): JSX.Element {
 				<PopoverTrigger class="product-trigger" title={props.label}>
 					<img class="logo" src={props.logo} alt="" width={28} height={28} />
 					<span>{props.name}</span>
-					<KitIcon name="down-caret" size="1rem" class="caret" />
+					<KitIcon name="chevrons-up-down" size="0.9375rem" class="caret" />
 				</PopoverTrigger>
 				<PopoverContent
 					side="bottom"
@@ -116,6 +113,15 @@ export function ProductMenu(props: ProductMenuProps): JSX.Element {
 							</div>
 						)}
 					</For>
+					<Show when={props.projectsHref}>
+						{(href) => (
+							<div class="product-list-footer">
+								<SiteLink class="product-list-all" href={href()} onClick={close}>
+									<span>{props.allProjectsLabel}</span>
+								</SiteLink>
+							</div>
+						)}
+					</Show>
 				</PopoverContent>
 			</Popover>
 		</div>

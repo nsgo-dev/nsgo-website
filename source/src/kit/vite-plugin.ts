@@ -18,7 +18,8 @@ import {
 	type StaticEndpoint,
 } from './content-loader';
 import { docsDirOf, releaseOf } from './repos';
-import { assetsOf, languagesOf, localize, productPrefix, productsOf } from './resolve';
+import { assetsOf, languagesOf, localize, orgOf, productPrefix, productsOf } from './resolve';
+import { loadOrgRepos, type OrgRepo } from './org-repos';
 import { loadStars } from './stars';
 
 const require = createRequire(import.meta.url);
@@ -79,6 +80,7 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 	let root = process.cwd();
 	let base = '/';
 	let starsPromise: Promise<Record<string, number | undefined>> | undefined;
+	let orgReposPromise: Promise<OrgRepo[]> | undefined;
 	let codeBlocksPromise: Promise<Record<string, string>> | undefined;
 	let endpointsPromise: Promise<Map<string, StaticEndpoint>> | undefined;
 	productsOf(given);
@@ -89,6 +91,14 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 				.flatMap((p) => (p.repo ? [p.repo.replace(/\/$/, '')] : []))
 				.map(async (repo) => [repo, await loadStars(repo)] as const),
 		).then(Object.fromEntries));
+
+	const getOrgRepos = () =>
+		(orgReposPromise ??= (() => {
+			const org = orgOf(given);
+			if (!org) return Promise.resolve([]);
+			const configuredRepos = [...given.products, ...(given.productLinks ?? [])].flatMap((p) => (p.repo ? [p.repo] : []));
+			return loadOrgRepos(org.owner, configuredRepos);
+		})());
 
 	const getCodeBlocks = () => (codeBlocksPromise ??= compileCodeBlocks(given));
 	const getEndpoints = () =>
@@ -220,7 +230,7 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 			if (!id.startsWith('\0')) return;
 			const name = id.slice(1);
 			if (name === MODULES.options) {
-				const stars = await getStars();
+				const [stars, orgRepos] = await Promise.all([getStars(), getOrgRepos()]);
 				return {
 					code: [
 						`export default ${JSON.stringify(given)};`,
@@ -228,6 +238,7 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 						`export const stars = ${JSON.stringify(stars)};`,
 						`export const shares = ${JSON.stringify(shareCards(given, root))};`,
 						`export const sharedDocs = ${JSON.stringify(sharedDocs(given, root))};`,
+						`export const orgRepos = ${JSON.stringify(orgRepos)};`,
 					].join('\n'),
 					map: EMPTY_MAP,
 				};
