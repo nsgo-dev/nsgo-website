@@ -205,20 +205,27 @@ function flattenSidebarLinks(entries: SidebarEntry[]): SidebarLink[] {
 	return out;
 }
 
-/** Pre-highlight any code blocks inside home split sections. */
+/** Pre-highlight any code blocks inside home split and tabs sections. */
 export async function compileCodeBlocks(site: SiteOptions): Promise<Record<string, string>> {
 	const langs = languagesOf(site);
 	const first = langs[0];
 	const codeBlocks: Record<string, string> = {};
+	const collect = async (code?: { code: string; lang: string }) => {
+		if (!code) return;
+		const key = codeBlockKey(code.lang, code.code);
+		if (!codeBlocks[key]) {
+			codeBlocks[key] = await highlightCode(code.code, code.lang);
+		}
+	};
 	for (const product of site.products) {
 		if (!product.home) continue;
 		for (const lang of langs) {
 			const home = localize(product.home, lang, first) as HomeContent;
 			for (const section of (home.sections ?? []) as Section[]) {
-				if (section.type === 'split' && section.code) {
-					const key = codeBlockKey(section.code.lang, section.code.code);
-					if (!codeBlocks[key]) {
-						codeBlocks[key] = await highlightCode(section.code.code, section.code.lang);
+				if (section.type === 'split') await collect(section.code);
+				if (section.type === 'tabs') {
+					for (const tab of (section.tabs ?? []) as { code?: { code: string; lang: string } }[]) {
+						await collect(tab.code);
 					}
 				}
 			}

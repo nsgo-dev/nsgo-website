@@ -1,6 +1,7 @@
 // Cards in one strip, each icon beside its title.
 import type { JSX } from '@solidjs/web';
 import { For, Show } from 'solid-js';
+import type { CardsVariant } from '../../config';
 import type { ResolvedItem } from '../../resolve';
 import KIcon from '../KIcon';
 import SectionHead from './SectionHead';
@@ -12,18 +13,25 @@ export interface CardsProps {
 	eyebrow?: string;
 	title: string;
 	text?: string;
+	variant?: CardsVariant;
 	items: ResolvedItem[];
 	columns?: number;
 	band?: boolean;
 }
 
 export function Cards(props: CardsProps): JSX.Element {
+	const variant = () => props.variant ?? 'grid';
+
 	return (
-		<section class={{ section: true, 'section--band': Boolean(props.band) }} id={props.id}>
+		<section
+			class={{ section: true, 'section--band': Boolean(props.band) }}
+			id={props.id}
+			data-variant={variant()}
+		>
 			<div class="container">
 				<SectionHead eyebrow={props.eyebrow} title={props.title} text={props.text} />
 				<ul
-					class="platforms"
+					class={{ platforms: true, [`platforms--${variant()}`]: variant() !== 'grid' }}
 					data-count={props.items.length}
 					data-columns={props.columns ?? 4}
 					style={props.columns ? { '--columns': String(props.columns) } : undefined}

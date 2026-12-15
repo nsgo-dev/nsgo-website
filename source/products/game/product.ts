@@ -258,6 +258,7 @@ export default defineProduct({
 		zh: '面向 NSGo 的纯 Go 2D 与 3D 游戏引擎及实时 3D 工具集：固定步长循环、精灵、瓦片地图、物理、glTF PBR 渲染、可视化场景编辑器与纯文本 YAML，覆盖六个平台。',
 	},
 	logo: './products/game/assets/logo.png',
+	theme: { palette: 'arcade', hero: 'center', backdrop: 'grid', surface: 'hud' },
 	public: './products/game/public',
 	favicon: 'favicon.svg',
 	appleTouchIcon: 'apple-touch-icon.png',
@@ -304,6 +305,7 @@ export default defineProduct({
 			en: ['macOS', 'iOS', 'Windows', 'Linux', 'Android', 'Web'],
 			zh: ['macOS', 'iOS', 'Windows', 'Linux', 'Android', 'Web'],
 		},
+		visual: './products/game/components/HeroReel.tsx',
 		sections: {
 			en: [
 				{
@@ -312,6 +314,7 @@ export default defineProduct({
 				},
 				{
 					type: 'features',
+					variant: 'mosaic',
 					id: 'engine',
 					eyebrow: 'Engine',
 					title: 'Everything to build and ship a game',
@@ -345,6 +348,7 @@ export default defineProduct({
 				},
 				{
 					type: 'split',
+					variant: 'stacked',
 					id: 'workflow',
 					eyebrow: 'Workflow',
 					title: 'Plain-text YAML for humans and agents',
@@ -361,6 +365,7 @@ export default defineProduct({
 				},
 				{
 					type: 'cards',
+					variant: 'compact',
 					id: 'platforms',
 					eyebrow: 'Platforms',
 					title: 'One codebase, six build targets',
@@ -390,6 +395,7 @@ export default defineProduct({
 				},
 				{
 					type: 'features',
+					variant: 'mosaic',
 					id: 'engine',
 					eyebrow: '引擎能力',
 					title: '从制作到发布，一应俱全',
@@ -423,6 +429,7 @@ export default defineProduct({
 				},
 				{
 					type: 'split',
+					variant: 'stacked',
 					id: 'workflow',
 					eyebrow: '工作流',
 					title: '纯文本 YAML，人机皆易编辑',
@@ -439,6 +446,7 @@ export default defineProduct({
 				},
 				{
 					type: 'cards',
+					variant: 'compact',
 					id: 'platforms',
 					eyebrow: '平台',
 					title: '一套代码，六个构建目标',

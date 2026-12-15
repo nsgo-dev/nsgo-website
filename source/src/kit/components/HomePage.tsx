@@ -11,6 +11,7 @@ import End from './home/End';
 import Features from './home/Features';
 import Hero from './home/Hero';
 import Split from './home/Split';
+import Tabs from './home/Tabs';
 import SponsorTier from './sponsors/Tier';
 
 export interface HomePageProps {
@@ -34,11 +35,19 @@ export function HomePage(props: HomePageProps): JSX.Element {
 		return releaseStatus(releases[s().id], s().repo, s().t.inDevelopment);
 	});
 
+	const theme = () => s().theme;
+
 	return (
 		<Page lang={props.lang} title={s().title} description={s().description}>
-			<div class="home">
+			<div
+				class="home"
+				data-hero={theme().hero}
+				data-backdrop={theme().backdrop}
+				data-surface={theme().surface}
+			>
 				<Hero
 					lang={props.lang}
+					layout={theme().hero}
 					status={status().label}
 					statusHref={status().href}
 					headline={home().headline}
@@ -68,6 +77,7 @@ export function HomePage(props: HomePageProps): JSX.Element {
 										eyebrow={section.eyebrow}
 										title={section.title}
 										text={section.text}
+										variant={section.variant}
 										items={section.items}
 										columns={section.columns}
 										band={band()}
@@ -80,6 +90,7 @@ export function HomePage(props: HomePageProps): JSX.Element {
 										eyebrow={section.eyebrow}
 										title={section.title}
 										text={section.text}
+										variant={section.variant}
 										items={section.items}
 										columns={section.columns}
 										band={band()}
@@ -93,6 +104,7 @@ export function HomePage(props: HomePageProps): JSX.Element {
 										eyebrow={section.eyebrow}
 										title={section.title}
 										text={section.text}
+										variant={section.variant}
 										items={section.items}
 										code={section.code}
 										band={band()}
@@ -102,6 +114,18 @@ export function HomePage(props: HomePageProps): JSX.Element {
 									</Split>
 								);
 							}
+							case 'tabs':
+								return (
+									<Tabs
+										lang={props.lang}
+										id={section.id}
+										eyebrow={section.eyebrow}
+										title={section.title}
+										text={section.text}
+										tabs={section.tabs}
+										band={band()}
+									/>
+								);
 							case 'end':
 								return (
 									<>

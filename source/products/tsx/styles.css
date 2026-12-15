@@ -7,6 +7,11 @@
   margin: 0 auto;
 }
 
+.hero-row--split .tsx-mock {
+  width: 100%;
+  max-width: none;
+}
+
 .tsx-mock__studio {
   position: relative;
   display: grid;
@@ -15,21 +20,21 @@
   align-items: center;
   padding: clamp(1.25rem, 3vw, 2.5rem);
   border: 1px solid var(--hairline-strong);
-  border-radius: 2rem;
+  border-radius: 1.5rem;
   background:
-    radial-gradient(65% 85% at 75% 50%, rgb(41 151 255 / 0.12), transparent 70%),
+    radial-gradient(65% 85% at 75% 50%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
     linear-gradient(180deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.01)),
-    #0c0c0f;
+    var(--band);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.08),
     var(--shadow-lg);
 }
 
 :root[data-theme='light'] .tsx-mock__studio {
-  border-color: rgb(0 0 0 / 0.07);
+  border-color: rgb(0 0 0 / 0.08);
   background:
-    radial-gradient(65% 85% at 75% 50%, rgb(0 113 227 / 0.07), transparent 70%),
-    #f5f5f7;
+    radial-gradient(65% 85% at 75% 50%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    var(--surface);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.9),
     0 24px 60px -24px rgb(0 0 0 / 0.12);
@@ -39,6 +44,28 @@
   .tsx-mock__studio {
     grid-template-columns: minmax(0, 1.48fr) minmax(13.5rem, 0.72fr);
     gap: 2.25rem;
+  }
+}
+
+@media (min-width: 68rem) {
+  .hero-row--split .tsx-mock__studio {
+    grid-template-columns: minmax(0, 1.62fr) minmax(11rem, 0.58fr);
+    gap: 1.125rem;
+    padding: 1.25rem;
+  }
+  .hero-row--split .tsx-mock__code pre {
+    font-size: 0.71875rem;
+    line-height: 1.68;
+  }
+  .hero-row--split .tsx-mock__code code {
+    padding-right: 0.875rem;
+  }
+  .hero-row--split .tsx-mock__ln {
+    width: 1.875rem;
+    padding-right: 0.55rem;
+  }
+  .hero-row--split .tsx-mock__device {
+    width: min(100%, 11.75rem);
   }
 }
 
@@ -128,7 +155,7 @@
 }
 
 .tsx-mock__code code.is-reactive {
-  background-color: rgb(41 151 255 / 0.18);
+  background-color: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .tsx-mock__ln {
@@ -255,7 +282,7 @@
   border: 0;
   border-radius: 1.875rem;
   background:
-    radial-gradient(85% 60% at 50% 30%, rgb(41 151 255 / 0.16), transparent 72%),
+    radial-gradient(85% 60% at 50% 30%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 72%),
     #111114;
   color: var(--text);
   font: inherit;
@@ -267,7 +294,7 @@
 
 :root[data-theme='light'] .tsx-mock__view {
   background:
-    radial-gradient(85% 60% at 50% 30%, rgb(0 113 227 / 0.1), transparent 72%),
+    radial-gradient(85% 60% at 50% 30%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%),
     #ffffff;
 }
 

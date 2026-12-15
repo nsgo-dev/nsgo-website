@@ -1,6 +1,7 @@
 // Highlights in a grid, each icon above its title.
 import type { JSX } from '@solidjs/web';
 import { For, Show } from 'solid-js';
+import type { FeaturesVariant } from '../../config';
 import type { ResolvedItem } from '../../resolve';
 import KIcon from '../KIcon';
 import SectionHead from './SectionHead';
@@ -12,17 +13,28 @@ export interface FeaturesProps {
 	eyebrow?: string;
 	title: string;
 	text?: string;
+	variant?: FeaturesVariant;
 	items: ResolvedItem[];
 	columns?: number;
 	band?: boolean;
 }
 
 export function Features(props: FeaturesProps): JSX.Element {
+	const variant = () => props.variant ?? 'grid';
+
 	return (
-		<section class={{ section: true, 'section--band': Boolean(props.band) }} id={props.id}>
+		<section
+			class={{ section: true, 'section--band': Boolean(props.band) }}
+			id={props.id}
+			data-variant={variant()}
+		>
 			<div class="container">
 				<SectionHead eyebrow={props.eyebrow} title={props.title} text={props.text} />
-				<ul class="features" style={props.columns ? { '--columns': String(props.columns) } : undefined}>
+				<ul
+					class={{ features: true, [`features--${variant()}`]: variant() !== 'grid' }}
+					data-count={props.items.length}
+					style={props.columns ? { '--columns': String(props.columns) } : undefined}
+				>
 					<For each={props.items}>
 						{(f, i) => {
 							const tone = () => f.color ?? COLORS[i() % COLORS.length];
@@ -35,8 +47,10 @@ export function Features(props: FeaturesProps): JSX.Element {
 											</span>
 										)}
 									</Show>
-									<h3>{f.title}</h3>
-									<p>{f.text}</p>
+									<div class="feature-copy">
+										<h3>{f.title}</h3>
+										<p>{f.text}</p>
+									</div>
 								</li>
 							);
 						}}

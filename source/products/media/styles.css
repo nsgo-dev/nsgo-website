@@ -320,7 +320,7 @@ button.media-app__entry:hover {
 .media-app__progress span {
   display: block;
   height: 100%;
-  background-color: #2997ff;
+  background-color: var(--accent);
 }
 
 .media-app__meta-row {
@@ -370,6 +370,10 @@ button.media-app__entry:hover {
 .media-player {
   width: min(100%, 40rem);
   margin: 0 auto;
+}
+
+.usage-stacked .media-player {
+  width: min(100%, 54rem);
 }
 
 .media-player__window {
@@ -510,9 +514,9 @@ button.media-app__entry:hover {
   top: 0;
   right: 0.875rem;
   transform: translateY(-50%);
-  background-color: #0071e3;
+  background-color: var(--cta-bg);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgb(0 113 227 / 0.45);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--cta-bg) 45%, transparent);
 }
 
 .media-player__cue {
@@ -592,7 +596,7 @@ button.media-app__entry:hover {
 
 .media-player__track .is-played {
   width: 38%;
-  background-color: #2997ff;
+  background-color: var(--accent);
   animation: media-play 16s linear infinite;
 }
 

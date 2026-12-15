@@ -1,7 +1,7 @@
 // Every page's frame: the shared header and footer around the page's own
 // content (home, benchmarks, community, sponsors, or docs).
 import type { JSX } from '@solidjs/web';
-import { Show } from 'solid-js';
+import { createMemo, Show } from 'solid-js';
 import { useRouterState } from '@tanstack/solid-router';
 import type { SidebarEntry } from 'virtual:nsgo-website/content';
 import { docsUI } from '../docs-ui';
@@ -33,9 +33,26 @@ export function Page(props: PageProps): JSX.Element {
 	const s = useSite(() => props.lang);
 	// Search finds the pages of the product it is opened in.
 	const filter = () => `product:${s().id}`;
+	const paletteStyle = createMemo((): JSX.CSSProperties | undefined => {
+		const custom = s().theme.customPalette;
+		if (!custom) return undefined;
+		const vars: Record<string, string> = {
+			'--theme-accent-dark': custom.dark,
+			'--theme-accent-light': custom.light,
+		};
+		if (custom.gradientDark) vars['--theme-gradient-dark'] = custom.gradientDark;
+		if (custom.gradientLight) vars['--theme-gradient-light'] = custom.gradientLight;
+		if (custom.ctaDark) vars['--theme-cta-dark'] = custom.ctaDark;
+		if (custom.ctaLight) vars['--theme-cta-light'] = custom.ctaLight;
+		return vars;
+	});
 
 	return (
-		<div class={{ shell: true, 'is-home': isHome(), 'is-docs': isDocs() }}>
+		<div
+			class={{ shell: true, 'is-home': isHome(), 'is-docs': isDocs() }}
+			data-palette={s().theme.palette}
+			style={paletteStyle()}
+		>
 			<SiteHeader lang={props.lang} pathname={pathname()} is404={props.is404} />
 			<MenuPane lang={props.lang} pathname={pathname()} is404={props.is404} />
 			<Show

@@ -70,27 +70,56 @@ interface SectionHead {
 	text?: Text;
 }
 
+/** Visual layout variant of a features section. */
+export type FeaturesVariant = 'grid' | 'bento' | 'rows' | 'mosaic' | 'editorial';
+
 /** Cards in a grid with their icons above, three to a row on wide screens. */
 export interface FeaturesSection extends SectionHead {
 	type: 'features';
+	variant?: FeaturesVariant;
 	items: Localized<Item[]>;
 	columns?: number;
 }
+
+/** Visual layout variant of a cards section. */
+export type CardsVariant = 'grid' | 'compact' | 'deck';
 
 /** Cards in one strip with their icons beside, four to a row on wide screens. */
 export interface CardsSection extends SectionHead {
 	type: 'cards';
+	variant?: CardsVariant;
 	items: Localized<Item[]>;
 	columns?: number;
 }
 
+/** Visual layout variant of a split section. */
+export type SplitVariant = 'split' | 'stacked' | 'panel';
+
 /** Words and points on one side, code or a component on the other. */
 export interface SplitSection extends SectionHead {
 	type: 'split';
+	variant?: SplitVariant;
 	items?: Localized<Item[]>;
 	code?: { code: string; lang: string };
 	/** A Solid component module, from the project's root, given { lang }. */
 	component?: string;
+}
+
+/** One switchable view inside a tabs section. */
+export interface TabPanel {
+	label: Text;
+	title: Text;
+	text?: Text;
+	items?: Localized<Item[]>;
+	code?: { code: string; lang: string };
+	/** A Solid component module, from the project's root, given { lang }. */
+	component?: string;
+}
+
+/** Interactive tabbed workbench switching between code, visuals and points. */
+export interface TabsSection extends SectionHead {
+	type: 'tabs';
+	tabs: Localized<TabPanel[]>;
 }
 
 /** A closing card over a field of characters, with a logo and buttons. */
@@ -107,7 +136,7 @@ export interface ComponentSection {
 	component: string;
 }
 
-export type Section = FeaturesSection | CardsSection | SplitSection | EndSection | ComponentSection;
+export type Section = FeaturesSection | CardsSection | SplitSection | TabsSection | EndSection | ComponentSection;
 
 export interface HomeContent {
 	/** The small pill above the headline. Defaults to the latest release number (linking to its GitHub release) or "In development" (linking to the repo). */
@@ -223,6 +252,42 @@ export interface Strings {
 	license?: string;
 }
 
+/** Built-in color palettes for a product; each adapts to light and dark themes. */
+export type ProductPaletteName = 'cobalt' | 'arcade' | 'indigo' | 'cinema' | 'editorial';
+
+/** Custom accent colors for a product when none of the built-in palettes fit. */
+export interface ProductPaletteCustom {
+	/** Primary accent on dark surfaces, e.g. '#2dd4bf'. */
+	dark: string;
+	/** Primary accent on light surfaces, e.g. '#0f766e'. */
+	light: string;
+	/** Optional headline gradient on dark surfaces. */
+	gradientDark?: string;
+	/** Optional headline gradient on light surfaces. */
+	gradientLight?: string;
+	/** Optional filled CTA background on dark surfaces; defaults to dark. */
+	ctaDark?: string;
+	/** Optional filled CTA background on light surfaces; defaults to light. */
+	ctaLight?: string;
+}
+
+/** Hero composition: centered keynote or split two-column stage beside copy. */
+export type ProductHeroLayout = 'center' | 'split';
+
+/** Ambient background texture for the hero and closing stage. */
+export type ProductBackdrop = 'glow' | 'grid' | 'dots' | 'beam' | 'paper';
+
+/** Surface and card visual grammar across home sections. */
+export type ProductSurface = 'bento' | 'hud' | 'hairline' | 'cinema' | 'editorial';
+
+/** Visual identity of a product: palette, hero composition, backdrop and surface grammar. */
+export interface ProductTheme {
+	palette?: ProductPaletteName | ProductPaletteCustom;
+	hero?: ProductHeroLayout;
+	backdrop?: ProductBackdrop;
+	surface?: ProductSurface;
+}
+
 /** A product of the site: its home page, docs and pages, under its own header and footer. */
 export interface ProductOptions {
 	/** The product's path: the first product is served at the site's root, every other under /<id>/. */
@@ -235,6 +300,8 @@ export interface ProductOptions {
 	title: Text;
 	description: Text;
 	logo: string;
+	/** Visual identity for this product's pages; omit to inherit the default cobalt Bento look. */
+	theme?: ProductTheme;
 	/**
 	 * A folder, from the site's root, served as is under the product's path:
 	 * the share cards of its pages, share/<lang>.png at 1200×630, and any

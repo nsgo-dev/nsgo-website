@@ -51,6 +51,7 @@ export default defineProduct({
 		zh: 'NSGo Player 播放你的视频文件夹，其他来源都由沙箱里的插件提供。它的下面是 NSGo Media，任何 NSGo 应用都能使用的视频播放器内核。',
 	},
 	logo: './products/media/assets/logo.png',
+	theme: { palette: 'cinema', hero: 'center', backdrop: 'beam', surface: 'cinema' },
 	public: './products/media/public',
 	favicon: 'favicon.svg',
 	appleTouchIcon: 'apple-touch-icon.png',
@@ -87,6 +88,7 @@ export default defineProduct({
 			en: [
 				{
 					type: 'features',
+					variant: 'rows',
 					id: 'features',
 					eyebrow: 'NSGo Player',
 					title: 'Your videos, its controls',
@@ -120,6 +122,7 @@ export default defineProduct({
 				},
 				{
 					type: 'split',
+					variant: 'stacked',
 					id: 'core',
 					eyebrow: 'For developers',
 					title: 'NSGo Media, the core beneath it',
@@ -136,6 +139,7 @@ export default defineProduct({
 				},
 				{
 					type: 'features',
+					variant: 'bento',
 					eyebrow: 'The core',
 					title: 'Everything beneath the picture',
 					items: paint(
@@ -152,6 +156,7 @@ export default defineProduct({
 				},
 				{
 					type: 'split',
+					variant: 'panel',
 					eyebrow: 'Usage',
 					title: 'Your controls, its picture',
 					text: 'An app opens a player, places its view and calls its methods from its own controls. NSGo Player is built this way.',
@@ -159,6 +164,7 @@ export default defineProduct({
 				},
 				{
 					type: 'cards',
+					variant: 'compact',
 					eyebrow: 'Platforms',
 					title: 'Eight platforms, one Go API',
 					text: 'The core targets eight of the platforms NSGo runs on. It plays on four today, and NSGo Player runs on the three desktops; the rest are goals.',
@@ -192,6 +198,7 @@ export default defineProduct({
 			zh: [
 				{
 					type: 'features',
+					variant: 'rows',
 					id: 'features',
 					eyebrow: 'NSGo Player',
 					title: '你的视频，它的控件',
@@ -225,6 +232,7 @@ export default defineProduct({
 				},
 				{
 					type: 'split',
+					variant: 'stacked',
 					id: 'core',
 					eyebrow: '面向开发者',
 					title: 'NSGo Media，它下面的内核',
@@ -241,6 +249,7 @@ export default defineProduct({
 				},
 				{
 					type: 'features',
+					variant: 'bento',
 					eyebrow: '内核',
 					title: '画面之下的一切',
 					items: paint(
@@ -257,6 +266,7 @@ export default defineProduct({
 				},
 				{
 					type: 'split',
+					variant: 'panel',
 					eyebrow: '用法',
 					title: '控件归你，画面归它',
 					text: '应用打开一个播放器，放好它的视图，再从自己的控件里调用它的方法。NSGo Player 就是这样做的。',
@@ -264,6 +274,7 @@ export default defineProduct({
 				},
 				{
 					type: 'cards',
+					variant: 'compact',
 					eyebrow: '平台',
 					title: '八个平台，一套 Go API',
 					text: '内核以 NSGo 支持的其中八个平台为目标。目前能在四个平台上播放，NSGo Player 运行在三个桌面平台上；其余平台是目标。',
