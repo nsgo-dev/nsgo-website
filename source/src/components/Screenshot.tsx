@@ -1,5 +1,5 @@
-// An app's screenshot in the reader's language and appearance, framed on a
-// softly tinted stage. Both appearances' pictures are in the page and CSS
+// An app's screenshot in the reader's language and appearance: the window
+// alone, its shadow tinted. Both appearances' pictures are in the page and CSS
 // shows the one the theme chooses, so switching the theme never loads late.
 import type { JSX } from '@solidjs/web';
 
@@ -16,7 +16,7 @@ export interface ScreenshotProps {
 	/** The pictures' width and height, so the page keeps their place before they load. */
 	width: number;
 	height: number;
-	/** The stage's tint. */
+	/** The shadow's tint. */
 	tone?: string;
 	/** The hero's picture loads at once; others load as they come near. */
 	eager?: boolean;

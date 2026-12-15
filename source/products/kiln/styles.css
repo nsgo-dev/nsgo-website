@@ -1,22 +1,24 @@
 /* Kiln's own parts: the hero's loop, a terminal of kiln check's finding beside
-   the pelican GIF kiln renders. The terminal stays dark in both themes. */
+   the pelican GIF kiln renders, two panels of one width and height. The
+   terminal stays dark in both themes. */
 
 .kiln-loop {
 	display: grid;
 	gap: 1rem;
-	align-items: center;
 	width: min(100%, 64rem);
 	margin: 0 auto;
 }
 
 @media (min-width: 56rem) {
 	.kiln-loop {
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.25rem;
 	}
 }
 
 .kiln-loop__term {
+	display: flex;
+	flex-direction: column;
 	overflow: hidden;
 	border: 1px solid rgb(255 255 255 / 0.1);
 	border-radius: 1rem;
@@ -48,6 +50,7 @@
 }
 
 .kiln-loop__term pre {
+	flex: 1;
 	margin: 0;
 	padding: 1rem 1.125rem 1.25rem;
 	color: #e4e4e7;
@@ -92,7 +95,8 @@
 .kiln-loop__render img {
 	display: block;
 	width: 100%;
-	height: auto;
+	height: 100%;
+	object-fit: cover;
 }
 
 .kiln-loop__badge {
