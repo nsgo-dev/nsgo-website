@@ -158,6 +158,8 @@ export function AsciiField(): JSX.Element {
 			if (still) draw(0);
 		});
 		mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+		const shell = root.closest('.shell');
+		if (shell) mo.observe(shell, { attributes: true, attributeFilter: ['data-palette', 'style'] });
 
 		const ro = new ResizeObserver(() => {
 			resize();

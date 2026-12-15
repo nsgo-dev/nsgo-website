@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import site from '../../site.config';
-import { assetsOf, pageInProduct, resolveProduct, resolveProductMenu } from '../kit/resolve';
+import { assetsOf, pageInProduct, resolveProduct, resolveProductMenu, resolveTheme } from '../kit/resolve';
 import { SITE_LANGS } from '../locales';
 
 const at = (product, lang) => resolveProduct(site, product, lang, '/');
@@ -152,5 +152,43 @@ describe('product menu groups and columns', () => {
 			{ id: 'libraries', label: 'Libraries', count: 3 },
 			{ id: 'apps', label: 'Apps', count: 1 },
 		]);
+	});
+});
+
+describe('product themes', () => {
+	test('defaults to cobalt center glow bento when omitted', () => {
+		expect(resolveTheme(undefined)).toEqual({
+			palette: 'cobalt',
+			customPalette: undefined,
+			hero: 'center',
+			backdrop: 'glow',
+			surface: 'bento',
+		});
+	});
+
+	test('supports custom accent palettes that survive JSON serialization', () => {
+		const raw = JSON.parse(
+			JSON.stringify({
+				palette: { dark: '#34d399', light: '#059669' },
+				hero: 'split',
+				backdrop: 'dots',
+				surface: 'hairline',
+			}),
+		);
+		expect(resolveTheme(raw)).toEqual({
+			palette: 'custom',
+			customPalette: { dark: '#34d399', light: '#059669' },
+			hero: 'split',
+			backdrop: 'dots',
+			surface: 'hairline',
+		});
+	});
+
+	test('gives each configured product a distinct visual identity', () => {
+		const signatures = site.products.map((p) => {
+			const { palette, backdrop, surface } = at(p, 'en').theme;
+			return `${palette}:${backdrop}:${surface}`;
+		});
+		expect(new Set(signatures).size).toBe(site.products.length);
 	});
 });

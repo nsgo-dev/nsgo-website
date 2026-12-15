@@ -57,7 +57,7 @@ export default function DemoShowcase(props: { lang: string }): JSX.Element {
 	const t = () => (zh() ? words.zh : words.en);
 
 	return (
-		<section id="examples" class="section band">
+		<section id="examples" class="section section--band">
 			<div class="container">
 				<div class="section-head">
 					<p class="eyebrow">{t().eyebrow}</p>

@@ -181,6 +181,7 @@ export default defineProduct({
     tr: 'NSGo çapraz platform yerel bir UI çerçevesidir. Bir uygulamayı Go ile bir kez yazın; iOS ve App Clips, tvOS, watchOS, Android, macOS, Windows, Linux ve web’de her platformun kendi görünümleriyle, ayrıca deneysel olarak HarmonyOS’ta, WeChat, QQ, Alipay ve Douyin mini programlarında ve WeChat ile Douyin mini oyunları olarak çalıştırın.',
   },
   logo: './products/nsgo/assets/logo.svg',
+  theme: { palette: 'cobalt', hero: 'center', backdrop: 'glow', surface: 'bento' },
   public: './products/nsgo/public',
   favicon: 'icon.png',
   appleTouchIcon: 'apple-touch-icon.png',

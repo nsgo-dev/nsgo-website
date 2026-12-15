@@ -1,7 +1,30 @@
 // A product's settings for one language, with every default filled in:
 // what the pages render. Pure, so the Vite plugin, the content loader and
 // the pages share it.
-import type { Action, BuiltinNav, HomeContent, Item, Lang, Link, Localized, Maintainer, NavItem, ProductLink, ProductOptions, Section, SiteOptions, Sponsor, SponsorTier, Strings } from './config';
+import type {
+	Action,
+	BuiltinNav,
+	HomeContent,
+	Item,
+	Lang,
+	Link,
+	Localized,
+	Maintainer,
+	NavItem,
+	ProductBackdrop,
+	ProductHeroLayout,
+	ProductLink,
+	ProductOptions,
+	ProductPaletteCustom,
+	ProductPaletteName,
+	ProductSurface,
+	ProductTheme,
+	Section,
+	SiteOptions,
+	Sponsor,
+	SponsorTier,
+	Strings,
+} from './config';
 import { isLang, locales, nsgoCommunity, type UI } from './locales';
 
 /** The site's languages, its first served at the root; English and Chinese unless set. */
@@ -101,6 +124,26 @@ export type ResolvedNav = (ResolvedLink & { links?: undefined }) | { label: stri
 export type ResolvedAction = Unlocalized<Action>;
 export type ResolvedItem = Unlocalized<Item>;
 export type ResolvedSection = Unlocalized<Section>;
+
+export interface ResolvedTheme {
+	palette: ProductPaletteName | 'custom';
+	customPalette?: ProductPaletteCustom;
+	hero: ProductHeroLayout;
+	backdrop: ProductBackdrop;
+	surface: ProductSurface;
+}
+
+export function resolveTheme(theme?: ProductTheme): ResolvedTheme {
+	const raw = theme?.palette;
+	const isCustom = Boolean(raw && typeof raw === 'object');
+	return {
+		palette: isCustom ? 'custom' : ((raw as ProductPaletteName | undefined) ?? 'cobalt'),
+		customPalette: isCustom ? (raw as ProductPaletteCustom) : undefined,
+		hero: theme?.hero ?? 'center',
+		backdrop: theme?.backdrop ?? 'glow',
+		surface: theme?.surface ?? 'bento',
+	};
+}
 
 export interface ResolvedHome extends Omit<Unlocalized<HomeContent>, 'actions' | 'sections'> {
 	actions: ResolvedAction[];
@@ -249,6 +292,7 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 
 	const root = base.replace(/\/$/, '');
 	const at = (path: string) => `${root}/${pagePath(path, lang, first, prefix)}`;
+	const theme = resolveTheme(options.theme);
 	return {
 		/** The product's id, and the path its pages are under. */
 		id: options.id,
@@ -263,6 +307,7 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 		title: loc(options.title),
 		description: loc(options.description),
 		logo: options.logo,
+		theme,
 		repo,
 		branch,
 		editLink: options.editLink ?? true,
@@ -387,6 +432,12 @@ export function assetsOf(site: SiteOptions): { components: string[]; images: str
 			if (h.visual) components.add(h.visual);
 			for (const s of (h.sections ?? []) as Unlocalized<Section>[]) {
 				if ((s.type === 'component' || s.type === 'split') && s.component) components.add(s.component);
+				if (s.type === 'tabs') {
+					for (const tab of s.tabs ?? []) {
+						if (tab.component) components.add(tab.component);
+						for (const i of tab.items ?? []) if (i.icon) icons.add(i.icon);
+					}
+				}
 				if (s.type === 'end' && s.logo && s.logo !== 'nsgo') images.add(s.logo);
 				if ('items' in s) for (const i of s.items ?? []) if (i.icon) icons.add(i.icon);
 			}

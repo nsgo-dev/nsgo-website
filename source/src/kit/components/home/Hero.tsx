@@ -1,12 +1,13 @@
 // The home page's opening: status, headline, lead, actions, chips, and visual.
 import type { JSX } from '@solidjs/web';
 import { For, Show } from 'solid-js';
-import type { Lang } from '../../config';
+import type { Lang, ProductHeroLayout } from '../../config';
 import type { ResolvedAction } from '../../resolve';
 import ActionButton from './ActionButton';
 
 export interface HeroProps {
 	lang: Lang;
+	layout?: ProductHeroLayout;
 	status?: string;
 	statusHref?: string;
 	headline: [string, string];
@@ -18,10 +19,11 @@ export interface HeroProps {
 
 export function Hero(props: HeroProps): JSX.Element {
 	const hasVisual = () => Boolean(props.visual);
+	const isSplit = () => props.layout === 'split' && hasVisual();
 
 	return (
 		<section class="hero">
-			<div class={{ container: true, 'hero-row': true, single: !hasVisual() }}>
+			<div class={{ container: true, 'hero-row': true, single: !hasVisual(), 'hero-row--split': isSplit() }}>
 				<div class="hero-copy">
 					<Show when={props.status}>
 						{(status) => (

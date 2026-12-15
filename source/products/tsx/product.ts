@@ -44,6 +44,7 @@ export default defineProduct({
 		zh: '用 TSX 编写 NSGo 应用：用 Tailwind 类名设置样式，由各平台的原生视图绘制，提前编译，不需要 Node。应用还能校验并运行签名 TSX 包和 OTA 更新，包在沙盒中运行，只能使用它声明的权限。',
 	},
 	logo: './products/tsx/assets/logo.png',
+	theme: { palette: 'indigo', hero: 'split', backdrop: 'dots', surface: 'hairline' },
 	public: './products/tsx/public',
 	favicon: 'icon.png',
 	appleTouchIcon: 'apple-touch-icon.png',
@@ -71,6 +72,7 @@ export default defineProduct({
 			en: [
 				{
 					type: 'features',
+					variant: 'bento',
 					id: 'features',
 					eyebrow: 'NSGo TSX',
 					title: 'TSX on native views',
@@ -104,6 +106,7 @@ export default defineProduct({
 				},
 				{
 					type: 'split',
+					variant: 'panel',
 					id: 'packages',
 					eyebrow: 'Signed packages',
 					title: 'Run TSX an app downloads',
@@ -120,6 +123,7 @@ export default defineProduct({
 				},
 				{
 					type: 'cards',
+					variant: 'deck',
 					id: 'templates',
 					eyebrow: 'Templates',
 					title: 'Start from a template',
@@ -150,6 +154,7 @@ export default defineProduct({
 			zh: [
 				{
 					type: 'features',
+					variant: 'bento',
 					id: 'features',
 					eyebrow: 'NSGo TSX',
 					title: '原生视图上的 TSX',
@@ -183,6 +188,7 @@ export default defineProduct({
 				},
 				{
 					type: 'split',
+					variant: 'panel',
 					id: 'packages',
 					eyebrow: '签名包',
 					title: '运行应用下载的 TSX',
@@ -199,6 +205,7 @@ export default defineProduct({
 				},
 				{
 					type: 'cards',
+					variant: 'deck',
 					id: 'templates',
 					eyebrow: '模板',
 					title: '从模板开始',

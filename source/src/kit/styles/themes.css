@@ -1,0 +1,512 @@
+/* Composable product themes: palettes, seamlessly feathered backdrops, and
+   refined surface grammars. Keeps the kit free of product names while giving
+   each product its own visual atmosphere over one shared layout frame. */
+
+/* ==========================================================================
+   1. Palettes (scoped to .shell so home, docs and product pages harmonize)
+   ========================================================================== */
+
+/* Arcade: electric teal-emerald paired with amethyst violet */
+.shell[data-palette='arcade'] {
+	--band: #080b11;
+	--surface: #111520;
+	--surface-2: #191f2e;
+	--border: #232a3b;
+	--border-strong: #323c54;
+	--accent: #2dd4bf;
+	--accent-strong: #5eead4;
+	--accent-soft: rgb(45 212 191 / 0.14);
+	--cta-bg: #0d9488;
+	--cta-bg-hover: #14b8a6;
+	--on-accent: #ffffff;
+	--headline-gradient: linear-gradient(125deg, #5eead4 0%, #2dd4bf 46%, #c084fc 100%);
+	--hero-glow-1: rgb(45 212 191 / 0.16);
+	--hero-glow-2: rgb(168 85 247 / 0.15);
+	--end-glow-1: rgb(45 212 191 / 0.16);
+	--end-glow-2: rgb(168 85 247 / 0.13);
+	--sl-color-accent-low: #0a2e2c;
+	--sl-color-accent: #2dd4bf;
+	--sl-color-accent-high: #99f6e4;
+}
+:root[data-theme='light'] .shell[data-palette='arcade'] {
+	--band: #f3f7f8;
+	--surface: #f2f6f7;
+	--surface-2: #e5edf0;
+	--border: #dce6ea;
+	--border-strong: #c5d4db;
+	--accent: #0f766e;
+	--accent-strong: #115e59;
+	--accent-soft: rgb(15 118 110 / 0.1);
+	--cta-bg: #0f766e;
+	--cta-bg-hover: #0d9488;
+	--on-accent: #ffffff;
+	--headline-gradient: linear-gradient(125deg, #0d9488 0%, #0284c7 52%, #7c3aed 100%);
+	--hero-glow-1: rgb(20 184 166 / 0.1);
+	--hero-glow-2: rgb(124 58 237 / 0.08);
+	--end-glow-1: rgb(20 184 166 / 0.1);
+	--end-glow-2: rgb(124 58 237 / 0.05);
+	--sl-color-accent-low: #ccfbf1;
+	--sl-color-accent: #0f766e;
+	--sl-color-accent-high: #134e4a;
+}
+
+/* Indigo: modern studio indigo-violet paired with electric cyan */
+.shell[data-palette='indigo'] {
+	--band: #090a10;
+	--surface: #12141f;
+	--surface-2: #1b1e2e;
+	--border: #25293d;
+	--border-strong: #373d59;
+	--accent: #818cf8;
+	--accent-strong: #a5b4fc;
+	--accent-soft: rgb(129 140 248 / 0.15);
+	--cta-bg: #4f46e5;
+	--cta-bg-hover: #6366f1;
+	--on-accent: #ffffff;
+	--headline-gradient: linear-gradient(125deg, #a5b4fc 0%, #818cf8 48%, #38bdf8 100%);
+	--hero-glow-1: rgb(99 102 241 / 0.17);
+	--hero-glow-2: rgb(6 182 212 / 0.12);
+	--end-glow-1: rgb(99 102 241 / 0.18);
+	--end-glow-2: rgb(6 182 212 / 0.1);
+	--sl-color-accent-low: #1e1b4b;
+	--sl-color-accent: #818cf8;
+	--sl-color-accent-high: #c7d2fe;
+}
+:root[data-theme='light'] .shell[data-palette='indigo'] {
+	--band: #f5f6fb;
+	--surface: #f4f5fa;
+	--surface-2: #e8eaf5;
+	--border: #e1e4f0;
+	--border-strong: #cdd2e6;
+	--accent: #4f46e5;
+	--accent-strong: #4338ca;
+	--accent-soft: rgb(79 70 229 / 0.09);
+	--cta-bg: #4f46e5;
+	--cta-bg-hover: #4338ca;
+	--on-accent: #ffffff;
+	--headline-gradient: linear-gradient(125deg, #2563eb 0%, #4f46e5 52%, #0891b2 100%);
+	--hero-glow-1: rgb(79 70 229 / 0.09);
+	--hero-glow-2: rgb(6 182 212 / 0.07);
+	--end-glow-1: rgb(79 70 229 / 0.09);
+	--end-glow-2: rgb(6 182 212 / 0.05);
+	--sl-color-accent-low: #e0e7ff;
+	--sl-color-accent: #4f46e5;
+	--sl-color-accent-high: #312e81;
+}
+
+/* Cinema: widescreen coral-vermilion paired with warm amber gold */
+.shell[data-palette='cinema'] {
+	--bg: #050405;
+	--band: #0d0a0b;
+	--surface: #171315;
+	--surface-2: #211b1e;
+	--border: #2c2428;
+	--border-strong: #41353b;
+	--accent: #ff6b4a;
+	--accent-strong: #ff947a;
+	--accent-soft: rgb(255 107 74 / 0.15);
+	--cta-bg: #df4b2b;
+	--cta-bg-hover: #ef5a39;
+	--on-accent: #ffffff;
+	--headline-gradient: linear-gradient(125deg, #ffc233 0%, #ff6b4a 52%, #fb7185 100%);
+	--hero-glow-1: rgb(255 107 74 / 0.17);
+	--hero-glow-2: rgb(255 194 51 / 0.11);
+	--end-glow-1: rgb(255 107 74 / 0.18);
+	--end-glow-2: rgb(255 194 51 / 0.1);
+	--sl-color-accent-low: #3d150e;
+	--sl-color-accent: #ff6b4a;
+	--sl-color-accent-high: #fecdc2;
+}
+:root[data-theme='light'] .shell[data-palette='cinema'] {
+	--bg: #ffffff;
+	--band: #faf6f4;
+	--surface: #f9f5f3;
+	--surface-2: #efe7e3;
+	--border: #ebe0da;
+	--border-strong: #d8c8c0;
+	--accent: #d94826;
+	--accent-strong: #b83718;
+	--accent-soft: rgb(217 72 38 / 0.09);
+	--cta-bg: #d94826;
+	--cta-bg-hover: #e55331;
+	--on-accent: #ffffff;
+	--headline-gradient: linear-gradient(125deg, #d97706 0%, #d94826 54%, #be123c 100%);
+	--hero-glow-1: rgb(255 107 74 / 0.1);
+	--hero-glow-2: rgb(255 194 51 / 0.08);
+	--end-glow-1: rgb(255 107 74 / 0.09);
+	--end-glow-2: rgb(255 194 51 / 0.06);
+	--sl-color-accent-low: #ffe4dc;
+	--sl-color-accent: #d94826;
+	--sl-color-accent-high: #7c200c;
+}
+
+/* Editorial: warm tangerine-terracotta on obsidian ink / archival paper */
+.shell[data-palette='editorial'] {
+	--bg: #070605;
+	--band: #0f0d0a;
+	--surface: #181512;
+	--surface-2: #221e1a;
+	--border: #2e2923;
+	--border-strong: #443d34;
+	--accent: #fb923c;
+	--accent-strong: #fdba74;
+	--accent-soft: rgb(251 146 60 / 0.14);
+	--cta-bg: #d95b0f;
+	--cta-bg-hover: #ea691c;
+	--on-accent: #ffffff;
+	--headline-gradient: linear-gradient(125deg, #fde68a 0%, #fb923c 52%, #f97316 100%);
+	--hero-glow-1: rgb(249 115 22 / 0.14);
+	--hero-glow-2: rgb(245 158 11 / 0.09);
+	--end-glow-1: rgb(249 115 22 / 0.15);
+	--end-glow-2: rgb(245 158 11 / 0.08);
+	--sl-color-accent-low: #3a1a07;
+	--sl-color-accent: #fb923c;
+	--sl-color-accent-high: #fed7aa;
+}
+:root[data-theme='light'] .shell[data-palette='editorial'] {
+	--bg: #fffdfb;
+	--band: #f7f2eb;
+	--surface: #f7f2eb;
+	--surface-2: #ede6dc;
+	--border: #e6ddd1;
+	--border-strong: #d3c6b5;
+	--accent: #c2410c;
+	--accent-strong: #9a3412;
+	--accent-soft: rgb(194 65 12 / 0.09);
+	--cta-bg: #c2410c;
+	--cta-bg-hover: #d94e0c;
+	--on-accent: #ffffff;
+	--headline-gradient: linear-gradient(125deg, #d97706 0%, #c2410c 58%, #9a3412 100%);
+	--hero-glow-1: rgb(234 88 12 / 0.08);
+	--hero-glow-2: rgb(245 158 11 / 0.07);
+	--end-glow-1: rgb(234 88 12 / 0.08);
+	--end-glow-2: rgb(245 158 11 / 0.05);
+	--sl-color-accent-low: #ffedd5;
+	--sl-color-accent: #c2410c;
+	--sl-color-accent-high: #7c2d12;
+}
+
+/* Custom: derives full palette automatically from --theme-accent-dark / -light */
+.shell[data-palette='custom'] {
+	--accent: var(--theme-accent-dark, #2997ff);
+	--accent-strong: color-mix(in srgb, var(--accent) 76%, #ffffff);
+	--accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
+	--cta-bg: var(--theme-cta-dark, var(--accent));
+	--cta-bg-hover: color-mix(in srgb, var(--cta-bg) 88%, #ffffff);
+	--headline-gradient: var(--theme-gradient-dark, linear-gradient(125deg, color-mix(in srgb, var(--accent) 55%, #ffffff) 0%, var(--accent) 100%));
+	--hero-glow-1: color-mix(in srgb, var(--accent) 16%, transparent);
+	--hero-glow-2: color-mix(in srgb, var(--accent) 9%, transparent);
+	--end-glow-1: color-mix(in srgb, var(--accent) 16%, transparent);
+	--end-glow-2: color-mix(in srgb, var(--accent) 8%, transparent);
+	--sl-color-accent: var(--accent);
+	--sl-color-accent-low: color-mix(in srgb, var(--accent) 22%, #000000);
+	--sl-color-accent-high: color-mix(in srgb, var(--accent) 65%, #ffffff);
+}
+:root[data-theme='light'] .shell[data-palette='custom'] {
+	--accent: var(--theme-accent-light, #0071e3);
+	--accent-strong: color-mix(in srgb, var(--accent) 82%, #000000);
+	--accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+	--cta-bg: var(--theme-cta-light, var(--accent));
+	--cta-bg-hover: color-mix(in srgb, var(--cta-bg) 88%, #000000);
+	--headline-gradient: var(--theme-gradient-light, linear-gradient(125deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 75%, #000000) 100%));
+	--hero-glow-1: color-mix(in srgb, var(--accent) 10%, transparent);
+	--hero-glow-2: color-mix(in srgb, var(--accent) 6%, transparent);
+	--end-glow-1: color-mix(in srgb, var(--accent) 10%, transparent);
+	--end-glow-2: color-mix(in srgb, var(--accent) 4%, transparent);
+	--sl-color-accent: var(--accent);
+	--sl-color-accent-low: color-mix(in srgb, var(--accent) 14%, #ffffff);
+	--sl-color-accent-high: color-mix(in srgb, var(--accent) 65%, #000000);
+}
+
+/* Harmonize tinted band cards in dark and light modes across palettes */
+.shell[data-palette]:not([data-palette='cobalt']) .home .section--band {
+	--card-bg: var(--surface);
+	--card-bg-hover: var(--surface-2);
+}
+:root[data-theme='light'] .shell[data-palette]:not([data-palette='cobalt']) .home {
+	--card-bg: var(--surface);
+	--card-bg-hover: color-mix(in srgb, var(--surface-2) 65%, var(--surface));
+}
+:root[data-theme='light'] .shell[data-palette]:not([data-palette='cobalt']) .home .section--band {
+	--card-bg: #ffffff;
+	--card-bg-hover: color-mix(in srgb, var(--surface) 45%, #ffffff);
+}
+
+/* ==========================================================================
+   2. Backdrops (Every layer dissolves softly to transparent before hero edges)
+   ========================================================================== */
+
+/* Grid: subtle 3D horizon mesh floating in dual emerald/violet mist */
+.home[data-backdrop='grid'] .hero::before {
+	inset: -8rem -10% auto;
+	height: min(54rem, 100%);
+	background:
+		radial-gradient(50% 48% at 28% 18%, var(--hero-glow-1), transparent 72%),
+		radial-gradient(48% 46% at 74% 22%, var(--hero-glow-2), transparent 72%);
+	-webkit-mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 94%);
+	mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 94%);
+}
+.home[data-backdrop='grid'] .hero::after {
+	content: '';
+	position: absolute;
+	inset: -2rem 0 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(to right, color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1px),
+		linear-gradient(to bottom, color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1px);
+	background-size: 52px 52px;
+	background-position: center top;
+	transform: perspective(600px) rotateX(40deg) scale(1.25);
+	transform-origin: 50% 0%;
+	opacity: 0.28;
+	-webkit-mask-image: radial-gradient(62% 54% at 50% 24%, #000 0%, transparent 78%);
+	mask-image: radial-gradient(62% 54% at 50% 24%, #000 0%, transparent 78%);
+	pointer-events: none;
+}
+:root[data-theme='light'] .home[data-backdrop='grid'] .hero::after {
+	opacity: 0.22;
+}
+
+/* Dots: soft diffused dot-matrix field with studio ambient side light */
+.home[data-backdrop='dots'] .hero::before {
+	inset: -8rem -10% auto;
+	height: min(54rem, 100%);
+	background:
+		radial-gradient(48% 50% at 76% 28%, var(--hero-glow-1), transparent 72%),
+		radial-gradient(44% 46% at 22% 56%, var(--hero-glow-2), transparent 72%);
+	-webkit-mask-image: linear-gradient(180deg, #000 0%, #000 54%, transparent 96%);
+	mask-image: linear-gradient(180deg, #000 0%, #000 54%, transparent 96%);
+}
+.home[data-backdrop='dots'] .hero::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: radial-gradient(circle, color-mix(in srgb, var(--text) 18%, transparent) 1.05px, transparent 1.05px);
+	background-size: 24px 24px;
+	opacity: 0.36;
+	-webkit-mask-image: radial-gradient(66% 62% at 62% 38%, #000 0%, transparent 78%);
+	mask-image: radial-gradient(66% 62% at 62% 38%, #000 0%, transparent 78%);
+	pointer-events: none;
+}
+:root[data-theme='light'] .home[data-backdrop='dots'] .hero::after {
+	opacity: 0.28;
+}
+
+/* Beam: diffused widescreen cinema projector light sweep */
+.home[data-backdrop='beam'] .hero::before {
+	inset: -10rem -12% auto;
+	height: min(58rem, 105%);
+	background:
+		conic-gradient(from 154deg at 50% -4%, transparent 0deg, var(--hero-glow-1) 24deg, var(--hero-glow-2) 50deg, transparent 78deg),
+		radial-gradient(64% 40% at 50% 42%, var(--hero-glow-1), transparent 76%);
+	-webkit-mask-image: radial-gradient(88% 78% at 50% 24%, #000 18%, transparent 88%);
+	mask-image: radial-gradient(88% 78% at 50% 24%, #000 18%, transparent 88%);
+}
+
+/* Paper: softly feathered drafting grid for mathematical & diagram clarity */
+.home[data-backdrop='paper'] .hero::before {
+	inset: -8rem -10% auto;
+	height: min(54rem, 100%);
+	background:
+		radial-gradient(50% 48% at 72% 30%, var(--hero-glow-1), transparent 72%),
+		radial-gradient(46% 44% at 22% 26%, var(--hero-glow-2), transparent 72%);
+	-webkit-mask-image: linear-gradient(180deg, #000 0%, #000 54%, transparent 96%);
+	mask-image: linear-gradient(180deg, #000 0%, #000 54%, transparent 96%);
+}
+.home[data-backdrop='paper'] .hero::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(to right, color-mix(in srgb, var(--accent) 13%, transparent) 1px, transparent 1px),
+		linear-gradient(to bottom, color-mix(in srgb, var(--accent) 13%, transparent) 1px, transparent 1px),
+		linear-gradient(to right, color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px),
+		linear-gradient(to bottom, color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px);
+	background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+	opacity: 0.42;
+	-webkit-mask-image: radial-gradient(68% 62% at 56% 40%, #000 0%, transparent 78%);
+	mask-image: radial-gradient(68% 62% at 56% 40%, #000 0%, transparent 78%);
+	pointer-events: none;
+}
+:root[data-theme='light'] .home[data-backdrop='paper'] .hero::after {
+	opacity: 0.36;
+}
+
+/* ==========================================================================
+   3. Surface Grammars (Soft, distinct voices without boxy hard edges)
+   ========================================================================== */
+
+/* --- HUD surface: kinetic game-engine feel with soft luminous accents --- */
+.home[data-surface='hud'] .eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-family: var(--font-mono);
+	font-size: 0.78125rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.home[data-surface='hud'] .eyebrow::before {
+	content: '';
+	width: 0.4375rem;
+	height: 0.4375rem;
+	border-radius: 50%;
+	background-color: var(--accent);
+	box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.home[data-surface='hud'] .status-pill,
+.home[data-surface='hud'] .hero-meta li {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.015em;
+}
+.home[data-surface='hud'] .feature,
+.home[data-surface='hud'] .platform {
+	border-radius: 1.375rem;
+	border-color: color-mix(in srgb, var(--accent) 12%, var(--card-border));
+	background-image: radial-gradient(90% 70% at 12% 0%, color-mix(in srgb, var(--item-color, var(--accent)) 8%, transparent), transparent 65%);
+}
+.home[data-surface='hud'] .feature:hover,
+.home[data-surface='hud'] .platform:hover {
+	border-color: color-mix(in srgb, var(--item-color, var(--accent)) 40%, var(--card-border-hover));
+	box-shadow:
+		var(--card-highlight),
+		0 18px 40px -20px color-mix(in srgb, var(--item-color, var(--accent)) 38%, transparent);
+}
+
+/* --- Hairline surface: sleek developer studio with subtle index tags --- */
+.home[data-surface='hairline'] .eyebrow {
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+.home[data-surface='hairline'] .eyebrow::before {
+	content: '// ';
+	opacity: 0.52;
+}
+.home[data-surface='hairline'] .hero-meta li {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+}
+.home[data-surface='hairline'] .features {
+	counter-reset: studio-cell;
+}
+.home[data-surface='hairline'] .features > .feature {
+	counter-increment: studio-cell;
+	position: relative;
+}
+.home[data-surface='hairline'] .features > .feature::before {
+	content: '0' counter(studio-cell);
+	position: absolute;
+	top: 1.5rem;
+	right: 1.625rem;
+	color: var(--faint);
+	font-family: var(--font-mono);
+	font-size: 0.71875rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.48;
+	transition: color 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+.home[data-surface='hairline'] .features > .feature:hover::before {
+	color: var(--item-color, var(--accent));
+	opacity: 0.95;
+}
+@media (max-width: 39.99rem) {
+	.home[data-surface='hairline'] .features > .feature::before {
+		display: none;
+	}
+}
+.home[data-surface='hairline'] .end-card {
+	border-color: color-mix(in srgb, var(--accent) 22%, var(--hairline-strong));
+}
+
+/* --- Cinema surface: widescreen theater warmth & soft scrubber glow --- */
+.home[data-surface='cinema'] .eyebrow {
+	font-size: 0.75rem;
+	font-weight: 650;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.home[data-surface='cinema'] .feature,
+.home[data-surface='cinema'] .platform {
+	position: relative;
+	overflow: hidden;
+	border-radius: 1.625rem;
+}
+.home[data-surface='cinema'] .features:not(.features--rows) .feature,
+.home[data-surface='cinema'] .platform {
+	background-image: radial-gradient(85% 65% at 15% 0%, color-mix(in srgb, var(--item-color, var(--accent)) 9%, transparent), transparent 68%);
+}
+.home[data-surface='cinema'] .features:not(.features--rows) .feature::after,
+.home[data-surface='cinema'] .platform::after {
+	content: '';
+	position: absolute;
+	right: 1.75rem;
+	bottom: 0;
+	left: 1.75rem;
+	height: 2px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--item-color, var(--accent)), color-mix(in srgb, var(--accent) 40%, #ffc233));
+	transform: scaleX(0);
+	transform-origin: left center;
+	opacity: 0.8;
+	transition: transform 0.4s var(--ease);
+}
+.home[data-surface='cinema'] .features:not(.features--rows) .feature:hover::after,
+.home[data-surface='cinema'] .platform:hover::after {
+	transform: scaleX(1);
+}
+.home[data-surface='cinema'] .feature-icon,
+.home[data-surface='cinema'] .platform-icon {
+	border-radius: 9999px;
+}
+.home[data-surface='cinema'] .end-card {
+	background:
+		conic-gradient(from 160deg at 50% -18%, transparent 0deg, var(--end-glow-1) 20deg, var(--end-glow-2) 40deg, transparent 62deg),
+		radial-gradient(75% 85% at 50% 0%, var(--end-glow-1), transparent 68%),
+		#080607;
+}
+:root[data-theme='light'] .home[data-surface='cinema'] .end-card {
+	background:
+		conic-gradient(from 160deg at 50% -18%, transparent 0deg, var(--end-glow-1) 20deg, var(--end-glow-2) 40deg, transparent 62deg),
+		radial-gradient(75% 85% at 50% 0%, var(--end-glow-1), transparent 72%),
+		#ffffff;
+}
+
+/* --- Editorial surface: monograph typography & graceful hairlines --- */
+.home[data-surface='editorial'] .headline .accent {
+	font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'Noto Serif SC', serif;
+	font-style: italic;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	padding-inline: 0.04em;
+}
+:is(:lang(zh), :lang(ja), :lang(ko)) .home[data-surface='editorial'] .headline .accent {
+	font-style: normal;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+.home[data-surface='editorial'] .eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.home[data-surface='editorial'] .eyebrow::before {
+	content: '';
+	width: 1.25rem;
+	height: 1.5px;
+	border-radius: 999px;
+	background-color: var(--accent);
+}
+.home[data-surface='editorial'] .end-card {
+	border-color: color-mix(in srgb, var(--accent) 20%, var(--hairline-strong));
+}

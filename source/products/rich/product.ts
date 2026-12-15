@@ -70,6 +70,7 @@ export default defineProduct({
 		zh: '为 NSGo 应用提供原生数学公式和 Mermaid 图表插件：TeX 和 Typst 公式，以及 Pele 能画的所有 Mermaid 图表，可用在文本视图、独立视图和 TSX 中，应用只链接实际导入的那一个。',
 	},
 	logo: './products/rich/assets/logo.png',
+	theme: { palette: 'editorial', hero: 'split', backdrop: 'paper', surface: 'editorial' },
 	public: './products/rich/public',
 	favicon: 'icon.png',
 	appleTouchIcon: 'apple-touch-icon.png',
@@ -97,6 +98,7 @@ export default defineProduct({
 			en: [
 				{
 					type: 'features',
+					variant: 'editorial',
 					id: 'features',
 					eyebrow: 'NSGo Rich',
 					title: 'Formulas and diagrams in your text',
@@ -113,55 +115,59 @@ export default defineProduct({
 					),
 				},
 				{
-					type: 'split',
+					type: 'tabs',
 					id: 'usage',
-					eyebrow: 'Usage',
-					title: 'Link only what you import',
-					text: 'Pass rich.Plugins() to a text view and its Markdown draws formulas and mermaid code blocks. formula and diagram do not import each other, so an app can take just one.',
-					items: paint(
-						[
-							{ icon: 'package', title: 'Both', text: 'The root package, rich, gives both plugins.' },
-							{ icon: 'sigma', title: 'Formulas alone', text: 'formula links Untie and the embedded 1.4 MB math font, without limu.' },
-							{ icon: 'git-fork', title: 'Diagrams alone', text: 'diagram links limu, without Untie or the math font.' },
-						],
-						usageColors,
-					),
-					code: { lang: 'go', code: textView },
-				},
-				{
-					type: 'split',
-					id: 'replies',
-					eyebrow: 'Streaming replies',
-					title: 'Ready for a reply as it streams',
-					text: 'While a reply streams in, a formula shows what parses so far without marking what has yet to arrive as errors, and a mermaid block shows as code until it is complete.',
-					items: paint(
-						[
-							{ icon: 'copy', title: 'Copied as MathML', text: 'Copying a selected formula writes its TeX, Presentation MathML and source.' },
-							{ icon: 'layers', title: 'Views of their own', text: 'formula.View and diagram.View show a formula or a diagram anywhere, outside a text view.' },
-							{ icon: 'palette', title: 'Recolored in place', text: 'A diagram with ThemeFunc recolors when the palette or appearance changes, without rebuilding.' },
-						],
-						replyColors,
-					),
-					code: { lang: 'go', code: streaming },
-				},
-				{
-					type: 'split',
-					id: 'tsx',
-					eyebrow: 'TSX',
-					title: 'Formula and Diagram in TSX',
-					text: 'Import a tsx package for its effect in the Go host, and TSX imports Formula and Diagram from the module "nsgo-rich".',
-					items: paint(
-						[
-							{ icon: 'braces', title: 'Typed for your host', text: 'go tool nsgo check writes the types of only the components your host registered.' },
-							{ icon: 'puzzle', title: 'One or both', text: 'Register both components, or only formula/tsx or diagram/tsx.' },
-							{ icon: 'blocks', title: 'In sandboxed bundles', text: 'A sandboxed bundle imports "nsgo-rich" only when its sandbox lists the module.' },
-						],
-						tsxColors,
-					),
-					code: { lang: 'tsx', code: tsx },
+					eyebrow: 'Integration',
+					title: 'One plugin set, three ways to use it',
+					text: 'Drop into a Markdown text view, stream live AI replies without flicker, or import typed Formula and Diagram components in TSX.',
+					tabs: [
+						{
+							label: 'Go TextView',
+							title: 'Link only what you import',
+							text: 'Pass rich.Plugins() to a text view and its Markdown draws formulas and mermaid code blocks. formula and diagram do not import each other, so an app can take just one.',
+							items: paint(
+								[
+									{ icon: 'package', title: 'Both', text: 'The root package, rich, gives both plugins.' },
+									{ icon: 'sigma', title: 'Formulas alone', text: 'formula links Untie and the embedded 1.4 MB math font, without limu.' },
+									{ icon: 'git-fork', title: 'Diagrams alone', text: 'diagram links limu, without Untie or the math font.' },
+								],
+								usageColors,
+							),
+							code: { lang: 'go', code: textView },
+						},
+						{
+							label: 'Streaming replies',
+							title: 'Ready for a reply as it streams',
+							text: 'While a reply streams in, a formula shows what parses so far without marking what has yet to arrive as errors, and a mermaid block shows as code until it is complete.',
+							items: paint(
+								[
+									{ icon: 'copy', title: 'Copied as MathML', text: 'Copying a selected formula writes its TeX, Presentation MathML and source.' },
+									{ icon: 'layers', title: 'Views of their own', text: 'formula.View and diagram.View show a formula or a diagram anywhere, outside a text view.' },
+									{ icon: 'palette', title: 'Recolored in place', text: 'A diagram with ThemeFunc recolors when the palette or appearance changes, without rebuilding.' },
+								],
+								replyColors,
+							),
+							code: { lang: 'go', code: streaming },
+						},
+						{
+							label: 'TSX',
+							title: 'Formula and Diagram in TSX',
+							text: 'Import a tsx package for its effect in the Go host, and TSX imports Formula and Diagram from the module "nsgo-rich".',
+							items: paint(
+								[
+									{ icon: 'braces', title: 'Typed for your host', text: 'go tool nsgo check writes the types of only the components your host registered.' },
+									{ icon: 'puzzle', title: 'One or both', text: 'Register both components, or only formula/tsx or diagram/tsx.' },
+									{ icon: 'blocks', title: 'In sandboxed bundles', text: 'A sandboxed bundle imports "nsgo-rich" only when its sandbox lists the module.' },
+								],
+								tsxColors,
+							),
+							code: { lang: 'tsx', code: tsx },
+						},
+					],
 				},
 				{
 					type: 'cards',
+					variant: 'compact',
 					id: 'platforms',
 					eyebrow: 'Platforms',
 					title: 'Wherever NSGo draws',
@@ -192,6 +198,7 @@ export default defineProduct({
 			zh: [
 				{
 					type: 'features',
+					variant: 'editorial',
 					id: 'features',
 					eyebrow: 'NSGo Rich',
 					title: '文字里的公式和图表',
@@ -208,55 +215,59 @@ export default defineProduct({
 					),
 				},
 				{
-					type: 'split',
+					type: 'tabs',
 					id: 'usage',
-					eyebrow: '用法',
-					title: '只链接你导入的',
-					text: '把 rich.Plugins() 传给文本视图，它的 Markdown 就能画出公式和 mermaid 代码块。formula 与 diagram 互不导入，应用可以只用其中一个。',
-					items: paint(
-						[
-							{ icon: 'package', title: '两者都要', text: '导入根包 rich，同时得到两种插件。' },
-							{ icon: 'sigma', title: '只要公式', text: 'formula 只链接 Untie 和内嵌的 1.4 MB 数学字体，不链接 limu。' },
-							{ icon: 'git-fork', title: '只要图表', text: 'diagram 只链接 limu，不链接 Untie 和数学字体。' },
-						],
-						usageColors,
-					),
-					code: { lang: 'go', code: textView },
-				},
-				{
-					type: 'split',
-					id: 'replies',
-					eyebrow: '流式输出',
-					title: '回复边出边画',
-					text: '回复流式输出时，公式显示目前能解析的部分，不把尚未到达的部分标成错误；mermaid 代码块在完整之前显示为代码。',
-					items: paint(
-						[
-							{ icon: 'copy', title: '复制为 MathML', text: '选中并复制公式，得到 TeX、Presentation MathML 和源码。' },
-							{ icon: 'layers', title: '独立视图', text: 'formula.View 和 diagram.View 在文本视图之外的任意位置显示公式或图表。' },
-							{ icon: 'palette', title: '就地换色', text: '带 ThemeFunc 的图表在调色板或外观变化时就地换色，视图不会重建。' },
-						],
-						replyColors,
-					),
-					code: { lang: 'go', code: streaming },
-				},
-				{
-					type: 'split',
-					id: 'tsx',
-					eyebrow: 'TSX',
-					title: '在 TSX 里用 Formula 和 Diagram',
-					text: '在 Go 宿主中以副作用方式导入 tsx 包，TSX 就能从模块 "nsgo-rich" 导入 Formula 和 Diagram。',
-					items: paint(
-						[
-							{ icon: 'braces', title: '按宿主生成类型', text: 'go tool nsgo check 只为宿主实际注册的组件写出类型。' },
-							{ icon: 'puzzle', title: '按需注册', text: '同时注册两个组件，或只注册 formula/tsx 或 diagram/tsx。' },
-							{ icon: 'blocks', title: '沙箱中的代码包', text: '沙箱中的代码包只有在沙箱列出该模块时才能导入 "nsgo-rich"。' },
-						],
-						tsxColors,
-					),
-					code: { lang: 'tsx', code: tsx },
+					eyebrow: '接入方式',
+					title: '一套插件，三种用法',
+					text: '直接接入 Markdown 文本视图、支持 AI 回复流式渲染，或在 TSX 里以带类型组件的形式导入使用。',
+					tabs: [
+						{
+							label: 'Go 文本视图',
+							title: '只链接你导入的',
+							text: '把 rich.Plugins() 传给文本视图，它的 Markdown 就能画出公式和 mermaid 代码块。formula 与 diagram 互不导入，应用可以只用其中一个。',
+							items: paint(
+								[
+									{ icon: 'package', title: '两者都要', text: '导入根包 rich，同时得到两种插件。' },
+									{ icon: 'sigma', title: '只要公式', text: 'formula 只链接 Untie 和内嵌的 1.4 MB 数学字体，不链接 limu。' },
+									{ icon: 'git-fork', title: '只要图表', text: 'diagram 只链接 limu，不链接 Untie 和数学字体。' },
+								],
+								usageColors,
+							),
+							code: { lang: 'go', code: textView },
+						},
+						{
+							label: '流式输出',
+							title: '回复边出边画',
+							text: '回复流式输出时，公式显示目前能解析的部分，不把尚未到达的部分标成错误；mermaid 代码块在完整之前显示为代码。',
+							items: paint(
+								[
+									{ icon: 'copy', title: '复制为 MathML', text: '选中并复制公式，得到 TeX、Presentation MathML 和源码。' },
+									{ icon: 'layers', title: '独立视图', text: 'formula.View 和 diagram.View 在文本视图之外的任意位置显示公式或图表。' },
+									{ icon: 'palette', title: '就地换色', text: '带 ThemeFunc 的图表在调色板或外观变化时就地换色，视图不会重建。' },
+								],
+								replyColors,
+							),
+							code: { lang: 'go', code: streaming },
+						},
+						{
+							label: 'TSX',
+							title: '在 TSX 里用 Formula 和 Diagram',
+							text: '在 Go 宿主中以副作用方式导入 tsx 包，TSX 就能从模块 "nsgo-rich" 导入 Formula 和 Diagram。',
+							items: paint(
+								[
+									{ icon: 'braces', title: '按宿主生成类型', text: 'go tool nsgo check 只为宿主实际注册的组件写出类型。' },
+									{ icon: 'puzzle', title: '按需注册', text: '同时注册两个组件，或只注册 formula/tsx 或 diagram/tsx。' },
+									{ icon: 'blocks', title: '沙箱中的代码包', text: '沙箱中的代码包只有在沙箱列出该模块时才能导入 "nsgo-rich"。' },
+								],
+								tsxColors,
+							),
+							code: { lang: 'tsx', code: tsx },
+						},
+					],
 				},
 				{
 					type: 'cards',
+					variant: 'compact',
 					id: 'platforms',
 					eyebrow: '平台',
 					title: 'NSGo 能画的地方都能用',
