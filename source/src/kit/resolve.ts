@@ -67,7 +67,7 @@ export function localize<T>(value: T, lang: Lang, fallback: Lang = lang): Unloca
 }
 
 /** Words that cannot be a product's id, being paths of the site. */
-const RESERVED = new Set(['docs', 'community', 'benchmarks', 'sponsors', 'share', 'pagefind', 'gallery', 'live', 'assets', '404']);
+const RESERVED = new Set(['docs', 'community', 'benchmarks', 'sponsors', 'projects', 'share', 'pagefind', 'gallery', 'live', 'assets', '404']);
 
 /** The site's products, checked: the first is served at the root. */
 export function productsOf(options: SiteOptions): ProductOptions[] {
@@ -180,6 +180,14 @@ export function repoOf(url: string): { owner: string; name: string } {
 	return { owner: m[1], name: m[2].replace(/\.git$/, '') };
 }
 
+/** The GitHub organization or user page derived from the site's first product repository. */
+export function orgOf(site: Pick<SiteOptions, 'products'>): { owner: string; href: string } | undefined {
+	const firstRepo = site.products[0]?.repo;
+	if (!firstRepo) return undefined;
+	const { owner } = repoOf(firstRepo);
+	return { owner, href: `https://github.com/${owner}` };
+}
+
 function merge<T>(base: T, over: unknown): T {
 	if (!over || typeof over !== 'object') return base;
 	const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
@@ -248,6 +256,8 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 	const main = site.products[0];
 	const benchmarksPath = main.pages?.includes('benchmarks/') ? '/benchmarks/' : undefined;
 	const sponsorsPath = sponsors ? 'sponsors/' : main.sponsors ? '/sponsors/' : undefined;
+	const hasProjectsPage = site.products.length + (site.productLinks?.length ?? 0) > 1;
+	const projectsLink = hasProjectsPage ? link({ label: t.nav.projects, href: '/projects/' }) : undefined;
 	const docsLink = docsEntry ? [link({ label: t.nav.docs, href: docsEntry })] : [];
 	const sponsorsLink = sponsorsPath ? link({ label: t.nav.sponsors, href: sponsorsPath }) : undefined;
 	const communityNav: ResolvedNav[] = communityPage
@@ -321,6 +331,7 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 		paths: {
 			home: at(''),
 			docs: docsEntry ? at(docsEntry) : undefined,
+			projects: projectsLink?.href,
 			/** The sponsors page its links open: its own, or the first product's. */
 			sponsors: sponsorsLink?.href,
 		},
@@ -344,6 +355,13 @@ export function pageInProduct(page: string, to: Pick<Resolved, 'paths'>, shared:
 	const slug = page.replace(/\/+$/, '');
 	if (!to.paths.docs || !/^docs(\/|$)/.test(slug)) return to.paths.home;
 	return shared.includes(slug) ? `${to.paths.home}${slug}/` : to.paths.docs;
+}
+
+/** Short display name for a compact product bar: drops a leading "<rootName> " prefix on sibling products. */
+export function shortProductName(name: string, rootName: string): string {
+	if (!rootName || name === rootName) return name;
+	const prefix = `${rootName} `;
+	return name.startsWith(prefix) && name.length > prefix.length ? name.slice(prefix.length) : name;
 }
 
 /** Maximum total items shown in a single column before the header's product menu switches to two columns. */

@@ -10,6 +10,8 @@ declare module 'virtual:nsgo-website/options' {
 	export const shares: Record<string, Record<string, string>>;
 	/** The slugs of each product's docs pages that another product's docs have too, by its id. */
 	export const sharedDocs: Record<string, string[]>;
+	/** Public repositories of the site's GitHub organization not already listed as products, fetched at build time. */
+	export const orgRepos: import('./org-repos').OrgRepo[];
 }
 
 declare module 'virtual:nsgo-website/assets' {

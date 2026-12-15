@@ -4,7 +4,7 @@ import { createMemo, For, Show } from 'solid-js';
 import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
-import { isCurrent, langs, products, starsIn, useSite } from '../../site';
+import { hasMultipleProducts, isCurrent, langs, starsIn, useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import { colors, languageChoices, themeChoices } from './choices';
@@ -34,9 +34,9 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 	return (
 		<header class="site-header" data-scrolled={shell.scrolled() ? '' : undefined}>
 			<div class="container header-row">
-				{/* With several products, the logo and name open the menu of products; alone, they lead home. */}
+				{/* On desktop with multiple products, ProductBar shows primary products above and the brand leads home; on narrower screens ProductMenu switches between them. */}
 				<Show
-					when={products.length > 1}
+					when={hasMultipleProducts}
 					fallback={
 						<SiteLink class="brand" href={s().paths.home} onClick={() => shell.setMenuOpen(false)}>
 							<img class="logo" src={images[s().logo]} alt="" width={28} height={28} />
@@ -44,6 +44,10 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 						</SiteLink>
 					}
 				>
+					<SiteLink class="brand brand-desktop" href={s().paths.home} onClick={() => shell.setMenuOpen(false)}>
+						<img class="logo" src={images[s().logo]} alt="" width={28} height={28} />
+						<span>{s().name}</span>
+					</SiteLink>
 					<ProductMenu
 						lang={props.lang}
 						pathname={props.pathname}
@@ -51,6 +55,8 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 						name={s().name}
 						logo={images[s().logo]}
 						label={t().nav.products}
+						allProjectsLabel={t().nav.allProjects}
+						projectsHref={s().paths.projects}
 						onNavigate={() => shell.setMenuOpen(false)}
 					/>
 				</Show>

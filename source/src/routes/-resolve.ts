@@ -11,7 +11,7 @@ import {
 	type DocPageData,
 	type SidebarEntry,
 } from 'virtual:nsgo-website/content';
-import { langOfPath, productOfPath, rootProduct, sites } from '../kit/site';
+import { hasMultipleProducts, langOfPath, productOfPath, rootProduct, siteOrg, sites } from '../kit/site';
 import { communityCopies } from '../lib/community-copy';
 import type { SiteLang } from '../locales';
 import { productPageMeta } from '../pages';
@@ -19,7 +19,7 @@ import { pageHead } from '../seo';
 import { communityPostJsonLd } from './-helpers';
 
 export type PageData = { product: string; lang: SiteLang; pathname: string } & (
-	| { kind: 'home' | 'sponsors' }
+	| { kind: 'home' | 'sponsors' | 'projects' }
 	| { kind: 'docs'; doc: DocPageData; sidebar: SidebarEntry[] }
 	| { kind: 'page'; page: string; title: string; description: string }
 	| { kind: 'community'; posts: CommunityPostSummary[] }
@@ -46,6 +46,7 @@ export async function resolvePage(path: string): Promise<PageData> {
 		return { ...at, kind: 'docs', doc: loaded.doc, sidebar: loaded.sidebar };
 	}
 	if (rest === 'sponsors' && s.sponsors) return { ...at, kind: 'sponsors' };
+	if (product === rootProduct && rest === 'projects' && hasMultipleProducts) return { ...at, kind: 'projects' };
 	const loadMeta = productPageMeta[product]?.[rest];
 	if (loadMeta) {
 		const { title, description } = await loadMeta(lang);
@@ -74,6 +75,12 @@ export function headOf(data: PageData) {
 			return pageHead({ ...base, title: data.doc.title, description: data.doc.description, kind: 'docs' });
 		case 'sponsors':
 			return pageHead({ ...base, title: s.t.sponsors.title, description: s.sponsors ? s.sponsors.description : s.description });
+		case 'projects':
+			return pageHead({
+				...base,
+				title: s.t.projects.title,
+				description: s.t.projects.description(siteOrg?.owner ?? s.name),
+			});
 		case 'page':
 			return pageHead({ ...base, title: data.title, description: data.description });
 		case 'community':

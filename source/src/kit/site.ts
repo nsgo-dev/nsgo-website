@@ -4,12 +4,12 @@
 // then its product's id, unless it is the first product.
 import { useRouterState } from '@tanstack/solid-router';
 import { createMemo, type Accessor } from 'solid-js';
-import options, { releases, shares, sharedDocs, stars } from 'virtual:nsgo-website/options';
+import options, { orgRepos, releases, shares, sharedDocs, stars } from 'virtual:nsgo-website/options';
 import type { Lang } from './config';
-import { languagesOf, pageInProduct, productPrefix, resolveHref, resolveProduct, type Resolved } from './resolve';
+import { languagesOf, orgOf, pageInProduct, productPrefix, resolveHref, resolveProduct, type Resolved } from './resolve';
 import { locales } from './locales';
 
-export { options, releases, shares, stars };
+export { options, orgRepos, releases, shares, stars };
 
 export const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
 export const siteUrl = (options.siteUrl ?? 'https://nsgo.dev').replace(/\/$/, '');
@@ -25,6 +25,10 @@ export const rootProduct = products[0].id;
 export const productLinks = options.productLinks ?? [];
 /** Groups of the header's menu of products, in their order. */
 export const productGroups = options.productGroups ?? [];
+/** The GitHub organization page of the site's products, derived from the first product's repository. */
+export const siteOrg = orgOf(options);
+/** Whether the site lists more than one product (including external product links). */
+export const hasMultipleProducts = products.length + productLinks.length > 1;
 
 /** Each product's content in each of the site's languages, by its id. */
 export const sites = Object.fromEntries(

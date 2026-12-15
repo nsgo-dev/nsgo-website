@@ -551,7 +551,9 @@ export async function allPrerenderPaths(site: SiteOptions, rootDir: string, base
 		}
 	}
 
+	const hasProjectsPage = site.products.length + (site.productLinks?.length ?? 0) > 1;
 	for (const lang of langs) {
+		if (hasProjectsPage) paths.push(`/${pagePath('/projects/', lang, first)}`);
 		paths.push(`/${pagePath('/community/', lang, first)}`);
 		for (const post of await getCommunityPosts(lang, communityRoot)) {
 			paths.push(`/${pagePath(`/community/${post.slug}/`, lang, first)}`);
