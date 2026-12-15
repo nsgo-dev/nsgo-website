@@ -1,10 +1,12 @@
 // nsgo.dev's settings: its languages, the products it serves, NSGo at the
 // root and every other under /<id>/, and the products with sites of their own
 // that its menu of products links to. vite.config.ts reads this file.
+import agio from './products/agio/product';
 import game from './products/game/product';
 import media from './products/media/product';
 import nsgo from './products/nsgo/product';
 import rich from './products/rich/product';
+import scenra from './products/scenra/product';
 import tsx from './products/tsx/product';
 import { defineSite } from './src/kit/config';
 import { communityCopies } from './src/lib/community-copy';
@@ -16,7 +18,7 @@ const localizedCommunity = <K extends 'navLabel' | 'navNote'>(key: K) =>
 export default defineSite({
 	siteUrl: 'https://nsgo.dev',
 	languages: [...SITE_LANGS],
-	products: [nsgo, game, tsx, media, rich],
+	products: [nsgo, game, tsx, media, rich, agio, scenra],
 	productGroups: [
 		{
 			id: 'libraries',
@@ -38,7 +40,9 @@ export default defineSite({
 			},
 		},
 		{
+			// Apps are listed on the projects page, not in the menu of products.
 			id: 'apps',
+			menu: false,
 			label: {
 				en: 'Apps',
 				zh: '应用',

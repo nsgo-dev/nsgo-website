@@ -385,37 +385,35 @@ export interface ProductMenuLayout {
 
 /**
  * The header's menu of products in one language: entries grouped by
- * productGroups (empty groups omitted), with group headers shown only when
+ * productGroups (empty groups and groups kept out of the menu omitted, unless
+ * all asks for every group, as the projects page does), with group headers shown only when
  * more than one non-empty group exists, and two columns only when the total
  * exceeds PRODUCT_MENU_SINGLE_COLUMN_LIMIT.
  */
 export function resolveProductMenu(
 	site: Pick<SiteOptions, 'products' | 'productLinks' | 'productGroups' | 'languages'>,
 	lang: Lang,
+	{ all = false }: { all?: boolean } = {},
 ): ProductMenuLayout {
 	const first = languagesOf(site)[0];
+	const known = site.productGroups ?? [];
+	// An entry of no group, or of a group not set, belongs to the first group.
+	const groupOf = (group?: string) => (known.some((g) => g.id === group) ? group : known[0]?.id);
+	const listed = new Set(known.filter((g) => all || g.menu !== false).map((g) => g.id));
 	const entries: ProductMenuEntry[] = [
-		...(site.products.length ? [{ kind: 'product' as const, id: site.products[0].id, group: site.products[0].group }] : []),
-		...(site.productLinks ?? []).map((p) => ({ kind: 'link' as const, link: localize(p, lang, first), group: p.group })),
-		...site.products.slice(1).map((p) => ({ kind: 'product' as const, id: p.id, group: p.group })),
-	];
+		...(site.products.length ? [{ kind: 'product' as const, id: site.products[0].id, group: groupOf(site.products[0].group) }] : []),
+		...(site.productLinks ?? []).map((p) => ({ kind: 'link' as const, link: localize(p, lang, first), group: groupOf(p.group) })),
+		...site.products.slice(1).map((p) => ({ kind: 'product' as const, id: p.id, group: groupOf(p.group) })),
+	].filter((entry) => !known.length || listed.has(entry.group!));
 
-	let groups: ProductMenuGroup[];
-	if (site.productGroups?.length) {
-		const buckets: ProductMenuGroup[] = site.productGroups.map((g) => ({
-			id: g.id,
-			label: localize(g.label, lang, first),
-			items: [],
-		}));
-		const byId = new Map(buckets.map((b) => [b.id, b]));
-		for (const entry of entries) {
-			const target = (entry.group ? byId.get(entry.group) : undefined) ?? buckets[0];
-			target.items.push(entry);
-		}
-		groups = buckets.filter((b) => b.items.length > 0);
-	} else {
-		groups = entries.length ? [{ id: '', items: entries }] : [];
-	}
+	const groups: ProductMenuGroup[] = known.length
+		? known
+				.filter((g) => listed.has(g.id))
+				.map((g) => ({ id: g.id, label: localize(g.label, lang, first), items: entries.filter((e) => e.group === g.id) }))
+				.filter((g) => g.items.length > 0)
+		: entries.length
+			? [{ id: '', items: entries }]
+			: [];
 
 	return {
 		groups,

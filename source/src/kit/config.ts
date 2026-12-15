@@ -337,6 +337,11 @@ export interface ProductOptions {
 export interface ProductGroup {
 	id: string;
 	label: Text;
+	/**
+	 * false keeps the group's products out of the header's menu and the
+	 * product bar; the projects page still lists them, under the group's label.
+	 */
+	menu?: boolean;
 }
 
 /** A product with a site of its own, listed after the first product in the header's menu of products and opened in a new tab. */

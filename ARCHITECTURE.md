@@ -13,7 +13,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 | `source/products/nsgo/` | Also NSGo's Benchmarks page (`pages.tsx`) and the contract it reads nsgo's results by (`lib/benchmark-results.ts`) |
 | `source/src/kit/` | The shared kit: Solid + UI SDK shell and pages, Markdown/Shiki loader, docs fetching, Vite plugin, settings typed in `config.ts` and resolved in `resolve.ts` |
 | `source/src/routes/` | One splat route that resolves language, product and page (`-resolve.ts`) and renders its view (`-page.tsx`), plus the index and 404 routes |
-| `source/src/components/`, `source/src/lib/` | The site's own parts: community posts, RSS, `llms.txt`, versions, visit statistics, live-box Markdown helper |
+| `source/src/components/`, `source/src/lib/` | The site's own parts: community posts, the apps' screenshots, RSS, `llms.txt`, versions, visit statistics, live-box Markdown helper |
 | `source/src/pages.ts` | The products' own pages, such as NSGo's benchmarks |
 | `source/scripts/` | The build: NSGo's gallery, live boxes and NSGo Game's playable demos compiled to wasm from their clones, their loaders and frames, then the pages; also gallery screenshots and every product's share cards |
 | `source/src/scripts/live.ts` | The browser script that mounts the docs' live boxes |
