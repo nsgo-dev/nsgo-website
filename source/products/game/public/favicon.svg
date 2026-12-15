@@ -1,9 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="-16.51 -2.63 129.26 129.26">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b3dbff"/>
-      <stop offset="1" stop-color="#4da6ff"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#0D9488"/>
     </linearGradient>
   </defs>
-  <g transform="skewX(-10)"><rect x="12.5" y="40.5" width="26" height="11" rx="5.5" fill="#7cc0ff"/><rect x="2.5" y="56.5" width="36" height="11" rx="5.5" fill="#7cc0ff"/><rect x="16.5" y="72.5" width="22" height="11" rx="5.5" fill="#7cc0ff"/></g><g transform="skewX(-10)"><path d="M68.0 23.0 H88.0 A25.0 25.0 0 0 1 113.0 48.0 V76.0 A25.0 25.0 0 0 1 88.0 101.0 H68.0 A25.0 25.0 0 0 1 43.0 76.0 V48.0 A25.0 25.0 0 0 1 68.0 23.0 Z M68.0 37.0 A11.0 11.0 0 0 0 57.0 48.0 V76.0 A11.0 11.0 0 0 0 68.0 87.0 H88.0 A11.0 11.0 0 0 0 99.0 76.0 V48.0 A11.0 11.0 0 0 0 88.0 37.0 Z" fill="url(#g)"/></g>
+  <rect x="16" y="16" width="992" height="992" rx="224" fill="url(#bg)"/>
+  <path d="M 340 276 L 684 276 C 796 276, 858 334, 882 458 C 902 562, 898 662, 846 714 C 800 760, 732 752, 692 692 C 662 646, 636 616, 588 616 L 436 616 C 388 616, 362 646, 332 692 C 292 752, 224 760, 178 714 C 126 662, 122 562, 142 458 C 166 334, 228 276, 340 276 Z" fill="#FFFFFF"/>
+  <path d="M 308 369 Q 308 347 330 347 L 354 347 Q 376 347 376 369 L 376 402 Q 376 414 388 414 L 421 414 Q 443 414 443 436 L 443 460 Q 443 482 421 482 L 388 482 Q 376 482 376 494 L 376 527 Q 376 549 354 549 L 330 549 Q 308 549 308 527 L 308 494 Q 308 482 296 482 L 263 482 Q 241 482 241 460 L 241 436 Q 241 414 263 414 L 296 414 Q 308 414 308 402 Z" fill="#0F766E"/>
+  <circle cx="682" cy="379" r="38" fill="#8B5CF6"/>
+  <circle cx="682" cy="517" r="38" fill="#8B5CF6"/>
+  <circle cx="613" cy="448" r="38" fill="#14B8A6"/>
+  <circle cx="751" cy="448" r="38" fill="#14B8A6"/>
 </svg>
