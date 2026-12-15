@@ -1,4 +1,6 @@
-import { defineConfig } from 'vite';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { defineConfig, type Plugin } from 'vite';
 import { tanstackStart } from '@tanstack/solid-start/plugin/vite';
 import solidPlugin from '@solidjs/vite-plugin';
 import { BENCHMARK_DIR, benchmarksPlugin } from './products/nsgo/lib/benchmark-plugin';
@@ -31,6 +33,16 @@ export default defineConfig(async ({ command }) => {
 			exclude: ['@ui-sdk/core'],
 		},
 		plugins: [
+			{
+				// The prerender fetches every page from a preview server. A long page, such
+				// as Kiln's command reference, holds that server for seconds, and a kept-alive
+				// connection it then closes as idle resets the next request sent on it; so
+				// the server leaves idle connections to the client to close.
+				name: 'nsgo-website:preview-connections',
+				configurePreviewServer(server) {
+					(server.httpServer as import('node:http').Server).keepAliveTimeout = 0;
+				},
+			} satisfies Plugin,
 			nsgoWebsitePlugin(site),
 			benchmarksPlugin(repoDirOf(nsgo, rootDir)!),
 			tanstackStart({
@@ -41,16 +53,24 @@ export default defineConfig(async ({ command }) => {
 					crawlLinks: false,
 					failOnError: true,
 					concurrency: 8,
-					// A long page, such as Kiln's command reference, can hold the server past
-					// its keep-alive timeout, so a request on an idle connection is reset;
-					// retrying sends it on a new one.
-					retryCount: 2,
-					retryDelay: 1000,
 				},
 				pages,
 			}),
 			solidPlugin({ ssr: true }),
 			nsgoStaticOutputPlugin(site),
+			{
+				// A page the prerender skipped would only be missing from the deploy.
+				name: 'nsgo-website:prerender-check',
+				// After TanStack Start's prerender and the static output's move into dist/.
+				enforce: 'post',
+				buildApp: {
+					order: 'post',
+					async handler() {
+						const missing = pagePaths.filter((p) => !existsSync(path.join(rootDir, 'dist', p, 'index.html')));
+						if (missing.length) throw new Error(`Pages not prerendered: ${missing.slice(0, 10).join(', ')}${missing.length > 10 ? ', …' : ''}`);
+					},
+				},
+			} satisfies Plugin,
 		],
 	};
 });
