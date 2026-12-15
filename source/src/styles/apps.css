@@ -1,0 +1,100 @@
+/* The parts of the apps' home pages: a screenshot on a tinted stage and the
+   strip of names of what an app works with. */
+
+.app-shot {
+	--shot-tone: var(--accent);
+	position: relative;
+	margin: 0;
+	padding: clamp(0.75rem, 3.2vw, 2.75rem);
+	border-radius: calc(var(--radius-lg) + 0.25rem);
+	background:
+		radial-gradient(80% 70% at 18% 0%, color-mix(in srgb, var(--shot-tone) 24%, transparent), transparent 70%),
+		radial-gradient(70% 70% at 100% 100%, color-mix(in srgb, var(--shot-tone) 16%, transparent), transparent 72%),
+		color-mix(in srgb, var(--shot-tone) 6%, var(--surface));
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--shot-tone) 14%, var(--hairline));
+}
+
+.app-shot__frame {
+	overflow: hidden;
+	border-radius: clamp(0.5rem, 1.1vw, 0.875rem);
+	box-shadow:
+		0 0 0 1px var(--hairline-strong),
+		var(--shadow-lg);
+	background: var(--surface);
+}
+
+.app-shot__img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.app-shot .app-shot__img--light {
+	display: none;
+}
+
+:root[data-theme='light'] .app-shot .app-shot__img--light {
+	display: block;
+}
+
+:root[data-theme='light'] .app-shot .app-shot__img--dark {
+	display: none;
+}
+
+:root[data-theme='light'] .app-shot__frame {
+	box-shadow:
+		0 0 0 1px rgb(0 0 0 / 0.08),
+		0 2px 6px rgb(0 0 0 / 0.05),
+		0 32px 72px -28px color-mix(in srgb, var(--shot-tone) 45%, rgb(0 0 0 / 0.4));
+}
+
+.hero-stage .app-shot {
+	margin-inline: auto;
+	max-width: 64rem;
+}
+
+/* A stacked split's screenshot takes the width of the section. */
+.usage-stacked__stage .app-shot {
+	max-width: 60rem;
+	margin-inline: auto;
+}
+
+.name-strip {
+	padding-block: clamp(2rem, 4vw, 3rem) clamp(1rem, 2vw, 1.5rem);
+	text-align: center;
+}
+
+.name-strip__title {
+	margin: 0 0 1.125rem;
+	color: var(--muted);
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+.name-strip__names {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem 0.625rem;
+	margin: 0 auto;
+	padding: 0;
+	max-width: 52rem;
+	list-style: none;
+}
+
+.name-strip__names li {
+	padding: 0.375rem 0.875rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--text);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.name-strip__note {
+	margin: 1rem 0 0;
+	color: var(--faint);
+	font-size: 0.8125rem;
+}

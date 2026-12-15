@@ -1,6 +1,7 @@
 // The site's dedicated Projects directory (/projects/): one unified, searchable
 // list of every configured product, linked site and public repository under the
-// site's GitHub organization.
+// site's GitHub organization, filtered by the products' groups, including the
+// groups kept out of the header's menu, or the other repositories.
 import type { JSX } from '@solidjs/web';
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { images } from 'virtual:nsgo-website/assets';
@@ -13,8 +14,13 @@ import { SiteLink } from './Link';
 import Page from './Page';
 import { productAppIcon } from './shell/product-icon';
 
+/** The filter of the repositories that are not products. */
+const OTHERS = ':others';
+
 interface UnifiedProject {
 	key: string;
+	/** A product group's id, or OTHERS. */
+	kind: string;
 	name: string;
 	icon?: string;
 	description?: string;
@@ -31,10 +37,11 @@ interface UnifiedProject {
 export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 	const s = useSite(() => props.lang);
 	const t = createMemo(() => s().t.projects);
-	const menu = createMemo(() => resolveProductMenu(options, props.lang));
+	const menu = createMemo(() => resolveProductMenu(options, props.lang, { all: true }));
 	const owner = () => siteOrg?.owner ?? s().name;
 
 	const [query, setQuery] = createSignal('');
+	const [kind, setKind] = createSignal('');
 
 	const formatNumber = (n: number) => new Intl.NumberFormat(locales[props.lang].tag, { notation: 'compact' }).format(n);
 
@@ -45,6 +52,7 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 					const item = sites[entry.id][props.lang];
 					return {
 						key: `product:${item.id}`,
+						kind: group.id,
 						name: item.name,
 						icon: productAppIcon(item),
 						description: item.tagline,
@@ -61,6 +69,7 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 				const p = entry.link;
 				return {
 					key: `link:${p.href}`,
+					kind: group.id,
 					name: p.name,
 					icon: images[p.logo],
 					description: p.tagline,
@@ -77,6 +86,7 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 
 		const repos: UnifiedProject[] = orgRepos.map((repo) => ({
 			key: `repo:${repo.name}`,
+			kind: OTHERS,
 			name: repo.name,
 			description: repo.description,
 			starsLabel: repo.stars > 0 ? formatNumber(repo.stars) : undefined,
@@ -91,10 +101,20 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 		return [...configured, ...repos];
 	});
 
+	// One filter for each group with projects, then the other repositories.
+	const filters = createMemo(() => {
+		const count = (id: string) => allProjects().filter((p) => p.kind === id).length;
+		const list = menu()
+			.groups.filter((g) => g.label)
+			.map((g) => ({ id: g.id, label: g.label!, count: count(g.id) }));
+		if (count(OTHERS)) list.push({ id: OTHERS, label: t().others, count: count(OTHERS) });
+		return list.length > 1 ? [{ id: '', label: t().all, count: allProjects().length }, ...list] : [];
+	});
+
 	const visibleProjects = createMemo(() => {
 		const q = query().trim().toLowerCase();
-		if (!q) return allProjects();
-		return allProjects().filter((p) => p.searchText.includes(q));
+		const k = kind();
+		return allProjects().filter((p) => (!k || p.kind === k) && (!q || p.searchText.includes(q)));
 	});
 
 	const renderItem = (item: UnifiedProject) => (
@@ -165,6 +185,23 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 								aria-label={t().searchPlaceholder}
 							/>
 						</label>
+						<Show when={filters().length > 0}>
+							<div class="projects-filters" role="group" aria-label={t().filters}>
+								<For each={filters()}>
+									{(f) => (
+										<button
+											type="button"
+											class="projects-filter"
+											aria-pressed={kind() === f.id ? 'true' : 'false'}
+											onClick={() => void setKind(f.id)}
+										>
+											<span>{f.label}</span>
+											<span class="projects-filter__count">{f.count}</span>
+										</button>
+									)}
+								</For>
+							</div>
+						</Show>
 						<Show when={siteOrg}>
 							{(org) => (
 								<SiteLink

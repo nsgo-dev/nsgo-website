@@ -79,19 +79,24 @@ describe('switching products', () => {
 });
 
 describe('product menu groups and columns', () => {
-	test('shows a single column without group headers for the current 5 libraries', () => {
+	const libraries = { ...site, products: site.products.filter((p) => p.group === 'libraries') };
+	// Both groups in the menu, as a site that lists its apps there.
+	const grouped = { ...libraries, productGroups: site.productGroups.map((g) => ({ ...g, menu: true })) };
+	const ids = (group) => group.items.map((item) => (item.kind === 'product' ? item.id : item.link.name));
+
+	test('lists only the libraries, in one column without headers, keeping the apps out', () => {
 		const menu = resolveProductMenu(site, 'zh');
 		expect(menu.columns).toBe(1);
 		expect(menu.showGroupHeaders).toBe(false);
-		expect(menu.groups).toHaveLength(1);
-		expect(menu.groups[0].id).toBe('libraries');
-		expect(menu.groups[0].label).toBe('库');
-		expect(menu.groups[0].items.map((item) => (item.kind === 'product' ? item.id : item.link.name))).toEqual([
-			'nsgo',
-			'game',
-			'tsx',
-			'media',
-			'rich',
+		expect(menu.groups.map((g) => g.id)).toEqual(['libraries']);
+		expect(ids(menu.groups[0])).toEqual(['nsgo', 'game', 'tsx', 'media', 'rich']);
+	});
+
+	test('lists the apps too for the projects page', () => {
+		const menu = resolveProductMenu(site, 'zh', { all: true });
+		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, items: ids(g) }))).toEqual([
+			{ id: 'libraries', label: '库', items: ['nsgo', 'game', 'tsx', 'media', 'rich'] },
+			{ id: 'apps', label: '应用', items: ['agio', 'scenra'] },
 		]);
 	});
 
@@ -107,7 +112,7 @@ describe('product menu groups and columns', () => {
 	test('shows group headers and two columns once an app is added beyond 5 total items', () => {
 		const menu = resolveProductMenu(
 			{
-				...site,
+				...grouped,
 				productLinks: [
 					{ name: 'Demo App', group: 'apps', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' },
 				],
@@ -125,7 +130,7 @@ describe('product menu groups and columns', () => {
 	test('uses two columns without headers when one group has more than 5 items', () => {
 		const menu = resolveProductMenu(
 			{
-				...site,
+				...libraries,
 				productLinks: [
 					{ name: 'Extra Lib', group: 'libraries', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' },
 				],
@@ -141,7 +146,7 @@ describe('product menu groups and columns', () => {
 	test('keeps a single column with headers when two groups have at most 5 items total', () => {
 		const menu = resolveProductMenu(
 			{
-				...site,
+				...grouped,
 				products: site.products.slice(0, 3),
 				productLinks: [
 					{ name: 'Demo App', group: 'apps', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' },
@@ -165,6 +170,7 @@ describe('product menu groups and columns', () => {
 			expect(locales[lang].ui.nav.allProjects).toBeTruthy();
 			expect(locales[lang].ui.projects.title).toBeTruthy();
 			expect(locales[lang].ui.projects.description('nsgo-dev')).toContain('nsgo-dev');
+			for (const key of ['filters', 'all', 'others']) expect(locales[lang].ui.projects[key]).toBeTruthy();
 		}
 	});
 

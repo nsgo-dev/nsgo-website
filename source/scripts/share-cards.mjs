@@ -430,7 +430,48 @@ const themes = {
 			`;
 		},
 	},
+	agio: {
+		icon: './products/agio/assets/logo.png',
+		urlLabel: 'nsgo.dev/agio',
+		accent: '#0a7cff',
+		accentSoft: 'rgba(10, 124, 255, 0.09)',
+		accentBorder: 'rgba(10, 124, 255, 0.22)',
+		gradient: 'linear-gradient(100deg, #0a7cff 6%, #0060d1 50%, #5b5ee0 96%)',
+		glow1: 'rgba(10, 124, 255, 0.16)',
+		glow2: 'rgba(91, 94, 224, 0.12)',
+		chips: (lang) =>
+			lang === 'zh'
+				? ['Go 模块', '桌面应用', 'macOS · Windows · Linux']
+				: ['Go module', 'Desktop app', 'macOS · Windows · Linux'],
+		visual: (lang) => appShots('agio', lang === 'zh' ? 'zh' : 'en', 'app', 'detail'),
+	},
+	scenra: {
+		icon: './products/scenra/assets/logo.png',
+		urlLabel: 'nsgo.dev/scenra',
+		accent: '#5b5ee0',
+		accentSoft: 'rgba(91, 94, 224, 0.09)',
+		accentBorder: 'rgba(91, 94, 224, 0.22)',
+		gradient: 'linear-gradient(100deg, #5b5ee0 6%, #4340c4 50%, #c2417d 96%)',
+		glow1: 'rgba(91, 94, 224, 0.16)',
+		glow2: 'rgba(194, 65, 125, 0.11)',
+		chips: (lang) =>
+			lang === 'zh'
+				? ['AI 助手', '.scenra', 'macOS · Windows · Linux']
+				: ['AI assistant', '.scenra', 'macOS · Windows · Linux'],
+		visual: (lang) => appShots('scenra', lang === 'zh' ? 'zh' : 'en', 'app', 'flow'),
+	},
 };
+
+/** An app's window screenshot with a second one over its corner, both light. */
+function appShots(id, lang, main, sub) {
+	const shot = (name) => dataUri(`./products/${id}/assets/screens/${name}-light-${lang}.webp`);
+	return `
+		<div class="v-app">
+			<img class="v-app__main" src="${shot(main)}" alt="">
+			<img class="v-app__sub" src="${shot(sub)}" alt="">
+		</div>
+	`;
+}
 
 function renderHtml(product, lang, firstLang) {
 	const theme = themes[product.id];
@@ -1288,6 +1329,33 @@ h1 span.accent {
 	height: 100%;
 	object-fit: cover;
 	border-radius: 14px;
+}
+/* ---------- Apps: screenshots of their windows ---------- */
+.v-app {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+.v-app img {
+	position: absolute;
+	display: block;
+	height: auto;
+	border-radius: 14px;
+	border: 1px solid rgba(15, 23, 42, 0.1);
+	box-shadow:
+		0 2px 6px rgba(15, 23, 42, 0.05),
+		0 28px 60px -22px rgba(15, 23, 42, 0.3);
+}
+.v-app__main {
+	top: 58px;
+	left: 30px;
+	width: 640px;
+}
+.v-app__sub {
+	left: 0;
+	bottom: 40px;
+	width: 330px;
+	z-index: 2;
 }
 </style>
 </head>

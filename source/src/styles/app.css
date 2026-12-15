@@ -8,6 +8,7 @@
 @import '../kit/styles/projects.css';
 @import './site.css';
 @import './community.css';
+@import './apps.css';
 @import '../../products/nsgo/styles/nsgo.css';
 @import '../../products/nsgo/styles/benchmarks.css';
 @import '../../products/media/styles.css';
