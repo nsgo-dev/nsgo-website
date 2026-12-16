@@ -759,7 +759,8 @@ a.comm-post__author:hover {
 /* Sticky TOC matching docs.css rail */
 .comm-toc {
   position: sticky;
-  top: calc(var(--header-height, 3.25rem) + 1.75rem);
+  top: calc(var(--header-offset, 3.25rem) + 1.75rem);
+  transition: top 0.25s var(--ease);
 }
 
 .comm-toc h2 {
