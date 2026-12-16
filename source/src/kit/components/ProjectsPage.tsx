@@ -1,8 +1,8 @@
 // The site's dedicated Projects directory (/projects/): one unified, searchable
 // grid of every configured product, linked site and public repository under the
-// site's GitHub organization, filtered by the products' groups, including the
-// groups kept out of the header's menu, or the other repositories. Each card
-// leads to its project's home page, or to its repository when it has none.
+// site's GitHub organization, tagged and filtered by the site's projectTags
+// (plus untagged repositories). Each card leads to its project's home page, or
+// to its repository when it has none.
 import type { JSX } from '@solidjs/web';
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { images } from 'virtual:nsgo-website/assets';
@@ -10,20 +10,20 @@ import type { Lang } from '../config';
 import { KitIcon } from '../icons';
 import { locales } from '../locales';
 import { languageColor } from '../language-colors';
-import { resolveProductMenu, type ResolvedTheme } from '../resolve';
-import { base, options, orgRepos, siteOrg, sites, siteUrl, starsIn, useSite } from '../site';
+import { localize, normalizeProjectTags, resolveProjectTags, resolveRepoTags, type ResolvedTheme } from '../resolve';
+import { base, first, options, orgRepos, siteOrg, sites, siteUrl, starsIn, useSite } from '../site';
 import { SiteLink } from './Link';
 import Page from './Page';
 import { paletteVars } from './palette';
 import { productAppIcon } from './shell/product-icon';
 
-/** The filter of the repositories that are not products. */
+/** The filter of repositories without any configured tag. */
 const OTHERS = ':others';
 
 interface UnifiedProject {
 	key: string;
-	/** A product group's id, or OTHERS. */
-	kind: string;
+	/** Tag ids from projectTags assigned to this project (empty for untagged repositories). */
+	tags: string[];
 	name: string;
 	/** The repository's owner on GitHub, written above the name. */
 	owner?: string;
@@ -64,39 +64,49 @@ function hueOf(name: string): number {
 export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 	const s = useSite(() => props.lang);
 	const t = createMemo(() => s().t.projects);
-	const menu = createMemo(() => resolveProductMenu(options, props.lang, { all: true }));
+	const resolvedTags = createMemo(() => resolveProjectTags(options, props.lang));
+	const knownTagIds = createMemo(() => resolvedTags().map((tag) => tag.id));
+	const tagLabels = createMemo(() => new Map(resolvedTags().map((tag) => [tag.id, tag.label])));
 	const owner = () => siteOrg?.owner ?? s().name;
 	const siteHost = placeOf(siteUrl);
 
 	const [query, setQuery] = createSignal('');
-	const [kind, setKind] = createSignal('');
+	const [selectedTag, setSelectedTag] = createSignal('');
 
 	const formatNumber = (n: number) => new Intl.NumberFormat(locales[props.lang].tag, { notation: 'compact' }).format(n);
 
 	const allProjects = createMemo<UnifiedProject[]>(() => {
-		const configured: UnifiedProject[] = menu().groups.flatMap((group) =>
-			group.items.map((entry): UnifiedProject => {
-				if (entry.kind === 'product') {
-					const item = sites[entry.id][props.lang];
-					return {
-						key: `product:${item.id}`,
-						kind: group.id,
-						name: item.name,
-						owner: ownerOf(item.repo),
-						icon: productAppIcon(item),
-						description: item.tagline,
-						starsLabel: starsIn(item.repo, props.lang),
-						href: item.paths.home,
-						external: false,
-						place: placeOf(`${siteHost}${item.paths.home.slice(base.length)}`),
-						palette: item.theme,
-						searchText: `${item.name} ${item.id} ${item.tagline ?? ''}`.toLowerCase(),
-					};
-				}
-				const p = entry.link;
+		const known = knownTagIds();
+		const labels = tagLabels();
+		const tagTerms = (tags: string[]) => tags.map((id) => `${id} ${labels.get(id) ?? ''}`).join(' ');
+
+		const toProduct = (raw: (typeof options.products)[number]): UnifiedProject => {
+			const item = sites[raw.id][props.lang];
+			const tags = normalizeProjectTags(known, raw.tags, raw.group);
+			return {
+				key: `product:${item.id}`,
+				tags,
+				name: item.name,
+				owner: ownerOf(item.repo),
+				icon: productAppIcon(item),
+				description: item.tagline,
+				starsLabel: starsIn(item.repo, props.lang),
+				href: item.paths.home,
+				external: false,
+				place: placeOf(`${siteHost}${item.paths.home.slice(base.length)}`),
+				palette: item.theme,
+				searchText: `${item.name} ${item.id} ${item.tagline ?? ''} ${tagTerms(tags)}`.toLowerCase(),
+			};
+		};
+
+		const configured: UnifiedProject[] = [
+			...(options.products.length ? [toProduct(options.products[0])] : []),
+			...(options.productLinks ?? []).map((raw): UnifiedProject => {
+				const p = localize(raw, props.lang, first);
+				const tags = normalizeProjectTags(known, raw.tags, raw.group);
 				return {
 					key: `link:${p.href}`,
-					kind: group.id,
+					tags,
 					name: p.name,
 					owner: ownerOf(p.repo),
 					icon: images[p.logo],
@@ -105,42 +115,51 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 					href: p.href,
 					external: true,
 					place: placeOf(p.href),
-					searchText: `${p.name} ${p.tagline ?? ''}`.toLowerCase(),
+					searchText: `${p.name} ${p.tagline ?? ''} ${tagTerms(tags)}`.toLowerCase(),
 				};
 			}),
-		);
+			...options.products.slice(1).map(toProduct),
+		];
 
-		const repos: UnifiedProject[] = orgRepos.map((repo) => ({
-			key: `repo:${repo.name}`,
-			kind: OTHERS,
-			name: repo.name,
-			owner: ownerOf(repo.url),
-			description: repo.description,
-			starsLabel: repo.stars > 0 ? formatNumber(repo.stars) : undefined,
-			language: repo.language,
-			href: repo.homepage ?? repo.url,
-			external: true,
-			place: repo.homepage && placeOf(repo.homepage),
-			searchText: `${repo.name} ${repo.description ?? ''} ${repo.language ?? ''} ${repo.topics.join(' ')}`.toLowerCase(),
-		}));
+		const repos: UnifiedProject[] = orgRepos.map((repo) => {
+			const tags = resolveRepoTags(repo.name, options.repoTags, known);
+			return {
+				key: `repo:${repo.name}`,
+				tags,
+				name: repo.name,
+				owner: ownerOf(repo.url),
+				description: repo.description,
+				starsLabel: repo.stars > 0 ? formatNumber(repo.stars) : undefined,
+				language: repo.language,
+				href: repo.homepage ?? repo.url,
+				external: true,
+				place: repo.homepage && placeOf(repo.homepage),
+				searchText: `${repo.name} ${repo.description ?? ''} ${repo.language ?? ''} ${repo.topics.join(' ')} ${tagTerms(tags)}`.toLowerCase(),
+			};
+		});
 
 		return [...configured, ...repos];
 	});
 
-	// One filter for each group with projects, then the other repositories.
+	// One filter for each tag with projects, then untagged repositories when any exist.
 	const filters = createMemo(() => {
-		const count = (id: string) => allProjects().filter((p) => p.kind === id).length;
-		const list = menu()
-			.groups.filter((g) => g.label)
-			.map((g) => ({ id: g.id, label: g.label!, count: count(g.id) }));
-		if (count(OTHERS)) list.push({ id: OTHERS, label: t().others, count: count(OTHERS) });
-		return list.length > 1 ? [{ id: '', label: t().all, count: allProjects().length }, ...list] : [];
+		const projects = allProjects();
+		const countTag = (id: string) => projects.filter((p) => p.tags.includes(id)).length;
+		const list = resolvedTags()
+			.map((tag) => ({ id: tag.id, label: tag.label, count: countTag(tag.id) }))
+			.filter((tag) => tag.count > 0);
+		const othersCount = projects.filter((p) => p.tags.length === 0).length;
+		if (othersCount > 0) list.push({ id: OTHERS, label: t().others, count: othersCount });
+		return list.length > 1 ? [{ id: '', label: t().all, count: projects.length }, ...list] : [];
 	});
 
 	const visibleProjects = createMemo(() => {
 		const q = query().trim().toLowerCase();
-		const k = kind();
-		return allProjects().filter((p) => (!k || p.kind === k) && (!q || p.searchText.includes(q)));
+		const tag = selectedTag();
+		return allProjects().filter((p) => {
+			const matchesTag = !tag || (tag === OTHERS ? p.tags.length === 0 : p.tags.includes(tag));
+			return matchesTag && (!q || p.searchText.includes(q));
+		});
 	});
 
 	// A card in the manner of a repository's social preview on GitHub: owner and
@@ -219,8 +238,8 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 										<button
 											type="button"
 											class="projects-filter"
-											aria-pressed={kind() === f.id ? 'true' : 'false'}
-											onClick={() => void setKind(f.id)}
+											aria-pressed={selectedTag() === f.id ? 'true' : 'false'}
+											onClick={() => void setSelectedTag((cur) => (f.id && cur === f.id ? '' : f.id))}
 										>
 											<span>{f.label}</span>
 											<span class="projects-filter__count">{f.count}</span>

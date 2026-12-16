@@ -233,6 +233,7 @@ export default defineProduct({
 	id: 'game',
 	name: 'NSGo Game',
 	group: 'libraries',
+	tags: ['libraries', 'games'],
 	tagline: {
 		en: 'A pure-Go 2D and 3D game engine for NSGo',
 		zh: '纯 Go 编写的 NSGo 2D 与 3D 游戏引擎',

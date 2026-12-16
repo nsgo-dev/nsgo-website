@@ -60,6 +60,7 @@ export default defineProduct({
 	id: 'setup-nsgo',
 	name: 'setup-nsgo',
 	group: 'tools',
+	tags: ['tools'],
 	tagline: { en: 'Install the NSGo CLI in GitHub Actions', zh: '在 GitHub Actions 中安装 NSGo CLI' },
 	title: { en: 'setup-nsgo: install the NSGo CLI in GitHub Actions', zh: 'setup-nsgo：在 GitHub Actions 中安装 NSGo CLI' },
 	description: {

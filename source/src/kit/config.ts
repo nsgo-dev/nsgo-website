@@ -295,6 +295,8 @@ export interface ProductOptions {
 	name: string;
 	/** The id of a group in the site's productGroups, for the header's menu of products. */
 	group?: string;
+	/** Tag ids from the site's projectTags, shown and filtered on the projects page. */
+	tags?: string[];
 	/** A line under the product's name in the header's menu of products. */
 	tagline?: Text;
 	title: Text;
@@ -344,11 +346,19 @@ export interface ProductGroup {
 	menu?: boolean;
 }
 
+/** A tag on the projects directory page, such as libraries, apps, games or tools. */
+export interface ProjectTag {
+	id: string;
+	label: Text;
+}
+
 /** A product with a site of its own, listed after the first product in the header's menu of products and opened in a new tab. */
 export interface ProductLink {
 	name: string;
 	/** The id of a group in the site's productGroups, for the header's menu of products. */
 	group?: string;
+	/** Tag ids from the site's projectTags, shown and filtered on the projects page. */
+	tags?: string[];
 	tagline?: Text;
 	/** An image file from the project's root. */
 	logo: string;
@@ -366,6 +376,10 @@ export interface SiteOptions {
 	products: ProductOptions[];
 	/** Groups of the header's menu of products, in their order. */
 	productGroups?: ProductGroup[];
+	/** Tags shown and filtered on the projects page, in their order. */
+	projectTags?: ProjectTag[];
+	/** Tag ids for organization repositories on the projects page, keyed by repository name. */
+	repoTags?: Record<string, string[]>;
 	/** Products elsewhere, after the first product in the menu of products. */
 	productLinks?: ProductLink[];
 	/** GitHub repositories of the organization the projects page leaves out, such as the site's own. */

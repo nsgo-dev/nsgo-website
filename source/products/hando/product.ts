@@ -27,6 +27,7 @@ export default defineProduct({
 	id: 'hando',
 	name: 'Hando',
 	group: 'apps',
+	tags: ['apps'],
 	tagline: { en: 'Private file sharing on your local network', zh: '局域网里的私密文件互传' },
 	title: { en: 'Hando: private file sharing on your local network', zh: 'Hando：局域网里的私密文件互传' },
 	description: {

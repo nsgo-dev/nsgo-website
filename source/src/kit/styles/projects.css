@@ -1,6 +1,6 @@
 /* The dedicated Projects directory page (/projects/): one toolbar with the
-   filters by kind at the start and the search and organization link at the
-   end, above one unified grid of every product and org repo. */
+   tag filters at the start and the search and organization link at the end,
+   above one unified grid of every product and org repo. */
 
 .projects-page {
 	padding: 2.75rem 0 5.5rem;
