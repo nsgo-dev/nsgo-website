@@ -175,16 +175,6 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 						{t().title}
 					</h1>
 					<div class="projects-toolbar">
-						<label class="projects-search">
-							<KitIcon name="magnifier" size="0.875rem" class="projects-search__icon" />
-							<input
-								type="search"
-								value={query()}
-								onInput={(e) => setQuery(e.currentTarget.value)}
-								placeholder={t().searchPlaceholder}
-								aria-label={t().searchPlaceholder}
-							/>
-						</label>
 						<Show when={filters().length > 0}>
 							<div class="projects-filters" role="group" aria-label={t().filters}>
 								<For each={filters()}>
@@ -202,20 +192,32 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 								</For>
 							</div>
 						</Show>
-						<Show when={siteOrg}>
-							{(org) => (
-								<SiteLink
-									class="projects-org-link"
-									href={org().href}
-									external
-									aria-label={t().viewOrg(org().owner)}
-								>
-									<KitIcon name="github" size="0.875rem" />
-									<span>{org().owner}</span>
-									<KitIcon name="external" size="0.6875rem" class="external" />
-								</SiteLink>
-							)}
-						</Show>
+						<div class="projects-toolbar__end">
+							<label class="projects-search">
+								<KitIcon name="magnifier" size="0.875rem" class="projects-search__icon" />
+								<input
+									type="search"
+									value={query()}
+									onInput={(e) => setQuery(e.currentTarget.value)}
+									placeholder={t().searchPlaceholder}
+									aria-label={t().searchPlaceholder}
+								/>
+							</label>
+							<Show when={siteOrg}>
+								{(org) => (
+									<SiteLink
+										class="projects-org-link"
+										href={org().href}
+										external
+										aria-label={t().viewOrg(org().owner)}
+									>
+										<KitIcon name="github" size="0.875rem" />
+										<span>{org().owner}</span>
+										<KitIcon name="external" size="0.6875rem" class="external" />
+									</SiteLink>
+								)}
+							</Show>
+						</div>
 					</div>
 
 					<Show when={visibleProjects().length > 0} fallback={<p class="projects-empty">{t().empty}</p>}>
