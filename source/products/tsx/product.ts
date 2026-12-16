@@ -34,6 +34,7 @@ export default defineProduct({
 	id: 'tsx',
 	name: 'NSGo TSX',
 	group: 'libraries',
+	tags: ['libraries'],
 	tagline: { en: 'NSGo apps in TSX and Tailwind, with no Node', zh: '用 TSX 和 Tailwind 写 NSGo 应用，无需 Node' },
 	title: {
 		en: 'NSGo TSX: write NSGo apps in TSX, native views, no Node',

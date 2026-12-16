@@ -132,6 +132,7 @@ export default defineProduct({
   id: 'nsgo',
   name: 'NSGo',
   group: 'libraries',
+  tags: ['libraries'],
   tagline: {
     en: 'Native apps on every platform, written in Go',
     zh: '用 Go 写原生的跨平台应用',

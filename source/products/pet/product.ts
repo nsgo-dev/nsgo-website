@@ -35,6 +35,7 @@ export default defineProduct({
 	id: 'pet',
 	name: 'nsgo-pet',
 	group: 'apps',
+	tags: ['apps', 'libraries'],
 	tagline: { en: 'A desktop pet for macOS and Linux', zh: 'macOS 和 Linux 的桌面宠物' },
 	title: { en: 'nsgo-pet: a desktop pet for macOS and Linux', zh: 'nsgo-pet：macOS 和 Linux 的桌面宠物' },
 	description: {

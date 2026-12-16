@@ -1,6 +1,17 @@
 import { describe, expect, test } from 'bun:test';
 import site from '../../site.config';
-import { assetsOf, orgOf, pageInProduct, resolveProduct, resolveProductMenu, resolveTheme, shortProductName } from '../kit/resolve';
+import {
+	assetsOf,
+	normalizeProjectTags,
+	orgOf,
+	pageInProduct,
+	resolveProduct,
+	resolveProductMenu,
+	resolveProjectTags,
+	resolveRepoTags,
+	resolveTheme,
+	shortProductName,
+} from '../kit/resolve';
 import { filterOrgRepos } from '../kit/org-repos';
 import { locales } from '../kit/locales';
 import { SITE_LANGS } from '../locales';
@@ -108,6 +119,51 @@ describe('product menu groups and columns', () => {
 				expect(typeof group.label === 'object' ? group.label[lang] : group.label).toBeTruthy();
 			}
 		}
+	});
+
+	test('defines localized project tags in every site language and assigns multi-tags to dual-role products', () => {
+		expect(site.projectTags?.map((t) => t.id)).toEqual(['libraries', 'apps', 'games', 'tools', 'examples']);
+		for (const tag of site.projectTags ?? []) {
+			for (const lang of SITE_LANGS) {
+				expect(typeof tag.label === 'object' ? tag.label[lang] : tag.label).toBeTruthy();
+			}
+		}
+		const resolvedZh = resolveProjectTags(site, 'zh');
+		expect(resolvedZh).toEqual([
+			{ id: 'libraries', label: '库' },
+			{ id: 'apps', label: '应用' },
+			{ id: 'games', label: '游戏' },
+			{ id: 'tools', label: '工具' },
+			{ id: 'examples', label: '示例' },
+		]);
+		const known = resolvedZh.map((t) => t.id);
+		const tagsOf = (id) => {
+			const product = site.products.find((p) => p.id === id);
+			return normalizeProjectTags(known, product?.tags, product?.group);
+		};
+		expect(tagsOf('game')).toEqual(['libraries', 'games']);
+		expect(tagsOf('media')).toEqual(['libraries', 'apps']);
+		expect(tagsOf('kiln')).toEqual(['libraries', 'apps']);
+		for (const id of ['agio', 'scenra', 'pet', 'onegit']) {
+			expect(tagsOf(id)).toEqual(['libraries', 'apps']);
+		}
+		expect(tagsOf('hando')).toEqual(['apps']);
+		expect(tagsOf('setup-nsgo')).toEqual(['tools']);
+
+		// Fallback to productGroups when projectTags is omitted, and case-insensitive repoTags lookup.
+		expect(resolveProjectTags({ productGroups: site.productGroups, languages: site.languages }, 'en').map((t) => t.id)).toEqual([
+			'libraries',
+			'apps',
+			'tools',
+		]);
+		expect(normalizeProjectTags(known, undefined, 'apps')).toEqual(['apps']);
+		expect(normalizeProjectTags(known, ['apps', 'unknown', 'apps', 'libraries'])).toEqual(['libraries', 'apps']);
+		expect(resolveRepoTags('aether-game', site.repoTags, known)).toEqual(['games']);
+		expect(resolveRepoTags('CatGame', site.repoTags, known)).toEqual(['games']);
+		expect(resolveRepoTags('nsgo-icons-kubai', site.repoTags, known)).toEqual(['libraries']);
+		expect(resolveRepoTags('nsgo-labic', site.repoTags, known)).toEqual(['tools']);
+		expect(resolveRepoTags('nsgo-cadence', site.repoTags, known)).toEqual(['examples']);
+		expect(resolveRepoTags('untagged-repo', site.repoTags, known)).toEqual([]);
 	});
 
 	test('shows group headers and two columns once an app is added beyond 5 total items', () => {

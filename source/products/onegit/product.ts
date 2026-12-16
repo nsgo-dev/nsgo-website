@@ -42,6 +42,7 @@ export default defineProduct({
 	id: 'onegit',
 	name: 'Onegit',
 	group: 'apps',
+	tags: ['apps', 'libraries'],
 	tagline: { en: 'A worktree-centered Git client for many repositories', zh: '以 worktree 为中心、汇集多个仓库的 Git 客户端' },
 	title: { en: 'Onegit: many Git repositories in one window', zh: 'Onegit：一个窗口里的所有 Git 仓库' },
 	description: {

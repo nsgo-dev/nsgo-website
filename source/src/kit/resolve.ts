@@ -422,6 +422,52 @@ export function resolveProductMenu(
 	};
 }
 
+export interface ResolvedProjectTag {
+	id: string;
+	label: string;
+}
+
+/**
+ * The projects page's tags in one language, in their configured order.
+ * Falls back to productGroups when projectTags is not set.
+ */
+export function resolveProjectTags(
+	site: Pick<SiteOptions, 'projectTags' | 'productGroups' | 'languages'>,
+	lang: Lang,
+): ResolvedProjectTag[] {
+	const first = languagesOf(site)[0];
+	const source = site.projectTags ?? site.productGroups ?? [];
+	return source.map((tag) => ({ id: tag.id, label: localize(tag.label, lang, first) }));
+}
+
+/**
+ * Normalize a project's tags against the site's known tag order: keep known ids,
+ * drop duplicates, preserve site order. Falls back to the product's group when
+ * tags is omitted.
+ */
+export function normalizeProjectTags(knownIds: readonly string[], raw?: readonly string[], fallbackGroup?: string): string[] {
+	const input = raw !== undefined ? raw : fallbackGroup ? [fallbackGroup] : [];
+	if (!input.length) return [];
+	const selected = new Set(input);
+	return knownIds.filter((id) => selected.has(id));
+}
+
+/** Resolve tags for an organization repository from site.repoTags (matched case-insensitively by name). */
+export function resolveRepoTags(
+	repoName: string,
+	repoTags: Record<string, string[]> | undefined,
+	knownIds: readonly string[],
+): string[] {
+	if (!repoTags) return [];
+	const direct = repoTags[repoName];
+	if (direct) return normalizeProjectTags(knownIds, direct);
+	const lower = repoName.toLowerCase();
+	for (const [name, tags] of Object.entries(repoTags)) {
+		if (name.toLowerCase() === lower) return normalizeProjectTags(knownIds, tags);
+	}
+	return [];
+}
+
 /** Every file the settings name, by kind: components to render, images to import and Kubai icons to bundle. */
 export function assetsOf(site: SiteOptions): { components: string[]; images: string[]; icons: string[] } {
 	const langs = languagesOf(site);

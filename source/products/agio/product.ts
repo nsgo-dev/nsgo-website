@@ -58,6 +58,7 @@ export default defineProduct({
 	id: 'agio',
 	name: 'Agio',
 	group: 'apps',
+	tags: ['apps', 'libraries'],
 	tagline: { en: 'The agent core of NSGo apps, and its app', zh: 'NSGo 应用的智能体核心，以及它的应用' },
 	title: { en: 'Agio: coding agents, inside your app', zh: 'Agio：把编程智能体放进你的应用' },
 	description: {

@@ -100,6 +100,7 @@ export default defineProduct({
 	id: 'scenra',
 	name: 'Scenra',
 	group: 'apps',
+	tags: ['apps', 'libraries'],
 	tagline: { en: 'Screens and flow charts drawn by your coding agent', zh: '由编程智能体画出界面和流程图' },
 	title: { en: 'Scenra: design apps by talking', zh: 'Scenra：把应用设计，说出来' },
 	description: {

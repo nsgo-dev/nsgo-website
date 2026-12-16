@@ -60,6 +60,7 @@ export default defineProduct({
 	id: 'kiln',
 	name: 'Kiln',
 	group: 'libraries',
+	tags: ['libraries', 'apps'],
 	tagline: { en: 'Headless 3D modelling, rendering and animation for agents', zh: '面向智能体的无头 3D 建模、渲染与动画' },
 	title: { en: 'Kiln: headless 3D for coding agents', zh: 'Kiln：给编程智能体的无头 3D 工具' },
 	description: {
