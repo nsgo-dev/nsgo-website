@@ -3,11 +3,15 @@
 // that its menu of products links to. vite.config.ts reads this file.
 import agio from './products/agio/product';
 import game from './products/game/product';
+import hando from './products/hando/product';
 import kiln from './products/kiln/product';
 import media from './products/media/product';
 import nsgo from './products/nsgo/product';
+import pet from './products/pet/product';
 import rich from './products/rich/product';
 import scenra from './products/scenra/product';
+import onegit from './products/onegit/product';
+import setupNsgo from './products/setup-nsgo/product';
 import tsx from './products/tsx/product';
 import { defineSite } from './src/kit/config';
 import { communityCopies } from './src/lib/community-copy';
@@ -19,7 +23,7 @@ const localizedCommunity = <K extends 'navLabel' | 'navNote'>(key: K) =>
 export default defineSite({
 	siteUrl: 'https://nsgo.dev',
 	languages: [...SITE_LANGS],
-	products: [nsgo, game, tsx, media, rich, kiln, agio, scenra],
+	products: [nsgo, game, tsx, media, rich, kiln, agio, scenra, hando, pet, onegit, setupNsgo],
 	productGroups: [
 		{
 			id: 'libraries',
@@ -61,9 +65,30 @@ export default defineSite({
 				tr: 'Uygulamalar',
 			},
 		},
+		{
+			// Developer tools are listed on the projects page, not in the menu of products.
+			id: 'tools',
+			menu: false,
+			label: {
+				en: 'Tools',
+				zh: '工具',
+				'zh-tw': '工具',
+				ja: 'ツール',
+				ko: '도구',
+				es: 'Herramientas',
+				fr: 'Outils',
+				de: 'Werkzeuge',
+				pt: 'Ferramentas',
+				ru: 'Инструменты',
+				it: 'Strumenti',
+				vi: 'Công cụ',
+				id: 'Alat',
+				tr: 'Araçlar',
+			},
+		},
 	],
-	// The site's own repository is not a project of its own.
-	hiddenRepos: ['https://github.com/nsgo-dev/nsgo-website'],
+	// The site's own repository, the CI status page and the Homebrew tap are not projects of their own.
+	hiddenRepos: ['https://github.com/nsgo-dev/nsgo-website', 'https://github.com/nsgo-dev/ci-status', 'https://github.com/nsgo-dev/homebrew-tap'],
 	community: [
 		{
 			label: localizedCommunity('navLabel'),

@@ -1,0 +1,157 @@
+/* setup-nsgo's own part: the hero's workflow run, its jobs beside the steps
+   of the open one, setup-nsgo's step marked, and what it puts out below. */
+
+.setup-run {
+	display: grid;
+	grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+	width: min(100%, 52rem);
+	margin: 0 auto;
+	overflow: hidden;
+	border: 1px solid var(--hairline-strong);
+	border-radius: 1.25rem;
+	background: var(--surface);
+	box-shadow:
+		0 40px 96px -40px color-mix(in srgb, var(--accent) 40%, transparent),
+		var(--shadow-lg);
+	text-align: left;
+}
+
+.setup-run__jobs {
+	display: grid;
+	align-content: start;
+	gap: 0.25rem;
+	padding: 1rem 0.75rem;
+	border-right: 1px solid var(--hairline);
+	background: var(--surface-2);
+}
+
+.setup-run__job {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	padding: 0.5rem 0.625rem;
+	border-radius: 0.625rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.setup-run__job.is-open {
+	background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.setup-run__muted {
+	color: var(--muted);
+	font-weight: 500;
+}
+
+.setup-run__check {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 1rem;
+	height: 1rem;
+	border-radius: 50%;
+	background: #1f883d;
+}
+
+.setup-run__check::after {
+	content: '';
+	width: 0.4375rem;
+	height: 0.25rem;
+	margin-top: -0.125rem;
+	border-bottom: 2px solid #fff;
+	border-left: 2px solid #fff;
+	transform: rotate(-45deg);
+}
+
+.setup-run__steps {
+	display: grid;
+	align-content: start;
+	gap: 0.125rem;
+	padding: 1rem;
+	min-width: 0;
+}
+
+.setup-run__step {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid transparent;
+	border-radius: 0.625rem;
+	min-width: 0;
+}
+
+.setup-run__step code {
+	overflow: hidden;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.setup-run__step.is-ours {
+	border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+	background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.setup-run__step.is-ours code {
+	color: var(--accent);
+	font-weight: 600;
+}
+
+.setup-run__out {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	margin-top: 0.625rem;
+	padding: 0.875rem 1rem;
+	border-top: 1px dashed var(--hairline-strong);
+}
+
+.setup-run__out > div {
+	display: grid;
+	align-content: start;
+	gap: 0.375rem;
+	min-width: 0;
+}
+
+.setup-run__label {
+	margin: 0 0 0.125rem;
+	color: var(--muted);
+	font-size: 0.6875rem;
+	font-weight: 650;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.setup-run__out code {
+	overflow: hidden;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.setup-run__out code span {
+	color: var(--accent);
+}
+
+@media (max-width: 40rem) {
+	.setup-run {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.setup-run__jobs {
+		display: flex;
+		overflow-x: auto;
+		border-right: 0;
+		border-bottom: 1px solid var(--hairline);
+		scrollbar-width: none;
+	}
+
+	.setup-run__out {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
