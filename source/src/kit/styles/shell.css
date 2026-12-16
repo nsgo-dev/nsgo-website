@@ -4,6 +4,11 @@
 
 :root {
 	--header-height: 3.5rem;
+	--product-bar-height: calc(2.375rem + 1px);
+	/* How far the product bar pushes sticky things down: nothing until a
+	   desktop reader scrolls back up and the bar slides in above the header. */
+	--product-bar-shown: 0px;
+	--header-offset: calc(var(--header-height) + var(--product-bar-shown));
 	--sl-nav-height: var(--header-height);
 	--sl-mobile-toc-height: 3rem;
 	--docs-sidebar-width: 12rem;
@@ -13,6 +18,11 @@
 @media (min-width: 48rem) {
 	:root {
 		--container-pad: 2rem;
+	}
+}
+@media (min-width: 50rem) {
+	:root[data-product-bar='shown'] {
+		--product-bar-shown: var(--product-bar-height);
 	}
 }
 
@@ -71,22 +81,37 @@ body {
 	@view-transition {
 		navigation: none;
 	}
+	.product-bar,
+	.site-header,
+	.docs-sidebar,
+	.toc {
+		transition: none;
+	}
 }
 
-/* Top desktop product bar: shows primary products by default on wide screens
-   and scrolls away while the main header sticks; hidden below 50rem where the
-   header's collapsible ProductMenu takes over. */
+/* Top desktop product bar: shows primary products by default on wide screens,
+   scrolls away while the main header sticks and slides back in above it when
+   the reader scrolls up; hidden below 50rem where the header's collapsible
+   ProductMenu takes over. Parked just above the viewport, it scrolls with the
+   page until it is shown. */
 .product-bar {
 	display: none;
+	position: sticky;
+	top: calc(var(--product-bar-height) * -1);
+	z-index: 51;
+	height: var(--product-bar-height);
 	border-bottom: 1px solid var(--hairline);
 	background-color: color-mix(in srgb, var(--surface) 45%, var(--bg));
+	transition: top 0.25s var(--ease);
+}
+:root[data-product-bar='shown'] .product-bar {
+	top: 0;
 }
 .product-bar-row {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
-	min-height: 2.375rem;
-	padding-block: 0.25rem;
+	height: 100%;
 }
 .product-bar-list {
 	display: flex;
@@ -199,7 +224,7 @@ body {
 	--hdr-pill-hover: rgb(255 255 255 / 0.1);
 	--hdr-pill-active: rgb(255 255 255 / 0.085);
 	position: sticky;
-	top: 0;
+	top: var(--product-bar-shown);
 	z-index: 50;
 	height: var(--header-height);
 	border-bottom: 1px solid transparent;
@@ -207,6 +232,7 @@ body {
 	-webkit-backdrop-filter: saturate(180%) blur(22px);
 	backdrop-filter: saturate(180%) blur(22px);
 	transition:
+		top 0.25s var(--ease),
 		border-color 0.25s var(--ease),
 		background-color 0.25s var(--ease);
 }
@@ -1127,9 +1153,12 @@ site-search button[data-close-modal] {
 	}
 	.docs-sidebar {
 		position: sticky;
-		top: var(--header-height);
+		top: var(--header-offset);
 		display: block;
-		height: calc(100vh - var(--header-height));
+		height: calc(100vh - var(--header-offset));
+		transition:
+			top 0.25s var(--ease),
+			height 0.25s var(--ease);
 		padding: 2rem 0.5rem 3rem 0;
 		overflow-y: auto;
 		overscroll-behavior: contain;
@@ -1154,7 +1183,8 @@ site-search button[data-close-modal] {
 }
 .toc {
 	position: sticky;
-	top: var(--header-height);
+	top: var(--header-offset);
+	transition: top 0.25s var(--ease);
 	z-index: 2;
 	margin-inline: calc(var(--container-pad) * -1);
 }
@@ -1239,7 +1269,7 @@ site-search button[data-close-modal] {
 	}
 	.toc {
 		order: 2;
-		height: calc(100vh - var(--header-height));
+		height: calc(100vh - var(--header-offset));
 		margin: 0;
 		overflow-y: auto;
 		scrollbar-width: none;
