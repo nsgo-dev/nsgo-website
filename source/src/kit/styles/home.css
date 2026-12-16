@@ -548,33 +548,22 @@ a.status-pill:focus-visible {
 	border-radius: 9999px;
 }
 
-/* Feature variant: open editorial columns with softly fading accent hairlines */
+/* Feature variant: open editorial columns without card walls */
 .features--editorial {
 	gap: 2.25rem 2.5rem;
 }
 .features--editorial > .feature {
 	position: relative;
-	padding: 1.5rem 0 0.25rem;
+	padding: 0.25rem 0;
 	border: 0;
 	border-radius: 0;
 	background-color: transparent;
 	box-shadow: none;
 }
-.features--editorial > .feature::before {
-	content: '';
-	position: absolute;
-	inset: 0 0 auto;
-	height: 1.5px;
-	background: linear-gradient(90deg, color-mix(in srgb, var(--item-color, var(--accent)) 62%, transparent) 0%, var(--hairline) 55%, transparent 100%);
-	transition: opacity 0.25s var(--ease);
-}
 .features--editorial > .feature:hover {
 	background-color: transparent;
 	box-shadow: none;
 	transform: translateY(-2px);
-}
-.features--editorial > .feature:hover::before {
-	background: linear-gradient(90deg, var(--item-color, var(--accent)) 0%, color-mix(in srgb, var(--item-color, var(--accent)) 28%, transparent) 65%, transparent 100%);
 }
 .features--editorial > .feature .feature-icon {
 	width: 2.375rem;
@@ -583,9 +572,6 @@ a.status-pill:focus-visible {
 	border-radius: 0.625rem;
 }
 @media (max-width: 39.99rem) {
-	.features--editorial > .feature {
-		padding: 1.25rem 0 0.25rem;
-	}
 	.features--editorial > .feature .feature-icon {
 		margin-bottom: 0;
 	}

@@ -7,6 +7,7 @@ import type { SidebarEntry } from 'virtual:nsgo-website/content';
 import { docsUI } from '../docs-ui';
 import { useSite } from '../site';
 import type { Lang } from '../locales';
+import { paletteVars } from './palette';
 import DocsSidebar from './shell/DocsSidebar';
 import MenuPane from './shell/MenuPane';
 import ProductBar from './shell/ProductBar';
@@ -34,19 +35,7 @@ export function Page(props: PageProps): JSX.Element {
 	const s = useSite(() => props.lang);
 	// Search finds the pages of the product it is opened in.
 	const filter = () => `product:${s().id}`;
-	const paletteStyle = createMemo((): JSX.CSSProperties | undefined => {
-		const custom = s().theme.customPalette;
-		if (!custom) return undefined;
-		const vars: Record<string, string> = {
-			'--theme-accent-dark': custom.dark,
-			'--theme-accent-light': custom.light,
-		};
-		if (custom.gradientDark) vars['--theme-gradient-dark'] = custom.gradientDark;
-		if (custom.gradientLight) vars['--theme-gradient-light'] = custom.gradientLight;
-		if (custom.ctaDark) vars['--theme-cta-dark'] = custom.ctaDark;
-		if (custom.ctaLight) vars['--theme-cta-light'] = custom.ctaLight;
-		return vars;
-	});
+	const paletteStyle = createMemo(() => paletteVars(s().theme.customPalette));
 
 	return (
 		<div
