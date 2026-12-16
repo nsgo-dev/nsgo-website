@@ -1,0 +1,216 @@
+/* Hando's own parts: the hero's macOS window with the iPhone over its corner,
+   the screens tabs' stages and the compatibility section's two devices. The
+   screenshots are light in both themes, as the app's own are. */
+
+.hando-mac,
+.hando-phone {
+	margin: 0;
+}
+
+.hando-mac img,
+.hando-phone img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* The window keeps its own rounded corners; the page draws its shadow. */
+.hando-mac img {
+	border-radius: clamp(0.625rem, 1.2vw, 1rem);
+	box-shadow:
+		0 0 0 1px var(--hairline-strong),
+		0 40px 96px -36px color-mix(in srgb, var(--accent) 42%, transparent),
+		var(--shadow-lg);
+}
+
+/* A plain bezel around a phone's screen. */
+.hando-phone {
+	padding: clamp(0.3125rem, 0.7vw, 0.5rem);
+	border-radius: clamp(1.75rem, 3.6vw, 2.75rem);
+	background: #16181a;
+	box-shadow:
+		0 0 0 1px rgb(255 255 255 / 0.08) inset,
+		0 32px 72px -28px color-mix(in srgb, var(--accent) 45%, transparent),
+		var(--shadow-lg);
+}
+
+.hando-phone img {
+	border-radius: clamp(1.4375rem, 3vw, 2.25rem);
+}
+
+.hando-hero {
+	position: relative;
+	padding: 0 8% 9% 0;
+}
+
+.hando-hero__phone {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 26%;
+}
+
+.hando-stage {
+	display: grid;
+	place-items: center;
+}
+
+.hando-stage--phone .hando-phone {
+	width: min(17rem, 72%);
+}
+
+/* Compatibility: Hando and the LocalSend app on one network. */
+.hando-protocol {
+	display: grid;
+	gap: 1.5rem;
+	margin: 0;
+	padding: clamp(1.25rem, 3vw, 2rem);
+	border: 1px solid var(--hairline-strong);
+	border-radius: 1.5rem;
+	background:
+		radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+		var(--surface);
+	box-shadow: var(--shadow);
+}
+
+.hando-protocol__net {
+	display: inline-flex;
+	align-items: center;
+	justify-self: center;
+	gap: 0.5rem;
+	padding: 0.375rem 0.875rem;
+	border: 1px solid var(--hairline-strong);
+	border-radius: 999px;
+	color: var(--muted);
+	font-size: 0.8125rem;
+	font-weight: 550;
+}
+
+.hando-protocol__net code {
+	color: var(--text);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+}
+
+.hando-protocol__dot {
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.hando-protocol__row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.hando-protocol__node {
+	display: grid;
+	grid-template-rows: 3rem auto;
+	align-items: center;
+	align-self: stretch;
+	justify-items: center;
+	gap: 0.75rem;
+	padding: 1.25rem 0.75rem;
+	border: 1px solid var(--hairline);
+	border-radius: 1.125rem;
+	background: var(--bg);
+	text-align: center;
+}
+
+.hando-protocol__node strong {
+	font-size: 0.875rem;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+}
+
+.hando-protocol__icon {
+	display: block;
+	border: 2px solid var(--accent);
+	background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.hando-protocol__icon--mac {
+	width: 3.25rem;
+	height: 2.25rem;
+	border-radius: 0.375rem;
+	box-shadow: 0 0.5rem 0 -0.3125rem var(--accent);
+}
+
+.hando-protocol__icon--phone {
+	width: 1.75rem;
+	height: 2.875rem;
+	border-radius: 0.5rem;
+}
+
+.hando-protocol__wire {
+	display: grid;
+	justify-items: center;
+	gap: 0.5rem;
+	min-width: 0;
+}
+
+.hando-protocol__line {
+	width: 100%;
+	height: 2px;
+	background: repeating-linear-gradient(90deg, var(--accent) 0 0.5rem, transparent 0.5rem 0.875rem);
+	background-size: 0.875rem 2px;
+	animation: hando-wire 0.9s linear infinite;
+}
+
+@keyframes hando-wire {
+	to {
+		background-position: 0.875rem 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hando-protocol__line {
+		animation: none;
+	}
+}
+
+.hando-protocol__pill {
+	padding: 0.25rem 0.625rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--accent) 14%, transparent);
+	color: var(--accent);
+	font-size: 0.75rem;
+	font-weight: 650;
+	white-space: nowrap;
+}
+
+.hando-protocol__caption {
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	white-space: nowrap;
+}
+
+.hando-protocol__sum {
+	justify-self: center;
+	color: var(--accent);
+	font-size: 0.8125rem;
+	font-weight: 650;
+}
+
+@media (max-width: 30rem) {
+	.hando-protocol__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.hando-protocol__wire {
+		padding-block: 0.25rem;
+	}
+
+	.hando-protocol__line {
+		width: 2px;
+		height: 2rem;
+		background: repeating-linear-gradient(180deg, var(--accent) 0 0.5rem, transparent 0.5rem 0.875rem);
+		background-size: 2px 0.875rem;
+		animation: none;
+	}
+}

@@ -479,6 +479,95 @@ const themes = {
 			</div>
 		`,
 	},
+	hando: {
+		icon: './products/hando/assets/logo.png',
+		urlLabel: 'nsgo.dev/hando',
+		accent: '#0f7a55',
+		accentSoft: 'rgba(22, 163, 106, 0.09)',
+		accentBorder: 'rgba(22, 163, 106, 0.24)',
+		gradient: 'linear-gradient(100deg, #16a36a 6%, #0f7a55 50%, #0e7490 96%)',
+		glow1: 'rgba(22, 163, 106, 0.16)',
+		glow2: 'rgba(14, 116, 144, 0.11)',
+		chips: (lang) => (lang === 'zh' ? ['兼容 LocalSend', '五个平台', '免费开源'] : ['LocalSend compatible', 'Five platforms', 'Free and open source']),
+		// The macOS window, and the iPhone app in a bezel over its corner.
+		visual: (lang) => {
+			const l = lang === 'zh' ? 'zh' : 'en';
+			return `
+				<div class="v-hando">
+					<img class="v-hando__mac" src="${dataUri(`./products/hando/assets/screens/macos-${l}.webp`)}" alt="">
+					<div class="v-hando__phone"><img src="${dataUri(`./products/hando/assets/screens/ios-${l}.webp`)}" alt=""></div>
+				</div>
+			`;
+		},
+	},
+	pet: {
+		icon: './products/pet/assets/logo.png',
+		urlLabel: 'nsgo.dev/pet',
+		accent: '#2563eb',
+		accentSoft: 'rgba(37, 99, 235, 0.09)',
+		accentBorder: 'rgba(37, 99, 235, 0.22)',
+		gradient: 'linear-gradient(100deg, #2563eb 6%, #4f6ef7 50%, #db2777 96%)',
+		glow1: 'rgba(37, 99, 235, 0.15)',
+		glow2: 'rgba(219, 39, 119, 0.12)',
+		chips: (lang) => (lang === 'zh' ? ['macOS · Linux', '11 只宠物', '宠物引擎'] : ['macOS · Linux', '11 pets', 'Pet engine']),
+		// NSGo-chan's six poses from the README, a tile each.
+		visual: () => `
+			<div class="v-pet">
+				${[0, 1, 2, 3, 4, 5].map((i) => `<div class="v-pet__tile" style="background-image: url(${dataUri('./products/pet/assets/poses.webp')}); background-position: ${-(i * 180 + 6)}px 70%"></div>`).join('')}
+			</div>
+		`,
+	},
+	onegit: {
+		icon: './products/onegit/assets/logo.png',
+		urlLabel: 'nsgo.dev/onegit',
+		accent: '#1f7a6a',
+		accentSoft: 'rgba(42, 151, 132, 0.09)',
+		accentBorder: 'rgba(42, 151, 132, 0.24)',
+		gradient: 'linear-gradient(100deg, #1f8a78 6%, #2a9784 50%, #d65f3c 96%)',
+		glow1: 'rgba(42, 151, 132, 0.16)',
+		glow2: 'rgba(214, 95, 60, 0.11)',
+		chips: (lang) => (lang === 'zh' ? ['Worktree', '多仓库', '免费开源'] : ['Worktrees', 'Many repositories', 'Free and open source']),
+		// The README's screenshot: a project's commit graph with a menu open.
+		visual: () => `
+			<div class="v-onegit">
+				<img src="${dataUri('./products/onegit/assets/screenshot.webp')}" alt="">
+			</div>
+		`,
+	},
+	'setup-nsgo': {
+		icon: './products/setup-nsgo/assets/logo.svg',
+		urlLabel: 'nsgo.dev/setup-nsgo',
+		accent: '#2563eb',
+		accentSoft: 'rgba(37, 99, 235, 0.09)',
+		accentBorder: 'rgba(37, 99, 235, 0.22)',
+		gradient: 'linear-gradient(100deg, #2563eb 6%, #0057d9 50%, #0891b2 96%)',
+		glow1: 'rgba(37, 99, 235, 0.16)',
+		glow2: 'rgba(8, 145, 178, 0.12)',
+		chips: (lang) => (lang === 'zh' ? ['GitHub Action', 'Linux · macOS · Windows', '零依赖'] : ['GitHub Action', 'Linux · macOS · Windows', 'Zero dependencies']),
+		// The README's typical workflow, setup-nsgo's step marked.
+		visual: () => `
+			<div class="v-setup">
+				<div class="win v-setup__code">
+					<div class="win__bar">
+						<span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+						<div class="win__pill">.github/workflows/ci.yml</div>
+					</div>
+					<pre><span class="tk-k">steps</span>:
+  - <span class="tk-k">uses</span>: <span class="tk-s">actions/checkout@v7</span>
+  - <span class="tk-k">uses</span>: <span class="tk-s">actions/setup-go@v7</span>
+    <span class="tk-k">with</span>:
+      <span class="tk-k">go-version-file</span>: <span class="tk-s">go.mod</span>
+<span class="v-setup__ours">  - <span class="tk-k">uses</span>: <span class="tk-s">nsgo-dev/setup-nsgo@v1</span>
+    <span class="tk-k">with</span>:
+      <span class="tk-k">version</span>: <span class="tk-s">go.mod</span>
+      <span class="tk-k">fetch</span>: <span class="tk-s">linux, macos, windows</span>
+</span>  - <span class="tk-k">run</span>: <span class="tk-f">nsgo check</span>
+  - <span class="tk-k">run</span>: <span class="tk-f">nsgo test</span>
+  - <span class="tk-k">run</span>: <span class="tk-f">nsgo build</span></pre>
+				</div>
+			</div>
+		`,
+	},
 };
 
 /** An app's window screenshot with a second one over its corner, both light. */
@@ -1375,6 +1464,104 @@ h1 span.accent {
 	bottom: 40px;
 	width: 330px;
 	z-index: 2;
+}
+/* ---------- Onegit: the README's screenshot ---------- */
+.v-onegit {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+.v-onegit img {
+	position: absolute;
+	top: 156px;
+	left: 0;
+	width: 560px;
+	height: auto;
+	border-radius: 10px;
+	box-shadow:
+		0 0 0 1px rgba(15, 23, 42, 0.1),
+		0 28px 60px -22px rgba(15, 23, 42, 0.3);
+}
+/* ---------- Hando: the macOS window and the iPhone in a bezel ---------- */
+.v-hando {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+.v-hando__mac {
+	position: absolute;
+	top: 104px;
+	left: 30px;
+	width: 540px;
+	height: auto;
+	border-radius: 14px;
+	box-shadow:
+		0 0 0 1px rgba(15, 23, 42, 0.1),
+		0 28px 60px -22px rgba(15, 23, 42, 0.3);
+}
+.v-hando__phone {
+	position: absolute;
+	left: 0;
+	bottom: 34px;
+	width: 150px;
+	padding: 5px;
+	border-radius: 26px;
+	background: #16181a;
+	box-shadow: 0 28px 60px -22px rgba(15, 23, 42, 0.45);
+	z-index: 2;
+}
+.v-hando__phone img {
+	display: block;
+	width: 100%;
+	border-radius: 21px;
+}
+/* ---------- nsgo-pet: NSGo-chan's poses ---------- */
+.v-pet {
+	position: absolute;
+	top: 92px;
+	left: 24px;
+	display: grid;
+	grid-template-columns: repeat(3, 168px);
+	gap: 14px;
+}
+.v-pet__tile {
+	width: 168px;
+	height: 200px;
+	border-radius: 20px;
+	background-color: #ffffff;
+	background-repeat: no-repeat;
+	background-size: auto 180px;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	box-shadow:
+		0 2px 6px rgba(15, 23, 42, 0.04),
+		0 24px 48px -24px rgba(37, 99, 235, 0.3);
+}
+/* ---------- setup-nsgo: the typical workflow ---------- */
+.v-setup {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+.v-setup__code {
+	position: absolute;
+	top: 70px;
+	left: 16px;
+	width: 520px;
+}
+.v-setup__code pre {
+	margin: 0;
+	padding: 16px 20px 20px;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 14px;
+	line-height: 1.62;
+	color: #1e293b;
+}
+.v-setup__ours {
+	display: block;
+	margin: 2px -20px;
+	padding: 2px 20px;
+	box-shadow: inset 3px 0 0 #2563eb;
+	background: rgba(37, 99, 235, 0.07);
 }
 </style>
 </head>

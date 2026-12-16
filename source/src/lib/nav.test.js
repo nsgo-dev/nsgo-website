@@ -92,16 +92,17 @@ describe('product menu groups and columns', () => {
 		expect(ids(menu.groups[0])).toEqual(['nsgo', 'game', 'tsx', 'media', 'rich', 'kiln']);
 	});
 
-	test('lists the apps too for the projects page', () => {
+	test('lists the apps and tools too for the projects page', () => {
 		const menu = resolveProductMenu(site, 'zh', { all: true });
 		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, items: ids(g) }))).toEqual([
 			{ id: 'libraries', label: '库', items: ['nsgo', 'game', 'tsx', 'media', 'rich', 'kiln'] },
-			{ id: 'apps', label: '应用', items: ['agio', 'scenra'] },
+			{ id: 'apps', label: '应用', items: ['agio', 'scenra', 'hando', 'pet', 'onegit'] },
+			{ id: 'tools', label: '工具', items: ['setup-nsgo'] },
 		]);
 	});
 
 	test('defines localized group labels for every site language', () => {
-		expect(site.productGroups?.map((g) => g.id)).toEqual(['libraries', 'apps']);
+		expect(site.productGroups?.map((g) => g.id)).toEqual(['libraries', 'apps', 'tools']);
 		for (const group of site.productGroups ?? []) {
 			for (const lang of SITE_LANGS) {
 				expect(typeof group.label === 'object' ? group.label[lang] : group.label).toBeTruthy();
@@ -199,6 +200,15 @@ describe('product menu groups and columns', () => {
 			{ name: 'alpha-tool', url: 'https://github.com/nsgo-dev/alpha-tool', homepage: undefined, description: undefined, stars: 14, language: 'Go', topics: [] },
 			{ name: 'jimo', url: 'https://github.com/nsgo-dev/jimo', homepage: 'https://jimo.nsgo.dev/', description: 'Markdown editor', stars: 14, language: 'Go', topics: ['nsgo', 'macos'] },
 		]);
+	});
+
+	test('leaves the site, the CI status page and the Homebrew tap off the projects page', () => {
+		const names = ['nsgo-website', 'ci-status', 'homebrew-tap', 'jimo'];
+		const repos = filterOrgRepos(
+			names.map((name) => ({ name, html_url: `https://github.com/nsgo-dev/${name}`, stargazers_count: 1 })),
+			site.hiddenRepos,
+		);
+		expect(repos.map((r) => r.name)).toEqual(['jimo']);
 	});
 });
 
