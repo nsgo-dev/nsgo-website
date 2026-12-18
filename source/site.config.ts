@@ -10,9 +10,11 @@ import nsgo from './products/nsgo/product';
 import pet from './products/pet/product';
 import rich from './products/rich/product';
 import scenra from './products/scenra/product';
+import stage from './products/stage/product';
 import onegit from './products/onegit/product';
 import setupNsgo from './products/setup-nsgo/product';
 import tsx from './products/tsx/product';
+import ui from './products/ui/product';
 import { defineSite } from './src/kit/config';
 import { communityCopies } from './src/lib/community-copy';
 import { SITE_LANGS, type SiteLang } from './src/locales';
@@ -106,7 +108,7 @@ const tagLabels = {
 export default defineSite({
 	siteUrl: 'https://nsgo.dev',
 	languages: [...SITE_LANGS],
-	products: [nsgo, game, tsx, media, rich, kiln, agio, scenra, hando, pet, onegit, setupNsgo],
+	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, agio, scenra, hando, pet, onegit, setupNsgo],
 	productGroups: [
 		{ id: 'libraries', label: tagLabels.libraries },
 		// Apps and tools are listed on the projects page, not in the header's menu of products.

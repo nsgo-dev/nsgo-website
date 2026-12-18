@@ -31,7 +31,7 @@
 
 ## 功能
 
-- NSGo 位于根路径，其他产品各在 `/<id>/` 下：NSGo Game 在 `/game/`，NSGo TSX 在 `/tsx/`，NSGo Media 在 `/media/`，NSGo Rich 在 `/rich/`，Kiln 在 `/kiln/`，应用 Agio 在 `/agio/`、Scenra 在 `/scenra/`、Hando 在 `/hando/`、nsgo-pet 在 `/pet/`、Onegit 在 `/onegit/`，工具 setup-nsgo 在 `/setup-nsgo/`，共用一套语言和主题设置。库在大屏的顶部项目栏和小屏的产品切换菜单中列出；`/projects/` 汇总这些库、应用、工具和 `nsgo-dev` 下除本站、CI 状态页和 Homebrew tap 以外的其他公开仓库，可按标签筛选。
+- NSGo 位于根路径，其他产品各在 `/<id>/` 下：NSGo Game 在 `/game/`，NSGo TSX 在 `/tsx/`，NSGo UI 在 `/ui/`，NSGo Media 在 `/media/`，NSGo Rich 在 `/rich/`，Kiln 在 `/kiln/`，NSGo Stage 在 `/stage/`，应用 Agio 在 `/agio/`、Scenra 在 `/scenra/`、Hando 在 `/hando/`、nsgo-pet 在 `/pet/`、Onegit 在 `/onegit/`，工具 setup-nsgo 在 `/setup-nsgo/`，共用一套语言和主题设置。库在大屏的顶部项目栏和小屏的产品切换菜单中列出；`/projects/` 汇总这些库、应用、工具和 `nsgo-dev` 下除本站、CI 状态页和 Homebrew tap 以外的其他公开仓库，可按标签筛选。
 - 每个产品的首页都在这里设计；NSGo 的首页展示它支持的所有平台、Gallery 截图和工具的工作流程。
 - `/gallery/` 的 NSGo Gallery、`/game/demo/` 的 NSGo Game 示例和文档里的实时预览，在网站构建时编译为 WebAssembly。
 - 基于 SolidJS、TanStack Start、UI SDK 与 Pagefind 构建的可搜索文档，构建时从各产品的存储库拉取。

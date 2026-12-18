@@ -534,6 +534,142 @@ const themes = {
 			</div>
 		`,
 	},
+	ui: {
+		icon: './products/ui/assets/logo.png',
+		urlLabel: 'nsgo.dev/ui',
+		accent: '#0f766e',
+		accentSoft: 'rgba(13, 148, 136, 0.09)',
+		accentBorder: 'rgba(13, 148, 136, 0.24)',
+		gradient: 'linear-gradient(100deg, #0d9488 6%, #0f766e 55%, #047857 100%)',
+		glow1: 'rgba(13, 148, 136, 0.16)',
+		glow2: 'rgba(16, 185, 129, 0.12)',
+		chips: (lang) =>
+			lang === 'zh'
+				? ['无头组件', 'Agent 桥接', 'WAI-ARIA 契约', '零额外依赖']
+				: ['Headless UI', 'Agent Bridge', 'WAI-ARIA', 'Zero extra deps'],
+		visual: (lang) => {
+			const zh = lang === 'zh';
+			return `
+				<div class="v-ui">
+					<div class="win v-ui__win">
+						<div class="win__bar">
+							<span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+							<div class="win__pill">pkg/nsgoui · pkg/agent</div>
+						</div>
+						<div class="v-ui__body">
+							<div class="v-ui__controls">
+								<div class="v-ui__sec-head">
+									<span>${zh ? '区块 · Profile' : 'Section · Profile'}</span>
+									<span class="v-ui__badge">WAI-ARIA</span>
+								</div>
+								<div class="v-ui__field">
+									<div class="v-ui__label">${zh ? '邮箱' : 'Email'}</div>
+									<div class="v-ui__input is-focus">grace@example.com<i></i></div>
+								</div>
+								<div class="v-ui__field">
+									<div class="v-ui__label">
+										<span>${zh ? 'API 令牌' : 'API token'}</span>
+										<span class="v-ui__tag-secret">Secret</span>
+									</div>
+									<div class="v-ui__input">••••••••••••••••</div>
+								</div>
+								<div class="v-ui__switch-row">
+									<span>${zh ? '自动展开折叠面板' : 'Auto-reveal containers'}</span>
+									<span class="v-ui__switch"><i></i></span>
+								</div>
+							</div>
+							<div class="v-ui__agent">
+								<div class="v-ui__agent-head">
+									<span class="v-ui__dot"></span>
+									<span>agent.Bridge · MCP</span>
+								</div>
+								<div class="v-ui__tree">
+									<div class="v-ui__node is-active">
+										<span class="v-ui__ref">Profile &gt; Email</span>
+										<span class="v-ui__val">"grace@example.com"</span>
+									</div>
+									<div class="v-ui__node">
+										<span class="v-ui__ref">API token</span>
+										<span class="v-ui__redacted">[redacted]</span>
+									</div>
+									<div class="v-ui__step">
+										<span class="v-ui__cmd">ui_act</span>
+										<span>setValue · ok</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="v-ui__pill-card">
+						<span class="v-ui__check">✓</span>
+						<span>${zh ? 'CheckPattern · CheckRTL · CheckAgentReady 全部通过' : 'CheckPattern · CheckRTL · CheckAgentReady passed'}</span>
+					</div>
+				</div>
+			`;
+		},
+	},
+	stage: {
+		icon: './products/stage/assets/logo.png',
+		urlLabel: 'nsgo.dev/stage',
+		accent: '#be185d',
+		accentSoft: 'rgba(219, 39, 119, 0.09)',
+		accentBorder: 'rgba(219, 39, 119, 0.24)',
+		gradient: 'linear-gradient(100deg, #db2777 6%, #7c3aed 54%, #0284c7 100%)',
+		glow1: 'rgba(219, 39, 119, 0.16)',
+		glow2: 'rgba(124, 58, 237, 0.14)',
+		chips: (lang) =>
+			lang === 'zh'
+				? ['motion 视频', 'audio 音乐', 'stage3d 3D', 'Agent 技能']
+				: ['motion', 'audio', 'stage3d', 'Agent skill'],
+		visual: (lang) => {
+			const zh = lang === 'zh';
+			return `
+				<div class="v-stage">
+					<div class="win v-stage__studio">
+						<div class="win__bar v-stage__bar">
+							<span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+							<div class="win__pill v-stage__pill">1920×1080 · 30 fps · Bar 4</div>
+							<div class="v-stage__tc">00:03:00</div>
+						</div>
+						<div class="v-stage__viewport">
+							<div class="v-stage__orb"></div>
+							<div class="v-stage__ring"></div>
+							<div class="v-stage__frame-copy">
+								<span class="v-stage__kicker">motion.Composition</span>
+								<div class="v-stage__title">${zh ? '画面与乐谱同频' : 'Frame &amp; Score'}</div>
+								<div class="v-stage__sub">f.Spring · stage3d.Orbit · audio.Sheet</div>
+							</div>
+							<div class="v-stage__bars">
+								<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+							</div>
+						</div>
+						<div class="v-stage__timeline">
+							<div class="v-stage__playhead"></div>
+							<div class="v-stage__track">
+								<span class="v-stage__tlabel">motion</span>
+								<div class="v-stage__lane">
+									<span class="v-stage__clip is-pink" style="left:2%;width:38%">Intro</span>
+									<span class="v-stage__clip is-pink" style="left:42%;width:54%">Showcase</span>
+								</div>
+							</div>
+							<div class="v-stage__track">
+								<span class="v-stage__tlabel">audio</span>
+								<div class="v-stage__lane">
+									<span class="v-stage__clip is-violet" style="left:2%;width:94%">A Minor · Piano &amp; Strings · 80 BPM</span>
+								</div>
+							</div>
+							<div class="v-stage__track">
+								<span class="v-stage__tlabel">stage3d</span>
+								<div class="v-stage__lane">
+									<span class="v-stage__clip is-sky" style="left:26%;width:66%">Kiln · Orbit 360°</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			`;
+		},
+	},
 	'setup-nsgo': {
 		icon: './products/setup-nsgo/assets/logo.svg',
 		urlLabel: 'nsgo.dev/setup-nsgo',
@@ -1562,6 +1698,407 @@ h1 span.accent {
 	padding: 2px 20px;
 	box-shadow: inset 3px 0 0 #2563eb;
 	background: rgba(37, 99, 235, 0.07);
+}
+
+/* NSGo UI: headless controls + semantic agent bridge workbench */
+.v-ui {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 14px;
+	padding: 44px 42px 44px 12px;
+}
+.v-ui__win {
+	width: 100%;
+}
+.v-ui__body {
+	display: grid;
+	grid-template-columns: 1.05fr 0.95fr;
+	background: #ffffff;
+}
+.v-ui__controls {
+	padding: 18px;
+	border-right: 1px solid rgba(15, 23, 42, 0.08);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.v-ui__sec-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 12px;
+	font-weight: 700;
+	color: #0f172a;
+}
+.v-ui__badge {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: rgba(13, 148, 136, 0.12);
+	color: #0f766e;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 10.5px;
+	font-weight: 700;
+}
+.v-ui__field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+.v-ui__label {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 11.5px;
+	font-weight: 600;
+	color: #475569;
+}
+.v-ui__tag-secret {
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: rgba(245, 158, 11, 0.14);
+	color: #b45309;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 10px;
+	font-weight: 700;
+}
+.v-ui__input {
+	display: flex;
+	align-items: center;
+	height: 34px;
+	padding: 0 11px;
+	border-radius: 8px;
+	border: 1px solid rgba(15, 23, 42, 0.14);
+	background: #f8fafc;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 12px;
+	color: #0f172a;
+}
+.v-ui__input.is-focus {
+	background: #ffffff;
+	border-color: #0d9488;
+	box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+}
+.v-ui__input i {
+	display: inline-block;
+	width: 1.5px;
+	height: 14px;
+	margin-left: 2px;
+	background: #0d9488;
+}
+.v-ui__switch-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 4px;
+	font-size: 11.5px;
+	font-weight: 550;
+	color: #334155;
+}
+.v-ui__switch {
+	width: 34px;
+	height: 20px;
+	padding: 2px;
+	border-radius: 999px;
+	background: #0d9488;
+	display: inline-flex;
+	justify-content: flex-end;
+	flex: none;
+}
+.v-ui__switch i {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+}
+.v-ui__agent {
+	padding: 18px 16px;
+	background: #0f172a;
+	color: #e2e8f0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.v-ui__agent-head {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 11.5px;
+	font-weight: 650;
+	color: #5eead4;
+}
+.v-ui__dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #2dd4bf;
+	box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22);
+}
+.v-ui__tree {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 11px;
+}
+.v-ui__node {
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+.v-ui__node.is-active {
+	background: rgba(45, 212, 191, 0.11);
+	border-color: rgba(45, 212, 191, 0.34);
+}
+.v-ui__ref {
+	color: #f8fafc;
+	font-weight: 650;
+}
+.v-ui__val {
+	color: #99f6e4;
+}
+.v-ui__redacted {
+	color: #fbbf24;
+}
+.v-ui__step {
+	margin-top: 2px;
+	padding: 7px 10px;
+	border-radius: 8px;
+	background: rgba(16, 185, 129, 0.14);
+	border: 1px solid rgba(52, 211, 153, 0.28);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #a7f3d0;
+}
+.v-ui__cmd {
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: #0d9488;
+	color: #ffffff;
+	font-weight: 700;
+}
+.v-ui__pill-card {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 11px 16px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.94);
+	border: 1px solid rgba(13, 148, 136, 0.22);
+	box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.2);
+	font-size: 13px;
+	font-weight: 650;
+	color: #0f172a;
+}
+.v-ui__check {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #0d9488;
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: 800;
+	flex: none;
+}
+
+/* NSGo Stage: dark studio viewport + bar-aligned 3-track timeline */
+.v-stage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	padding: 40px 42px 40px 12px;
+}
+.v-stage__studio {
+	width: 100%;
+	background: #0d0d14;
+	border-color: rgba(255, 255, 255, 0.12);
+	box-shadow:
+		0 4px 12px rgba(15, 23, 42, 0.16),
+		0 30px 64px -20px rgba(15, 23, 42, 0.36);
+}
+.v-stage__bar {
+	background: #151520;
+	border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+.v-stage__pill {
+	color: #94a3b8;
+}
+.v-stage__tc {
+	margin-left: auto;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 11.5px;
+	font-weight: 650;
+	color: #f472b6;
+}
+.v-stage__viewport {
+	position: relative;
+	height: 214px;
+	padding: 24px 26px;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	background:
+		radial-gradient(280px 180px at 80% 48%, rgba(219, 39, 119, 0.36), transparent 72%),
+		radial-gradient(260px 180px at 26% 18%, rgba(124, 58, 237, 0.34), transparent 72%),
+		radial-gradient(240px 160px at 78% 88%, rgba(14, 165, 233, 0.28), transparent 72%),
+		linear-gradient(145deg, #0b0d17 0%, #131322 100%);
+}
+.v-stage__orb {
+	position: absolute;
+	right: 36px;
+	top: 50%;
+	width: 122px;
+	height: 122px;
+	transform: translateY(-50%);
+	border-radius: 50%;
+	background: radial-gradient(circle at 34% 32%, #f9a8d4 0%, #c084fc 44%, #0284c7 100%);
+	box-shadow: 0 0 44px rgba(219, 39, 119, 0.42);
+}
+.v-stage__ring {
+	position: absolute;
+	right: 16px;
+	top: 50%;
+	width: 162px;
+	height: 56px;
+	transform: translateY(-50%) rotate(-18deg);
+	border-radius: 50%;
+	border: 2px solid rgba(255, 255, 255, 0.55);
+	box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+.v-stage__frame-copy {
+	position: relative;
+	z-index: 2;
+	max-width: 310px;
+}
+.v-stage__kicker {
+	display: inline-block;
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	color: #f9a8d4;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 11px;
+	font-weight: 650;
+}
+.v-stage__title {
+	margin-top: 12px;
+	font-size: 32px;
+	font-weight: 780;
+	letter-spacing: -0.025em;
+	color: #ffffff;
+	line-height: 1.12;
+}
+.v-stage__sub {
+	margin-top: 8px;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 11.5px;
+	color: #cbd5e1;
+}
+.v-stage__bars {
+	position: absolute;
+	left: 26px;
+	bottom: 16px;
+	display: flex;
+	align-items: flex-end;
+	gap: 5px;
+	height: 22px;
+}
+.v-stage__bars i {
+	width: 4px;
+	border-radius: 2px;
+	background: linear-gradient(180deg, #38bdf8, #f472b6);
+}
+.v-stage__bars i:nth-child(1) { height: 9px; }
+.v-stage__bars i:nth-child(2) { height: 18px; }
+.v-stage__bars i:nth-child(3) { height: 13px; }
+.v-stage__bars i:nth-child(4) { height: 22px; }
+.v-stage__bars i:nth-child(5) { height: 15px; }
+.v-stage__bars i:nth-child(6) { height: 20px; }
+.v-stage__bars i:nth-child(7) { height: 11px; }
+.v-stage__bars i:nth-child(8) { height: 16px; }
+.v-stage__timeline {
+	position: relative;
+	padding: 14px 16px 16px;
+	background: #11111a;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.v-stage__playhead {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 68%;
+	width: 2px;
+	background: #f472b6;
+	box-shadow: 0 0 10px rgba(244, 114, 182, 0.7);
+	z-index: 3;
+}
+.v-stage__track {
+	display: grid;
+	grid-template-columns: 64px 1fr;
+	align-items: center;
+	gap: 10px;
+}
+.v-stage__tlabel {
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 11px;
+	font-weight: 650;
+	color: #94a3b8;
+}
+.v-stage__lane {
+	position: relative;
+	height: 26px;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.v-stage__clip {
+	position: absolute;
+	top: 2px;
+	bottom: 2px;
+	border-radius: 4px;
+	padding: 0 8px;
+	display: flex;
+	align-items: center;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 10.5px;
+	font-weight: 650;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.v-stage__clip.is-pink {
+	background: rgba(219, 39, 119, 0.28);
+	border: 1px solid rgba(244, 114, 182, 0.5);
+	color: #fbcfe8;
+}
+.v-stage__clip.is-violet {
+	background: rgba(124, 58, 237, 0.28);
+	border: 1px solid rgba(192, 132, 252, 0.5);
+	color: #e9d5ff;
+}
+.v-stage__clip.is-sky {
+	background: rgba(2, 132, 199, 0.28);
+	border: 1px solid rgba(56, 189, 248, 0.5);
+	color: #bae6fd;
 }
 </style>
 </head>
