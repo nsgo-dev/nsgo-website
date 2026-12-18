@@ -1,7 +1,6 @@
 // The header every page shares, home and docs alike.
 import type { JSX } from '@solidjs/web';
 import { createMemo, For, Show } from 'solid-js';
-import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
 import { hasMultipleProducts, isCurrent, langs, starsIn, useSite } from '../../site';
@@ -10,6 +9,7 @@ import { SiteLink } from '../Link';
 import { colors, languageChoices, themeChoices } from './choices';
 import HeaderMenu from './HeaderMenu';
 import NavMenu from './NavMenu';
+import { productAppIcon } from './product-icon';
 import ProductMenu from './ProductMenu';
 import SiteSearch from './SiteSearch';
 import { useShell, type ThemeChoice } from './ThemeLangContext';
@@ -30,6 +30,7 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 	const current = (href: string) => isCurrent(href, props.pathname, props.lang);
 
 	const starLabel = createMemo(() => starsIn(s().repo, props.lang));
+	const appIcon = createMemo(() => productAppIcon(s()));
 
 	return (
 		<header class="site-header" data-scrolled={shell.scrolled() ? '' : undefined}>
@@ -39,13 +40,13 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 					when={hasMultipleProducts}
 					fallback={
 						<SiteLink class="brand" href={s().paths.home} onClick={() => shell.setMenuOpen(false)}>
-							<img class="logo" src={images[s().logo]} alt="" width={28} height={28} />
+							<img class="logo" src={appIcon()} alt="" width={28} height={28} />
 							<span>{s().name}</span>
 						</SiteLink>
 					}
 				>
 					<SiteLink class="brand brand-desktop" href={s().paths.home} onClick={() => shell.setMenuOpen(false)}>
-						<img class="logo" src={images[s().logo]} alt="" width={28} height={28} />
+						<img class="logo" src={appIcon()} alt="" width={28} height={28} />
 						<span>{s().name}</span>
 					</SiteLink>
 					<ProductMenu
@@ -53,7 +54,7 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 						pathname={props.pathname}
 						current={s().id}
 						name={s().name}
-						logo={images[s().logo]}
+						logo={appIcon()}
 						label={t().nav.products}
 						allProjectsLabel={t().nav.allProjects}
 						projectsHref={s().paths.projects}

@@ -269,6 +269,8 @@ body {
 .product-trigger .logo {
 	width: 1.75rem;
 	height: 1.75rem;
+	border-radius: 0.375rem;
+	object-fit: contain;
 }
 .brand-desktop {
 	display: none;
