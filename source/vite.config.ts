@@ -29,6 +29,12 @@ export default defineConfig(async ({ command }) => {
 				allow: ['..'],
 			},
 		},
+		preview: {
+			// Bind and expose the IPv4 loopback address so TanStack Start's prerenderer
+			// fetches 127.0.0.1 directly instead of resolving dual-stack localhost, whose
+			// 250ms Happy Eyeballs timeout fails on ::1 when a slow page blocks the event loop.
+			host: '127.0.0.1',
+		},
 		optimizeDeps: {
 			exclude: ['@ui-sdk/core'],
 		},
