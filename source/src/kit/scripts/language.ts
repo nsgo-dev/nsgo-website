@@ -1,5 +1,6 @@
-// Which of the site's languages a reader's browser asks for. Self-contained,
-// as Head.astro inlines its source to run before the page shows.
+// Which of the site's languages a reader asks for. pickLanguage is
+// self-contained, as the root route inlines its source to run before the page
+// shows.
 
 export interface LanguageChoice {
 	/** The language's code, as in paths. */
@@ -29,4 +30,15 @@ export function pickLanguage(preferred: readonly string[], langs: LanguageChoice
 		if (same) return same.code;
 	}
 	return langs[0].code;
+}
+
+/**
+ * The language selector's value on a page in `lang`: the reader's choice while
+ * it leads to that page, else the page's own language, so the selector never
+ * shows a language the page is not in and choosing it again still switches.
+ * `auto` is what the browser asks for, unknown until the page runs.
+ */
+export function shownLanguage(choice: string, auto: string | undefined, lang: string): string {
+	const want = choice === 'auto' ? auto : choice;
+	return want === undefined || want === lang ? choice : lang;
 }

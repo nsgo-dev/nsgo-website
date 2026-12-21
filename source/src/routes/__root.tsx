@@ -30,8 +30,10 @@ function buildBootScript(is404: boolean): string {
 
 		const choice = localStorage.getItem('site-language') || 'auto';
 		root.dataset.languageChoice = choice;
-		if (choice !== 'auto' || notFound || siteLangs.length < 2) return;
-		const want = pick(navigator.languages || [navigator.language], siteLangs);
+		if (notFound || siteLangs.length < 2) return;
+		const want = siteLangs.some((l) => l.code === choice)
+			? choice
+			: pick(navigator.languages || [navigator.language], siteLangs);
 		const path = location.pathname.slice(siteBase.length).replace(/^\//, '');
 		const segment = path.split('/')[0];
 		const have = siteLangs.find((l, i) => i > 0 && l.code === segment)?.code ?? siteLangs[0].code;

@@ -5,7 +5,7 @@ import type { JSX } from '@solidjs/web';
 import { createContext, createSignal, onSettled, useContext, type Accessor } from 'solid-js';
 import { useRouter } from '@tanstack/solid-router';
 import { locales, type Lang } from '../../locales';
-import { pickLanguage } from '../../scripts/language';
+import { pickLanguage, shownLanguage } from '../../scripts/language';
 import { langs, pathIn, productOfPath, sites } from '../../site';
 
 export type ThemeChoice = 'auto' | 'light' | 'dark';
@@ -13,7 +13,8 @@ export type ThemeChoice = 'auto' | 'light' | 'dark';
 export interface ShellContextValue {
 	themeChoice: Accessor<ThemeChoice>;
 	setThemeChoice: (choice: ThemeChoice) => void;
-	languageChoice: Accessor<string>;
+	/** The language selector's value on a page in `lang`. */
+	shownLanguage: (lang: Lang) => string;
 	chooseLanguage: (choice: string, currentLang: Lang, currentPathname: string, is404: boolean) => void;
 	menuOpen: Accessor<boolean>;
 	setMenuOpen: (open: boolean) => void;
@@ -32,6 +33,7 @@ export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
 	const router = useRouter();
 	const [themeChoice, setThemeChoiceSignal] = createSignal<ThemeChoice>('auto');
 	const [languageChoice, setLanguageChoiceSignal] = createSignal<string>('auto');
+	const [autoLanguage, setAutoLanguage] = createSignal<string>();
 	const [menuOpen, setMenuOpen] = createSignal(false);
 	const [scrolled, setScrolled] = createSignal(false);
 
@@ -52,6 +54,12 @@ export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
 		applyTheme(choice);
 	};
 
+	const browserLanguage = () =>
+		pickLanguage(
+			navigator.languages || [navigator.language],
+			langs.map((code) => ({ code, tag: locales[code].tag })),
+		);
+
 	const chooseLanguage = (choice: string, currentLang: Lang, currentPathname: string, is404: boolean) => {
 		try {
 			localStorage.setItem('site-language', choice);
@@ -61,8 +69,7 @@ export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
 		document.documentElement.dataset.languageChoice = choice;
 		setLanguageChoiceSignal(choice);
 
-		const choices = langs.map((code) => ({ code, tag: locales[code].tag }));
-		const want = (choice === 'auto' ? pickLanguage(navigator.languages || [navigator.language], choices) : choice) as Lang;
+		const want = (choice === 'auto' ? browserLanguage() : choice) as Lang;
 		if (want !== currentLang) {
 			const dest = is404 ? sites[productOfPath(currentPathname)][want].paths.home : pathIn(currentPathname, want);
 			setMenuOpen(false);
@@ -78,6 +85,7 @@ export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
 		const storedLang = localStorage.getItem('site-language') || 'auto';
 		document.documentElement.dataset.languageChoice = storedLang;
 		setLanguageChoiceSignal(storedLang);
+		setAutoLanguage(browserLanguage());
 
 		const system = matchMedia('(prefers-color-scheme: light)');
 		const onSystemChange = () => {
@@ -156,7 +164,7 @@ export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
 			value={{
 				themeChoice,
 				setThemeChoice,
-				languageChoice,
+				shownLanguage: (lang) => shownLanguage(languageChoice(), autoLanguage(), lang),
 				chooseLanguage,
 				menuOpen,
 				setMenuOpen,
