@@ -33,7 +33,7 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 	const primaryLinks = createMemo(() => s().nav.flatMap((n) => (n.links ? [] : [n])));
 	const navGroups = createMemo(() => s().nav.flatMap((n) => (n.links ? [n] : [])));
 	const langItems = createMemo(() => languageChoices(t()));
-	const activeLangChoice = createMemo(() => langItems().find((i) => i.value === shell.languageChoice()) ?? langItems()[0]);
+	const activeLangChoice = createMemo(() => langItems().find((i) => i.value === shell.shownLanguage(props.lang)) ?? langItems()[0]);
 
 	const starLabel = createMemo(() => starsIn(s().repo, props.lang));
 
@@ -158,7 +158,7 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 											name="language"
 											label={t().language.name}
 											items={langItems()}
-											value={shell.languageChoice()}
+											value={shell.shownLanguage(props.lang)}
 											onSelect={(val) => {
 												setLangOpen(false);
 												shell.chooseLanguage(val, props.lang, props.pathname, Boolean(props.is404));

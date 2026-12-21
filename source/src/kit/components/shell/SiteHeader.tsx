@@ -109,7 +109,7 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 							name="language"
 							label={t().language.name}
 							items={languages()}
-							value={shell.languageChoice()}
+							value={shell.shownLanguage(props.lang)}
 							onSelect={(val) => shell.chooseLanguage(val, props.lang, props.pathname, Boolean(props.is404))}
 							class="hide-sm"
 							icon={<KIcon name="languages" size={17} color={colors.languages} />}
