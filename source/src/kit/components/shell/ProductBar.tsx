@@ -1,5 +1,6 @@
 // The desktop top bar showing the site's primary products side by side, plus
-// a link to the dedicated /projects/ directory page. Scrolls away with the page
+// the community's Awesome list and a link to the dedicated /projects/
+// directory page. Scrolls away with the page
 // while the main header sticks; below 50rem it hides and ProductMenu takes over.
 import type { JSX } from '@solidjs/web';
 import { createMemo, For, Show } from 'solid-js';
@@ -9,6 +10,7 @@ import type { Lang } from '../../locales';
 import { resolveProductMenu, shortProductName, type ProductMenuEntry, type Resolved } from '../../resolve';
 import { hasMultipleProducts, isCurrent, options, pathInProduct, rootProduct, sites, useSite } from '../../site';
 import { SiteLink } from '../Link';
+import LinkIcon, { placeLink } from './LinkIcon';
 import { productAppIcon } from './product-icon';
 
 export interface ProductBarProps {
@@ -20,6 +22,7 @@ export function ProductBar(props: ProductBarProps): JSX.Element {
 	const s = useSite(() => props.lang);
 	const rootName = createMemo(() => sites[rootProduct][props.lang].name);
 	const menu = createMemo(() => resolveProductMenu(options, props.lang));
+	const awesome = createMemo(() => placeLink(s().community, 'awesome-nsgo'));
 	const onProjectsPage = createMemo(() => {
 		const href = s().paths.projects;
 		return Boolean(href && isCurrent(href, props.pathname, props.lang));
@@ -71,17 +74,33 @@ export function ProductBar(props: ProductBarProps): JSX.Element {
 							)}
 						</For>
 					</div>
-					<Show when={s().paths.projects}>
-						{(href) => (
-							<SiteLink
-								class="product-bar-all"
-								href={href()}
-								aria-current={onProjectsPage() ? 'page' : undefined}
-							>
-								<span>{s().t.nav.allProjects}</span>
-							</SiteLink>
-						)}
-					</Show>
+					<div class="product-bar-end">
+						<Show when={awesome()}>
+							{(link) => (
+								<SiteLink
+									class="product-bar-item product-bar-place"
+									href={link().href}
+									external
+									title={link().note ? `${link().label} — ${link().note}` : link().label}
+								>
+									<LinkIcon link={link()} />
+									<span>{link().label}</span>
+									<KitIcon name="external" size="0.6875rem" class="external" />
+								</SiteLink>
+							)}
+						</Show>
+						<Show when={s().paths.projects}>
+							{(href) => (
+								<SiteLink
+									class="product-bar-all"
+									href={href()}
+									aria-current={onProjectsPage() ? 'page' : undefined}
+								>
+									<span>{s().t.nav.allProjects}</span>
+								</SiteLink>
+							)}
+						</Show>
+					</div>
 				</div>
 			</nav>
 		</Show>

@@ -8,6 +8,7 @@ import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import { colors, languageChoices, themeChoices } from './choices';
 import HeaderMenu from './HeaderMenu';
+import { placeLink, TelegramPlane } from './LinkIcon';
 import NavMenu from './NavMenu';
 import { productAppIcon } from './product-icon';
 import ProductMenu from './ProductMenu';
@@ -31,6 +32,7 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 
 	const starLabel = createMemo(() => starsIn(s().repo, props.lang));
 	const appIcon = createMemo(() => productAppIcon(s()));
+	const telegram = createMemo(() => placeLink(s().community, 'telegram'));
 
 	return (
 		<header class="site-header" data-scrolled={shell.scrolled() ? '' : undefined}>
@@ -136,6 +138,19 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 							</span>
 						}
 					/>
+					<Show when={telegram()}>
+						{(link) => (
+							<SiteLink
+								class="icon-button place-button hide-sm"
+								href={link().href}
+								external
+								aria-label={link().label}
+								title={link().note ? `${link().label} · ${link().note}` : link().label}
+							>
+								<TelegramPlane size="1.0625rem" />
+							</SiteLink>
+						)}
+					</Show>
 					<Show when={s().accounts.length > 0}>
 						<NavMenu label="X" links={s().accounts} icon="x.com" class="x-menu hide-sm" />
 					</Show>

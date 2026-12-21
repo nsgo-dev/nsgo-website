@@ -12,7 +12,7 @@ import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import ChoiceGroup from './ChoiceGroup';
 import { colors, languageChoices, themeChoices } from './choices';
-import LinkIcon from './LinkIcon';
+import LinkIcon, { placeLink, TelegramPlane } from './LinkIcon';
 import { useShell, type ThemeChoice } from './ThemeLangContext';
 
 export interface MenuPaneProps {
@@ -176,6 +176,15 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 								<span class={{ stars: Boolean(starLabel()) }}>{starLabel() ?? 'GitHub'}</span>
 								<KitIcon name="external" size="0.7rem" class="external" />
 							</SiteLink>
+							<Show when={placeLink(s().community, 'telegram')}>
+								{(link) => (
+									<SiteLink class="menu-social-pill" href={link().href} external onClick={close}>
+										<TelegramPlane size="0.95rem" />
+										<span>{link().label}</span>
+										<KitIcon name="external" size="0.7rem" class="external" />
+									</SiteLink>
+								)}
+							</Show>
 							<For each={s().accounts}>
 								{(account) => (
 									<SiteLink class="menu-social-pill" href={account.href} external onClick={close}>

@@ -3,7 +3,7 @@ import type { JSX } from '@solidjs/web';
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import type { CommunityPostData } from 'virtual:nsgo-website/content';
 import type { WithPageHtml } from '../kit/page-html';
-import { LinkIcon, Page, SiteLink } from '../kit/components';
+import { inHeader, LinkIcon, Page, SiteLink } from '../kit/components';
 import { KitIcon } from '../kit/icons';
 import { base, useSite } from '../kit/site';
 import { DATE_LOCALES, type SiteLang } from '../locales';
@@ -20,7 +20,7 @@ export function CommunityPostView(props: { lang: SiteLang; post: WithPageHtml<Co
   const editHref = createMemo(() => `${REPO}/edit/main/${props.post.repoPath}`);
   const listHref = createMemo(() => communityHref(props.lang, undefined, `${base}/`));
   const rssHref = createMemo(() => communityRssHref(props.lang, `${base}/`));
-  const externalLinks = createMemo(() => s().community.filter((item) => item.external));
+  const externalLinks = createMemo(() => s().community.filter((item) => item.external && !inHeader(item)));
   const video = createMemo(() => (props.post.video ? parseCommunityVideo(props.post.video) : undefined));
   const formattedDate = createMemo(() =>
     new Date(props.post.date).toLocaleDateString(DATE_LOCALES[props.lang], {

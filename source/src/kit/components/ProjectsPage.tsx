@@ -1,8 +1,8 @@
 // The site's dedicated Projects directory (/projects/): one unified, searchable
 // grid of every configured product, linked site and public repository under the
 // site's GitHub organization, tagged and filtered by the site's projectTags
-// (plus untagged repositories). Each card leads to its project's home page, or
-// to its repository when it has none.
+// (plus untagged repositories), most starred first. Each card leads to its
+// project's home page, or to its repository when it has none.
 import type { JSX } from '@solidjs/web';
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { images } from 'virtual:nsgo-website/assets';
@@ -10,11 +10,10 @@ import type { Lang } from '../config';
 import { KitIcon } from '../icons';
 import { locales } from '../locales';
 import { languageColor } from '../language-colors';
-import { localize, normalizeProjectTags, resolveProjectTags, resolveRepoTags, type ResolvedTheme } from '../resolve';
-import { base, first, options, orgRepos, siteOrg, sites, siteUrl, starsIn, useSite } from '../site';
+import { localize, normalizeProjectTags, resolveProjectTags, resolveRepoTags } from '../resolve';
+import { base, first, options, orgRepos, siteOrg, sites, siteUrl, starCount, starsIn, useSite } from '../site';
 import { SiteLink } from './Link';
 import Page from './Page';
-import { paletteVars } from './palette';
 import { productAppIcon } from './shell/product-icon';
 
 /** The filter of repositories without any configured tag. */
@@ -25,10 +24,11 @@ interface UnifiedProject {
 	/** Tag ids from projectTags assigned to this project (empty for untagged repositories). */
 	tags: string[];
 	name: string;
-	/** The repository's owner on GitHub, written above the name. */
+	/** The repository's owner on GitHub, written above the name when it is not the site's organization. */
 	owner?: string;
 	icon?: string;
 	description?: string;
+	stars?: number;
 	starsLabel?: string;
 	language?: string;
 	/** Where the card leads: the project's home page, or else its repository. */
@@ -36,8 +36,6 @@ interface UnifiedProject {
 	external: boolean;
 	/** The address the card leads to, as its corner shows it, or undefined for its repository. */
 	place?: string;
-	/** A product's palette, for a product of the site. */
-	palette?: ResolvedTheme;
 	searchText: string;
 }
 
@@ -72,6 +70,7 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 
 	const [query, setQuery] = createSignal('');
 	const [selectedTag, setSelectedTag] = createSignal('');
+	const shownOwner = (o?: string) => (o && o.toLowerCase() !== siteOrg?.owner.toLowerCase() ? o : undefined);
 
 	const formatNumber = (n: number) => new Intl.NumberFormat(locales[props.lang].tag, { notation: 'compact' }).format(n);
 
@@ -90,11 +89,11 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 				owner: ownerOf(item.repo),
 				icon: productAppIcon(item),
 				description: item.tagline,
+				stars: starCount(item.repo),
 				starsLabel: starsIn(item.repo, props.lang),
 				href: item.paths.home,
 				external: false,
 				place: placeOf(`${siteHost}${item.paths.home.slice(base.length)}`),
-				palette: item.theme,
 				searchText: `${item.name} ${item.id} ${item.tagline ?? ''} ${tagTerms(tags)}`.toLowerCase(),
 			};
 		};
@@ -111,6 +110,7 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 					owner: ownerOf(p.repo),
 					icon: images[p.logo],
 					description: p.tagline,
+					stars: p.repo ? starCount(p.repo) : undefined,
 					starsLabel: p.repo ? starsIn(p.repo, props.lang) : undefined,
 					href: p.href,
 					external: true,
@@ -129,6 +129,7 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 				name: repo.name,
 				owner: ownerOf(repo.url),
 				description: repo.description,
+				stars: repo.stars,
 				starsLabel: repo.stars > 0 ? formatNumber(repo.stars) : undefined,
 				language: repo.language,
 				href: repo.homepage ?? repo.url,
@@ -156,28 +157,22 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 	const visibleProjects = createMemo(() => {
 		const q = query().trim().toLowerCase();
 		const tag = selectedTag();
-		return allProjects().filter((p) => {
+		const matching = allProjects().filter((p) => {
 			const matchesTag = !tag || (tag === OTHERS ? p.tags.length === 0 : p.tags.includes(tag));
 			return matchesTag && (!q || p.searchText.includes(q));
 		});
+		return matching.toSorted((a, b) => (b.stars ?? 0) - (a.stars ?? 0));
 	});
 
-	// A card in the manner of a repository's social preview on GitHub: owner and
-	// name, the project's icon, its description, and its stars and language.
+	// A card in the manner of a repository's social preview on GitHub: the
+	// project's icon beside its owner and name, its description, and its stars
+	// and language.
 	const renderItem = (item: UnifiedProject) => {
 		const color = languageColor(item.language);
 		return (
-			<article
-				class={{ 'project-card': true, 'project-card--product': Boolean(item.palette) }}
-				data-palette={item.palette?.palette}
-				style={{ ...paletteVars(item.palette?.customPalette), ...(color ? { '--language-color': color } : {}) }}
-			>
+			<article class="project-card" style={color ? { '--language-color': color } : undefined}>
 				<SiteLink class="project-card__link" href={item.href} external={item.external}>
 					<div class="project-card__head">
-						<div class="project-card__title">
-							<Show when={item.owner}>{(o) => <span class="project-card__owner">{o()}/</span>}</Show>
-							<span class="project-card__name">{item.name}</span>
-						</div>
 						<Show
 							when={item.icon}
 							fallback={
@@ -192,6 +187,10 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 						>
 							{(src) => <img class="project-card__avatar" src={src()} alt="" width={44} height={44} loading="lazy" />}
 						</Show>
+						<div class="project-card__title">
+							<Show when={shownOwner(item.owner)}>{(o) => <span class="project-card__owner">{o()}/</span>}</Show>
+							<span class="project-card__name">{item.name}</span>
+						</div>
 					</div>
 					<Show when={item.description}>{(desc) => <p class="project-card__desc">{desc()}</p>}</Show>
 					<div class="project-card__meta">

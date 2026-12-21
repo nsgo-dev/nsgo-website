@@ -35,9 +35,14 @@ export const sites = Object.fromEntries(
 	products.map((p) => [p.id, Object.fromEntries(langs.map((l) => [l, resolveProduct(options, p, l, base)])) as Record<Lang, Resolved>]),
 ) as Record<string, Record<Lang, Resolved>>;
 
+/** A repository's stars, or undefined when GitHub did not tell them. */
+export function starCount(repo: string): number | undefined {
+	return stars[repo.replace(/\/$/, '')];
+}
+
 /** A repository's stars as a language writes them, such as 1K, or undefined when GitHub did not tell them. */
 export function starsIn(repo: string, lang: Lang): string | undefined {
-	const count = stars[repo.replace(/\/$/, '')];
+	const count = starCount(repo);
 	return count === undefined ? undefined : new Intl.NumberFormat(locales[lang].tag, { notation: 'compact' }).format(count);
 }
 

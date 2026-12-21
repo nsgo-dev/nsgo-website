@@ -3,13 +3,11 @@
    each product its own visual atmosphere over one shared layout frame. */
 
 /* ==========================================================================
-   1. Palettes (scoped to .shell so home, docs and product pages harmonize,
-      and to the Projects page's cards, each in its product's colors)
+   1. Palettes (scoped to .shell so home, docs and product pages harmonize)
    ========================================================================== */
 
 /* Arcade: electric teal-emerald paired with amethyst violet */
-.shell[data-palette='arcade'],
-.project-card[data-palette='arcade'] {
+.shell[data-palette='arcade'] {
 	--band: #080b11;
 	--surface: #111520;
 	--surface-2: #191f2e;
@@ -30,8 +28,7 @@
 	--sl-color-accent: #2dd4bf;
 	--sl-color-accent-high: #99f6e4;
 }
-:root[data-theme='light'] .shell[data-palette='arcade'],
-:root[data-theme='light'] .project-card[data-palette='arcade'] {
+:root[data-theme='light'] .shell[data-palette='arcade'] {
 	--band: #f3f7f8;
 	--surface: #f2f6f7;
 	--surface-2: #e5edf0;
@@ -54,8 +51,7 @@
 }
 
 /* Indigo: modern studio indigo-violet paired with electric cyan */
-.shell[data-palette='indigo'],
-.project-card[data-palette='indigo'] {
+.shell[data-palette='indigo'] {
 	--band: #090a10;
 	--surface: #12141f;
 	--surface-2: #1b1e2e;
@@ -76,8 +72,7 @@
 	--sl-color-accent: #818cf8;
 	--sl-color-accent-high: #c7d2fe;
 }
-:root[data-theme='light'] .shell[data-palette='indigo'],
-:root[data-theme='light'] .project-card[data-palette='indigo'] {
+:root[data-theme='light'] .shell[data-palette='indigo'] {
 	--band: #f5f6fb;
 	--surface: #f4f5fa;
 	--surface-2: #e8eaf5;
@@ -100,8 +95,7 @@
 }
 
 /* Cinema: widescreen coral-vermilion paired with warm amber gold */
-.shell[data-palette='cinema'],
-.project-card[data-palette='cinema'] {
+.shell[data-palette='cinema'] {
 	--bg: #050405;
 	--band: #0d0a0b;
 	--surface: #171315;
@@ -123,8 +117,7 @@
 	--sl-color-accent: #ff6b4a;
 	--sl-color-accent-high: #fecdc2;
 }
-:root[data-theme='light'] .shell[data-palette='cinema'],
-:root[data-theme='light'] .project-card[data-palette='cinema'] {
+:root[data-theme='light'] .shell[data-palette='cinema'] {
 	--bg: #ffffff;
 	--band: #faf6f4;
 	--surface: #f9f5f3;
@@ -148,8 +141,7 @@
 }
 
 /* Editorial: warm tangerine-terracotta on obsidian ink / archival paper */
-.shell[data-palette='editorial'],
-.project-card[data-palette='editorial'] {
+.shell[data-palette='editorial'] {
 	--bg: #070605;
 	--band: #0f0d0a;
 	--surface: #181512;
@@ -171,8 +163,7 @@
 	--sl-color-accent: #fb923c;
 	--sl-color-accent-high: #fed7aa;
 }
-:root[data-theme='light'] .shell[data-palette='editorial'],
-:root[data-theme='light'] .project-card[data-palette='editorial'] {
+:root[data-theme='light'] .shell[data-palette='editorial'] {
 	--bg: #fffdfb;
 	--band: #f7f2eb;
 	--surface: #f7f2eb;
@@ -196,8 +187,7 @@
 }
 
 /* Custom: derives full palette automatically from --theme-accent-dark / -light */
-.shell[data-palette='custom'],
-.project-card[data-palette='custom'] {
+.shell[data-palette='custom'] {
 	--accent: var(--theme-accent-dark, #2997ff);
 	--accent-strong: color-mix(in srgb, var(--accent) 76%, #ffffff);
 	--accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
@@ -212,8 +202,7 @@
 	--sl-color-accent-low: color-mix(in srgb, var(--accent) 22%, #000000);
 	--sl-color-accent-high: color-mix(in srgb, var(--accent) 65%, #ffffff);
 }
-:root[data-theme='light'] .shell[data-palette='custom'],
-:root[data-theme='light'] .project-card[data-palette='custom'] {
+:root[data-theme='light'] .shell[data-palette='custom'] {
 	--accent: var(--theme-accent-light, #0071e3);
 	--accent-strong: color-mix(in srgb, var(--accent) 82%, #000000);
 	--accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
