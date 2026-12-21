@@ -5,7 +5,7 @@ import type { JSX } from '@solidjs/web';
 import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/solid/segmented-control';
 import type { CommunityPostSummary } from 'virtual:nsgo-website/content';
-import { LinkIcon, Page, SiteLink } from '../kit/components';
+import { inHeader, LinkIcon, Page, SiteLink } from '../kit/components';
 import { KitIcon } from '../kit/icons';
 import { base, useSite } from '../kit/site';
 import { DATE_LOCALES, type SiteLang } from '../locales';
@@ -28,7 +28,7 @@ export function CommunityList(props: { lang: SiteLang; posts: CommunityPostSumma
   const copy = createMemo(() => communityCopies[props.lang]);
   const [category, setCategory] = createSignal<FilterValue>('all');
 
-  const externalLinks = createMemo(() => s().community.filter((item) => item.external));
+  const externalLinks = createMemo(() => s().community.filter((item) => item.external && !inHeader(item)));
 
   const counts = createMemo(() => {
     const res: Record<FilterValue, number> = { all: props.posts.length, article: 0, update: 0, release: 0 };

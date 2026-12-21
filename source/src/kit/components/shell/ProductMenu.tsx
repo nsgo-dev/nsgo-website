@@ -11,8 +11,9 @@ import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
 import { resolveProductMenu, type ProductMenuEntry, type Resolved } from '../../resolve';
-import { options, pathInProduct, sites, starsIn } from '../../site';
+import { options, pathInProduct, sites, starsIn, useSite } from '../../site';
 import { SiteLink } from '../Link';
+import LinkIcon, { placeLink } from './LinkIcon';
 import { productAppIcon } from './product-icon';
 
 export interface ProductMenuProps {
@@ -33,6 +34,8 @@ export interface ProductMenuProps {
 export function ProductMenu(props: ProductMenuProps): JSX.Element {
 	const [open, setOpen] = createSignal(false);
 	const menu = createMemo(() => resolveProductMenu(options, props.lang));
+	const s = useSite(() => props.lang);
+	const awesome = createMemo(() => placeLink(s().community, 'awesome-nsgo'));
 	const close = () => {
 		setOpen(false);
 		props.onNavigate?.();
@@ -113,14 +116,25 @@ export function ProductMenu(props: ProductMenuProps): JSX.Element {
 							</div>
 						)}
 					</For>
-					<Show when={props.projectsHref}>
-						{(href) => (
-							<div class="product-list-footer">
-								<SiteLink class="product-list-all" href={href()} onClick={close}>
-									<span>{props.allProjectsLabel}</span>
-								</SiteLink>
-							</div>
-						)}
+					<Show when={awesome() || props.projectsHref}>
+						<div class="product-list-footer">
+							<Show when={awesome()}>
+								{(link) => (
+									<SiteLink class="product-list-all product-list-place" href={link().href} external onClick={close}>
+										<LinkIcon link={link()} />
+										<span>{link().label}</span>
+										<KitIcon name="external" size="0.6875rem" class="external" />
+									</SiteLink>
+								)}
+							</Show>
+							<Show when={props.projectsHref}>
+								{(href) => (
+									<SiteLink class="product-list-all" href={href()} onClick={close}>
+										<span>{props.allProjectsLabel}</span>
+									</SiteLink>
+								)}
+							</Show>
+						</div>
 					</Show>
 				</PopoverContent>
 			</Popover>
