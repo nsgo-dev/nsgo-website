@@ -188,7 +188,7 @@ export interface DocsOptions {
 	groups?: Record<string, Text>;
 }
 
-/** The footer's words; its links are the same for every product: the docs, GitHub, feedback and the sponsors. */
+/** The footer's words; its links are the same for every product: the docs, GitHub, feedback, the site's privacy notice and the sponsors. */
 export interface FooterOptions {
 	/** Defaults to © the year and the project's name. */
 	copyright?: Text;
@@ -245,7 +245,7 @@ export interface SponsorsOptions {
 
 /** Words of the site's frame, to change from the package's own. */
 export interface Strings {
-	nav?: Partial<Record<'label' | 'menu' | 'products' | 'home' | 'docs' | 'benchmarks' | 'github' | 'community' | 'feedback' | 'sponsors', string>>;
+	nav?: Partial<Record<'label' | 'menu' | 'products' | 'home' | 'docs' | 'benchmarks' | 'github' | 'community' | 'feedback' | 'privacy' | 'sponsors', string>>;
 	theme?: Partial<Record<'name' | 'light' | 'dark' | 'auto', string>>;
 	language?: Partial<Record<'name' | 'auto', string>>;
 	start?: string;
@@ -388,6 +388,8 @@ export interface SiteOptions {
 	community?: Link[] | false;
 	/** Social accounts shown in the header of every product. */
 	accounts?: Link[];
+	/** The site's privacy notice, linked from every product's footer; without one there is no link. */
+	privacy?: string;
 }
 
 /** The settings, typed; for a site.config.ts that vite.config.ts imports. */

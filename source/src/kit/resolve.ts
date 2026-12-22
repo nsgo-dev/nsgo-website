@@ -295,6 +295,7 @@ export function resolveProduct(site: SiteOptions, options: ProductOptions, lang:
 			...docsLink,
 			link({ label: 'GitHub', href: repo }),
 			...(feedback ? [link({ label: t.nav.feedback, href: feedback })] : []),
+			...(site.privacy ? [link({ label: t.nav.privacy, href: site.privacy })] : []),
 		],
 		/** At the end of the row, with its heart. */
 		sponsors: sponsorsLink,
