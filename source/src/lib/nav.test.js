@@ -52,10 +52,10 @@ describe.each(site.products.map((p) => [p.id, p]))('the frame of %s', (_, produc
 		for (const account of s.accounts) expect(images).toContain(account.avatar);
 	});
 
-	test('the footer links the docs, GitHub, feedback and sponsors', () => {
-		expect([...s.footer.links, s.footer.sponsors].map(kind)).toEqual([s.paths.docs, s.repo, `${s.repo}/issues/new/choose`, '/zh/sponsors/']);
+	test('the footer links the docs, GitHub, feedback, the privacy notice and sponsors', () => {
+		expect([...s.footer.links, s.footer.sponsors].map(kind)).toEqual([s.paths.docs, s.repo, `${s.repo}/issues/new/choose`, site.privacy, '/zh/sponsors/']);
 		const withoutFeedback = at({ ...product, feedback: false }, 'zh');
-		expect([...withoutFeedback.footer.links, withoutFeedback.footer.sponsors].map(kind)).toEqual([s.paths.docs, s.repo, '/zh/sponsors/']);
+		expect([...withoutFeedback.footer.links, withoutFeedback.footer.sponsors].map(kind)).toEqual([s.paths.docs, s.repo, site.privacy, '/zh/sponsors/']);
 	});
 
 	test('only NSGo closes with the card to start building with NSGo', () => {
