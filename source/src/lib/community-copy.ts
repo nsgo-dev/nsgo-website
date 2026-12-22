@@ -39,8 +39,8 @@ export const LANG_LABELS: Record<SiteLang, string> = {
 
 export const communityCopies: Record<SiteLang, CommunityCopy> = {
   en: {
-    title: 'Community',
-    heading: 'Community',
+    title: 'Updates',
+    heading: 'Updates',
     lead: 'Articles, project updates and release notes from the NSGo community.',
     description: 'Community articles, engineering updates and release notes for NSGo.',
     navLabel: 'Community posts',
@@ -57,8 +57,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: 'Older',
   },
   zh: {
-    title: '社区',
-    heading: '社区',
+    title: '动态',
+    heading: '动态',
     lead: '来自 NSGo 社区的技术文章、项目动向与版本发布日志。',
     description: 'NSGo 社区文章、工程进展与版本发布日志。',
     navLabel: '社区文章与动态',
@@ -75,8 +75,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: '较早',
   },
   'zh-tw': {
-    title: '社群',
-    heading: '社群',
+    title: '動態',
+    heading: '動態',
     lead: '來自 NSGo 社群的技術文章、專案動向與版本發佈日誌。',
     description: 'NSGo 社群文章、工程進展與版本發佈日誌。',
     navLabel: '社群文章與動態',
@@ -93,8 +93,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: '較早',
   },
   ja: {
-    title: 'コミュニティ',
-    heading: 'コミュニティ',
+    title: '最新情報',
+    heading: '最新情報',
     lead: 'NSGo コミュニティの記事、プロジェクトの最新動向、リリースノート。',
     description: 'NSGo コミュニティの記事、開発アップデート、リリースノート。',
     navLabel: 'コミュニティ記事',
@@ -111,8 +111,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: '過去の記事',
   },
   ko: {
-    title: '커뮤니티',
-    heading: '커뮤니티',
+    title: '소식',
+    heading: '소식',
     lead: 'NSGo 커뮤니티의 아티클, 프로젝트 소식 및 릴리스 노트.',
     description: 'NSGo 커뮤니티 아티클, 개발 소식 및 릴리스 노트.',
     navLabel: '커뮤니티 포스트',
@@ -129,8 +129,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: '이전 글',
   },
   es: {
-    title: 'Comunidad',
-    heading: 'Comunidad',
+    title: 'Novedades',
+    heading: 'Novedades',
     lead: 'Artículos, novedades del proyecto y notas de versión de la comunidad NSGo.',
     description: 'Artículos, actualizaciones y notas de versión de la comunidad NSGo.',
     navLabel: 'Publicaciones',
@@ -147,8 +147,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: 'Anterior',
   },
   fr: {
-    title: 'Communauté',
-    heading: 'Communauté',
+    title: 'Actualités',
+    heading: 'Actualités',
     lead: 'Articles, actualités du projet et notes de version de la communauté NSGo.',
     description: 'Articles, actualités et notes de version de la communauté NSGo.',
     navLabel: 'Publications',
@@ -165,8 +165,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: 'Plus ancien',
   },
   de: {
-    title: 'Community',
-    heading: 'Community',
+    title: 'Aktuelles',
+    heading: 'Aktuelles',
     lead: 'Artikel, Projekt-Updates und Release Notes aus der NSGo-Community.',
     description: 'Artikel, Neuigkeiten und Release Notes der NSGo-Community.',
     navLabel: 'Beiträge',
@@ -183,8 +183,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: 'Älter',
   },
   pt: {
-    title: 'Comunidade',
-    heading: 'Comunidade',
+    title: 'Novidades',
+    heading: 'Novidades',
     lead: 'Artigos, novidades do projeto e notas de versão da comunidade NSGo.',
     description: 'Artigos, atualizações e notas de versão da comunidade NSGo.',
     navLabel: 'Publicações',
@@ -201,8 +201,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: 'Mais antigo',
   },
   ru: {
-    title: 'Сообщество',
-    heading: 'Сообщество',
+    title: 'Новости',
+    heading: 'Новости',
     lead: 'Статьи, новости проекта и заметки о релизах сообщества NSGo.',
     description: 'Статьи, обновления и заметки о релизах сообщества NSGo.',
     navLabel: 'Публикации',
@@ -219,8 +219,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: 'Старее',
   },
   it: {
-    title: 'Community',
-    heading: 'Community',
+    title: 'Novità',
+    heading: 'Novità',
     lead: 'Articoli, aggiornamenti del progetto e note di rilascio della community NSGo.',
     description: 'Articoli, novità e note di rilascio della community NSGo.',
     navLabel: 'Articoli e novità',
@@ -237,8 +237,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: 'Precedente',
   },
   vi: {
-    title: 'Cộng đồng',
-    heading: 'Cộng đồng',
+    title: 'Tin tức',
+    heading: 'Tin tức',
     lead: 'Bài viết, tin tức dự án và ghi chú phát hành từ cộng đồng NSGo.',
     description: 'Bài viết, cập nhật kỹ thuật và ghi chú phát hành từ cộng đồng NSGo.',
     navLabel: 'Bài viết cộng đồng',
@@ -255,8 +255,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: 'Cũ hơn',
   },
   id: {
-    title: 'Komunitas',
-    heading: 'Komunitas',
+    title: 'Pembaruan',
+    heading: 'Pembaruan',
     lead: 'Artikel, pembaruan proyek, dan catatan rilis dari komunitas NSGo.',
     description: 'Artikel komunitas, pembaruan teknis, dan catatan rilis NSGo.',
     navLabel: 'Tulisan komunitas',
@@ -273,8 +273,8 @@ export const communityCopies: Record<SiteLang, CommunityCopy> = {
     older: 'Lebih lama',
   },
   tr: {
-    title: 'Topluluk',
-    heading: 'Topluluk',
+    title: 'Güncellemeler',
+    heading: 'Güncellemeler',
     lead: 'NSGo topluluğundan makaleler, proje gelişmeleri ve sürüm notları.',
     description: 'NSGo topluluk makaleleri, mühendislik güncellemeleri ve sürüm notları.',
     navLabel: 'Topluluk yazıları',
