@@ -7,6 +7,7 @@ import { locales } from '../kit/locales';
 import { pickLanguage } from '../kit/scripts/language';
 import { base, langOfPath, langs, products } from '../kit/site';
 import { buildTagScript, umamiScript } from '../lib/analytics';
+import { buildPostHogScript } from '../lib/posthog';
 import appCss from '../styles/app.css?url';
 
 function buildBootScript(is404: boolean): string {
@@ -45,6 +46,7 @@ function buildBootScript(is404: boolean): string {
 	return `(${start.toString()})(${JSON.stringify(base)}, ${is404}, ${JSON.stringify(choices)}, ${pickLanguage.toString()});`;
 }
 
+const postHogScript = buildPostHogScript();
 const tagScript = buildTagScript(base, langs, products.map((p) => p.id));
 
 export const Route = createRootRoute({
@@ -78,6 +80,7 @@ function RootDocument(props: { children?: JSX.Element }): JSX.Element {
 				<script innerHTML={bootScript()} />
 				<script innerHTML={tagScript} />
 				<script defer {...umamiScript} />
+				<script innerHTML={postHogScript} />
 			</head>
 			<body>
 				<ShellProvider>
