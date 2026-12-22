@@ -14,6 +14,7 @@ import {
 } from '../kit/resolve';
 import { filterOrgRepos } from '../kit/org-repos';
 import { locales } from '../kit/locales';
+import { communityCopies } from './community-copy';
 import { SITE_LANGS } from '../locales';
 
 const at = (product, lang) => resolveProduct(site, product, lang, '/');
@@ -40,7 +41,16 @@ describe.each(site.products.map((p) => [p.id, p]))('the frame of %s', (_, produc
 		];
 		expect(s.community.map(({ label, note, href }) => ({ label, note, href }))).toEqual(expected);
 		const communityNav = s.nav.find((item) => item.label === s.t.nav.community);
-		expect(communityNav).toEqual({ label: s.t.nav.community, href: '/zh/community/', external: false });
+		expect(communityNav).toEqual({ label: '动态', href: '/zh/community/', external: false });
+		expect(at(product, 'en').nav.find((item) => item.href === '/community/')).toEqual({
+			label: 'Updates',
+			href: '/community/',
+			external: false,
+		});
+		for (const lang of SITE_LANGS) {
+			expect(locales[lang].ui.nav.community).toBe(communityCopies[lang].title);
+			expect(locales[lang].ui.nav.community).toBe(communityCopies[lang].heading);
+		}
 	});
 
 	test('the header shares the same X accounts across every product', () => {
