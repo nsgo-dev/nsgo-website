@@ -9,6 +9,7 @@ import media from './products/media/product';
 import nsgo from './products/nsgo/product';
 import pet from './products/pet/product';
 import rich from './products/rich/product';
+import remote from './products/remote/product';
 import scenra from './products/scenra/product';
 import stage from './products/stage/product';
 import onegit from './products/onegit/product';
@@ -108,7 +109,7 @@ const tagLabels = {
 export default defineSite({
 	siteUrl: 'https://nsgo.dev',
 	languages: [...SITE_LANGS],
-	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, agio, scenra, hando, pet, onegit, setupNsgo],
+	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, remote, agio, scenra, hando, pet, onegit, setupNsgo],
 	productGroups: [
 		{ id: 'libraries', label: tagLabels.libraries },
 		// Apps and tools are listed on the projects page, not in the header's menu of products.
