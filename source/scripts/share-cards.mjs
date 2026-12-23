@@ -704,6 +704,62 @@ const themes = {
 			</div>
 		`,
 	},
+	remote: {
+		icon: './products/remote/assets/logo.png',
+		urlLabel: 'nsgo.dev/remote',
+		accent: '#ea580c',
+		accentSoft: 'rgba(234, 88, 12, 0.09)',
+		accentBorder: 'rgba(234, 88, 12, 0.24)',
+		gradient: 'linear-gradient(100deg, #ea580c 6%, #c84b0a 56%, #be123c 100%)',
+		glow1: 'rgba(255, 122, 47, 0.16)',
+		glow2: 'rgba(225, 29, 72, 0.11)',
+		chips: (lang) =>
+			lang === 'zh'
+				? ['macOS · Win · Linux · iOS', 'H.264 · HEVC · AV1', '11.8 ms 延迟', '无中继']
+				: ['macOS · Win · Linux · iOS', 'H.264 · HEVC · AV1', '11.8 ms latency', 'No relays'],
+		visual: (lang) => {
+			const zh = lang === 'zh';
+			return `
+				<div class="v-remote">
+					<div class="win v-remote__win">
+						<div class="win__bar">
+							<span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+							<div class="win__pill">Mac Studio · 10.0.0.2:47100</div>
+						</div>
+						<div class="v-remote__canvas">
+							<div class="v-remote__bar">
+								<span>1920×1080 · 2×</span>
+								<span class="v-remote__fit">${zh ? '虚拟显示器 · 无黑边' : 'Virtual display · exact fit'}</span>
+							</div>
+							<div class="v-remote__grid">
+								<div class="v-remote__code">
+									<pre><span class="tk-k">h</span> := &amp;<span class="tk-t">host.Host</span>{}
+<span class="tk-k">_</span> = h.<span class="tk-f">Start</span>(<span class="tk-s">"10.0.0.2:47100"</span>)
+
+<span class="tk-k">view</span> := client.<span class="tk-t">SessionView</span>{
+  Dial: dialVPN,
+}</pre>
+								</div>
+								<div class="v-remote__hud">
+									<div><span>${zh ? '延迟' : 'Latency'}</span><b class="is-orange">11.8 ms</b></div>
+									<div><span>${zh ? '帧率' : 'FPS'}</span><b>60 fps</b></div>
+									<div><span>${zh ? '编码' : 'Codec'}</span><b>HEVC</b></div>
+									<div><span>${zh ? '码率' : 'Bit rate'}</span><b>2.7 Mbps</b></div>
+									<div><span>${zh ? '丢帧' : 'Dropped'}</span><b>0</b></div>
+								</div>
+							</div>
+						</div>
+						<div class="v-remote__lanes">
+							<div class="v-remote__lane"><span class="v-remote__rank is-p1">P1</span><b>${zh ? '输入与光标' : 'Input & cursor'}</b><i>${zh ? '最高优先' : 'First'}</i></div>
+							<div class="v-remote__lane"><span class="v-remote__rank is-p2">P2</span><b>${zh ? '同步声音' : 'Synced audio'}</b><i>${zh ? '实时' : 'Real-time'}</i></div>
+							<div class="v-remote__lane"><span class="v-remote__rank is-p3">P3</span><b>${zh ? '视频画面' : 'Picture'}</b><i>${zh ? '只留最新帧' : 'Drop-to-newest'}</i></div>
+							<div class="v-remote__lane"><span class="v-remote__rank is-p4">P4</span><b>${zh ? '剪贴板与文件' : 'Clipboard & files'}</b><i>${zh ? '分块' : 'Chunked'}</i></div>
+						</div>
+					</div>
+				</div>
+			`;
+		},
+	},
 };
 
 /** An app's window screenshot with a second one over its corner, both light. */
@@ -2100,6 +2156,145 @@ h1 span.accent {
 	border: 1px solid rgba(56, 189, 248, 0.5);
 	color: #bae6fd;
 }
+
+/* NSGo Remote share card visual */
+.v-remote {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.v-remote__win {
+	width: 100%;
+	background: #11100f;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.v-remote__win .win__bar {
+	background: #1a1715;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.v-remote__win .win__pill {
+	background: rgba(255, 255, 255, 0.07);
+	color: #d6d3d1;
+}
+.v-remote__code .tk-k { color: #fb923c; }
+.v-remote__code .tk-t { color: #38bdf8; }
+.v-remote__code .tk-f { color: #c084fc; }
+.v-remote__code .tk-s { color: #4ade80; }
+.v-remote__canvas {
+	padding: 16px 18px 18px;
+	background:
+		radial-gradient(280px 160px at 18% 12%, rgba(255, 122, 47, 0.24), transparent 72%),
+		radial-gradient(220px 140px at 88% 88%, rgba(225, 29, 72, 0.18), transparent 72%),
+		linear-gradient(145deg, #151210 0%, #101014 100%);
+}
+.v-remote__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-bottom: 12px;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 11px;
+	color: #a8a29e;
+}
+.v-remote__fit {
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: rgba(255, 122, 47, 0.16);
+	border: 1px solid rgba(255, 122, 47, 0.34);
+	color: #fdba74;
+	font-weight: 650;
+}
+.v-remote__grid {
+	display: grid;
+	grid-template-columns: 1.35fr 0.95fr;
+	gap: 12px;
+	align-items: stretch;
+}
+.v-remote__code {
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: rgba(12, 10, 9, 0.78);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	display: flex;
+	align-items: center;
+}
+.v-remote__code pre {
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 11.5px;
+	line-height: 1.65;
+	color: #e7e5e4;
+}
+.v-remote__hud {
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: rgba(12, 10, 9, 0.88);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 7px;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 11px;
+}
+.v-remote__hud > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+.v-remote__hud span {
+	color: #a8a29e;
+}
+.v-remote__hud b {
+	color: #f5f5f4;
+	font-weight: 650;
+}
+.v-remote__hud b.is-orange {
+	color: #ff7a2f;
+}
+.v-remote__lanes {
+	padding: 12px 16px 14px;
+	background: #141210;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px 12px;
+}
+.v-remote__lane {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 7px 10px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	font-size: 11px;
+}
+.v-remote__lane b {
+	color: #e7e5e4;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.v-remote__lane i {
+	margin-left: auto;
+	font-style: normal;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 10px;
+	color: #a8a29e;
+	white-space: nowrap;
+}
+.v-remote__rank {
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 10px;
+	font-weight: 700;
+}
+.v-remote__rank.is-p1 { background: rgba(255, 122, 47, 0.24); color: #ff7a2f; }
+.v-remote__rank.is-p2 { background: rgba(245, 158, 11, 0.24); color: #fbbf24; }
+.v-remote__rank.is-p3 { background: rgba(56, 189, 248, 0.24); color: #38bdf8; }
+.v-remote__rank.is-p4 { background: rgba(148, 163, 184, 0.24); color: #cbd5e1; }
 </style>
 </head>
 <body>

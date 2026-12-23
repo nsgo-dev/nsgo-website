@@ -110,13 +110,13 @@ describe('product menu groups and columns', () => {
 		expect(menu.columns).toBe(2);
 		expect(menu.showGroupHeaders).toBe(false);
 		expect(menu.groups.map((g) => g.id)).toEqual(['libraries']);
-		expect(ids(menu.groups[0])).toEqual(['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage']);
+		expect(ids(menu.groups[0])).toEqual(['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote']);
 	});
 
 	test('lists the apps and tools too for the projects page', () => {
 		const menu = resolveProductMenu(site, 'zh', { all: true });
 		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, items: ids(g) }))).toEqual([
-			{ id: 'libraries', label: '库', items: ['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage'] },
+			{ id: 'libraries', label: '库', items: ['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote'] },
 			{ id: 'apps', label: '应用', items: ['agio', 'scenra', 'hando', 'pet', 'onegit'] },
 			{ id: 'tools', label: '工具', items: ['setup-nsgo'] },
 		]);
@@ -156,6 +156,7 @@ describe('product menu groups and columns', () => {
 		expect(tagsOf('game')).toEqual(['libraries', 'games']);
 		expect(tagsOf('media')).toEqual(['libraries', 'apps']);
 		expect(tagsOf('kiln')).toEqual(['libraries', 'apps']);
+		expect(tagsOf('remote')).toEqual(['libraries', 'apps']);
 		for (const id of ['agio', 'scenra', 'pet', 'onegit']) {
 			expect(tagsOf(id)).toEqual(['libraries', 'apps']);
 		}
@@ -191,7 +192,7 @@ describe('product menu groups and columns', () => {
 		expect(menu.columns).toBe(2);
 		expect(menu.showGroupHeaders).toBe(true);
 		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, count: g.items.length }))).toEqual([
-			{ id: 'libraries', label: '库', count: 8 },
+			{ id: 'libraries', label: '库', count: 9 },
 			{ id: 'apps', label: '应用', count: 1 },
 		]);
 	});
@@ -209,7 +210,7 @@ describe('product menu groups and columns', () => {
 		expect(menu.columns).toBe(2);
 		expect(menu.showGroupHeaders).toBe(false);
 		expect(menu.groups).toHaveLength(1);
-		expect(menu.groups[0].items).toHaveLength(9);
+		expect(menu.groups[0].items).toHaveLength(10);
 	});
 
 	test('keeps a single column with headers when two groups have at most 5 items total', () => {
@@ -249,6 +250,7 @@ describe('product menu groups and columns', () => {
 		expect(shortProductName('NSGo Game', 'NSGo')).toBe('Game');
 		expect(shortProductName('NSGo TSX', 'NSGo')).toBe('TSX');
 		expect(shortProductName('NSGo Stage', 'NSGo')).toBe('Stage');
+		expect(shortProductName('NSGo Remote', 'NSGo')).toBe('Remote');
 		expect(shortProductName('Jimo', 'NSGo')).toBe('Jimo');
 	});
 
