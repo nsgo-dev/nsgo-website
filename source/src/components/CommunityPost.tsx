@@ -58,17 +58,17 @@ export function CommunityPostView(props: { lang: SiteLang; post: WithPageHtml<Co
       <article class="comm-post">
         <div class="container">
           <div class="comm-toolbar comm-post__toolbar">
-            <SiteLink class="comm-action comm-back-pill" href={listHref()}>
+            <SiteLink class="comm-action" href={listHref()}>
               <Icon name="arrow-left" size={14} />
               <span>{copy().back}</span>
             </SiteLink>
-            <div class="comm-actions">
+            <div class="comm-toolbar__end">
               <For each={externalLinks()}>
                 {(link) => (
                   <SiteLink class="comm-action" href={link.href} external>
                     <LinkIcon link={link} />
                     <span>{link.label}</span>
-                    <KitIcon name="external" size="0.72rem" class="comm-action__ext" />
+                    <KitIcon name="external" size="0.6875rem" class="external" />
                   </SiteLink>
                 )}
               </For>
@@ -91,9 +91,19 @@ export function CommunityPostView(props: { lang: SiteLang; post: WithPageHtml<Co
                 <h1>{props.post.title}</h1>
                 <div class="comm-post__meta-bar">
                   <div class="comm-post__byline">
-                    <span class={`comm-badge comm-badge--${props.post.category}`}>
+                    <span class="comm-post__category">
+                      <span class={`comm-dot comm-dot--${props.post.category}`} aria-hidden="true" />
                       {copy().categories[props.post.category]}
                     </span>
+                    <Show when={props.post.version}>
+                      {(v) => (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span class="comm-post__version">{v()}</span>
+                        </>
+                      )}
+                    </Show>
+                    <span aria-hidden="true">·</span>
                     <Show
                       when={props.post.authorUrl}
                       fallback={<span class="comm-post__author">{props.post.author}</span>}

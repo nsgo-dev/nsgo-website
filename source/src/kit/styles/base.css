@@ -1223,8 +1223,7 @@ body:has(.menu-pane[data-open]) {
 
 /* Hide UI SDK's visually-hidden native radio inputs */
 .choice-items input[type='radio'],
-.bench-switch input[type='radio'],
-.comm-filters input[type='radio'] {
+.bench-switch input[type='radio'] {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -1236,24 +1235,12 @@ body:has(.menu-pane[data-open]) {
 	pointer-events: none;
 }
 
-/* SegmentedControl checked states (Benchmarks & Community filters) */
+/* SegmentedControl checked states (Benchmarks switch) */
 .bench-switch button[aria-checked='true'],
 .bench-switch button[data-checked] {
 	background: var(--bg);
 	box-shadow: var(--nsgo-shadow-sm);
 	color: var(--text);
-}
-
-.comm-filters button[aria-checked='true'],
-.comm-filters button[data-checked] {
-	background: var(--bg);
-	box-shadow: var(--nsgo-shadow-sm);
-	color: var(--text);
-}
-
-.comm-filters button[aria-checked='true'] .comm-filters__count,
-.comm-filters button[data-checked] .comm-filters__count {
-	color: var(--muted);
 }
 
 /* DocPicker (mobile docs page selector) */
