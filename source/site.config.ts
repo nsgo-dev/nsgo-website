@@ -2,6 +2,8 @@
 // root and every other under /<id>/, and the products with sites of their own
 // that its menu of products links to. vite.config.ts reads this file.
 import agio from './products/agio/product';
+import cloudflare from './products/cloudflare/product';
+import deployer from './products/deployer/product';
 import game from './products/game/product';
 import hando from './products/hando/product';
 import kiln from './products/kiln/product';
@@ -109,7 +111,7 @@ const tagLabels = {
 export default defineSite({
 	siteUrl: 'https://nsgo.dev',
 	languages: [...SITE_LANGS],
-	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, remote, agio, scenra, hando, pet, onegit, setupNsgo],
+	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, remote, deployer, cloudflare, agio, scenra, hando, pet, onegit, setupNsgo],
 	productGroups: [
 		{ id: 'libraries', label: tagLabels.libraries },
 		// Apps and tools are listed on the projects page, not in the header's menu of products.

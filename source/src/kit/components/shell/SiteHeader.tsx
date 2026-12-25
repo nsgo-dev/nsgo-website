@@ -101,7 +101,7 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 								data-kubai-trigger=""
 							>
 								<KIcon name="heart" size={15} color="#ec4899" />
-								{t().nav.sponsors}
+								<span class="sponsor-label">{t().nav.sponsors}</span>
 							</SiteLink>
 						)}
 					</Show>
