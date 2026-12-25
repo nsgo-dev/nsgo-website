@@ -3,7 +3,7 @@
 import type { JSX } from '@solidjs/web';
 import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import type { CommunityPostSummary } from 'virtual:nsgo-website/content';
-import { inHeader, LinkIcon, Page, SiteLink } from '../kit/components';
+import { linkedElsewhere, LinkIcon, Page, SiteLink } from '../kit/components';
 import { KitIcon } from '../kit/icons';
 import { base, useSite } from '../kit/site';
 import { DATE_LOCALES, type SiteLang } from '../locales';
@@ -27,7 +27,7 @@ export function CommunityList(props: { lang: SiteLang; posts: CommunityPostSumma
   const [category, setCategory] = createSignal<FilterValue>('all');
   const [query, setQuery] = createSignal('');
 
-  const externalLinks = createMemo(() => s().community.filter((item) => item.external && !inHeader(item)));
+  const externalLinks = createMemo(() => s().community.filter((item) => item.external && !linkedElsewhere(item)));
 
   const counts = createMemo(() => {
     const res: Record<FilterValue, number> = { all: props.posts.length, article: 0, update: 0, release: 0 };

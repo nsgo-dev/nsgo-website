@@ -293,11 +293,11 @@ export interface ProductOptions {
 	/** The product's path: the first product is served at the site's root, every other under /<id>/. */
 	id: string;
 	name: string;
-	/** The id of a group in the site's productGroups, for the header's menu of products. */
+	/** The id of a group in the site's productGroups. */
 	group?: string;
 	/** Tag ids from the site's projectTags, shown and filtered on the projects page. */
 	tags?: string[];
-	/** A line under the product's name in the header's menu of products. */
+	/** A line under the product's name on the projects page. */
 	tagline?: Text;
 	title: Text;
 	description: Text;
@@ -335,13 +335,13 @@ export interface ProductOptions {
 	pages?: string[];
 }
 
-/** A group in the header's menu of products, such as libraries or apps. */
+/** A group of products, such as libraries or apps. */
 export interface ProductGroup {
 	id: string;
 	label: Text;
 	/**
-	 * false keeps the group's products out of the header's menu and the
-	 * product bar; the projects page still lists them, under the group's label.
+	 * false keeps the group's products out of the dock; the projects page
+	 * still lists them.
 	 */
 	menu?: boolean;
 }
@@ -352,10 +352,10 @@ export interface ProjectTag {
 	label: Text;
 }
 
-/** A product with a site of its own, listed after the first product in the header's menu of products and opened in a new tab. */
+/** A product with a site of its own, listed after the first product in the dock of products and opened in a new tab. */
 export interface ProductLink {
 	name: string;
-	/** The id of a group in the site's productGroups, for the header's menu of products. */
+	/** The id of a group in the site's productGroups. */
 	group?: string;
 	/** Tag ids from the site's projectTags, shown and filtered on the projects page. */
 	tags?: string[];
@@ -363,7 +363,7 @@ export interface ProductLink {
 	/** An image file from the project's root. */
 	logo: string;
 	href: string;
-	/** Its GitHub repository, whose stars the menu shows. */
+	/** Its GitHub repository, whose stars the projects page shows. */
 	repo?: string;
 }
 
@@ -372,15 +372,15 @@ export interface SiteOptions {
 	siteUrl?: string;
 	/** Every product's languages; the first is served at the root. */
 	languages?: Lang[];
-	/** The products; the first is served at the site's root. */
+	/** The products, the most important first: the first is served at the site's root, and a narrow window's dock leaves out the last. */
 	products: ProductOptions[];
-	/** Groups of the header's menu of products, in their order. */
+	/** Groups of the products, in their order. */
 	productGroups?: ProductGroup[];
 	/** Tags shown and filtered on the projects page, in their order. */
 	projectTags?: ProjectTag[];
 	/** Tag ids for organization repositories on the projects page, keyed by repository name. */
 	repoTags?: Record<string, string[]>;
-	/** Products elsewhere, after the first product in the menu of products. */
+	/** Products elsewhere, after the first product in the dock. */
 	productLinks?: ProductLink[];
 	/** GitHub repositories of the organization the projects page leaves out, such as the site's own. */
 	hiddenRepos?: string[];

@@ -7,7 +7,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 | Path | Responsibility |
 | --- | --- |
 | `assets/` | App icon Icon Composer project (`AppIcon.icon`) and its exported `icon.png` |
-| `source/site.config.ts` | The site's address, languages and products, in their order, and the products with sites of their own its menu of products links to |
+| `source/site.config.ts` | The site's address, languages and products, in their order, and the products with sites of their own its dock links to |
 | `source/links/` | The logos of those linked products |
 | `source/products/<id>/` | A product: `product.ts` settings, home page components and styles, assets, and its `public/` folder served under its path (favicon, share cards) |
 | `source/products/nsgo/` | Also NSGo's Benchmarks page (`pages.tsx`) and the contract it reads nsgo's results by (`lib/benchmark-results.ts`) |
@@ -22,7 +22,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 ## Boundaries
 
 - `source/src/kit/` names no product; products reach it only through their settings. Keep anything another product's site would need in the kit, behind a setting.
-- Every product shares one frame, so products read as one site: the kit fixes the header's order and the footer's links, while each product owns its home page's closing section.
+- Every product shares one frame, so products read as one site: the kit fixes the header's order, the footer's links and the dock of products, while each product owns its home page's closing section.
 - Docs belong to each product's repository: the build clones them shallow into `source/.cache/repos/` from each product's `main` branch and never keeps a copy here.
 - Benchmark results belong to nsgo: its runner writes `benchmark/results/<os>.json` and its `benchmark/README.md` describes them, while the site owns their names, colors, words and layout. The build reads them from nsgo's clone and stops on a format it does not know; a framework or case new to the site is left out with a warning until the page has words for it.
 - The settings must survive `JSON.stringify`: the Vite plugin hands them to pages as virtual modules, so components, images and icons are named by path.

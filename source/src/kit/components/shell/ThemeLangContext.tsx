@@ -94,19 +94,7 @@ export function ShellProvider(props: { children?: JSX.Element }): JSX.Element {
 		};
 		system.addEventListener('change', onSystemChange);
 
-		// The desktop product bar scrolls away; scrolling back up by more than
-		// a nudge brings it in above the header until the next scroll down.
-		const root = document.documentElement;
-		let lastY = window.scrollY;
-		const onScroll = () => {
-			const y = window.scrollY;
-			setScrolled(y > 0);
-			const delta = y - lastY;
-			if (y <= 0 || delta > 4) delete root.dataset.productBar;
-			else if (delta < -4) root.dataset.productBar = 'shown';
-			else return;
-			lastY = y;
-		};
+		const onScroll = () => setScrolled(window.scrollY > 0);
 		onScroll();
 		window.addEventListener('scroll', onScroll, { passive: true });
 

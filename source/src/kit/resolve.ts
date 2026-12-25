@@ -358,69 +358,32 @@ export function pageInProduct(page: string, to: Pick<Resolved, 'paths'>, shared:
 	return shared.includes(slug) ? `${to.paths.home}${slug}/` : to.paths.docs;
 }
 
-/** Short display name for a compact product bar: drops a leading "<rootName> " prefix on sibling products. */
+/** Short display name for the dock: drops a leading "<rootName> " prefix on sibling products. */
 export function shortProductName(name: string, rootName: string): string {
 	if (!rootName || name === rootName) return name;
 	const prefix = `${rootName} `;
 	return name.startsWith(prefix) && name.length > prefix.length ? name.slice(prefix.length) : name;
 }
 
-/** Maximum total items shown in a single column before the header's product menu switches to two columns. */
-export const PRODUCT_MENU_SINGLE_COLUMN_LIMIT = 5;
-
-export type ProductMenuEntry =
-	| { kind: 'product'; id: string; group?: string }
-	| { kind: 'link'; link: Unlocalized<ProductLink>; group?: string };
-
-export interface ProductMenuGroup {
-	id: string;
-	label?: string;
-	items: ProductMenuEntry[];
-}
-
-export interface ProductMenuLayout {
-	groups: ProductMenuGroup[];
-	showGroupHeaders: boolean;
-	columns: 1 | 2;
-}
+export type DockEntry = { kind: 'product'; id: string } | { kind: 'link'; link: Unlocalized<ProductLink> };
 
 /**
- * The header's menu of products in one language: entries grouped by
- * productGroups (empty groups and groups kept out of the menu omitted, unless
- * all asks for every group, as the projects page does), with group headers shown only when
- * more than one non-empty group exists, and two columns only when the total
- * exceeds PRODUCT_MENU_SINGLE_COLUMN_LIMIT.
+ * The products the dock shows in one language, in their settings' order,
+ * leaving out the groups kept out of the dock.
  */
-export function resolveProductMenu(
+export function resolveDock(
 	site: Pick<SiteOptions, 'products' | 'productLinks' | 'productGroups' | 'languages'>,
 	lang: Lang,
-	{ all = false }: { all?: boolean } = {},
-): ProductMenuLayout {
+): DockEntry[] {
 	const first = languagesOf(site)[0];
 	const known = site.productGroups ?? [];
 	// An entry of no group, or of a group not set, belongs to the first group.
-	const groupOf = (group?: string) => (known.some((g) => g.id === group) ? group : known[0]?.id);
-	const listed = new Set(known.filter((g) => all || g.menu !== false).map((g) => g.id));
-	const entries: ProductMenuEntry[] = [
-		...(site.products.length ? [{ kind: 'product' as const, id: site.products[0].id, group: groupOf(site.products[0].group) }] : []),
-		...(site.productLinks ?? []).map((p) => ({ kind: 'link' as const, link: localize(p, lang, first), group: groupOf(p.group) })),
-		...site.products.slice(1).map((p) => ({ kind: 'product' as const, id: p.id, group: groupOf(p.group) })),
-	].filter((entry) => !known.length || listed.has(entry.group!));
-
-	const groups: ProductMenuGroup[] = known.length
-		? known
-				.filter((g) => listed.has(g.id))
-				.map((g) => ({ id: g.id, label: localize(g.label, lang, first), items: entries.filter((e) => e.group === g.id) }))
-				.filter((g) => g.items.length > 0)
-		: entries.length
-			? [{ id: '', items: entries }]
-			: [];
-
-	return {
-		groups,
-		showGroupHeaders: groups.length > 1,
-		columns: entries.length > PRODUCT_MENU_SINGLE_COLUMN_LIMIT ? 2 : 1,
-	};
+	const shown = ({ group }: { group?: string }) => (known.find((g) => g.id === group) ?? known[0])?.menu !== false;
+	const products = site.products.map((p) => ({ shown: shown(p), entry: { kind: 'product' as const, id: p.id } }));
+	const links = (site.productLinks ?? []).map((p) => ({ shown: shown(p), entry: { kind: 'link' as const, link: localize(p, lang, first) } }));
+	return [...products.slice(0, 1), ...links, ...products.slice(1)]
+		.filter((item) => item.shown)
+		.map((item) => item.entry);
 }
 
 export interface ResolvedProjectTag {

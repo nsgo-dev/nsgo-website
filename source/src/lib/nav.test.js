@@ -6,7 +6,7 @@ import {
 	orgOf,
 	pageInProduct,
 	resolveProduct,
-	resolveProductMenu,
+	resolveDock,
 	resolveProjectTags,
 	resolveRepoTags,
 	resolveTheme,
@@ -99,27 +99,16 @@ describe('switching products', () => {
 	});
 });
 
-describe('product menu groups and columns', () => {
-	const libraries = { ...site, products: site.products.filter((p) => p.group === 'libraries') };
-	// Both groups in the menu, as a site that lists its apps there.
-	const grouped = { ...libraries, productGroups: site.productGroups.map((g) => ({ ...g, menu: true })) };
-	const ids = (group) => group.items.map((item) => (item.kind === 'product' ? item.id : item.link.name));
+describe('the dock and the projects page', () => {
+	const ids = (entries) => entries.map((item) => (item.kind === 'product' ? item.id : item.link.name));
 
-	test('lists only the libraries, in two columns without headers, keeping the apps out', () => {
-		const menu = resolveProductMenu(site, 'zh');
-		expect(menu.columns).toBe(2);
-		expect(menu.showGroupHeaders).toBe(false);
-		expect(menu.groups.map((g) => g.id)).toEqual(['libraries']);
-		expect(ids(menu.groups[0])).toEqual(['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote', 'deployer', 'cloudflare']);
+	test('docks the libraries in their order, keeping out the apps and tools', () => {
+		expect(ids(resolveDock(site, 'zh'))).toEqual(['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote', 'deployer', 'cloudflare']);
 	});
 
-	test('lists the apps and tools too for the projects page', () => {
-		const menu = resolveProductMenu(site, 'zh', { all: true });
-		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, items: ids(g) }))).toEqual([
-			{ id: 'libraries', label: '库', items: ['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote', 'deployer', 'cloudflare'] },
-			{ id: 'apps', label: '应用', items: ['agio', 'scenra', 'hando', 'pet', 'onegit'] },
-			{ id: 'tools', label: '工具', items: ['setup-nsgo'] },
-		]);
+	test('docks products with sites of their own after the first product', () => {
+		const productLinks = [{ name: 'Demo Library', group: 'libraries', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' }];
+		expect(ids(resolveDock({ ...site, products: site.products.slice(0, 3), productLinks }, 'en'))).toEqual(['nsgo', 'Demo Library', 'game', 'tsx']);
 	});
 
 	test('defines localized group labels for every site language', () => {
@@ -181,59 +170,6 @@ describe('product menu groups and columns', () => {
 		expect(resolveRepoTags('untagged-repo', site.repoTags, known)).toEqual([]);
 	});
 
-	test('shows group headers and two columns once an app is added beyond 5 total items', () => {
-		const menu = resolveProductMenu(
-			{
-				...grouped,
-				productLinks: [
-					{ name: 'Demo App', group: 'apps', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' },
-				],
-			},
-			'zh',
-		);
-		expect(menu.columns).toBe(2);
-		expect(menu.showGroupHeaders).toBe(true);
-		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, count: g.items.length }))).toEqual([
-			{ id: 'libraries', label: '库', count: 11 },
-			{ id: 'apps', label: '应用', count: 1 },
-		]);
-	});
-
-	test('uses two columns without headers when one group has more than 5 items', () => {
-		const menu = resolveProductMenu(
-			{
-				...libraries,
-				productLinks: [
-					{ name: 'Extra Lib', group: 'libraries', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' },
-				],
-			},
-			'en',
-		);
-		expect(menu.columns).toBe(2);
-		expect(menu.showGroupHeaders).toBe(false);
-		expect(menu.groups).toHaveLength(1);
-		expect(menu.groups[0].items).toHaveLength(12);
-	});
-
-	test('keeps a single column with headers when two groups have at most 5 items total', () => {
-		const menu = resolveProductMenu(
-			{
-				...grouped,
-				products: site.products.slice(0, 3),
-				productLinks: [
-					{ name: 'Demo App', group: 'apps', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' },
-				],
-			},
-			'en',
-		);
-		expect(menu.columns).toBe(1);
-		expect(menu.showGroupHeaders).toBe(true);
-		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, count: g.items.length }))).toEqual([
-			{ id: 'libraries', label: 'Libraries', count: 3 },
-			{ id: 'apps', label: 'Apps', count: 1 },
-		]);
-	});
-
 	test('derives the organization page from the first product repository and localizes projects copy in every language', () => {
 		expect(orgOf(site)).toEqual({ owner: 'nsgo-dev', href: 'https://github.com/nsgo-dev' });
 		expect(orgOf({ products: [] })).toBeUndefined();
@@ -246,7 +182,7 @@ describe('product menu groups and columns', () => {
 		}
 	});
 
-	test('strips the root product prefix on sibling products for the compact top bar', () => {
+	test('strips the root product prefix on sibling products for the dock', () => {
 		expect(shortProductName('NSGo', 'NSGo')).toBe('NSGo');
 		expect(shortProductName('NSGo UI', 'NSGo')).toBe('UI');
 		expect(shortProductName('NSGo Game', 'NSGo')).toBe('Game');

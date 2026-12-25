@@ -49,7 +49,7 @@
 	padding: 0;
 	list-style: none;
 	text-align: left;
-	scroll-margin-top: calc(var(--header-offset) + 2rem);
+	scroll-margin-top: calc(var(--header-height) + 2rem);
 }
 @media (min-width: 40rem) {
 	.maintainers {

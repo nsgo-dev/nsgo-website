@@ -21,9 +21,9 @@ export const first = langs[0];
 /** The products; the first is served at the root. */
 export const products = options.products;
 export const rootProduct = products[0].id;
-/** Products elsewhere, after the first product in the menu of products. */
+/** Products elsewhere, after the first product in the dock. */
 export const productLinks = options.productLinks ?? [];
-/** Groups of the header's menu of products, in their order. */
+/** Groups of the products, in their order. */
 export const productGroups = options.productGroups ?? [];
 /** The GitHub organization page of the site's products, derived from the first product's repository. */
 export const siteOrg = orgOf(options);
