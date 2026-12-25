@@ -569,6 +569,22 @@ body {
 	background-color: var(--hdr-pill);
 	color: var(--text);
 }
+/* Beside a long product name on a phone the label has no room: the heart
+   stands for it, and the label stays for screen readers. */
+@media (max-width: 29.99rem) {
+	.icon-button.sponsor-button {
+		position: relative;
+		width: 2rem;
+		padding: 0;
+	}
+	.sponsor-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
 .sponsor-button:hover,
 .sponsor-button[aria-current='page'] {
 	background-color: var(--hdr-pill-hover);

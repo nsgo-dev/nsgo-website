@@ -760,6 +760,78 @@ const themes = {
 			`;
 		},
 	},
+	deployer: {
+		icon: './products/deployer/assets/logo.png',
+		urlLabel: 'nsgo.dev/deployer',
+		accent: '#c02453',
+		accentSoft: 'rgba(208, 47, 96, 0.08)',
+		accentBorder: 'rgba(208, 47, 96, 0.24)',
+		gradient: 'linear-gradient(100deg, #ef6489 0%, #d02f60 48%, #9f1740 100%)',
+		glow1: 'rgba(240, 67, 111, 0.15)',
+		glow2: 'rgba(159, 23, 64, 0.1)',
+		chips: () => ['Kubernetes', 'Fly.io', 'Railway', 'Docker'],
+		visual: (lang) => {
+			const zh = lang === 'zh';
+			const field = (name, old, now, drift = '') =>
+				`<div class="v-deployer__field"><span>${name}</span><s>${old}</s><i>→</i><b>${now}</b>${drift && `<em>${drift}</em>`}</div>`;
+			return `
+				<div class="v-deployer">
+					<div class="v-deployer__ghost is-far">2.8.0</div>
+					<div class="v-deployer__ghost is-near">2.8.1</div>
+					<div class="v-deployer__sheet">
+						<h2>${zh ? '部署 web' : 'Deploy web'}</h2>
+						<div class="v-deployer__change"><b>${zh ? '更新' : 'Update'}</b>Deployment/web</div>
+						${field('spec.replicas', '5', '3', zh ? '外部改动' : 'Changed outside')}
+						${field('env[LOG_LEVEL]', 'debug', 'info')}
+						${field('image', 'web:2.8.1', 'web:2.9.0')}
+						<div class="v-deployer__foot">
+							<span>Kubernetes<br>staging</span>
+							<b>${zh ? '应用 1 项变更' : 'Apply 1 change'}</b>
+						</div>
+					</div>
+				</div>
+			`;
+		},
+	},
+	cloudflare: {
+		icon: './products/cloudflare/assets/logo.png',
+		urlLabel: 'nsgo.dev/cloudflare',
+		accent: '#5a39d6',
+		accentSoft: 'rgba(90, 57, 214, 0.08)',
+		accentBorder: 'rgba(90, 57, 214, 0.24)',
+		gradient: 'linear-gradient(100deg, #6a45f0 0%, #5433cc 62%, #b7791a 100%)',
+		glow1: 'rgba(106, 69, 240, 0.16)',
+		glow2: 'rgba(244, 207, 102, 0.2)',
+		chips: () => ['macOS · Windows · Linux · iOS', 'Go', 'Apache-2.0'],
+		visual: (lang) => {
+			const zh = lang === 'zh';
+			const rows = [
+				['acme-api', 'fetch, scheduled'],
+				['auth', 'fetch'],
+				['docs-search', 'fetch'],
+				['image-resizer', 'fetch'],
+				['order-queue', 'queue'],
+				['webhooks', 'fetch, email'],
+			];
+			return `
+				<div class="v-cloudflare">
+					<div class="v-cloudflare__app">
+						<div class="v-cloudflare__side">
+							<i>${zh ? '计算' : 'Compute'}</i>
+							<b>Workers</b><span>Durable Objects</span><span>Workflows</span><span>Pages</span><span>Queues</span>
+							<i>${zh ? '存储' : 'Storage'}</i>
+							<span>${zh ? 'R2 对象存储' : 'R2 object storage'}</span><span>D1</span><span>KV</span>
+						</div>
+						<div class="v-cloudflare__page">
+							<h2>Workers</h2>
+							${rows.map(([name, on]) => `<div><b>${name}</b><span>${on}</span></div>`).join('')}
+						</div>
+					</div>
+					<code>console.View{Session: s}</code>
+				</div>
+			`;
+		},
+	},
 };
 
 /** An app's window screenshot with a second one over its corner, both light. */
@@ -2295,6 +2367,154 @@ h1 span.accent {
 .v-remote__rank.is-p2 { background: rgba(245, 158, 11, 0.24); color: #fbbf24; }
 .v-remote__rank.is-p3 { background: rgba(56, 189, 248, 0.24); color: #38bdf8; }
 .v-remote__rank.is-p4 { background: rgba(148, 163, 184, 0.24); color: #cbd5e1; }
+
+/* NSGo Deployer share card visual: the plan on the logo's trailing shapes */
+.v-deployer {
+	position: absolute;
+	inset: 105px 44px 105px 20px;
+}
+.v-deployer__ghost,
+.v-deployer__sheet {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	border-radius: 26px 130px 130px 26px;
+}
+.v-deployer__ghost {
+	padding: 26px 0 0 11px;
+	color: #7d1535;
+	font: 600 12px ui-monospace, 'SF Mono', Menlo, monospace;
+	writing-mode: vertical-lr;
+}
+.v-deployer__ghost.is-far { left: 0; background: #f8d5df; }
+.v-deployer__ghost.is-near { left: 38px; background: #ef9db4; }
+.v-deployer__sheet {
+	left: 76px;
+	padding: 34px 40px 32px 32px;
+	background: #ffffff;
+	box-shadow: 0 30px 60px -24px rgba(159, 23, 64, 0.34);
+}
+.v-deployer h2 {
+	margin-bottom: 20px;
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
+.v-deployer__change {
+	padding: 18px 0 12px;
+	border-top: 1px solid rgba(15, 23, 42, 0.12);
+	font: 650 17px ui-monospace, 'SF Mono', Menlo, monospace;
+}
+.v-deployer__change b {
+	margin-right: 10px;
+	color: #0369a1;
+	font-family: -apple-system, 'PingFang SC', sans-serif;
+}
+.v-deployer__field {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 36px;
+	font: 500 14px ui-monospace, 'SF Mono', Menlo, monospace;
+	white-space: nowrap;
+}
+.v-deployer__field span { width: 142px; color: #64748b; }
+.v-deployer__field s { color: #64748b; }
+.v-deployer__field i { color: #64748b; font-style: normal; }
+.v-deployer__field em {
+	margin-left: 4px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #fdf0cf;
+	color: #92400e;
+	font: 600 12px -apple-system, 'PingFang SC', sans-serif;
+}
+.v-deployer__foot {
+	position: absolute;
+	right: 66px;
+	bottom: 32px;
+	left: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 20px;
+	border-top: 1px solid rgba(15, 23, 42, 0.12);
+	color: #334155;
+	font-size: 14px;
+	line-height: 1.4;
+}
+.v-deployer__foot b {
+	padding: 12px 24px;
+	border-radius: 999px;
+	background: #c02453;
+	color: #ffffff;
+	font-size: 16px;
+}
+
+/* NSGo Cloudflare share card visual: the console around one of its pages */
+.v-cloudflare {
+	position: absolute;
+	inset: 96px 44px 84px 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 24px;
+}
+.v-cloudflare__app {
+	display: grid;
+	flex: 1;
+	grid-template-columns: 176px 1fr;
+	width: 100%;
+	padding: 10px;
+	border-radius: 30px;
+	background: linear-gradient(170deg, #6f4af2, #4c2dc4);
+	box-shadow: 0 34px 64px -26px rgba(76, 45, 196, 0.6);
+}
+.v-cloudflare__side {
+	display: flex;
+	flex-direction: column;
+	padding: 12px 10px 0 2px;
+	color: #ffffff;
+	font-size: 15px;
+	font-weight: 550;
+}
+.v-cloudflare__side > * { padding: 7px 12px; }
+.v-cloudflare__side i {
+	color: rgba(255, 255, 255, 0.78);
+	font-size: 12px;
+	font-style: normal;
+}
+.v-cloudflare__side span + i { margin-top: 10px; }
+.v-cloudflare__side b {
+	border-radius: 11px;
+	background: #f4cf66;
+	color: #2b1d00;
+	font-weight: 650;
+}
+.v-cloudflare__page {
+	padding: 24px 26px;
+	border-radius: 21px;
+	background: #ffffff;
+	font-size: 15px;
+}
+.v-cloudflare__page h2 {
+	margin-bottom: 14px;
+	font-size: 24px;
+	letter-spacing: -0.03em;
+}
+.v-cloudflare__page div {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 50px;
+	border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+.v-cloudflare__page span { color: #64748b; font-size: 14px; }
+.v-cloudflare code {
+	color: #4c2dc4;
+	font: 600 16px ui-monospace, 'SF Mono', Menlo, monospace;
+}
 </style>
 </head>
 <body>

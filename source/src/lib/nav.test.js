@@ -110,13 +110,13 @@ describe('product menu groups and columns', () => {
 		expect(menu.columns).toBe(2);
 		expect(menu.showGroupHeaders).toBe(false);
 		expect(menu.groups.map((g) => g.id)).toEqual(['libraries']);
-		expect(ids(menu.groups[0])).toEqual(['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote']);
+		expect(ids(menu.groups[0])).toEqual(['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote', 'deployer', 'cloudflare']);
 	});
 
 	test('lists the apps and tools too for the projects page', () => {
 		const menu = resolveProductMenu(site, 'zh', { all: true });
 		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, items: ids(g) }))).toEqual([
-			{ id: 'libraries', label: '库', items: ['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote'] },
+			{ id: 'libraries', label: '库', items: ['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote', 'deployer', 'cloudflare'] },
 			{ id: 'apps', label: '应用', items: ['agio', 'scenra', 'hando', 'pet', 'onegit'] },
 			{ id: 'tools', label: '工具', items: ['setup-nsgo'] },
 		]);
@@ -157,6 +157,8 @@ describe('product menu groups and columns', () => {
 		expect(tagsOf('media')).toEqual(['libraries', 'apps']);
 		expect(tagsOf('kiln')).toEqual(['libraries', 'apps']);
 		expect(tagsOf('remote')).toEqual(['libraries', 'apps']);
+		expect(tagsOf('deployer')).toEqual(['libraries', 'apps', 'tools']);
+		expect(tagsOf('cloudflare')).toEqual(['libraries', 'apps']);
 		for (const id of ['agio', 'scenra', 'pet', 'onegit']) {
 			expect(tagsOf(id)).toEqual(['libraries', 'apps']);
 		}
@@ -192,7 +194,7 @@ describe('product menu groups and columns', () => {
 		expect(menu.columns).toBe(2);
 		expect(menu.showGroupHeaders).toBe(true);
 		expect(menu.groups.map((g) => ({ id: g.id, label: g.label, count: g.items.length }))).toEqual([
-			{ id: 'libraries', label: '库', count: 9 },
+			{ id: 'libraries', label: '库', count: 11 },
 			{ id: 'apps', label: '应用', count: 1 },
 		]);
 	});
@@ -210,7 +212,7 @@ describe('product menu groups and columns', () => {
 		expect(menu.columns).toBe(2);
 		expect(menu.showGroupHeaders).toBe(false);
 		expect(menu.groups).toHaveLength(1);
-		expect(menu.groups[0].items).toHaveLength(10);
+		expect(menu.groups[0].items).toHaveLength(12);
 	});
 
 	test('keeps a single column with headers when two groups have at most 5 items total', () => {
@@ -251,6 +253,8 @@ describe('product menu groups and columns', () => {
 		expect(shortProductName('NSGo TSX', 'NSGo')).toBe('TSX');
 		expect(shortProductName('NSGo Stage', 'NSGo')).toBe('Stage');
 		expect(shortProductName('NSGo Remote', 'NSGo')).toBe('Remote');
+		expect(shortProductName('NSGo Deployer', 'NSGo')).toBe('Deployer');
+		expect(shortProductName('NSGo Cloudflare', 'NSGo')).toBe('Cloudflare');
 		expect(shortProductName('Jimo', 'NSGo')).toBe('Jimo');
 	});
 

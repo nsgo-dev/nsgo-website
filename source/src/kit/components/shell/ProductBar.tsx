@@ -3,7 +3,7 @@
 // directory page. Scrolls away with the page
 // while the main header sticks; below 50rem it hides and ProductMenu takes over.
 import type { JSX } from '@solidjs/web';
-import { createMemo, For, Show } from 'solid-js';
+import { createEffect, createMemo, For, Show } from 'solid-js';
 import { images } from 'virtual:nsgo-website/assets';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
@@ -27,6 +27,23 @@ export function ProductBar(props: ProductBarProps): JSX.Element {
 		const href = s().paths.projects;
 		return Boolean(href && isCurrent(href, props.pathname, props.lang));
 	});
+
+	// In a narrower window the list scrolls sideways, so it opens at the product
+	// being read. The next frame has aria-current on the new product's item.
+	let list: HTMLDivElement | undefined;
+	createEffect(
+		() => s().id,
+		() => {
+			const frame = requestAnimationFrame(() => {
+				const item = list?.querySelector<HTMLElement>('[aria-current]');
+				if (!list || !item) return;
+				const shown = list.getBoundingClientRect();
+				const at = item.getBoundingClientRect();
+				list.scrollLeft += Math.max(0, at.right - shown.right) + Math.min(0, at.left - shown.left);
+			});
+			return () => cancelAnimationFrame(frame);
+		},
+	);
 
 	const productItem = (item: Resolved) => {
 		const active = () => !onProjectsPage() && item.id === s().id;
@@ -59,7 +76,7 @@ export function ProductBar(props: ProductBarProps): JSX.Element {
 		<Show when={hasMultipleProducts}>
 			<nav class="product-bar" aria-label={s().t.nav.products}>
 				<div class="container product-bar-row">
-					<div class="product-bar-list">
+					<div class="product-bar-list" ref={(el) => (list = el)}>
 						<For each={menu().groups}>
 							{(group, idx) => (
 								<>
