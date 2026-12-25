@@ -1,7 +1,6 @@
 ### Added
 
 - Serve NSGo Media at `/media/` and NSGo TSX at `/tsx/` beside NSGo, with their own home pages, docs, share cards and search, under one language and theme setting. (#13 by @oneo-me)
-- Add a menu, opened from the product's name beside its logo, that switches between the products. (#13 by @oneo-me)
 
 ### Changed
 

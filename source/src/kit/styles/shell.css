@@ -4,11 +4,8 @@
 
 :root {
 	--header-height: 3.5rem;
-	--product-bar-height: calc(2.375rem + 1px);
-	/* How far the product bar pushes sticky things down: nothing until a
-	   desktop reader scrolls back up and the bar slides in above the header. */
-	--product-bar-shown: 0px;
-	--header-offset: calc(var(--header-height) + var(--product-bar-shown));
+	/* What the dock of products covers at the foot of the window. */
+	--dock-space: 6rem;
 	--sl-nav-height: var(--header-height);
 	--sl-mobile-toc-height: 3rem;
 	--docs-sidebar-width: 12rem;
@@ -20,12 +17,6 @@
 		--container-pad: 2rem;
 	}
 }
-@media (min-width: 50rem) {
-	:root[data-product-bar='shown'] {
-		--product-bar-shown: var(--product-bar-height);
-	}
-}
-
 /* The same width whether or not a page scrolls. */
 html {
 	scrollbar-gutter: stable;
@@ -55,6 +46,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
+	padding-bottom: var(--dock-space);
 	background-color: var(--bg);
 	color: var(--text);
 }
@@ -73,6 +65,10 @@ body {
 .docs-sidebar {
 	view-transition-name: docs-sidebar;
 }
+/* On the glass itself, as a named parent would keep it from blurring the page. */
+.dock-glass {
+	view-transition-name: product-dock;
+}
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation-duration: 0.18s;
@@ -81,152 +77,11 @@ body {
 	@view-transition {
 		navigation: none;
 	}
-	.product-bar,
 	.site-header,
-	.docs-sidebar,
-	.toc {
+	.dock-glass,
+	.dock-card {
 		transition: none;
 	}
-}
-
-/* Top desktop product bar: shows primary products by default on wide screens,
-   scrolls away while the main header sticks and slides back in above it when
-   the reader scrolls up; hidden below 50rem where the header's collapsible
-   ProductMenu takes over. Parked just above the viewport, it scrolls with the
-   page until it is shown. */
-.product-bar {
-	display: none;
-	position: sticky;
-	top: calc(var(--product-bar-height) * -1);
-	z-index: 51;
-	height: var(--product-bar-height);
-	border-bottom: 1px solid var(--hairline);
-	background-color: color-mix(in srgb, var(--surface) 45%, var(--bg));
-	transition: top 0.25s var(--ease);
-}
-:root[data-product-bar='shown'] .product-bar {
-	top: 0;
-}
-.product-bar-row {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	height: 100%;
-}
-.product-bar-list {
-	display: flex;
-	align-items: center;
-	gap: 0.25rem;
-	min-width: 0;
-	overflow-x: auto;
-	scrollbar-width: none;
-	margin-left: -0.375rem;
-}
-.product-bar-list::-webkit-scrollbar {
-	display: none;
-}
-.product-bar-sep {
-	flex: none;
-	width: 1px;
-	height: 0.875rem;
-	margin-inline: 0.25rem;
-	background-color: var(--border);
-}
-.product-bar-group {
-	flex: none;
-	padding-inline: 0.375rem 0.125rem;
-	color: var(--faint);
-	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.02em;
-	white-space: nowrap;
-}
-.product-bar-item {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	gap: 0.375rem;
-	height: 1.75rem;
-	padding: 0 0.625rem 0 0.375rem;
-	border-radius: 9999px;
-	color: var(--muted);
-	font-size: 0.78125rem;
-	font-weight: 500;
-	line-height: 1;
-	text-decoration: none;
-	white-space: nowrap;
-	transition:
-		color 0.2s var(--ease),
-		background-color 0.2s var(--ease),
-		box-shadow 0.2s var(--ease);
-}
-.product-bar-item:hover {
-	background-color: var(--surface);
-	color: var(--text);
-}
-.product-bar-item:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 1px;
-}
-.product-bar-item[aria-current='page'] {
-	background-color: var(--surface-2);
-	box-shadow: inset 0 0 0 1px var(--hairline-strong, var(--border));
-	color: var(--text);
-	font-weight: 600;
-}
-.product-bar-logo {
-	flex: none;
-	width: 1rem;
-	height: 1rem;
-	border-radius: 0.25rem;
-	object-fit: contain;
-}
-.product-bar-item .external {
-	color: var(--faint);
-}
-.product-bar-end {
-	display: flex;
-	flex: none;
-	align-items: center;
-	gap: 0.25rem;
-	margin-left: auto;
-}
-.product-bar-place .nav-icon {
-	width: 1rem;
-	height: 1rem;
-	border-radius: 0.25rem;
-}
-.product-bar-all {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	gap: 0.3125rem;
-	height: 1.75rem;
-	padding: 0 0.625rem;
-	border-radius: 9999px;
-	color: var(--muted);
-	font-size: 0.75rem;
-	font-weight: 550;
-	text-decoration: none;
-	white-space: nowrap;
-	transition:
-		color 0.2s var(--ease),
-		background-color 0.2s var(--ease),
-		box-shadow 0.2s var(--ease);
-}
-.product-bar-all:hover {
-	background-color: var(--surface);
-	color: var(--text);
-}
-.product-bar-all[aria-current='page'] {
-	background-color: var(--surface-2);
-	box-shadow: inset 0 0 0 1px var(--hairline-strong, var(--border));
-	color: var(--text);
-	font-weight: 600;
-}
-.product-bar-all:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 1px;
 }
 
 /* Header */
@@ -235,7 +90,7 @@ body {
 	--hdr-pill-hover: rgb(255 255 255 / 0.1);
 	--hdr-pill-active: rgb(255 255 255 / 0.085);
 	position: sticky;
-	top: var(--product-bar-shown);
+	top: 0;
 	z-index: 50;
 	height: var(--header-height);
 	border-bottom: 1px solid transparent;
@@ -243,7 +98,6 @@ body {
 	-webkit-backdrop-filter: saturate(180%) blur(22px);
 	backdrop-filter: saturate(180%) blur(22px);
 	transition:
-		top 0.25s var(--ease),
 		border-color 0.25s var(--ease),
 		background-color 0.25s var(--ease);
 }
@@ -265,9 +119,15 @@ body {
 	gap: 1.5rem;
 	height: 100%;
 }
+@media (max-width: 39.99rem) {
+	.header-row {
+		gap: 0.75rem;
+	}
+}
 .brand {
 	display: flex;
-	flex: none;
+	flex: 0 1 auto;
+	min-width: 0;
 	align-items: center;
 	gap: 0.5rem;
 	color: var(--text);
@@ -276,162 +136,17 @@ body {
 	letter-spacing: -0.015em;
 	text-decoration: none;
 }
-.brand .logo,
-.product-trigger .logo {
+.brand > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.brand .logo {
+	flex: none;
 	width: 1.75rem;
 	height: 1.75rem;
 	border-radius: 0.375rem;
 	object-fit: contain;
-}
-.brand-desktop {
-	display: none;
-}
-/* The logo and the product's name, opening the menu of the site's products on
-   narrower screens; styled as a subtle pill so visitors spot the switcher. */
-.product-menu {
-	flex: none;
-	margin-left: -0.375rem;
-}
-.product-trigger {
-	display: flex;
-	align-items: center;
-	gap: 0.25rem;
-	padding: 0.25rem 0.5625rem 0.25rem 0.375rem;
-	border: 0;
-	border-radius: 9999px;
-	background-color: var(--hdr-pill);
-	box-shadow: inset 0 0 0 1px var(--hairline);
-	color: var(--text);
-	font: inherit;
-	font-size: 0.9375rem;
-	font-weight: 650;
-	letter-spacing: -0.015em;
-	cursor: pointer;
-	transition:
-		background-color 0.2s var(--ease),
-		box-shadow 0.2s var(--ease);
-}
-.product-trigger .logo {
-	margin-right: 0.25rem;
-}
-.product-trigger:hover,
-.product-trigger[aria-expanded='true'] {
-	background-color: var(--hdr-pill-hover);
-	box-shadow: inset 0 0 0 1px var(--hairline-strong, var(--border));
-}
-.product-trigger:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 1px;
-}
-.product-trigger .caret {
-	color: var(--muted);
-	transition: color 0.2s var(--ease);
-}
-.product-trigger:hover .caret,
-.product-trigger[aria-expanded='true'] .caret {
-	color: var(--text);
-}
-.product-list {
-	width: max-content;
-	min-width: min(20rem, calc(100vw - 1.5rem));
-	max-width: calc(100vw - 1.5rem);
-	max-height: min(75vh, 36rem);
-	overflow-y: auto;
-	overscroll-behavior: contain;
-}
-.product-group + .product-group {
-	margin-top: 0.375rem;
-	padding-top: 0.375rem;
-	border-top: 1px solid var(--border);
-}
-.product-group-label {
-	margin: 0 0 0.25rem;
-	padding: 0.125rem 0.5rem 0;
-	color: var(--faint);
-	font-size: 0.75rem;
-	font-weight: 600;
-	line-height: 1.4;
-}
-.product-group-items {
-	display: grid;
-}
-@media (min-width: 40rem) {
-	.product-list[data-columns='2'] {
-		width: min(42rem, calc(100vw - 1.5rem));
-	}
-	.product-list[data-columns='2'] .product-group-items {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.125rem 0.375rem;
-	}
-}
-.product-list a {
-	min-width: 0;
-	padding: 0.5rem;
-}
-.product-list .nav-text {
-	min-width: 0;
-}
-.product-list a[aria-current='page'] {
-	background-color: var(--surface);
-}
-.product-logo {
-	flex: none;
-	width: 2rem;
-	height: 2rem;
-	border-radius: 0.5rem;
-	object-fit: contain;
-}
-.product-name {
-	font-size: 0.875rem;
-	font-weight: 600;
-}
-.product-heading {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-}
-.product-stars {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.1875rem;
-	color: var(--faint);
-	font-size: 0.75rem;
-	font-variant-numeric: tabular-nums;
-}
-.product-check {
-	flex: none;
-	color: var(--accent);
-}
-.product-list-footer {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.25rem;
-	margin-top: 0.375rem;
-	padding-top: 0.375rem;
-	border-top: 1px solid var(--border);
-}
-.product-list-footer .product-list-all {
-	display: flex;
-	align-items: center;
-	padding: 0.4375rem 0.5rem;
-	color: var(--muted);
-	font-size: 0.8125rem;
-	font-weight: 550;
-}
-.product-list-footer .product-list-all:hover {
-	color: var(--text);
-}
-.product-list-footer .product-list-place {
-	gap: 0.375rem;
-}
-.product-list-place .nav-icon {
-	width: 1rem;
-	height: 1rem;
-	border-radius: 0.25rem;
-}
-.product-list-place .external {
-	color: var(--faint);
 }
 .nav {
 	display: none;
@@ -463,6 +178,7 @@ body {
 }
 .actions {
 	display: flex;
+	flex: none;
 	align-items: center;
 	gap: 0.375rem;
 	margin-left: auto;
@@ -590,15 +306,6 @@ body {
 	background-color: var(--hdr-pill-hover);
 }
 @media (min-width: 50rem) {
-	.product-bar {
-		display: block;
-	}
-	.brand-desktop {
-		display: flex;
-	}
-	.product-menu {
-		display: none;
-	}
 	.nav {
 		display: flex;
 	}
@@ -1206,13 +913,10 @@ site-search button[data-close-modal] {
 	}
 	.docs-sidebar {
 		position: sticky;
-		top: var(--header-offset);
+		top: var(--header-height);
 		display: block;
-		height: calc(100vh - var(--header-offset));
-		transition:
-			top 0.25s var(--ease),
-			height 0.25s var(--ease);
-		padding: 2rem 0.5rem 3rem 0;
+		height: calc(100vh - var(--header-height));
+		padding: 2rem 0.5rem calc(var(--dock-space) + 1rem) 0;
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		scrollbar-width: thin;
@@ -1236,8 +940,7 @@ site-search button[data-close-modal] {
 }
 .toc {
 	position: sticky;
-	top: var(--header-offset);
-	transition: top 0.25s var(--ease);
+	top: var(--header-height);
 	z-index: 2;
 	margin-inline: calc(var(--container-pad) * -1);
 }
@@ -1322,13 +1025,13 @@ site-search button[data-close-modal] {
 	}
 	.toc {
 		order: 2;
-		height: calc(100vh - var(--header-offset));
+		height: calc(100vh - var(--header-height));
 		margin: 0;
 		overflow-y: auto;
 		scrollbar-width: none;
 	}
 	.toc .right-sidebar-panel {
-		padding: 2rem 0 2rem;
+		padding: 2rem 0 calc(var(--dock-space) + 1rem);
 	}
 	.toc .right-sidebar-panel .sl-container {
 		width: auto;
@@ -1359,6 +1062,264 @@ site-search button[data-close-modal] {
 /* The home page lays out its own sections. */
 .is-home main {
 	padding: 0;
+}
+
+/* The dock of products: a floating glass bar at the foot of the window. */
+.product-dock {
+	position: fixed;
+	inset: auto 0 0;
+	z-index: 39;
+	display: flex;
+	justify-content: center;
+	padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+	pointer-events: none;
+}
+.dock-glass {
+	--dock-icon: 3.25rem;
+	padding: 0.5rem 0.625rem;
+	border-radius: 1.375rem;
+	background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+	-webkit-backdrop-filter: saturate(180%) blur(24px);
+	backdrop-filter: saturate(180%) blur(24px);
+	box-shadow:
+		inset 0 0 0 1px var(--hairline-strong),
+		0 12px 40px -12px rgb(0 0 0 / 0.5);
+	pointer-events: auto;
+	transition: translate 0.35s var(--ease);
+}
+[data-theme='light'] .dock-glass {
+	background-color: color-mix(in srgb, var(--bg) 78%, transparent);
+	box-shadow:
+		inset 0 0 0 1px var(--hairline),
+		0 12px 40px -12px rgb(16 24 40 / 0.28);
+}
+.product-dock[data-away] .dock-glass {
+	translate: 0 calc(100% + 2rem);
+}
+.product-dock[data-away]:has(:focus-visible) .dock-glass {
+	translate: 0 0;
+}
+/* The window's edge under the pointer brings the dock back. */
+@media (hover: hover) {
+	.product-dock[data-away]::after {
+		content: '';
+		position: absolute;
+		inset: auto 25% 0;
+		height: 0.5rem;
+		pointer-events: auto;
+	}
+	.product-dock[data-away]:hover .dock-glass {
+		translate: 0 0;
+	}
+	/* Bridges the gap below the dock, so the pointer can cross it. */
+	.product-dock[data-away]:hover::after {
+		inset-inline: 0;
+		height: 1rem;
+	}
+}
+.dock-list {
+	display: flex;
+	align-items: flex-end;
+	gap: 0.5rem;
+	height: var(--dock-icon);
+}
+.dock-sep {
+	flex: none;
+	align-self: center;
+	width: 1px;
+	height: 2rem;
+	margin-inline: 0.125rem;
+	background-color: var(--hairline-strong);
+}
+.dock-item {
+	position: relative;
+	flex: none;
+	border-radius: 0.625rem;
+	color: var(--muted);
+	text-decoration: none;
+	outline: none;
+}
+.dock-icon {
+	display: block;
+	width: var(--dock-icon);
+	height: var(--dock-icon);
+	border-radius: 24%;
+	object-fit: contain;
+}
+.dock-tile {
+	fill: #f6f7fb;
+}
+[data-theme='light'] .dock-tile {
+	fill: #e9ebf2;
+}
+.dock-item:focus-visible .dock-icon {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+.dock-item[aria-current='page']::after {
+	content: '';
+	position: absolute;
+	bottom: -0.3125rem;
+	left: calc(50% - 2px);
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background-color: var(--accent);
+}
+.dock-name {
+	display: none;
+	white-space: nowrap;
+}
+
+/* The card introducing the icon under the pointer: above it, but within the
+   window's edges. */
+.dock-card {
+	--dock-card-width: min(21rem, calc(100% - 1.5rem));
+	position: absolute;
+	bottom: calc(100% + 0.625rem);
+	left: clamp(0.75rem, calc(var(--dock-card-at) - var(--dock-card-width) / 2), calc(100% - var(--dock-card-width) - 0.75rem));
+	width: var(--dock-card-width);
+	padding: 1rem;
+	border-radius: 1.125rem;
+	background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+	-webkit-backdrop-filter: saturate(180%) blur(24px);
+	backdrop-filter: saturate(180%) blur(24px);
+	box-shadow:
+		inset 0 0 0 1px var(--hairline-strong),
+		0 16px 48px -12px rgb(0 0 0 / 0.55);
+	color: var(--text);
+	opacity: 0;
+	visibility: hidden;
+	translate: 0 0.375rem;
+	transition:
+		opacity 0.16s var(--ease),
+		translate 0.16s var(--ease),
+		visibility 0.16s;
+}
+.dock-card[data-open] {
+	opacity: 1;
+	visibility: visible;
+	translate: 0 0;
+}
+.dock-card[data-open][data-glides] {
+	transition: left 0.22s var(--ease);
+}
+[data-theme='light'] .dock-card {
+	background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+	box-shadow:
+		inset 0 0 0 1px var(--hairline),
+		0 16px 48px -12px rgb(16 24 40 / 0.3);
+}
+.dock-card__head {
+	--dock-icon: 2.25rem;
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+}
+.dock-card__name {
+	flex: 1;
+	min-width: 0;
+	font-size: 1rem;
+	font-weight: 650;
+	letter-spacing: -0.015em;
+}
+.dock-card__meta {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.1875rem;
+	color: var(--muted);
+	font-size: 0.75rem;
+	font-variant-numeric: tabular-nums;
+}
+.dock-card__text {
+	display: -webkit-box;
+	margin: 0.75rem 0 0;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 5;
+	line-clamp: 5;
+	color: var(--muted);
+	font-size: 0.8125rem;
+	line-height: 1.55;
+}
+
+/* Phones, and tablets without a pointer to hover with, name the icons. */
+@media (max-width: 49.99rem), (hover: none) {
+	.dock-glass {
+		--dock-icon: 2.625rem;
+		padding: 0.5rem 0.5rem 0.4375rem;
+	}
+	.dock-list {
+		gap: 0.25rem;
+		height: auto;
+	}
+	.dock-item {
+		display: grid;
+		justify-items: center;
+		gap: 0.25rem;
+		width: 3.25rem;
+		font-size: 0.625rem;
+		font-weight: 500;
+		line-height: 1.3;
+	}
+	.dock-item[aria-current='page'] {
+		color: var(--text);
+		font-weight: 700;
+	}
+	.dock-item[aria-current='page']::after {
+		content: none;
+	}
+	.dock-name {
+		display: block;
+	}
+}
+/* Each named icon takes 3.5rem, and the dock's frame and margins 2.75rem: where
+   they do not all fit, the last give way, the applications icon never. */
+@media (max-width: 44.74rem) {
+	.dock-item:nth-of-type(n + 12) {
+		display: none;
+	}
+}
+@media (max-width: 41.24rem) {
+	.dock-item:nth-of-type(n + 11) {
+		display: none;
+	}
+}
+@media (max-width: 37.74rem) {
+	.dock-item:nth-of-type(n + 10) {
+		display: none;
+	}
+}
+@media (max-width: 34.24rem) {
+	.dock-item:nth-of-type(n + 9) {
+		display: none;
+	}
+}
+@media (max-width: 30.74rem) {
+	.dock-item:nth-of-type(n + 8) {
+		display: none;
+	}
+}
+@media (max-width: 27.24rem) {
+	.dock-item:nth-of-type(n + 7) {
+		display: none;
+	}
+}
+@media (max-width: 23.74rem) {
+	.dock-item:nth-of-type(n + 6) {
+		display: none;
+	}
+}
+@media (max-width: 20.24rem) {
+	.dock-item:nth-of-type(n + 5) {
+		display: none;
+	}
+}
+@media print {
+	.product-dock {
+		display: none;
+	}
 }
 
 /* Footer */

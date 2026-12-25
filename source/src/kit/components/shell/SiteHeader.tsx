@@ -3,7 +3,7 @@ import type { JSX } from '@solidjs/web';
 import { createMemo, For, Show } from 'solid-js';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
-import { hasMultipleProducts, isCurrent, langs, starsIn, useSite } from '../../site';
+import { isCurrent, langs, starsIn, useSite } from '../../site';
 import KIcon from '../KIcon';
 import { SiteLink } from '../Link';
 import { colors, languageChoices, themeChoices } from './choices';
@@ -11,7 +11,6 @@ import HeaderMenu from './HeaderMenu';
 import { placeLink, TelegramPlane } from './LinkIcon';
 import NavMenu from './NavMenu';
 import { productAppIcon } from './product-icon';
-import ProductMenu from './ProductMenu';
 import SiteSearch from './SiteSearch';
 import { useShell, type ThemeChoice } from './ThemeLangContext';
 
@@ -37,32 +36,10 @@ export function SiteHeader(props: SiteHeaderProps): JSX.Element {
 	return (
 		<header class="site-header" data-scrolled={shell.scrolled() ? '' : undefined}>
 			<div class="container header-row">
-				{/* On desktop with multiple products, ProductBar shows primary products above and the brand leads home; on narrower screens ProductMenu switches between them. */}
-				<Show
-					when={hasMultipleProducts}
-					fallback={
-						<SiteLink class="brand" href={s().paths.home} onClick={() => shell.setMenuOpen(false)}>
-							<img class="logo" src={appIcon()} alt="" width={28} height={28} />
-							<span>{s().name}</span>
-						</SiteLink>
-					}
-				>
-					<SiteLink class="brand brand-desktop" href={s().paths.home} onClick={() => shell.setMenuOpen(false)}>
-						<img class="logo" src={appIcon()} alt="" width={28} height={28} />
-						<span>{s().name}</span>
-					</SiteLink>
-					<ProductMenu
-						lang={props.lang}
-						pathname={props.pathname}
-						current={s().id}
-						name={s().name}
-						logo={appIcon()}
-						label={t().nav.products}
-						allProjectsLabel={t().nav.allProjects}
-						projectsHref={s().paths.projects}
-						onNavigate={() => shell.setMenuOpen(false)}
-					/>
-				</Show>
+				<SiteLink class="brand" href={s().paths.home} onClick={() => shell.setMenuOpen(false)}>
+					<img class="logo" src={appIcon()} alt="" width={28} height={28} />
+					<span>{s().name}</span>
+				</SiteLink>
 				<nav class="nav" aria-label={t().nav.label}>
 					<For each={s().nav}>
 						{(item) =>

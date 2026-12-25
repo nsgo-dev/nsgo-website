@@ -1,6 +1,6 @@
 ### Added
 
-- Link the Telegram group as a blue plane beside X in the header, and Awesome NSGo beside All projects in the product bar and menu. (#75 by @oneo-me)
+- Link the Telegram group as a blue plane beside X in the header, and Awesome NSGo on the projects page. (#75 by @oneo-me)
 
 ### Changed
 

@@ -26,7 +26,6 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 	const s = useSite(() => props.lang);
 	const t = createMemo(() => s().t);
 	const [langOpen, setLangOpen] = createSignal(false);
-	const [topOffset, setTopOffset] = createSignal<string | undefined>(undefined);
 
 	const current = (href: string) => isCurrent(href, props.pathname, props.lang);
 
@@ -37,30 +36,18 @@ export function MenuPane(props: MenuPaneProps): JSX.Element {
 
 	const starLabel = createMemo(() => starsIn(s().repo, props.lang));
 
-	// Collapse the inline language picker whenever the menu closes, and align
-	// the pane directly beneath the sticky header when opened (accounting for
-	// the scrolling desktop product bar above it on medium screens).
+	// Collapse the inline language picker whenever the menu closes.
 	createEffect(
 		() => shell.menuOpen(),
 		(open) => {
-			if (!open) {
-				setLangOpen(false);
-				return;
-			}
-			const rect = document.querySelector<HTMLElement>('.site-header')?.getBoundingClientRect();
-			setTopOffset(rect ? `${Math.max(0, Math.round(rect.bottom))}px` : undefined);
+			if (!open) setLangOpen(false);
 		},
 	);
 
 	const close = () => shell.setMenuOpen(false);
 
 	return (
-		<div
-			id="site__menu"
-			class="menu-pane"
-			data-open={shell.menuOpen() ? '' : undefined}
-			style={topOffset() ? { top: topOffset() } : undefined}
-		>
+		<div id="site__menu" class="menu-pane" data-open={shell.menuOpen() ? '' : undefined}>
 			<div class="menu-backdrop" aria-hidden="true" onClick={close} />
 			<div class="container menu-anchor">
 				<div class="menu-panel" role="dialog" aria-label={t().nav.menu}>

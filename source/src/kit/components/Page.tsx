@@ -10,7 +10,7 @@ import type { Lang } from '../locales';
 import { paletteVars } from './palette';
 import DocsSidebar from './shell/DocsSidebar';
 import MenuPane from './shell/MenuPane';
-import ProductBar from './shell/ProductBar';
+import ProductDock from './shell/ProductDock';
 import SiteFooter from './shell/SiteFooter';
 import SiteHeader from './shell/SiteHeader';
 
@@ -43,7 +43,6 @@ export function Page(props: PageProps): JSX.Element {
 			data-palette={s().theme.palette}
 			style={paletteStyle()}
 		>
-			<ProductBar lang={props.lang} pathname={pathname()} />
 			<SiteHeader lang={props.lang} pathname={pathname()} is404={props.is404} />
 			<MenuPane lang={props.lang} pathname={pathname()} is404={props.is404} />
 			<Show
@@ -70,6 +69,7 @@ export function Page(props: PageProps): JSX.Element {
 				</div>
 			</Show>
 			<SiteFooter lang={props.lang} />
+			<ProductDock lang={props.lang} pathname={pathname()} />
 		</div>
 	);
 }

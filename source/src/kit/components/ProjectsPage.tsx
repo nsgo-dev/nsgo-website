@@ -14,6 +14,7 @@ import { localize, normalizeProjectTags, resolveProjectTags, resolveRepoTags } f
 import { base, first, options, orgRepos, siteOrg, sites, siteUrl, starCount, starsIn, useSite } from '../site';
 import { SiteLink } from './Link';
 import Page from './Page';
+import LinkIcon, { placeLink } from './shell/LinkIcon';
 import { productAppIcon } from './shell/product-icon';
 
 /** The filter of repositories without any configured tag. */
@@ -67,6 +68,7 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 	const tagLabels = createMemo(() => new Map(resolvedTags().map((tag) => [tag.id, tag.label])));
 	const owner = () => siteOrg?.owner ?? s().name;
 	const siteHost = placeOf(siteUrl);
+	const awesome = createMemo(() => placeLink(s().community, 'awesome-nsgo'));
 
 	const [query, setQuery] = createSignal('');
 	const [selectedTag, setSelectedTag] = createSignal('');
@@ -258,6 +260,20 @@ export function ProjectsPage(props: { lang: Lang }): JSX.Element {
 									aria-label={t().searchPlaceholder}
 								/>
 							</label>
+							<Show when={awesome()}>
+								{(link) => (
+									<SiteLink
+										class="projects-org-link"
+										href={link().href}
+										external
+										title={link().note ? `${link().label} · ${link().note}` : link().label}
+									>
+										<LinkIcon link={link()} />
+										<span>{link().label}</span>
+										<KitIcon name="external" size="0.6875rem" class="external" />
+									</SiteLink>
+								)}
+							</Show>
 							<Show when={siteOrg}>
 								{(org) => (
 									<SiteLink

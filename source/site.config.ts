@@ -1,6 +1,6 @@
 // nsgo.dev's settings: its languages, the products it serves, NSGo at the
 // root and every other under /<id>/, and the products with sites of their own
-// that its menu of products links to. vite.config.ts reads this file.
+// that its dock links to. vite.config.ts reads this file.
 import agio from './products/agio/product';
 import cloudflare from './products/cloudflare/product';
 import deployer from './products/deployer/product';
@@ -114,7 +114,7 @@ export default defineSite({
 	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, remote, deployer, cloudflare, agio, scenra, hando, pet, onegit, setupNsgo],
 	productGroups: [
 		{ id: 'libraries', label: tagLabels.libraries },
-		// Apps and tools are listed on the projects page, not in the header's menu of products.
+		// Apps and tools are listed on the projects page, not in the dock.
 		{ id: 'apps', menu: false, label: tagLabels.apps },
 		{ id: 'tools', menu: false, label: tagLabels.tools },
 	],

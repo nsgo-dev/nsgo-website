@@ -27,16 +27,16 @@ const logos: Record<PlaceLogo, () => JSX.Element> = {
 	),
 };
 
-/** The community places the header links to itself: Telegram beside X, Awesome NSGo beside All projects. */
-const headerPlaces = new Set<string>(['telegram', 'awesome-nsgo'] satisfies PlaceLogo[]);
+/** The community places with a link elsewhere: Telegram in the header, Awesome NSGo on the projects page. */
+const placesElsewhere = new Set<string>(['telegram', 'awesome-nsgo'] satisfies PlaceLogo[]);
 
-/** The community place wearing one of the kit's logos, which the header links to. */
+/** The community place wearing one of the kit's logos, which the site links to beyond its community pages. */
 export function placeLink(links: ResolvedLink[], logo: PlaceLogo): ResolvedLink | undefined {
 	return links.find((link) => link.external && !link.avatar && link.icon === logo);
 }
 
-/** Whether the header already links to a community place, so community pages need not repeat it. */
-export const inHeader = (link: ResolvedLink) => link.external && !link.avatar && headerPlaces.has(link.icon ?? '');
+/** Whether a community place has its link elsewhere, so community pages need not repeat it. */
+export const linkedElsewhere = (link: ResolvedLink) => link.external && !link.avatar && placesElsewhere.has(link.icon ?? '');
 
 /** Telegram's paper plane alone, in its blue, for buttons that carry no frame of their own. */
 export function TelegramPlane(props: { size?: string }): JSX.Element {
