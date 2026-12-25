@@ -1,3 +1,3 @@
 ### Fixed
 
-- List nsgo-pet once on the projects page. (#NN by @oneo-me)
+- List nsgo-pet once on the projects page. (#82 by @oneo-me)
