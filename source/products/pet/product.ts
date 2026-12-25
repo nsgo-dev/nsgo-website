@@ -1,5 +1,5 @@
 // nsgo-pet's product of the site, at /pet/: the desktop pet and the pet
-// engine other NSGo apps embed, with the docs of nsgo-dev/nspet's
+// engine other NSGo apps embed, with the docs of nsgo-dev/nsgo-pet's
 // docs/public/. Moved from that repository's website/; its clips, in public/,
 // are copied from its resources/pets/. Every fact comes from the project's
 // README, CHANGELOG, docs and pet manifests; keep both languages saying the
@@ -7,7 +7,7 @@
 // the docs.
 import { defineProduct } from '../../src/kit/config';
 
-const repo = 'https://github.com/nsgo-dev/nspet';
+const repo = 'https://github.com/nsgo-dev/nsgo-pet';
 const download = `${repo}/releases/latest`;
 
 /** The README's engine, in a view of the app's own layout. */
