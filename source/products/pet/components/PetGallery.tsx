@@ -1,6 +1,6 @@
 // The pets nsgo-pet ships, a card each playing its idle clip at the size its
 // manifest gives, so the pets keep their sizes relative to each other. Facts
-// come from each pet's pet.json and animations.json in nsgo-dev/nspet's
+// come from each pet's pet.json and animations.json in nsgo-dev/nsgo-pet's
 // resources/pets/; the license leads to the docs' table of them.
 import type { JSX } from '@solidjs/web';
 import { For, onSettled, Show } from 'solid-js';
@@ -20,7 +20,7 @@ interface Pet {
 }
 
 const pets: Pet[] = [
-	{ id: 'nsgo-chan', name: { en: 'NSGo-chan', zh: 'NSGo 酱' }, width: 200, height: 200, clips: 23, source: 'nsgo-dev/nspet', license: 'CC BY-NC 4.0, Copyright (c) 2026 nsgo-dev', nonCommercial: true },
+	{ id: 'nsgo-chan', name: { en: 'NSGo-chan', zh: 'NSGo 酱' }, width: 200, height: 200, clips: 23, source: 'nsgo-dev/nsgo-pet', license: 'CC BY-NC 4.0, Copyright (c) 2026 nsgo-dev', nonCommercial: true },
 	{ id: 'bigbluefish', name: { en: 'Big Blue Fish', zh: '大蓝鱼' }, width: 320, height: 180, clips: 106, source: 'PC2005-cloud/dsh-pet', license: 'Character CC BY-NC-SA 4.0', nonCommercial: true },
 	{ id: 'playpets-clover', name: { en: 'Clover' }, width: 144, height: 156, clips: 35, source: 'gaerae/playpets', license: 'MIT, Copyright (c) gaerae' },
 	{ id: 'playpets-daisy', name: { en: 'Daisy' }, width: 144, height: 156, clips: 35, source: 'gaerae/playpets', license: 'MIT, Copyright (c) gaerae' },
