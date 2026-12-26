@@ -19,6 +19,7 @@ import onegit from './products/onegit/product';
 import setupNsgo from './products/setup-nsgo/product';
 import tsx from './products/tsx/product';
 import ui from './products/ui/product';
+import weft from './products/weft/product';
 import { defineSite } from './src/kit/config';
 import { communityCopies } from './src/lib/community-copy';
 import { SITE_LANGS, type SiteLang } from './src/locales';
@@ -112,7 +113,7 @@ const tagLabels = {
 export default defineSite({
 	siteUrl: 'https://nsgo.dev',
 	languages: [...SITE_LANGS],
-	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, remote, deployer, cloudflare, agio, packsmith, scenra, hando, pet, onegit, setupNsgo],
+	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, remote, deployer, cloudflare, agio, weft, packsmith, scenra, hando, pet, onegit, setupNsgo],
 	productGroups: [
 		{ id: 'libraries', label: tagLabels.libraries },
 		// Apps and tools are listed on the projects page, not in the dock.
@@ -133,7 +134,6 @@ export default defineSite({
 		'game-ember-vigil': ['games'],
 		'game-sandial': ['games'],
 		jimo: ['apps'],
-		'weft-app': ['apps'],
 		'reel-app': ['apps'],
 		'agy-monitor': ['apps'],
 		'spruce-app': ['apps'],

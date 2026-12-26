@@ -148,7 +148,7 @@ describe('the dock and the projects page', () => {
 		expect(tagsOf('remote')).toEqual(['libraries', 'apps']);
 		expect(tagsOf('deployer')).toEqual(['libraries', 'apps', 'tools']);
 		expect(tagsOf('cloudflare')).toEqual(['libraries', 'apps']);
-		for (const id of ['agio', 'scenra', 'pet', 'onegit']) {
+		for (const id of ['agio', 'weft', 'scenra', 'pet', 'onegit']) {
 			expect(tagsOf(id)).toEqual(['libraries', 'apps']);
 		}
 		for (const id of ['packsmith', 'hando']) expect(tagsOf(id)).toEqual(['apps']);

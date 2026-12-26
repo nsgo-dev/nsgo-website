@@ -1,0 +1,856 @@
+/* Weft's home: a session as one yellow thread woven through the windows that
+   look at it, the prompt queue to try, and how to get the app. */
+
+/* The icon's yellow, with its dark w on it, in place of the palette's filled
+   buttons, whose words the kit writes in white. */
+.home:has(.weft-loom) {
+	--weft-yellow: #ffcc29;
+	--weft-ink: #1b1b1f;
+	--cta-bg: var(--weft-yellow);
+	--cta-bg-hover: #ffd95c;
+	--on-accent: var(--weft-ink);
+}
+:root[data-theme='light'] .home:has(.weft-loom) {
+	--hero-glow-1: rgb(255 204 41 / 0.24);
+	--hero-glow-2: rgb(255 176 0 / 0.12);
+	--end-glow-1: rgb(255 204 41 / 0.26);
+	--end-glow-2: rgb(255 176 0 / 0.12);
+}
+
+/* ==========================================================================
+   1. The loom
+   ========================================================================== */
+
+.weft-loom {
+	--gap: 1.25rem;
+	--band: 7.25rem;
+	--stroke: 24px;
+	--pane: rgb(30 29 26 / 0.6);
+	--pane-edge: rgb(255 255 255 / 0.14);
+	--thread-edge: #a86400;
+	--thread: #ffb800;
+	--thread-shine: #ffe48a;
+	--missed: #ffcc29;
+	margin: 0;
+	text-align: left;
+}
+:root[data-theme='light'] .weft-loom {
+	--pane: rgb(255 255 255 / 0.62);
+	--pane-edge: rgb(27 27 31 / 0.14);
+	--thread-edge: #d98f00;
+	--thread: #ffc400;
+	--thread-shine: #fff0b0;
+	--missed: #8a5f00;
+}
+.weft-loom button:focus-visible,
+.weft-queue button:focus-visible,
+.weft-get__command button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.weft-loom__cells {
+	display: grid;
+	position: relative;
+	grid-template-columns: 1.24fr 0.8fr 1.1fr 1.1fr;
+	gap: var(--gap);
+}
+.weft-cell {
+	position: relative;
+	display: grid;
+	min-width: 0;
+}
+.weft-pane {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 19.5rem;
+	padding-bottom: var(--band);
+	border: 1px solid var(--pane-edge);
+	border-radius: 1.125rem;
+	background-color: var(--pane);
+	box-shadow: var(--shadow);
+	backdrop-filter: blur(7px) saturate(1.3);
+	-webkit-backdrop-filter: blur(7px) saturate(1.3);
+	container-type: inline-size;
+	transition:
+		background-color 0.35s var(--ease),
+		border-color 0.35s var(--ease),
+		box-shadow 0.35s var(--ease);
+}
+.weft-pane header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 2.75rem;
+	padding: 0 0.625rem 0 1rem;
+	font-size: 0.8125rem;
+}
+.weft-pane header strong {
+	font-weight: 600;
+}
+.weft-pane__close {
+	display: grid;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--muted);
+	cursor: pointer;
+	transition:
+		background-color 0.2s var(--ease),
+		color 0.2s var(--ease);
+}
+.weft-pane__close:hover {
+	background-color: color-mix(in srgb, var(--text) 12%, transparent);
+	color: var(--text);
+}
+.weft-pane__close svg {
+	width: 0.75rem;
+	height: 0.75rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+}
+.weft-pane__screen {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: 0.125rem 1rem 0.75rem;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	line-height: 1.375rem;
+}
+.weft-line {
+	display: flex;
+	gap: 0.75ch;
+	color: var(--text);
+	white-space: nowrap;
+}
+.weft-line i {
+	color: var(--muted);
+	font-style: normal;
+}
+.weft-line b {
+	color: #4ade80;
+	font-weight: 500;
+}
+.weft-line b.is-bad {
+	color: #fda4af;
+}
+:root[data-theme='light'] .weft-line b {
+	color: #15803d;
+}
+:root[data-theme='light'] .weft-line b.is-bad {
+	color: #be123c;
+}
+.weft-line__what {
+	overflow: hidden;
+	min-width: 0;
+	text-overflow: ellipsis;
+}
+.weft-line__ms {
+	margin-left: auto;
+}
+/* Printed while the window was closed */
+.weft-line.is-missed {
+	box-shadow: -0.375rem 0 0 -0.0625rem var(--missed);
+}
+.weft-line.is-missed .weft-line__what {
+	color: var(--missed);
+}
+.weft-line--command {
+	display: block;
+	color: var(--muted);
+	white-space: normal;
+}
+.weft-line--command span {
+	white-space: nowrap;
+}
+:root .weft-loom .weft-line--command b {
+	color: var(--accent);
+}
+@container (max-width: 15.5rem) {
+	.weft-line__time {
+		display: none;
+	}
+}
+@container (max-width: 11rem) {
+	.weft-line__ms {
+		display: none;
+	}
+	.weft-line > b {
+		margin-left: auto;
+	}
+}
+.weft-pane__again,
+.weft-pane__gone button {
+	border: 0;
+	border-radius: 9999px;
+	background-color: color-mix(in srgb, var(--text) 10%, transparent);
+	color: var(--text);
+	font: 550 0.75rem / 1 var(--font-sans);
+	cursor: pointer;
+	transition: background-color 0.2s var(--ease);
+}
+.weft-pane__again:hover,
+.weft-pane__gone button:hover {
+	background-color: color-mix(in srgb, var(--text) 18%, transparent);
+}
+.weft-pane__again {
+	align-self: flex-start;
+	margin-top: 0.5rem;
+	padding: 0.4375rem 0.75rem;
+}
+
+/* A closed window leaves its outline, and the thread shows through */
+.weft-pane__gone {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	color: var(--muted);
+	font-size: 0.8125rem;
+}
+.weft-pane__gone button {
+	padding: 0.5625rem 0.875rem;
+}
+.is-closed .weft-pane {
+	border-style: dashed;
+	background-color: transparent;
+	box-shadow: none;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+.is-closed .weft-pane header {
+	color: var(--muted);
+}
+
+/* The thread: over one window, under the next */
+.weft-thread {
+	position: absolute;
+	bottom: 0.375rem;
+	left: calc(var(--gap) / -2);
+	z-index: 0;
+	width: calc(100% + var(--gap));
+	height: calc(var(--band) - 0.5rem);
+	overflow: visible;
+	fill: none;
+	pointer-events: none;
+}
+.is-over .weft-thread {
+	z-index: 2;
+	filter: drop-shadow(0 7px 7px rgb(0 0 0 / 0.34));
+}
+:root[data-theme='light'] .is-over .weft-thread {
+	filter: drop-shadow(0 7px 7px rgb(122 77 0 / 0.24));
+}
+.weft-thread path {
+	vector-effect: non-scaling-stroke;
+}
+.weft-thread__edge {
+	stroke: var(--thread-edge);
+	stroke-width: var(--stroke);
+}
+.weft-thread__body {
+	stroke: var(--thread);
+	stroke-width: calc(var(--stroke) - 3px);
+}
+.weft-thread__shine {
+	stroke: var(--thread-shine);
+	stroke-width: calc(var(--stroke) * 0.3);
+	opacity: 0.55;
+}
+.weft-thread__run {
+	stroke: #ffffff;
+	stroke-width: 3px;
+	stroke-dasharray: 9px 87px;
+	stroke-linecap: round;
+	opacity: 0.9;
+	animation: weft-run 1.8s linear infinite;
+}
+
+/* The thread's ends: spun from strands on the left, running on to the right */
+.weft-strands,
+.weft-cell::before,
+.weft-cell::after {
+	position: absolute;
+	bottom: calc((var(--band) - 0.5rem) / 2 + 0.375rem);
+	pointer-events: none;
+}
+.weft-cell::before,
+.weft-cell::after {
+	--reach: 5rem;
+	z-index: 0;
+	width: var(--reach);
+	height: var(--stroke);
+	background: linear-gradient(
+		var(--thread-edge) 1.5px,
+		var(--thread) 1.5px calc(35% - 0.5px),
+		color-mix(in srgb, var(--thread-shine) 55%, var(--thread)) 35% 65%,
+		var(--thread) calc(65% + 0.5px) calc(100% - 1.5px),
+		var(--thread-edge) calc(100% - 1.5px)
+	);
+	transform: translateY(50%);
+}
+.weft-cell:nth-of-type(1)::before {
+	content: '';
+	right: calc(100% + var(--gap) / 2 - 1px);
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 85%);
+	mask-image: linear-gradient(90deg, transparent, #000 85%);
+}
+.weft-cell:nth-of-type(4)::after {
+	content: '';
+	left: calc(100% + var(--gap) / 2 - 1px);
+	-webkit-mask-image: linear-gradient(270deg, transparent, #000 85%);
+	mask-image: linear-gradient(270deg, transparent, #000 85%);
+}
+.weft-strands {
+	right: calc(100% + var(--gap) / 2);
+	width: 13rem;
+	height: 6.5rem;
+	overflow: visible;
+	fill: none;
+	stroke: var(--thread);
+	stroke-width: 1.5px;
+	transform: translateY(50%);
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 60%, #000 78%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 60%, #000 78%, transparent);
+}
+.weft-strands path {
+	vector-effect: non-scaling-stroke;
+}
+
+.weft-loom:has(.is-paused) .weft-thread__run {
+	animation-play-state: paused;
+}
+@keyframes weft-run {
+	to {
+		stroke-dashoffset: -96px;
+	}
+}
+
+.weft-loom__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.875rem 1.5rem;
+	margin-top: 1.75rem;
+	font-size: 0.9375rem;
+}
+.weft-loom__state {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 0.5rem;
+}
+.weft-loom__state::before {
+	content: '';
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background-color: var(--thread);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--thread) 26%, transparent);
+}
+.weft-loom__state code {
+	padding: 0;
+	background: none;
+	font-family: var(--font-mono);
+	font-weight: 600;
+}
+.weft-loom__state [role='status'] {
+	color: var(--muted);
+}
+.weft-loom__actions {
+	display: inline-flex;
+	gap: 0.5rem;
+}
+.weft-loom__actions button {
+	min-height: 2.375rem;
+	padding: 0 1rem;
+	border: 1px solid var(--hairline-strong);
+	border-radius: 9999px;
+	background: none;
+	color: var(--text);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 550;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color 0.2s var(--ease),
+		border-color 0.2s var(--ease);
+}
+.weft-loom__actions button:hover {
+	border-color: var(--accent);
+}
+.weft-loom__actions .is-main {
+	border-color: transparent;
+	background-color: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+@media (max-width: 60rem) {
+	.weft-loom {
+		--gap: 0.75rem;
+		--band: 5.5rem;
+		--stroke: 18px;
+	}
+	.weft-strands {
+		display: none;
+	}
+	.weft-cell::before,
+	.weft-cell::after {
+		--reach: 3rem;
+	}
+	/* Two rows, each with the thread running off both sides */
+	.weft-cell:nth-of-type(odd)::before {
+		content: '';
+		right: calc(100% + var(--gap) / 2 - 1px);
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+	.weft-cell:nth-of-type(even)::after {
+		content: '';
+		left: calc(100% + var(--gap) / 2 - 1px);
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+	.weft-loom__cells {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.weft-pane {
+		min-height: 17.75rem;
+	}
+	.weft-pane__screen {
+		padding-inline: 0.875rem;
+	}
+	.weft-pane header {
+		padding-left: 0.875rem;
+	}
+	.weft-loom__bar {
+		margin-top: 1.25rem;
+	}
+}
+@media (max-width: 30rem) {
+	.weft-loom__actions {
+		width: 100%;
+	}
+	.weft-loom__actions .is-main {
+		flex: 1;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.weft-thread__run {
+		animation: none;
+	}
+}
+
+/* ==========================================================================
+   2. The prompt queue
+   ========================================================================== */
+
+.weft-queue {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	gap: 1.25rem;
+	max-width: 62rem;
+	margin: 0 auto;
+}
+.weft-agent {
+	--tone: #ffcc29;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 22rem;
+	border: 1px solid var(--card-border-hover);
+	border-radius: 1.25rem;
+	background-color: var(--card-bg);
+	transition:
+		border-color 0.25s var(--ease),
+		box-shadow 0.25s var(--ease);
+}
+.weft-agent.is-idle {
+	--tone: var(--faint);
+}
+.weft-agent.is-blocked {
+	--tone: #fb7185;
+	border-color: var(--tone);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 24%, transparent);
+}
+:root[data-theme='light'] .weft-agent {
+	--tone: #d99a00;
+}
+:root[data-theme='light'] .weft-agent.is-idle {
+	--tone: #8e8e93;
+}
+:root[data-theme='light'] .weft-agent.is-blocked {
+	--tone: #e11d48;
+}
+.weft-agent header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.625rem 1rem;
+	padding: 0.875rem 0.875rem 0.875rem 1.375rem;
+	border-bottom: 1px solid var(--hairline);
+}
+.weft-agent header strong {
+	font-family: var(--font-mono);
+	font-size: 0.875rem;
+}
+.weft-agent__states {
+	display: inline-flex;
+	gap: 0.125rem;
+	padding: 0.1875rem;
+	border-radius: 9999px;
+	background-color: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.weft-agent__states button {
+	padding: 0.375rem 0.8125rem;
+	border: 0;
+	border-radius: 9999px;
+	background: none;
+	color: var(--muted);
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 550;
+	line-height: 1.35;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.weft-agent__states button:hover {
+	color: var(--text);
+}
+.weft-agent__states button[aria-pressed='true'] {
+	background-color: var(--bg);
+	box-shadow: 0 1px 3px rgb(0 0 0 / 0.24);
+	color: var(--text);
+}
+.weft-agent__screen {
+	flex: 1;
+	padding: 1.25rem 1.375rem;
+	font-family: var(--font-mono);
+	font-size: 0.875rem;
+	line-height: 1.6;
+}
+.weft-agent__screen p {
+	margin: 0 0 0.75rem;
+}
+.weft-agent__asked b {
+	color: var(--accent);
+}
+.weft-agent__dot {
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-right: 0.375rem;
+	border-radius: 50%;
+	background-color: var(--tone);
+}
+.weft-agent__answer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.weft-agent__answer button {
+	padding: 0.4375rem 0.9375rem;
+	border: 1px solid var(--hairline-strong);
+	border-radius: 9999px;
+	background: none;
+	color: var(--text);
+	font: 550 0.8125rem / 1.35 var(--font-sans);
+	cursor: pointer;
+}
+.weft-agent__answer button:hover {
+	border-color: var(--text);
+}
+.weft-agent__answer button:first-child {
+	border-color: transparent;
+	background-color: var(--text);
+	color: var(--bg);
+}
+.weft-agent__queue {
+	min-height: 7.75rem;
+	padding: 1rem 1.375rem 1.125rem;
+	border-top: 1px dashed var(--hairline-strong);
+	font-size: 0.875rem;
+}
+.weft-agent__queue strong {
+	font-weight: 600;
+}
+.weft-agent__queue strong span {
+	color: var(--accent);
+	font-variant-numeric: tabular-nums;
+}
+.weft-agent__queue p {
+	margin: 0.375rem 0 0;
+	color: var(--muted);
+}
+.weft-agent__queue ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	margin: 0.625rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.weft-agent__queue li {
+	padding: 0.25rem 0.75rem;
+	border-radius: 9999px;
+	background-color: var(--accent-soft);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	line-height: 1.5;
+}
+
+.weft-send {
+	display: grid;
+	grid-template-rows: 1fr 1fr auto;
+	gap: 0.75rem;
+	min-width: 0;
+}
+.weft-send > button {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.375rem;
+	min-width: 0;
+	padding: 1.125rem 1.375rem;
+	border: 1px solid var(--card-border-hover);
+	border-radius: 1.25rem;
+	background-color: var(--card-bg);
+	color: var(--text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition:
+		border-color 0.2s var(--ease),
+		background-color 0.2s var(--ease);
+}
+.weft-send > button:hover {
+	border-color: var(--accent);
+	background-color: var(--card-bg-hover);
+}
+.weft-send code {
+	padding: 0;
+	background: none;
+	color: var(--text);
+	font-family: var(--font-mono);
+	font-size: 0.9375rem;
+}
+.weft-send code b {
+	color: var(--accent);
+	font-weight: 600;
+}
+.weft-send > button span {
+	color: var(--muted);
+	font-size: 0.875rem;
+}
+.weft-send__outcome {
+	min-height: 4.75rem;
+	margin: 0;
+	padding: 0.5rem 1.375rem 0;
+	color: var(--muted);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+.weft-send__outcome.is-refused {
+	color: #fda4af;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+}
+:root[data-theme='light'] .weft-send__outcome.is-refused {
+	color: #be123c;
+}
+
+.weft-facts {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.75rem 2rem;
+	margin: clamp(2.5rem, 4vw, 3.5rem) 0 0;
+}
+.weft-facts dt {
+	font-size: 1rem;
+	font-weight: 640;
+	letter-spacing: -0.012em;
+	line-height: 1.35;
+	text-wrap: balance;
+}
+.weft-facts dd {
+	margin: 0.5rem 0 0;
+	color: var(--muted);
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	text-wrap: pretty;
+}
+@media (max-width: 60rem) {
+	.weft-facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 48rem) {
+	.weft-queue {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.weft-agent {
+		min-height: 20rem;
+	}
+	.weft-send > button {
+		padding-block: 0.875rem;
+	}
+}
+@media (max-width: 34rem) {
+	.weft-facts {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.weft-agent header {
+		padding: 0.875rem 1rem;
+	}
+}
+
+/* ==========================================================================
+   3. Getting Weft
+   ========================================================================== */
+
+.weft-get {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem;
+}
+.weft-get > section {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1.125rem;
+	min-width: 0;
+	padding: 1.75rem;
+	border: 1px solid var(--card-border-hover);
+	border-radius: 1.5rem;
+	background-color: var(--card-bg);
+}
+.weft-get h3 {
+	margin: 0;
+	font-size: 1.375rem;
+	font-weight: 680;
+	letter-spacing: -0.022em;
+	line-height: 1.3;
+}
+.weft-get ul {
+	flex: 1;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.weft-get li {
+	display: grid;
+	grid-template-columns: 5.5rem minmax(0, 1fr);
+	gap: 0 1rem;
+	padding: 0.75rem 0;
+	border-top: 1px solid var(--hairline-strong);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+.weft-get li span,
+.weft-get p {
+	color: var(--muted);
+}
+.weft-get p {
+	margin: 0;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	text-wrap: pretty;
+}
+.weft-get .weft-get__why {
+	flex: 1;
+	color: var(--text);
+	font-size: 1.0625rem;
+}
+.weft-get__command {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+	padding: 0.625rem 0.625rem 0.625rem 1.125rem;
+	border: 1px solid var(--hairline-strong);
+	border-radius: 0.875rem;
+	background-color: var(--bg);
+}
+.weft-get__command code {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	background: none;
+	color: var(--text);
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+.weft-get__command button {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 0.625rem;
+	background: none;
+	color: var(--muted);
+	cursor: pointer;
+}
+.weft-get__command button:hover {
+	background-color: color-mix(in srgb, var(--text) 10%, transparent);
+	color: var(--text);
+}
+.weft-get__command button[data-copied] {
+	color: #22c55e;
+}
+.weft-get__command svg {
+	width: 1.0625rem;
+	height: 1.0625rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.4;
+	stroke-linecap: round;
+}
+.weft-get__source {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0 1.25rem;
+	margin: 1.5rem 0 0;
+	padding: 0 1.75rem;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+}
+.weft-get__source span {
+	color: var(--muted);
+}
+.home .weft-get__source a {
+	color: var(--accent);
+	text-underline-offset: 0.2em;
+}
+@media (max-width: 48rem) {
+	.weft-get {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.weft-get > section {
+		padding: 1.375rem;
+	}
+	.weft-get__source {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 0 1.375rem;
+	}
+}

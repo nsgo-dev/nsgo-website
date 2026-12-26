@@ -832,6 +832,50 @@ const themes = {
 			`;
 		},
 	},
+	weft: {
+		icon: './products/weft/assets/logo.png',
+		urlLabel: 'nsgo.dev/weft',
+		accent: '#8a5f00',
+		accentSoft: 'rgba(255, 196, 0, 0.16)',
+		accentBorder: 'rgba(196, 136, 0, 0.34)',
+		gradient: 'linear-gradient(100deg, #cf8600 0%, #b86a00 55%, #984800 100%)',
+		glow1: 'rgba(255, 204, 41, 0.26)',
+		glow2: 'rgba(255, 176, 0, 0.14)',
+		chips: () => ['macOS · Windows · Linux', 'Lua', 'Go', 'MIT'],
+		visual: (lang) => {
+			const names = lang === 'zh' ? ['桌面', '手机', '网页'] : ['Desktop', 'Phone', 'Web'];
+			const lines = [
+				['GET /orders', 200],
+				['POST /orders', 201],
+				['GET /stock', 200],
+				['PUT /stock/7', 200],
+				['GET /health', 200],
+			];
+			// One bend a window: down over the first and last, up under the second.
+			const thread = 'M-60,150 H-8 C40,150 34,222 91,222 S 142,150 190,150 S 232,78 283,78 S 328,150 376,150 S 418,222 475,222 S 526,150 574,150 H700';
+			const stroke = (color, width, opacity = 1) => {
+				const id = `weft${width}`;
+				return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="-60" x2="-6" y1="0" y2="0"><stop stop-color="${color}" stop-opacity="0"/><stop offset="1" stop-color="${color}"/></linearGradient><path d="${thread}" stroke="url(#${id})" stroke-width="${width}" opacity="${opacity}"/>`;
+			};
+			const drawn = stroke('#d98f00', 34) + stroke('#ffc400', 30) + stroke('#ffe88f', 10, 0.6);
+			return `
+				<div class="v-weft">
+					<svg class="v-weft__under" viewBox="0 0 566 300">${drawn}</svg>
+					${names
+						.map(
+							(name) => `
+						<div class="v-weft__pane">
+							<b>${name}</b>
+							${lines.map(([what, status]) => `<span>${what}<i>${status}</i></span>`).join('')}
+						</div>`,
+						)
+						.join('')}
+					<svg class="v-weft__over is-first" viewBox="0 0 566 300">${drawn}</svg>
+					<svg class="v-weft__over is-last" viewBox="0 0 566 300">${drawn}</svg>
+				</div>
+			`;
+		},
+	},
 	packsmith: {
 		icon: './products/packsmith/assets/logo.png',
 		urlLabel: 'nsgo.dev/packsmith',
@@ -2551,6 +2595,54 @@ h1 span.accent {
 	color: #4c2dc4;
 	font: 600 16px ui-monospace, 'SF Mono', Menlo, monospace;
 }
+
+/* Weft share card visual: one session as a thread through the windows on it */
+.v-weft {
+	position: absolute;
+	inset: 96px 34px 96px 0;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+}
+.v-weft__pane {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 11px;
+	padding: 20px 17px;
+	border: 1px solid rgba(27, 27, 31, 0.13);
+	border-radius: 22px;
+	background: rgba(255, 255, 255, 0.62);
+	box-shadow: 0 26px 50px -26px rgba(122, 77, 0, 0.4);
+	backdrop-filter: blur(9px);
+	color: #1b1b1f;
+	font: 500 13.5px ui-monospace, 'SF Mono', Menlo, monospace;
+	white-space: nowrap;
+}
+.v-weft__pane b {
+	margin-bottom: 6px;
+	font: 650 17px -apple-system, 'PingFang SC', sans-serif;
+}
+.v-weft__pane span {
+	display: flex;
+	justify-content: space-between;
+}
+.v-weft__pane i { color: #15803d; font-style: normal; }
+.v-weft svg {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	overflow: visible;
+	fill: none;
+}
+.v-weft__over {
+	z-index: 2;
+	filter: drop-shadow(0 9px 9px rgba(122, 77, 0, 0.26));
+}
+.v-weft__over.is-first { clip-path: inset(-40px 66.2% -40px -80px); }
+.v-weft__over.is-last { clip-path: inset(-40px -160px -40px 66.2%); }
 
 /* Packsmith share card visual: its packs as books on a shelf */
 .v-packs {
