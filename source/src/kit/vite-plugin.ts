@@ -3,7 +3,7 @@
 // per-page JSON over HTTP on client), serves each product's public folder
 // under its path, wires dev middlewares for /assets/data/, public/ sub-indexes
 // (/gallery/, /live/) and static endpoints, and finalizes dist/ with Pagefind.
-import { cpSync, createReadStream, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path, { isAbsolute, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +17,7 @@ import {
 	sharedDocs,
 	type StaticEndpoint,
 } from './content-loader';
+import { highlightPre } from './markdown';
 import { docsDirOf, releaseOf } from './repos';
 import { assetsOf, languagesOf, localize, orgOf, productPrefix, productsOf } from './resolve';
 import { loadOrgRepos, type OrgRepo } from './org-repos';
@@ -34,6 +35,9 @@ const MODULES = {
 };
 const CONTENT_SSR = `${MODULES.content}:ssr`;
 const CONTENT_CLIENT = `${MODULES.content}:client`;
+
+/** An import of a source file with this query gives its code and its highlighted HTML. */
+const HIGHLIGHT = '?highlight';
 
 const EMPTY_MAP = { mappings: '' } as const;
 
@@ -227,6 +231,17 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 			if (Object.values(MODULES).includes(id)) return `\0${id}`;
 		},
 		async load(id) {
+			if (id.endsWith(HIGHLIGHT)) {
+				const source = id.slice(0, -HIGHLIGHT.length);
+				this.addWatchFile(source);
+				const code = readFileSync(source, 'utf8').trimEnd();
+				const html = await highlightPre(code, path.extname(source).slice(1));
+				return {
+					code: `export const code = ${JSON.stringify(code)};\nexport const html = ${JSON.stringify(html)};`,
+					map: EMPTY_MAP,
+					moduleType: 'js',
+				};
+			}
 			if (!id.startsWith('\0')) return;
 			const name = id.slice(1);
 			if (name === MODULES.options) {

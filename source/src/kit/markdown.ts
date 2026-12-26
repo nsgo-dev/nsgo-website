@@ -96,8 +96,8 @@ function parseCodeTitle(meta?: string | null): string | undefined {
 	return bare?.[1];
 }
 
-/** Render a code block with Shiki dual themes inside the site's expressive-code frame. */
-export async function highlightCode(code: string, lang: string, options?: { title?: string; copyLabel?: string; copiedLabel?: string }): Promise<string> {
+/** A code block's Shiki HTML alone, with the colors of both themes. */
+export async function highlightPre(code: string, lang: string): Promise<string> {
 	const hl = await getHighlighter();
 	const normalized = (lang || 'text').toLowerCase();
 	const loaded = hl.getLoadedLanguages();
@@ -109,11 +109,16 @@ export async function highlightCode(code: string, lang: string, options?: { titl
 			effectiveLang = 'text';
 		}
 	}
-	const shikiHtml = hl.codeToHtml(code, {
+	return hl.codeToHtml(code, {
 		lang: effectiveLang,
 		themes: { dark: 'github-dark-default', light: 'github-light-default' },
 		defaultColor: false,
 	});
+}
+
+/** Render a code block with Shiki dual themes inside the site's expressive-code frame. */
+export async function highlightCode(code: string, lang: string, options?: { title?: string; copyLabel?: string; copiedLabel?: string }): Promise<string> {
+	const shikiHtml = await highlightPre(code, lang);
 	const title = options?.title;
 	const copyLabel = escapeHtml(options?.copyLabel ?? 'Copy to clipboard');
 	const copiedLabel = escapeHtml(options?.copiedLabel ?? 'Copied!');

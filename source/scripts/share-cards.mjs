@@ -843,43 +843,11 @@ const themes = {
 		glow2: 'rgba(18, 184, 166, 0.14)',
 		chips: () => ['macOS · Windows · Linux', 'Lua', 'Go', 'MIT'],
 		visual: (lang) => {
-			const names = lang === 'zh' ? ['桌面', '手机', '网页'] : ['Desktop', 'Phone', 'Web'];
-			const lines = [
-				['GET /orders', 200],
-				['POST /orders', 201],
-				['GET /stock', 200],
-				['PUT /stock/7', 200],
-				['GET /health', 200],
-			];
-			// One wave through the gaps between the windows: down before the first and the last, up behind the second.
-			const [middle, swing, span] = [212, 23, 194];
-			const thread = [-1, 0, 1, 2, 3]
-				.map((i) => {
-					const [from, way] = [-8 + i * span, i % 2 === 0 ? 1 : -1];
-					const [reach, rise, peak] = [span * 0.18, 0.18 * Math.PI * swing * way, middle + swing * way];
-					return `${i < 0 ? `M${from},${middle} ` : ''}C${from + reach},${middle + rise} ${from + span / 2 - reach},${peak} ${from + span / 2},${peak} S${from + span - reach},${middle + rise} ${from + span},${middle}`;
-				})
-				.join(' ');
-			const line = `<path d="${thread}" stroke="url(#weft-line)" stroke-width="17"/>`;
-			const strands = [-8, 6, 20, 36, 52].map((y, i) => `<path d="M-146,${middle + y - 36} C-122,${middle + y - 36} -108,${middle - 25 + (i - 2) * 3} -78,${middle - 19 + (i - 2) * 3} S-40,${middle - 9 + (i - 2) * 3} -4,${middle + (i - 2) * 3}" stroke="url(#weft-strand)" stroke-width="1.5"/>`).join('');
+			const shot = (name) => dataUri(`./products/weft/assets/screens/${name}-light-${lang}.webp`);
 			return `
 				<div class="v-weft">
-					<svg viewBox="0 0 566 300">
-						<linearGradient id="weft-line" gradientUnits="userSpaceOnUse" x1="-84" x2="640" y1="0" y2="0"><stop stop-color="#4fe6a9" stop-opacity="0"/><stop offset="0.12" stop-color="#4fe6a9"/><stop offset="1" stop-color="#10ab9b"/></linearGradient>
-						<linearGradient id="weft-strand" gradientUnits="userSpaceOnUse" x1="-146" x2="-4" y1="0" y2="0"><stop stop-color="#2fcf9f" stop-opacity="0"/><stop offset="0.5" stop-color="#2fcf9f" stop-opacity="0.8"/><stop offset="1" stop-color="#4fe6a9" stop-opacity="0"/></linearGradient>
-						${strands}<clipPath id="weft-under"><rect x="186" y="0" width="194" height="300"/></clipPath><g clip-path="url(#weft-under)">${line}</g>
-					</svg>
-					${names
-						.map(
-							(name) => `
-						<div class="v-weft__pane">
-							<b>${name}</b>
-							${lines.map(([what, status]) => `<span>${what}<i>${status}</i></span>`).join('')}
-						</div>`,
-						)
-						.join('')}
-					<svg class="v-weft__front is-first" viewBox="0 0 566 300">${line}</svg>
-					<svg class="v-weft__front is-last" viewBox="0 0 566 300">${line}</svg>
+					<img class="v-weft__window" src="${shot('workspace')}" alt="">
+					<span class="v-weft__phone"><img src="${shot('phone-terminal')}" alt=""></span>
 				</div>
 			`;
 		},
@@ -2604,53 +2572,35 @@ h1 span.accent {
 	font: 600 16px ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
-/* Weft share card visual: one session as a thread through the windows on it */
+/* Weft share card visual: the window running off the card, and the same session on a phone */
 .v-weft {
 	position: absolute;
-	inset: 96px 34px 96px 0;
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 16px;
+	inset: 0;
 }
-.v-weft__pane {
-	position: relative;
-	z-index: 1;
-	display: flex;
-	flex-direction: column;
-	gap: 11px;
-	padding: 20px 17px;
-	border: 1px solid rgba(23, 31, 38, 0.13);
-	border-radius: 22px;
-	background: rgba(255, 255, 255, 0.66);
-	box-shadow: 0 26px 50px -26px rgba(12, 74, 66, 0.42);
-	backdrop-filter: blur(6px);
-	color: #171f26;
-	font: 500 13px ui-monospace, 'SF Mono', Menlo, monospace;
-	white-space: nowrap;
-}
-.v-weft__pane b {
-	margin-bottom: 6px;
-	font: 650 17px -apple-system, 'PingFang SC', sans-serif;
-}
-.v-weft__pane span {
-	display: flex;
-	justify-content: space-between;
-}
-.v-weft__pane i { color: #0b7a6e; font-style: normal; }
-.v-weft svg {
+.v-weft__window {
 	position: absolute;
-	bottom: 0;
-	left: 0;
+	top: 92px;
+	left: 6px;
+	width: 800px;
+	border-radius: 11px;
+	background: #f3f7f7;
+	box-shadow: 0 0 0 1px rgba(23, 31, 38, 0.16), 0 34px 60px -30px rgba(23, 31, 38, 0.45);
+}
+.v-weft__phone {
+	position: absolute;
+	right: 44px;
+	bottom: 38px;
+	width: 190px;
+	padding: 7px;
+	border-radius: 36px;
+	background: #0b0d10;
+	box-shadow: 0 0 0 1px #46525b, 0 28px 50px -20px rgba(23, 31, 38, 0.6);
+}
+.v-weft__phone img {
+	display: block;
 	width: 100%;
-	overflow: visible;
-	fill: none;
+	border-radius: 29px;
 }
-.v-weft__front {
-	z-index: 2;
-	filter: drop-shadow(0 7px 8px rgba(12, 74, 66, 0.22));
-}
-.v-weft__front.is-first { clip-path: inset(-40px 65.7% -40px -110px); }
-.v-weft__front.is-last { clip-path: inset(-40px -160px -40px 65.7%); }
 
 /* Packsmith share card visual: its packs as books on a shelf */
 .v-packs {
