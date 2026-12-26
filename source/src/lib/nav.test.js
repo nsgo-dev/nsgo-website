@@ -151,7 +151,7 @@ describe('the dock and the projects page', () => {
 		for (const id of ['agio', 'scenra', 'pet', 'onegit']) {
 			expect(tagsOf(id)).toEqual(['libraries', 'apps']);
 		}
-		expect(tagsOf('hando')).toEqual(['apps']);
+		for (const id of ['packsmith', 'hando']) expect(tagsOf(id)).toEqual(['apps']);
 		expect(tagsOf('setup-nsgo')).toEqual(['tools']);
 
 		// Fallback to productGroups when projectTags is omitted, and case-insensitive repoTags lookup.

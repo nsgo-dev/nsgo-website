@@ -9,6 +9,7 @@ import hando from './products/hando/product';
 import kiln from './products/kiln/product';
 import media from './products/media/product';
 import nsgo from './products/nsgo/product';
+import packsmith from './products/packsmith/product';
 import pet from './products/pet/product';
 import rich from './products/rich/product';
 import remote from './products/remote/product';
@@ -111,7 +112,7 @@ const tagLabels = {
 export default defineSite({
 	siteUrl: 'https://nsgo.dev',
 	languages: [...SITE_LANGS],
-	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, remote, deployer, cloudflare, agio, scenra, hando, pet, onegit, setupNsgo],
+	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, remote, deployer, cloudflare, agio, packsmith, scenra, hando, pet, onegit, setupNsgo],
 	productGroups: [
 		{ id: 'libraries', label: tagLabels.libraries },
 		// Apps and tools are listed on the projects page, not in the dock.
