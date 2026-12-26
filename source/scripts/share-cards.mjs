@@ -832,6 +832,42 @@ const themes = {
 			`;
 		},
 	},
+	packsmith: {
+		icon: './products/packsmith/assets/logo.png',
+		urlLabel: 'nsgo.dev/packsmith',
+		accent: '#a84a00',
+		accentSoft: 'rgba(255, 158, 61, 0.15)',
+		accentBorder: 'rgba(216, 106, 0, 0.3)',
+		gradient: 'linear-gradient(100deg, #e07000 0%, #b84a00 100%)',
+		glow1: 'rgba(255, 158, 61, 0.24)',
+		glow2: 'rgba(255, 122, 26, 0.12)',
+		chips: (lang) => (lang === 'zh' ? ['17 套整合包', '223 个插件', '玩家自制项目'] : ['17 packs', '223 addons', 'Fan project']),
+		visual: (lang) => {
+			const zh = lang === 'zh';
+			// Spines as wide as the packs have addons, around a cover without an addon's logo.
+			const spine = ([en, name, color, width, height]) =>
+				`<span class="v-packs__spine" style="width:${width}px;height:${height}px;background-color:${color}"><b>${zh ? name : en}</b></span>`;
+			const before = [
+				['Healer', '治疗', '#b93852', 50, 338],
+				['Tank', '坦克', '#34597d', 50, 356],
+			];
+			const after = [
+				['Damage', '输出', '#b8500c', 62, 350],
+				['Gold', '金币', '#87691a', 56, 330],
+				['Everyday', '日常便利', '#1f7468', 62, 360],
+			];
+			return `
+				<div class="v-packs">
+					${before.map(spine).join('')}
+					<span class="v-packs__cover">
+						<img src="${dataUri('./products/packsmith/assets/covers/raid-cover-light.svg')}" alt="">
+						<b>${zh ? '团队副本' : 'Raids'}</b>
+					</span>
+					${after.map(spine).join('')}
+				</div>
+			`;
+		},
+	},
 };
 
 /** An app's window screenshot with a second one over its corner, both light. */
@@ -2514,6 +2550,69 @@ h1 span.accent {
 .v-cloudflare code {
 	color: #4c2dc4;
 	font: 600 16px ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* Packsmith share card visual: its packs as books on a shelf */
+.v-packs {
+	position: absolute;
+	right: -14px;
+	bottom: 124px;
+	left: 0;
+	display: flex;
+	align-items: flex-end;
+	gap: 4px;
+}
+.v-packs::after {
+	content: '';
+	position: absolute;
+	inset: 100% -20px auto -16px;
+	height: 14px;
+	border-radius: 3px 0 0 6px;
+	background: linear-gradient(#cfcfd7, #aeaeb9);
+	box-shadow: 0 22px 30px -12px rgba(66, 34, 0, 0.34);
+}
+.v-packs__spine {
+	flex: none;
+	display: flex;
+	align-items: center;
+	padding: 46px 0 24px;
+	border-radius: 5px 5px 1px 1px;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
+		linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.2), transparent 22% 70%, rgba(0, 0, 0, 0.24));
+	background-position: 0 24px, 0 calc(100% - 20px), 0 0;
+	background-size: 100% 2px, 100% 2px, 100% 100%;
+	background-repeat: no-repeat;
+	color: #ffffff;
+	font-size: 20px;
+	white-space: nowrap;
+	writing-mode: vertical-rl;
+}
+:lang(zh) .v-packs__spine { letter-spacing: 0.12em; }
+.v-packs__cover {
+	position: relative;
+	flex: none;
+	overflow: hidden;
+	width: 282px;
+	height: 376px;
+	margin: 0 9px;
+	border-radius: 3px 9px 9px 3px;
+	box-shadow: 0 22px 40px -16px rgba(66, 34, 0, 0.5);
+}
+.v-packs__cover img { width: 100%; height: 100%; }
+.v-packs__cover::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, #6a4a9e 0 5.5%, rgba(0, 0, 0, 0.3) 5.5%, rgba(0, 0, 0, 0.02) 10%, transparent 12%);
+}
+.v-packs__cover b {
+	position: absolute;
+	top: 24px;
+	left: 36px;
+	font-size: 34px;
+	letter-spacing: -0.02em;
 }
 </style>
 </head>

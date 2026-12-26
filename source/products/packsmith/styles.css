@@ -1,0 +1,966 @@
+/* Packsmith's home: its packs as books on a shelf, the app, switching and
+   combining packs, and what can be taken back. */
+
+/* The app's ember with its own dark words, in place of the palette's filled
+   buttons, whose words the kit writes in white. */
+.home:has(.ps-shelf) {
+	--ember: #ff9e3d;
+	--ember-ink: #241203;
+	--cta-bg: var(--ember);
+	--cta-bg-hover: #ffb160;
+	--on-accent: var(--ember-ink);
+	--ground: #1b1c20;
+	--ground-2: #26272c;
+}
+:root[data-theme='light'] .home:has(.ps-shelf) {
+	--ground: #f3f3f6;
+	--ground-2: #ffffff;
+}
+.home:has(.ps-shelf) :is(button, input, a):focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+/* Every heading of the page starts at the left, as the hero's does */
+.home:has(.ps-shelf) .section-head {
+	max-width: 44rem;
+	margin: 0 0 clamp(2rem, 3.6vw, 3rem);
+}
+.home:has(.ps-shelf) .section {
+	padding-block: clamp(3.5rem, 6vw, 6rem);
+}
+.ps-note {
+	max-width: 44rem;
+	margin: 1.25rem 0 0;
+	color: var(--muted);
+	font-size: 0.875rem;
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+
+/* ==========================================================================
+   1. The hero: words over the shelf, across the page
+   ========================================================================== */
+
+.home:has(.ps-shelf) .hero {
+	padding-block: clamp(2.5rem, 4vw, 3.75rem) clamp(2.5rem, 4vw, 4rem);
+}
+.home:has(.ps-shelf) .hero::after {
+	content: none;
+}
+.home:has(.ps-shelf) .hero-row {
+	align-items: stretch;
+	gap: clamp(2rem, 3vw, 2.75rem);
+}
+.home:has(.ps-shelf) .hero-copy {
+	align-items: flex-start;
+	max-width: none;
+	text-align: left;
+}
+.home:has(.ps-shelf) .headline {
+	align-items: flex-start;
+	margin-bottom: 1.125rem;
+}
+.home:has(.ps-shelf) .cta {
+	justify-content: flex-start;
+}
+.home:has(.ps-shelf) .hero-stage {
+	max-width: none;
+}
+@media (min-width: 62rem) {
+	.home:has(.ps-shelf) .hero-copy {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+		column-gap: 3rem;
+	}
+	.home:has(.ps-shelf) .status-pill {
+		grid-column: 1 / -1;
+		justify-self: start;
+	}
+	.home:has(.ps-shelf) .headline {
+		grid-row: 2 / span 2;
+		align-self: end;
+		margin: 0;
+	}
+	.home:has(.ps-shelf) .lead {
+		grid-column: 2;
+	}
+	.home:has(.ps-shelf) .hero-copy .cta {
+		grid-column: 2;
+		margin-top: 1.375rem;
+	}
+}
+
+/* A book's face: a cloth spine, the drawing, and the name over it */
+.ps-cover {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 3 / 4;
+	border-radius: 2px 6px 6px 2px;
+	background-color: var(--cloth);
+	container-type: inline-size;
+}
+.home .ps-cover img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.ps-cover__light,
+:root[data-theme='light'] .ps-cover__dark {
+	display: none !important;
+}
+:root[data-theme='light'] .ps-cover__light {
+	display: block !important;
+}
+/* The hinge beside the spine, and the light on the edge */
+.ps-cover::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--cloth) 0 5.5%, rgb(0 0 0 / 0.3) 5.5%, rgb(0 0 0 / 0.02) 10%, transparent 12%);
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+	pointer-events: none;
+}
+:root[data-theme='light'] .ps-cover::after {
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+.ps-cover b {
+	position: absolute;
+	top: 7%;
+	right: 5%;
+	left: 12%;
+	color: #ffffff;
+	font-size: 12.5cqi;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.12;
+	text-align: left;
+}
+:root[data-theme='light'] .ps-cover:not(.is-plain) b {
+	color: #1d1b1a;
+}
+/* A plain book has a border stamped into its cloth where others have a drawing */
+.ps-cover.is-plain::before {
+	content: '';
+	position: absolute;
+	inset: 3.5% 4.5% 3.5% 10%;
+	border: 1.5px solid rgb(255 255 255 / 0.42);
+	border-radius: 3px;
+	box-shadow:
+		inset 0 0 0 3px var(--cloth),
+		inset 0 0 0 4px rgb(255 255 255 / 0.24);
+}
+.ps-cover.is-plain b {
+	top: 9.5%;
+	right: 10%;
+	left: 17%;
+}
+
+.ps-shelf {
+	--gap: 3px;
+	--height: 19rem;
+	text-align: left;
+}
+.ps-shelf__rows {
+	display: flex;
+	gap: var(--gap);
+	position: relative;
+}
+.ps-shelf__row {
+	display: contents;
+}
+.ps-book {
+	position: relative;
+	flex: var(--thick) 1 0;
+	align-self: flex-end;
+	overflow: hidden;
+	min-width: 0;
+	height: calc(var(--height) * var(--tall));
+	padding: 0;
+	border: 0;
+	border-radius: 4px 4px 1px 1px;
+	background-color: var(--cloth);
+	color: #ffffff;
+	font: inherit;
+	cursor: pointer;
+	transition:
+		flex 0.5s var(--ease),
+		height 0.5s var(--ease),
+		filter 0.2s var(--ease);
+}
+.ps-book__spine {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	padding: 2.375rem 0 1.5rem;
+	border-radius: inherit;
+	background:
+		linear-gradient(rgb(255 255 255 / 0.36), rgb(255 255 255 / 0.36)) 0 1.25rem / 100% 2px no-repeat,
+		linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.22)) 0 1.625rem / 100% 1px no-repeat,
+		linear-gradient(rgb(255 255 255 / 0.36), rgb(255 255 255 / 0.36)) 0 calc(100% - 1rem) / 100% 2px no-repeat,
+		linear-gradient(90deg, rgb(255 255 255 / 0.2), transparent 22% 70%, rgb(0 0 0 / 0.24));
+	font-size: 1rem;
+	font-weight: 650;
+	letter-spacing: -0.005em;
+	line-height: 1.1;
+	white-space: nowrap;
+	writing-mode: vertical-rl;
+	transition: opacity 0.2s var(--ease);
+}
+:lang(zh) .ps-book__spine {
+	letter-spacing: 0.14em;
+}
+.ps-book:hover {
+	filter: brightness(1.13);
+}
+.ps-book:focus-visible {
+	z-index: 1;
+}
+.ps-book .ps-cover {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: calc(var(--height) * 0.75);
+	height: 100%;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 0.3s var(--ease),
+		visibility 0.3s;
+}
+.ps-book[aria-selected='true'] {
+	flex: 0 0 calc(var(--height) * 0.75);
+	height: var(--height);
+	margin-inline: 0.625rem;
+	border-radius: 2px 6px 6px 2px;
+	box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.55);
+	filter: none;
+}
+.ps-book[aria-selected='true']:first-child {
+	margin-left: 0;
+}
+.ps-book[aria-selected='true'] .ps-cover {
+	opacity: 1;
+	visibility: visible;
+}
+.ps-book[aria-selected='true'] .ps-book__spine {
+	opacity: 0;
+}
+
+/* The board the books stand on */
+.ps-shelf__rows::after {
+	content: '';
+	position: absolute;
+	inset: 100% -0.75rem auto;
+	height: 0.75rem;
+	border-radius: 2px 2px 5px 5px;
+	background: linear-gradient(#4a4b52, #2c2d32);
+	box-shadow: 0 16px 24px -10px rgb(0 0 0 / 0.6);
+}
+:root[data-theme='light'] .ps-shelf__rows::after {
+	background: linear-gradient(#d5d5dc, #b9b9c2);
+	box-shadow: 0 16px 24px -12px rgb(0 0 0 / 0.3);
+}
+
+.ps-pack {
+	display: grid;
+	grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+	gap: 1.5rem 3rem;
+	min-height: 14.5rem;
+	margin-top: 3rem;
+}
+.ps-pack h2 {
+	margin: 0;
+	font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+.ps-pack__about p {
+	margin: 0.625rem 0 0.75rem;
+	font-size: 1.0625rem;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+.home .ps-pack__count {
+	color: var(--muted);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+.ps-pack__addons {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-content: start;
+	gap: 1.125rem 1.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.875rem;
+	line-height: 1.45;
+}
+.ps-pack__addons a {
+	display: block;
+	width: fit-content;
+	font-size: 0.9375rem;
+	font-weight: 620;
+	text-decoration: underline transparent;
+	text-underline-offset: 0.2em;
+	transition: text-decoration-color 0.2s var(--ease);
+}
+.ps-pack__addons a:hover {
+	text-decoration-color: var(--accent);
+}
+.ps-pack__addons span {
+	color: var(--muted);
+}
+
+@media (max-width: 62rem) {
+	.ps-pack__addons {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.ps-pack {
+		min-height: 19rem;
+	}
+}
+@media (max-width: 48rem) {
+	.ps-shelf {
+		--gap: 2px;
+		--height: 11.5rem;
+	}
+	.ps-shelf__rows {
+		flex-direction: column;
+		gap: 2.25rem;
+	}
+	.ps-shelf__row {
+		position: relative;
+		display: flex;
+		gap: var(--gap);
+		height: var(--height);
+	}
+	.ps-shelf__rows::after {
+		content: none;
+	}
+	.ps-shelf__row::after {
+		content: '';
+		position: absolute;
+		inset: 100% -0.5rem auto;
+		height: 0.5rem;
+		border-radius: 2px 2px 4px 4px;
+		background: linear-gradient(#4a4b52, #2c2d32);
+		box-shadow: 0 12px 18px -8px rgb(0 0 0 / 0.55);
+	}
+	:root[data-theme='light'] .ps-shelf__row::after {
+		background: linear-gradient(#d5d5dc, #b9b9c2);
+		box-shadow: 0 12px 18px -10px rgb(0 0 0 / 0.3);
+	}
+	.ps-book {
+		min-width: 1.5rem;
+	}
+	.ps-book__spine {
+		padding: 1.625rem 0 1rem;
+		background-position:
+			0 0.75rem,
+			0 1.0625rem,
+			0 calc(100% - 0.625rem),
+			0 0;
+		font-size: 0.8125rem;
+	}
+	:lang(zh) .ps-book__spine {
+		letter-spacing: 0.08em;
+	}
+	.ps-book[aria-selected='true'] {
+		margin-inline: 0.25rem;
+	}
+	.ps-pack {
+		grid-template-columns: minmax(0, 1fr);
+		min-height: 0;
+		margin-top: 2.25rem;
+	}
+	.ps-pack__addons {
+		gap: 0.875rem 1.25rem;
+	}
+}
+
+/* ==========================================================================
+   2. The app
+   ========================================================================== */
+
+.ps-tour__shot {
+	display: none;
+}
+.ps-tour__shot.is-shown {
+	display: block;
+}
+.ps-tour__tabs {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0 1.75rem;
+	margin-top: 2.25rem;
+}
+.ps-tour__tabs button {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+	padding: 1rem 0 0.5rem;
+	border: 0;
+	border-top: 2px solid var(--hairline-strong);
+	background: none;
+	color: var(--muted);
+	font: inherit;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	text-align: left;
+	text-wrap: pretty;
+	cursor: pointer;
+	transition: border-color 0.25s var(--ease);
+}
+.ps-tour__tabs strong {
+	color: var(--text);
+	font-size: 1.125rem;
+	font-weight: 650;
+	letter-spacing: -0.015em;
+}
+.ps-tour__tabs button:hover {
+	border-color: var(--muted);
+}
+.ps-tour__tabs button[aria-selected='true'] {
+	border-color: var(--ember);
+}
+.home:has(.ps-shelf) .ps-tour__tabs button:focus-visible {
+	outline-offset: 6px;
+	border-radius: 2px;
+}
+@media (max-width: 48rem) {
+	.ps-tour__tabs {
+		grid-template-columns: minmax(0, 1fr);
+		margin-top: 1.5rem;
+	}
+	.ps-tour__tabs button {
+		padding: 0.875rem 0 1.125rem;
+	}
+}
+
+/* ==========================================================================
+   3. Switching and combining
+   ========================================================================== */
+
+.ps-swap {
+	padding: clamp(1.25rem, 2.6vw, 2.25rem);
+	border-radius: 1.25rem;
+	background-color: var(--ground);
+}
+.ps-swap h3,
+.ps-swap legend {
+	margin: 0;
+	padding: 0;
+	font-size: 0.9375rem;
+	font-weight: 620;
+	line-height: 1.4;
+}
+.ps-swap__packs {
+	/* The book in use is as wide as each of the others */
+	--count: 8;
+	--apart: clamp(1.5rem, 3.4vw, 3rem);
+	display: grid;
+	grid-template-columns: calc((100% - var(--apart) - (var(--count) - 1) * 0.875rem) / (var(--count) + 1)) minmax(0, 1fr);
+	gap: var(--apart);
+}
+.ps-swap__others {
+	display: grid;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	gap: 0.875rem;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.ps-swap__others legend {
+	margin-bottom: 0.75rem;
+}
+.ps-swap__mine h3 {
+	margin-bottom: 0.75rem;
+}
+.ps-swap__mine > span:last-child,
+.ps-swap__others label > span:last-child {
+	display: block;
+	overflow-wrap: anywhere;
+	margin-top: 0.5rem;
+	font-size: 0.8125rem;
+	font-weight: 550;
+	line-height: 1.3;
+	text-align: center;
+}
+.ps-swap .ps-cover b {
+	display: none;
+}
+.ps-swap__others label {
+	position: relative;
+	color: var(--muted);
+	cursor: pointer;
+}
+.ps-swap__others input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.ps-swap__others .ps-cover {
+	transition:
+		box-shadow 0.2s var(--ease),
+		transform 0.25s var(--ease);
+}
+.ps-swap__others label:hover .ps-cover {
+	transform: translateY(-3px);
+}
+.ps-swap__others label:has(:checked) {
+	color: var(--text);
+}
+.ps-swap__others label:has(:checked) .ps-cover {
+	box-shadow:
+		0 0 0 3px var(--ground),
+		0 0 0 5px var(--ember);
+}
+.ps-swap__others label:has(:focus-visible) .ps-cover {
+	box-shadow:
+		0 0 0 3px var(--ground),
+		0 0 0 6px var(--text);
+}
+.ps-swap__way {
+	display: inline-flex;
+	gap: 0.25rem;
+	margin: 1.75rem 0 1.5rem;
+	padding: 0.25rem;
+	border-radius: 0.75rem;
+	background-color: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.ps-swap__way button {
+	min-height: 2.5rem;
+	padding: 0.375rem 1.125rem;
+	border: 0;
+	border-radius: 0.5625rem;
+	background: none;
+	color: var(--text);
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 580;
+	line-height: 1.25;
+	cursor: pointer;
+	transition: background-color 0.2s var(--ease);
+}
+.ps-swap__way button[aria-pressed='true'] {
+	background-color: var(--ember);
+	color: var(--ember-ink);
+}
+.ps-swap__result {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr);
+	gap: 1.5rem 1.75rem;
+	min-height: 15rem;
+}
+.ps-swap__group {
+	padding-top: 0.875rem;
+	border-top: 1px solid var(--hairline-strong);
+}
+.ps-swap__group h3 b {
+	margin-left: 0.25rem;
+	color: var(--muted);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.ps-swap__group ul {
+	margin: 0.625rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+.ps-swap__group li {
+	position: relative;
+	overflow-wrap: anywhere;
+	padding-left: 1.25rem;
+}
+.ps-swap__group li:not(.is-none)::before {
+	content: '';
+	position: absolute;
+	top: 0.5rem;
+	left: 0;
+	width: 0.4375rem;
+	height: 0.4375rem;
+	border-radius: 50%;
+	background-color: var(--muted);
+}
+.ps-swap__group.is-come li:not(.is-none)::before {
+	background-color: var(--ember);
+}
+.ps-swap__group.is-off li:not(.is-none) {
+	color: var(--muted);
+}
+.ps-swap__group.is-off li:not(.is-none)::before {
+	border: 1.5px solid var(--muted);
+	background: none;
+}
+.ps-swap__group li.is-none {
+	padding-left: 0;
+	color: var(--muted);
+}
+.ps-swap__ask {
+	align-self: start;
+	padding: 1.125rem 1.25rem 1.25rem;
+	border-radius: 0.875rem;
+	background-color: var(--ground-2);
+	box-shadow: var(--shadow);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+.ps-swap__ask h3 {
+	margin-bottom: 0.5rem;
+	color: var(--muted);
+	font-size: 0.8125rem;
+	font-weight: 500;
+}
+.ps-swap__ask strong {
+	font-size: 1.0625rem;
+	font-weight: 650;
+	line-height: 1.35;
+}
+.ps-swap__ask p {
+	margin: 0.25rem 0 0;
+}
+@media (max-width: 70rem) {
+	.ps-swap__packs {
+		--count: 4;
+	}
+	.ps-swap__others {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	.ps-swap__result {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.ps-swap__ask {
+		grid-column: 1 / -1;
+		order: -1;
+		align-self: stretch;
+	}
+}
+@media (max-width: 40rem) {
+	.ps-swap {
+		margin-inline: -0.5rem;
+	}
+	.ps-swap__packs {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ps-swap__mine {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+	}
+	.ps-swap__mine .ps-cover {
+		order: 1;
+		width: 2.25rem;
+	}
+	.ps-swap__mine h3,
+	.home .ps-swap__mine > span:last-child {
+		order: 2;
+		margin: 0;
+		font-size: 0.9375rem;
+	}
+	.ps-swap__others {
+		gap: 0.875rem 0.625rem;
+	}
+	.ps-swap__others label > span:last-child {
+		margin-inline: -0.3125rem;
+		font-size: 0.75rem;
+	}
+	.ps-swap__way {
+		display: flex;
+	}
+	.ps-swap__way button {
+		flex: 1;
+		padding-inline: 0.625rem;
+	}
+	.ps-swap__result {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* ==========================================================================
+   4. Taking things back
+   ========================================================================== */
+
+.ps-cases {
+	margin: 0;
+}
+.ps-cases > div {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	gap: 0.375rem 3rem;
+	align-items: baseline;
+	padding-block: 1.375rem;
+	border-top: 1px solid var(--hairline-strong);
+}
+.ps-cases dt {
+	font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+	font-weight: 650;
+	letter-spacing: -0.022em;
+	line-height: 1.25;
+}
+.ps-cases dd {
+	margin: 0;
+	color: var(--muted);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+.ps-backups {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	gap: 1.75rem 3rem;
+	margin-top: 1rem;
+	padding: clamp(1.5rem, 3vw, 2.5rem);
+	border-radius: 1.25rem;
+	background-color: var(--ground);
+}
+.ps-backups h3 {
+	margin: 0 0 0.75rem;
+	font-size: 1.375rem;
+	font-weight: 660;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+}
+.ps-backups p {
+	margin: 0;
+	color: var(--muted);
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+.ps-backups figure {
+	margin: 0;
+	font-size: 0.875rem;
+	line-height: 1.45;
+}
+.ps-backups ol {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ps-backups li {
+	padding-right: 0.75rem;
+}
+.ps-backups__marks {
+	display: flex;
+	justify-content: space-around;
+	height: 3.5rem;
+	margin: 0 -0.75rem 0.75rem 0;
+	border-bottom: 2px solid var(--hairline-strong);
+}
+.ps-backups__marks i {
+	align-self: flex-end;
+	width: 4px;
+	height: 78%;
+	border-radius: 2px 2px 0 0;
+	background-color: var(--ember);
+}
+.ps-backups li:last-child .ps-backups__marks {
+	margin-right: 0;
+}
+.ps-backups figcaption {
+	margin-top: 1.125rem;
+	color: var(--muted);
+}
+@media (max-width: 48rem) {
+	.ps-cases > div,
+	.ps-backups {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ps-cases dd {
+		font-size: 1rem;
+	}
+}
+
+/* ==========================================================================
+   5. Sharing, and the font
+   ========================================================================== */
+
+.ps-extras {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	gap: 3.5rem clamp(2.5rem, 6vw, 5.5rem);
+}
+.ps-extras h2 {
+	margin: 0 0 0.875rem;
+	font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+	font-weight: 700;
+	letter-spacing: -0.028em;
+	line-height: 1.16;
+	text-wrap: balance;
+}
+.ps-extras p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+.ps-extras .ps-note {
+	margin-top: 1rem;
+	font-size: 0.875rem;
+}
+.ps-code {
+	display: grid;
+	grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+	gap: 1.125rem;
+	align-items: center;
+	margin-top: 1.75rem;
+	padding: 1rem;
+	border-radius: 1rem;
+	background-color: var(--ground);
+}
+.ps-code .ps-cover b {
+	display: none;
+}
+.ps-code div > span {
+	display: block;
+	margin-bottom: 0.375rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+.ps-code code {
+	display: block;
+	padding: 0;
+	background: none;
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+.ps-code button {
+	display: grid;
+	min-width: 5rem;
+	min-height: 2.5rem;
+	place-items: center;
+	padding: 0 1rem;
+	border: 0;
+	border-radius: 0.625rem;
+	background-color: var(--ember);
+	color: var(--ember-ink);
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.ps-code button:hover {
+	background-color: var(--cta-bg-hover);
+}
+.ps-code button[data-copied] {
+	font-size: 0;
+}
+.ps-code button[data-copied]::after {
+	content: attr(data-copied-label);
+	font-size: 0.9375rem;
+}
+.ps-font ul {
+	margin: 1.75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.ps-font li {
+	padding: 0.5625rem 0;
+	border-top: 1px solid var(--hairline-strong);
+	font-weight: 550;
+}
+@media (max-width: 62rem) {
+	.ps-extras {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 34rem) {
+	.ps-code {
+		grid-template-columns: 3.5rem minmax(0, 1fr);
+		align-items: start;
+	}
+	.ps-code button {
+		grid-column: 1 / -1;
+	}
+}
+
+/* ==========================================================================
+   6. How far it is, and whose the rest is
+   ========================================================================== */
+
+.ps-facts {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.75rem 2.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ps-facts h3 {
+	margin: 0 0 0.5rem;
+	font-size: 1.1875rem;
+	font-weight: 650;
+	letter-spacing: -0.018em;
+	line-height: 1.3;
+}
+.ps-facts p {
+	margin: 0;
+	color: var(--muted);
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+.ps-get {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: center;
+	margin-top: 2.25rem;
+}
+.home .ps-get > a:last-child {
+	margin-left: 0.75rem;
+	color: var(--accent);
+	text-underline-offset: 0.2em;
+}
+.ps-legal {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem 3rem;
+	margin-top: clamp(2.5rem, 4vw, 3.5rem);
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--hairline-strong);
+}
+.ps-legal p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.875rem;
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+@media (max-width: 48rem) {
+	.ps-facts,
+	.ps-legal {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.home .ps-get > a:last-child {
+		flex-basis: 100%;
+		margin: 0.5rem 0 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ps-shelf .ps-book,
+	.ps-shelf .ps-book *,
+	.ps-swap__others .ps-cover {
+		transition: none;
+	}
+	.ps-swap__others label:hover .ps-cover {
+		transform: none;
+	}
+}
