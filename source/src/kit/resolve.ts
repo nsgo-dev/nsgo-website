@@ -368,8 +368,8 @@ export function shortProductName(name: string, rootName: string): string {
 export type DockEntry = { kind: 'product'; id: string } | { kind: 'link'; link: Unlocalized<ProductLink> };
 
 /**
- * The products the dock shows in one language, in their settings' order,
- * leaving out the groups kept out of the dock.
+ * The products the dock shows in one language: group by group, each in the
+ * settings' order, leaving out the groups kept out of the dock.
  */
 export function resolveDock(
 	site: Pick<SiteOptions, 'products' | 'productLinks' | 'productGroups' | 'languages'>,
@@ -378,11 +378,12 @@ export function resolveDock(
 	const first = languagesOf(site)[0];
 	const known = site.productGroups ?? [];
 	// An entry of no group, or of a group not set, belongs to the first group.
-	const shown = ({ group }: { group?: string }) => (known.find((g) => g.id === group) ?? known[0])?.menu !== false;
-	const products = site.products.map((p) => ({ shown: shown(p), entry: { kind: 'product' as const, id: p.id } }));
-	const links = (site.productLinks ?? []).map((p) => ({ shown: shown(p), entry: { kind: 'link' as const, link: localize(p, lang, first) } }));
+	const groupOf = ({ group }: { group?: string }) => Math.max(0, known.findIndex((g) => g.id === group));
+	const products = site.products.map((p) => ({ group: groupOf(p), entry: { kind: 'product' as const, id: p.id } }));
+	const links = (site.productLinks ?? []).map((p) => ({ group: groupOf(p), entry: { kind: 'link' as const, link: localize(p, lang, first) } }));
 	return [...products.slice(0, 1), ...links, ...products.slice(1)]
-		.filter((item) => item.shown)
+		.filter((item) => known[item.group]?.menu !== false)
+		.sort((a, b) => a.group - b.group)
 		.map((item) => item.entry);
 }
 

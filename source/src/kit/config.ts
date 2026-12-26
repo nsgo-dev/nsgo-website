@@ -374,7 +374,7 @@ export interface SiteOptions {
 	languages?: Lang[];
 	/** The products, the most important first: the first is served at the site's root, and a narrow window's dock leaves out the last. */
 	products: ProductOptions[];
-	/** Groups of the products, in their order. */
+	/** Groups of the products, in the order the dock takes them. */
 	productGroups?: ProductGroup[];
 	/** Tags shown and filtered on the projects page, in their order. */
 	projectTags?: ProjectTag[];
