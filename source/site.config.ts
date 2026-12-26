@@ -7,6 +7,7 @@ import deployer from './products/deployer/product';
 import game from './products/game/product';
 import hando from './products/hando/product';
 import kiln from './products/kiln/product';
+import launcher from './products/launcher/product';
 import media from './products/media/product';
 import nsgo from './products/nsgo/product';
 import packsmith from './products/packsmith/product';
@@ -26,6 +27,23 @@ import { SITE_LANGS, type SiteLang } from './src/locales';
 
 const localizedCommunity = <K extends 'navLabel' | 'navNote'>(key: K) =>
 	Object.fromEntries(SITE_LANGS.map((lang) => [lang, communityCopies[lang][key]])) as Record<SiteLang, string>;
+
+const startLabel = {
+	en: 'Start here',
+	zh: '从这里开始',
+	'zh-tw': '從這裡開始',
+	ja: 'はじめに',
+	ko: '시작하기',
+	es: 'Empieza aquí',
+	fr: 'Pour commencer',
+	de: 'Hier starten',
+	pt: 'Comece aqui',
+	ru: 'Начните здесь',
+	it: 'Inizia qui',
+	vi: 'Bắt đầu tại đây',
+	id: 'Mulai di sini',
+	tr: 'Buradan başlayın',
+};
 
 const tagLabels = {
 	libraries: {
@@ -113,8 +131,10 @@ const tagLabels = {
 export default defineSite({
 	siteUrl: 'https://nsgo.dev',
 	languages: [...SITE_LANGS],
-	products: [nsgo, game, tsx, ui, media, rich, kiln, stage, remote, deployer, cloudflare, agio, weft, packsmith, scenra, hando, pet, onegit, setupNsgo],
+	products: [nsgo, launcher, game, tsx, ui, media, rich, kiln, stage, remote, deployer, cloudflare, agio, weft, packsmith, scenra, hando, pet, onegit, setupNsgo],
 	productGroups: [
+		// The dock takes the groups in this order: the launcher comes before NSGo.
+		{ id: 'start', label: startLabel },
 		{ id: 'libraries', label: tagLabels.libraries },
 		// Apps and tools are listed on the projects page, not in the dock.
 		{ id: 'apps', menu: false, label: tagLabels.apps },
