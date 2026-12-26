@@ -835,12 +835,12 @@ const themes = {
 	weft: {
 		icon: './products/weft/assets/logo.png',
 		urlLabel: 'nsgo.dev/weft',
-		accent: '#8a5f00',
-		accentSoft: 'rgba(255, 196, 0, 0.16)',
-		accentBorder: 'rgba(196, 136, 0, 0.34)',
-		gradient: 'linear-gradient(100deg, #cf8600 0%, #b86a00 55%, #984800 100%)',
-		glow1: 'rgba(255, 204, 41, 0.26)',
-		glow2: 'rgba(255, 176, 0, 0.14)',
+		accent: '#0b7a6e',
+		accentSoft: 'rgba(92, 242, 180, 0.2)',
+		accentBorder: 'rgba(18, 184, 166, 0.36)',
+		gradient: 'linear-gradient(100deg, #0a8f74 0%, #0b7a6e 46%, #171f26 100%)',
+		glow1: 'rgba(92, 242, 180, 0.3)',
+		glow2: 'rgba(18, 184, 166, 0.14)',
 		chips: () => ['macOS · Windows · Linux', 'Lua', 'Go', 'MIT'],
 		visual: (lang) => {
 			const names = lang === 'zh' ? ['桌面', '手机', '网页'] : ['Desktop', 'Phone', 'Web'];
@@ -851,16 +851,24 @@ const themes = {
 				['PUT /stock/7', 200],
 				['GET /health', 200],
 			];
-			// One bend a window: down over the first and last, up under the second.
-			const thread = 'M-60,150 H-8 C40,150 34,222 91,222 S 142,150 190,150 S 232,78 283,78 S 328,150 376,150 S 418,222 475,222 S 526,150 574,150 H700';
-			const stroke = (color, width, opacity = 1) => {
-				const id = `weft${width}`;
-				return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="-60" x2="-6" y1="0" y2="0"><stop stop-color="${color}" stop-opacity="0"/><stop offset="1" stop-color="${color}"/></linearGradient><path d="${thread}" stroke="url(#${id})" stroke-width="${width}" opacity="${opacity}"/>`;
-			};
-			const drawn = stroke('#d98f00', 34) + stroke('#ffc400', 30) + stroke('#ffe88f', 10, 0.6);
+			// One wave through the gaps between the windows: down before the first and the last, up behind the second.
+			const [middle, swing, span] = [212, 23, 194];
+			const thread = [-1, 0, 1, 2, 3]
+				.map((i) => {
+					const [from, way] = [-8 + i * span, i % 2 === 0 ? 1 : -1];
+					const [reach, rise, peak] = [span * 0.18, 0.18 * Math.PI * swing * way, middle + swing * way];
+					return `${i < 0 ? `M${from},${middle} ` : ''}C${from + reach},${middle + rise} ${from + span / 2 - reach},${peak} ${from + span / 2},${peak} S${from + span - reach},${middle + rise} ${from + span},${middle}`;
+				})
+				.join(' ');
+			const line = `<path d="${thread}" stroke="url(#weft-line)" stroke-width="17"/>`;
+			const strands = [-8, 6, 20, 36, 52].map((y, i) => `<path d="M-146,${middle + y - 36} C-122,${middle + y - 36} -108,${middle - 25 + (i - 2) * 3} -78,${middle - 19 + (i - 2) * 3} S-40,${middle - 9 + (i - 2) * 3} -4,${middle + (i - 2) * 3}" stroke="url(#weft-strand)" stroke-width="1.5"/>`).join('');
 			return `
 				<div class="v-weft">
-					<svg class="v-weft__under" viewBox="0 0 566 300">${drawn}</svg>
+					<svg viewBox="0 0 566 300">
+						<linearGradient id="weft-line" gradientUnits="userSpaceOnUse" x1="-84" x2="640" y1="0" y2="0"><stop stop-color="#4fe6a9" stop-opacity="0"/><stop offset="0.12" stop-color="#4fe6a9"/><stop offset="1" stop-color="#10ab9b"/></linearGradient>
+						<linearGradient id="weft-strand" gradientUnits="userSpaceOnUse" x1="-146" x2="-4" y1="0" y2="0"><stop stop-color="#2fcf9f" stop-opacity="0"/><stop offset="0.5" stop-color="#2fcf9f" stop-opacity="0.8"/><stop offset="1" stop-color="#4fe6a9" stop-opacity="0"/></linearGradient>
+						${strands}<clipPath id="weft-under"><rect x="186" y="0" width="194" height="300"/></clipPath><g clip-path="url(#weft-under)">${line}</g>
+					</svg>
 					${names
 						.map(
 							(name) => `
@@ -870,8 +878,8 @@ const themes = {
 						</div>`,
 						)
 						.join('')}
-					<svg class="v-weft__over is-first" viewBox="0 0 566 300">${drawn}</svg>
-					<svg class="v-weft__over is-last" viewBox="0 0 566 300">${drawn}</svg>
+					<svg class="v-weft__front is-first" viewBox="0 0 566 300">${line}</svg>
+					<svg class="v-weft__front is-last" viewBox="0 0 566 300">${line}</svg>
 				</div>
 			`;
 		},
@@ -2611,13 +2619,13 @@ h1 span.accent {
 	flex-direction: column;
 	gap: 11px;
 	padding: 20px 17px;
-	border: 1px solid rgba(27, 27, 31, 0.13);
+	border: 1px solid rgba(23, 31, 38, 0.13);
 	border-radius: 22px;
-	background: rgba(255, 255, 255, 0.62);
-	box-shadow: 0 26px 50px -26px rgba(122, 77, 0, 0.4);
-	backdrop-filter: blur(9px);
-	color: #1b1b1f;
-	font: 500 13.5px ui-monospace, 'SF Mono', Menlo, monospace;
+	background: rgba(255, 255, 255, 0.66);
+	box-shadow: 0 26px 50px -26px rgba(12, 74, 66, 0.42);
+	backdrop-filter: blur(6px);
+	color: #171f26;
+	font: 500 13px ui-monospace, 'SF Mono', Menlo, monospace;
 	white-space: nowrap;
 }
 .v-weft__pane b {
@@ -2628,7 +2636,7 @@ h1 span.accent {
 	display: flex;
 	justify-content: space-between;
 }
-.v-weft__pane i { color: #15803d; font-style: normal; }
+.v-weft__pane i { color: #0b7a6e; font-style: normal; }
 .v-weft svg {
 	position: absolute;
 	bottom: 0;
@@ -2637,12 +2645,12 @@ h1 span.accent {
 	overflow: visible;
 	fill: none;
 }
-.v-weft__over {
+.v-weft__front {
 	z-index: 2;
-	filter: drop-shadow(0 9px 9px rgba(122, 77, 0, 0.26));
+	filter: drop-shadow(0 7px 8px rgba(12, 74, 66, 0.22));
 }
-.v-weft__over.is-first { clip-path: inset(-40px 66.2% -40px -80px); }
-.v-weft__over.is-last { clip-path: inset(-40px -160px -40px 66.2%); }
+.v-weft__front.is-first { clip-path: inset(-40px 65.7% -40px -110px); }
+.v-weft__front.is-last { clip-path: inset(-40px -160px -40px 65.7%); }
 
 /* Packsmith share card visual: its packs as books on a shelf */
 .v-packs {

@@ -1,7 +1,7 @@
 // Weft's product of the site, at /weft/: a terminal whose sessions run in a
 // server of their own, and the Go packages it is built from, with the docs of
 // nsgo-dev/nsgo-terminal's docs/public/. Every fact comes from that
-// repository's README, docs and code, and the commands shown are those of v0.1.1;
+// repository's README, docs and code, and the commands shown are those of v0.1.2;
 // what only its main branch has says so. Keep both languages saying the same
 // thing.
 import { defineProduct } from '../../src/kit/config';
@@ -17,7 +17,8 @@ weft -S prod ls
 weft -S prod forward -L 8080:127.0.0.1:8080
 weft cp prod:/var/log/app.log ./app.log
 
-# pair a phone: show the QR code, then approve it
+# pair a phone: listen on the network, show the QR code, approve
+weft server start --ws 0.0.0.0:7502
 weft pair open
 weft pair confirm`,
 	zh: `# 保存一台通过 SSH 连接的服务器
@@ -28,7 +29,8 @@ weft -S prod ls
 weft -S prod forward -L 8080:127.0.0.1:8080
 weft cp prod:/var/log/app.log ./app.log
 
-# 配对手机：先显示二维码，再批准
+# 配对手机：监听网络，显示二维码，再批准
+weft server start --ws 0.0.0.0:7502
 weft pair open
 weft pair confirm`,
 };
@@ -102,10 +104,8 @@ const openCode = (comment: string) => `terminals := workspace.New(cx, workspace.
 	},
 })`;
 
-const paneColors = ['#d99a00', '#0d9488', '#7c3aed', '#2563eb', '#db2777', '#ea580c'];
-const reachColors = ['#2563eb', '#0d9488', '#d99a00'];
-const luaColors = ['#7c3aed', '#d99a00', '#0d9488'];
-const paint = <T,>(items: T[], colors: string[]) => items.map((item, i) => ({ ...item, color: colors[i] }));
+/** The icon's two strands in turn over a section's tiles, deep enough to show on white as on slate. */
+const weave = <T,>(items: T[]) => items.map((item, i) => ({ ...item, color: i % 2 === 0 ? '#149a66' : '#0d8f9c' }));
 
 export default defineProduct({
 	id: 'weft',
@@ -126,15 +126,16 @@ export default defineProduct({
 	},
 	logo: './products/weft/assets/logo.png',
 	theme: {
-		// White is what the kit writes on a filled button, so these stay dark
-		// enough for it; the home page's own are the icon's yellow (styles.css).
+		// The icon's mint and teal. The kit writes white on a filled button, so
+		// the dark one here is deep enough for that; the home page's own is the
+		// mint, with slate words on it (styles.css).
 		palette: {
-			dark: '#ffcc29',
-			light: '#8a5f00',
-			gradientDark: 'linear-gradient(100deg, #fff0b8 0%, #ffcc29 48%, #ff9f0a 100%)',
-			gradientLight: 'linear-gradient(100deg, #cf8600 0%, #b86a00 55%, #984800 100%)',
-			ctaDark: '#8a5f00',
-			ctaLight: '#8a5f00',
+			dark: '#5cf2b4',
+			light: '#0b7a6e',
+			gradientDark: 'linear-gradient(100deg, #a9ffdb 0%, #5cf2b4 42%, #12b8a6 100%)',
+			gradientLight: 'linear-gradient(100deg, #0a8f74 0%, #0b7a6e 46%, #171f26 100%)',
+			ctaDark: '#0b7a6e',
+			ctaLight: '#171f26',
 		},
 		hero: 'center',
 		backdrop: 'beam',
@@ -179,17 +180,14 @@ export default defineProduct({
 					eyebrow: 'Workspace',
 					title: 'More than shells side by side',
 					text: 'Tabs, nested splits and floating panes, with what you check between commands in the same window.',
-					items: paint(
-						[
-							{ icon: 'globe', title: 'A browser in a split', text: 'Ports your panes listen on appear in the sidebar. Click one to open the page beside its server.' },
-							{ icon: 'git-compare', title: 'Diffs and files', text: 'weft diff shows unstaged or staged changes, or the last commit. Markdown and source files open in panes too.' },
-							{ icon: 'layout-dashboard', title: 'Layouts to reuse', text: 'Save tabs, splits and commands as a recipe. Three come with Weft: agent-dev, agent-review and web-preview.' },
-							{ icon: 'git-branch', title: 'Where each tab is', text: 'The sidebar shows the branch of every tab’s folder, and marks one with uncommitted changes.' },
-							{ icon: 'panel-bottom', title: 'One key away', text: 'Turn on Quick Terminal, and Alt+` drops a terminal over whatever app you are in.' },
-							{ icon: 'terminal', title: 'Your dotfiles stay yours', text: 'zsh, bash and fish report their folder and each command’s result without a line in your dotfiles.' },
-						],
-						paneColors,
-					),
+					items: weave([
+						{ icon: 'globe', title: 'A browser in a split', text: 'Ports your panes listen on appear in the sidebar. Click one to open the page beside its server.' },
+						{ icon: 'git-compare', title: 'Diffs and files', text: 'weft diff shows unstaged or staged changes, or the last commit. Markdown and source files open in panes too.' },
+						{ icon: 'layout-dashboard', title: 'Layouts to reuse', text: 'Save tabs, splits and commands as a recipe. Three come with Weft: agent-dev, agent-review and web-preview.' },
+						{ icon: 'git-branch', title: 'Where each tab is', text: 'The sidebar shows the branch of every tab’s folder, and marks one with uncommitted changes.' },
+						{ icon: 'panel-bottom', title: 'One key away', text: 'Turn on Quick Terminal, and Alt+` drops a terminal over whatever app you are in.' },
+						{ icon: 'terminal', title: 'Your dotfiles stay yours', text: 'zsh, bash and fish report their folder and each command’s result without a line in your dotfiles.' },
+					]),
 				},
 				{
 					type: 'split',
@@ -197,14 +195,12 @@ export default defineProduct({
 					eyebrow: 'Remote',
 					title: 'The server can be anywhere',
 					text: 'The same app and the same commands work with a server on this computer, across the room or in a data center.',
-					items: paint(
-						[
-							{ icon: 'server', title: 'SSH as you have set it up', text: 'Weft goes through your own OpenSSH, with its config, jump hosts and keys. No extra port to open.' },
-							{ icon: 'scan-qr', title: 'Phones pair by QR code', text: 'Compare a six-digit code on both screens. Each phone gets a token of its own, which you can revoke.' },
-							{ icon: 'plug', title: 'Ports and files come along', text: 'Forward a port in either direction, or copy files and folders, over the same connection.' },
-						],
-						reachColors,
-					),
+					items: weave([
+						{ icon: 'server', title: 'SSH as you have set it up', text: 'Weft goes through your own OpenSSH, with its config, jump hosts and keys. It needs no open port and no token.' },
+						{ icon: 'scan-qr', title: 'Phones pair by QR code', text: 'Compare a six-digit code on both screens. Each phone gets a token of its own, which you can revoke.' },
+						{ icon: 'key-round', title: 'No one connects unasked', text: 'TCP and WebSocket need a paired device or the server’s token, even on the same computer. Web pages also need their origin allowed.' },
+						{ icon: 'plug', title: 'Ports and files come along', text: 'Forward a port in either direction, or copy files and folders, over the same connection.' },
+					]),
 					code: { lang: 'sh', code: remoteCode.en },
 				},
 				{
@@ -213,14 +209,11 @@ export default defineProduct({
 					eyebrow: 'Configuration',
 					title: 'Set up in Lua, live as you reload',
 					text: 'One init.lua holds your settings, keys and commands. Reloading it restarts nothing.',
-					items: paint(
-						[
-							{ icon: 'import', title: 'Bring your terminal’s settings', text: 'weft import reads the font, theme and more from Ghostty, Kitty or Alacritty, and shows the Lua before it writes any.' },
-							{ icon: 'keyboard', title: 'Keys the way you think', text: 'Chain keys, or make a mode that has the keyboard to itself. weft keymap lists what each key does and which line set it.' },
-							{ icon: 'shield-check', title: 'Mistakes stay harmless', text: 'weft config check finds the line at fault. A broken file leaves the last good one in place, and scripts run in a sandbox.' },
-						],
-						luaColors,
-					),
+					items: weave([
+						{ icon: 'import', title: 'Bring your terminal’s settings', text: 'weft import reads the font, theme and more from Ghostty, Kitty or Alacritty, and shows the Lua before it writes any.' },
+						{ icon: 'keyboard', title: 'Keys the way you think', text: 'Chain keys, or make a mode that has the keyboard to itself. weft keymap lists what each key does and which line set it.' },
+						{ icon: 'shield-check', title: 'Mistakes stay harmless', text: 'weft config check finds the line at fault. A broken file leaves the last good one in place, and scripts run in a sandbox.' },
+					]),
 					code: { lang: 'lua', code: luaCode.en },
 				},
 				{
@@ -228,7 +221,7 @@ export default defineProduct({
 					id: 'build',
 					eyebrow: 'For developers',
 					title: 'Build your own terminal from the same parts',
-					text: 'Weft is made of Go packages with no cgo, and gets nothing yours cannot. They are on the main branch and not in v0.1.1: go get github.com/nsgo-dev/nsgo-terminal@main',
+					text: 'Weft is made of Go packages with no cgo, and gets nothing yours cannot. They are on the main branch and not in v0.1.2: go get github.com/nsgo-dev/nsgo-terminal@main',
 					tabs: [
 						{
 							label: 'app',
@@ -271,17 +264,14 @@ export default defineProduct({
 					eyebrow: '工作区',
 					title: '不只是并排的命令行',
 					text: '标签页、嵌套分屏和浮动窗格，敲命令之间要看的东西也在同一个窗口里。',
-					items: paint(
-						[
-							{ icon: 'globe', title: '分屏里的浏览器', text: '窗格里监听的端口会出现在侧边栏，点一下，就在服务旁边打开网页。' },
-							{ icon: 'git-compare', title: '差异和文件', text: 'weft diff 显示未暂存或已暂存的改动，或上一次提交。Markdown 和源码也能在窗格里打开。' },
-							{ icon: 'layout-dashboard', title: '布局可以复用', text: '把标签页、分屏和命令存成模板。自带 agent-dev、agent-review 和 web-preview 三个。' },
-							{ icon: 'git-branch', title: '每个标签页在哪', text: '侧边栏显示每个标签页所在目录的分支，有未提交的改动会标出来。' },
-							{ icon: 'panel-bottom', title: '一键唤出', text: '开启 Quick Terminal 后，在任何应用里按 Alt+` 都能拉下一个终端。' },
-							{ icon: 'terminal', title: '不改你的 dotfiles', text: 'zsh、bash 和 fish 会自动报告所在目录和每条命令的结果，配置文件里一行都不用加。' },
-						],
-						paneColors,
-					),
+					items: weave([
+						{ icon: 'globe', title: '分屏里的浏览器', text: '窗格里监听的端口会出现在侧边栏，点一下，就在服务旁边打开网页。' },
+						{ icon: 'git-compare', title: '差异和文件', text: 'weft diff 显示未暂存或已暂存的改动，或上一次提交。Markdown 和源码也能在窗格里打开。' },
+						{ icon: 'layout-dashboard', title: '布局可以复用', text: '把标签页、分屏和命令存成模板。自带 agent-dev、agent-review 和 web-preview 三个。' },
+						{ icon: 'git-branch', title: '每个标签页在哪', text: '侧边栏显示每个标签页所在目录的分支，有未提交的改动会标出来。' },
+						{ icon: 'panel-bottom', title: '一键唤出', text: '开启 Quick Terminal 后，在任何应用里按 Alt+` 都能拉下一个终端。' },
+						{ icon: 'terminal', title: '不改你的 dotfiles', text: 'zsh、bash 和 fish 会自动报告所在目录和每条命令的结果，配置文件里一行都不用加。' },
+					]),
 				},
 				{
 					type: 'split',
@@ -289,14 +279,12 @@ export default defineProduct({
 					eyebrow: '远程',
 					title: '服务端在哪都行',
 					text: '无论服务端在本机、隔壁房间还是机房，用的都是同一个应用、同一套命令。',
-					items: paint(
-						[
-							{ icon: 'server', title: '沿用你的 SSH 设置', text: 'Weft 通过你自己的 OpenSSH 连接，配置、跳板机和密钥照常生效，不必多开端口。' },
-							{ icon: 'scan-qr', title: '手机扫码配对', text: '核对两边屏幕上的六位数字即可。每部手机都有自己的令牌，可以单独撤销。' },
-							{ icon: 'plug', title: '端口和文件一起带上', text: '双向转发端口、复制文件和文件夹，都走同一条连接。' },
-						],
-						reachColors,
-					),
+					items: weave([
+						{ icon: 'server', title: '沿用你的 SSH 设置', text: 'Weft 通过你自己的 OpenSSH 连接，配置、跳板机和密钥照常生效，不用开端口，也不用令牌。' },
+						{ icon: 'scan-qr', title: '手机扫码配对', text: '核对两边屏幕上的六位数字即可。每部手机都有自己的令牌，可以单独撤销。' },
+						{ icon: 'key-round', title: '没有凭据就连不上', text: 'TCP 和 WebSocket 连接要用配对过的设备或服务端的令牌，在本机上也一样。网页还要先允许它的来源。' },
+						{ icon: 'plug', title: '端口和文件一起带上', text: '双向转发端口、复制文件和文件夹，都走同一条连接。' },
+					]),
 					code: { lang: 'sh', code: remoteCode.zh },
 				},
 				{
@@ -305,14 +293,11 @@ export default defineProduct({
 					eyebrow: '配置',
 					title: '用 Lua 配置，重新加载就生效',
 					text: '设置、按键和命令都写在一个 init.lua 里，重新加载不会重启任何东西。',
-					items: paint(
-						[
-							{ icon: 'import', title: '带上原来终端的设置', text: 'weft import 从 Ghostty、Kitty 或 Alacritty 读取字体、主题等设置，先给你看 Lua，再决定要不要写入。' },
-							{ icon: 'keyboard', title: '按键随你安排', text: '可以连按几组键，也可以定义独占键盘的模式。weft keymap 会列出每个键的作用和它来自哪一行。' },
-							{ icon: 'shield-check', title: '写错了也不要紧', text: 'weft config check 会指出错在哪一行。文件有误时继续使用上一份正确的配置，脚本在沙箱里运行。' },
-						],
-						luaColors,
-					),
+					items: weave([
+						{ icon: 'import', title: '带上原来终端的设置', text: 'weft import 从 Ghostty、Kitty 或 Alacritty 读取字体、主题等设置，先给你看 Lua，再决定要不要写入。' },
+						{ icon: 'keyboard', title: '按键随你安排', text: '可以连按几组键，也可以定义独占键盘的模式。weft keymap 会列出每个键的作用和它来自哪一行。' },
+						{ icon: 'shield-check', title: '写错了也不要紧', text: 'weft config check 会指出错在哪一行。文件有误时继续使用上一份正确的配置，脚本在沙箱里运行。' },
+					]),
 					code: { lang: 'lua', code: luaCode.zh },
 				},
 				{
@@ -320,7 +305,7 @@ export default defineProduct({
 					id: 'build',
 					eyebrow: '面向开发者',
 					title: '用同样的部件，做你自己的终端',
-					text: 'Weft 由不依赖 cgo 的 Go 包组成，它能用的你都能用。这些包在 main 分支上，v0.1.1 还没有：go get github.com/nsgo-dev/nsgo-terminal@main',
+					text: 'Weft 由不依赖 cgo 的 Go 包组成，它能用的你都能用。这些包在 main 分支上，v0.1.2 还没有：go get github.com/nsgo-dev/nsgo-terminal@main',
 					tabs: [
 						{
 							label: 'app',

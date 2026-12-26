@@ -1,8 +1,8 @@
-// The hero of Weft: one running session as a yellow thread, woven over and
-// under the windows that look at it, as the logo and the README's banner draw
-// it. The reader closes windows and opens them again; the thread runs on, and a
-// window that comes back has the lines printed while it was closed. The command
-// line reads the session once each time, as `weft capture` does.
+// The hero of Weft: one running session as a single thread, which dips in front
+// of one window and rises behind the next. The reader closes windows and opens
+// them again; the thread runs on, and a window that comes back has the lines
+// printed while it was closed. The command line reads the session once each
+// time, as `weft capture` does.
 import type { JSX } from '@solidjs/web';
 import { createSignal, For, onCleanup, onSettled, Show } from 'solid-js';
 
@@ -83,25 +83,112 @@ const words = {
 	},
 };
 
-/** Where the thread comes from: the programs of the session, spun into one. */
-const strands = [4, 24, 47, 72, 96];
-function Strands(): JSX.Element {
+/** The windows' widths in a row, as shares of it, for the thread to turn where they end. */
+const shares = [1.24, 0.8, 1.1, 1.1];
+const GAP = 20;
+const ROW = 1088;
+/** The middle of the thread and how far it swings from there, in pixels. */
+const MIDDLE = 32;
+const SWING = 17;
+
+type Point = [x: number, y: number];
+const at = ([x, y]: Point) => `${x.toFixed(1)},${y.toFixed(1)}`;
+
+/** A wave through the middle at every x of `turns`, down first, with one slope on both sides of each so that it never bends. */
+function wave(turns: number[]): string {
+	const length = (i: number) => turns[i + 1] - turns[i];
+	const slope = (i: number) => ((i % 2 === 0 ? 1 : -1) * SWING * Math.PI) / ((length(Math.max(i - 1, 0)) + length(Math.min(i, turns.length - 2))) / 2);
+	let d = `M${at([turns[0], MIDDLE])}`;
+	for (let i = 0; i < turns.length - 1; i++) {
+		const [from, to] = [turns[i], turns[i + 1]];
+		const peak: Point = [(from + to) / 2, MIDDLE + (i % 2 === 0 ? SWING : -SWING)];
+		const reach = (to - from) * 0.18;
+		d += ` C${at([from + reach, MIDDLE + reach * slope(i)])} ${at([peak[0] - reach, peak[1]])} ${at(peak)}`;
+		d += ` C${at([peak[0] + reach, peak[1]])} ${at([to - reach, MIDDLE - reach * slope(i + 1)])} ${at([to, MIDDLE])}`;
+	}
+	return d;
+}
+
+/** The middles of the gaps between windows side by side, and the same distance beyond the outer ones. */
+const joints = shares.reduce((xs, share) => [...xs, xs[xs.length - 1] + GAP + (share / shares.reduce((a, b) => a + b)) * (ROW - GAP * (shares.length - 1))], [-GAP / 2]);
+/** Beyond them the wave goes on, to come in from the strands and to fade out. */
+const wide = wave([joints[0] - 460, joints[0] - 230, ...joints, joints[4] + 230]);
+/** On a narrow page, two windows a row: the thread leaves on the right and comes back on the left. */
+const narrow = wave([-200, -100, 0, 100, 200, 300]);
+
+/** Where the thread comes from: the programs of the session, gathering to its width. */
+const strands = [-38, -10, 24, 62, 98].map((y, i) => {
+	const off = (i - 2) * 2.3;
+	return `M-300,${y} C-220,${y + (i % 2 ? -18 : 20)} -170,${(14 + off).toFixed(1)} -112,${(15.5 + off).toFixed(1)} S-40,${(27 + off).toFixed(1)} 0,${(34.6 + off).toFixed(1)}`;
+});
+
+/** Spans along the thread, to cut it to. */
+const Spans = (props: { id: string; of: Point[] }) => (
+	<clipPath id={props.id}>
+		<For each={props.of}>{([from, to]) => <rect x={from} y="-60" width={to - from} height="190" />}</For>
+	</clipPath>
+);
+
+/** The thread behind the windows, and again before those it crosses in front, on whose glass it casts a shadow. */
+function Thread(props: { front?: boolean }): JSX.Element {
+	const id = () => (props.front ? 'weft-front' : 'weft-back');
+	const half = GAP / 2;
 	return (
-		<svg class="weft-strands" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-			<For each={strands}>{(y, i) => <path d={`M0,${y} C 34,${i() % 2 ? y - 16 : y + 14} 52,${44 + i() * 3} 101,${46 + i() * 2}`} />}</For>
+		<svg class={props.front ? 'weft-thread is-wide is-front' : 'weft-thread is-wide'} viewBox={`0 0 ${ROW} 64`} preserveAspectRatio="none" aria-hidden="true">
+			<defs>
+				<linearGradient id={id()} gradientUnits="userSpaceOnUse" x1="-110" x2={ROW + 110} y1="0" y2="0">
+					<stop class="weft-mint" offset="0" stop-opacity="0" />
+					<stop class="weft-mint" offset="0.09" />
+					<stop class="weft-teal" offset="0.92" />
+					<stop class="weft-teal" offset="1" stop-opacity="0" />
+				</linearGradient>
+				<linearGradient id={`${id()}-light`} gradientUnits="userSpaceOnUse" x1="0" x2={ROW + 60} y1="0" y2="0">
+					<stop offset="0" stop-color="#ffffff" stop-opacity="0" />
+					<stop offset="0.06" stop-color="#ffffff" />
+					<stop offset="0.94" stop-color="#ffffff" />
+					<stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+				</linearGradient>
+				<linearGradient id="weft-strand" gradientUnits="userSpaceOnUse" x1="-300" x2="0" y1="0" y2="0">
+					<stop class="weft-mint" offset="0" stop-opacity="0" />
+					<stop class="weft-mint" offset="0.55" stop-opacity="0.75" />
+					<stop class="weft-mint" offset="1" stop-opacity="0" />
+				</linearGradient>
+				<Show when={props.front} fallback={<Spans id="weft-under" of={[[joints[1], joints[2]], [joints[3], joints[4]]]} />}>
+					<Spans id="weft-over" of={[[-200, joints[1] + half], [joints[2] - half, joints[3] + half], [ROW, ROW + 200]]} />
+					<Spans id="weft-glass" of={[[0, joints[1] - half], [joints[2] + half, joints[3] - half]]} />
+				</Show>
+			</defs>
+			<Show when={props.front} fallback={<For each={strands}>{(d) => <path class="weft-thread__strand" d={d} stroke="url(#weft-strand)" />}</For>}>
+				<g clip-path="url(#weft-glass)">
+					<path class="weft-thread__shadow" d={wide} />
+				</g>
+			</Show>
+			<g clip-path={props.front ? 'url(#weft-over)' : 'url(#weft-under)'}>
+				<path class="weft-thread__body" d={wide} stroke={`url(#${id()})`} />
+				<path class="weft-thread__run" d={wide} stroke={`url(#${id()}-light)`} />
+			</g>
 		</svg>
 	);
 }
-
-/** One bend of the thread, down or up, drawn as wide as its cell. */
-function Thread(props: { up?: boolean }): JSX.Element {
-	const bend = () => (props.up ? 'M-1,50 C 30,50 18,13 50,13 S 70,50 101,50' : 'M-1,50 C 30,50 18,87 50,87 S 70,50 101,50');
+/** The same for a row of two on a narrow page, drawn from its first window: the first half before it, the second behind the other. */
+function ThreadRow(props: { second?: boolean; front?: boolean }): JSX.Element {
+	const id = () => `weft-row-${props.second ? 2 : 1}${props.front ? '-front' : ''}`;
 	return (
-		<svg class="weft-thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-			<path class="weft-thread__edge" d={bend()} />
-			<path class="weft-thread__body" d={bend()} />
-			<path class="weft-thread__shine" d={bend()} />
-			<path class="weft-thread__run" d={bend()} />
+		<svg class={props.front ? 'weft-thread is-narrow is-front' : 'weft-thread is-narrow'} viewBox="0 0 200 64" preserveAspectRatio="none" aria-hidden="true">
+			<defs>
+				<linearGradient id={id()} gradientUnits="userSpaceOnUse" x1={props.second ? -200 : 0} x2={props.second ? 200 : 400} y1="0" y2="0">
+					<stop class="weft-mint" offset="0" />
+					<stop class="weft-teal" offset="1" />
+				</linearGradient>
+				<Spans id={`${id()}-glass`} of={[[3.5, 96.5]]} />
+			</defs>
+			<Show when={props.front}>
+				<g clip-path={`url(#${id()}-glass)`}>
+					<path class="weft-thread__shadow" d={narrow} />
+				</g>
+			</Show>
+			<path class="weft-thread__body" d={narrow} stroke={`url(#${id()})`} />
+			<path class="weft-thread__run" d={narrow} stroke="#ffffff" />
 		</svg>
 	);
 }
@@ -183,12 +270,16 @@ export default function Loom(props: { lang: string }): JSX.Element {
 
 	return (
 		<figure class="weft-loom" aria-label={t().aria} ref={(el) => (root = el)}>
-			<div class="weft-loom__cells">
-				<Strands />
+			<div class="weft-loom__cells" style={{ '--columns': shares.map((n) => `${n}fr`).join(' ') }}>
+				<Thread />
+				<Thread front />
 				<For each={windows}>
-					{(id, i) => (
-						<div class={{ 'weft-cell': true, 'is-over': i() % 2 === 0, 'is-closed': isClosed(id) }} data-window={id}>
-							<Thread up={i() % 2 === 1} />
+					{(id) => (
+						<div class={{ 'weft-cell': true, 'is-closed': isClosed(id) }} data-window={id}>
+							<Show when={id !== 'phone'}>
+								<ThreadRow second={id === 'web'} />
+								<ThreadRow second={id === 'web'} front />
+							</Show>
 							<section class="weft-pane" aria-label={t().name[id]}>
 								<header>
 									<strong>{t().name[id]}</strong>
@@ -213,6 +304,7 @@ export default function Loom(props: { lang: string }): JSX.Element {
 								>
 									<div class="weft-pane__screen">
 										<For each={linesTo(now(), ROWS)}>{(line) => <Row line={line} missed={isMissed(id, line.n)} />}</For>
+										<i class="weft-cursor" aria-hidden="true" />
 									</div>
 								</Show>
 							</section>
@@ -220,7 +312,6 @@ export default function Loom(props: { lang: string }): JSX.Element {
 					)}
 				</For>
 				<div class="weft-cell" data-window="cli">
-					<Thread up />
 					<section class="weft-pane" aria-label={t().name.cli}>
 						<header>
 							<strong>{t().name.cli}</strong>
