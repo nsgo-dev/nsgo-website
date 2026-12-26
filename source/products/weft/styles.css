@@ -1,11 +1,8 @@
-/* Weft's home: a session as the one thread through the windows that look at it, the prompt queue to try, and how to get the app. */
+/* Weft's home: the app itself, large, and one thing to try with it. Rules and space part the sections, not boxes. */
 
 /* The icon's slate is the ground in the dark, and the filled button in the
    light; the mint fills the button in the dark, with slate words on it. */
-:root:has(.weft-loom) {
-	--weft-mint: #5cf2b4;
-	--weft-teal: #12b8a6;
-	--weft-slate: #171f26;
+:root:has(.weft-stage) {
 	--bg: #0a0f13;
 	--band: #0e151a;
 	--surface: #131b21;
@@ -16,846 +13,669 @@
 	--faint: #82919a;
 	--sl-color-bg-nav: rgb(10 15 19 / 0.78);
 }
-:root[data-theme='light']:has(.weft-loom) {
+:root[data-theme='light']:has(.weft-stage) {
 	--bg: #ffffff;
-	--band: #f3f7f7;
+	--band: #f1f6f5;
 	--surface: #f3f7f7;
 	--surface-2: #e5eceb;
 	--border: #e0e8e7;
 	--border-strong: #cdd8d7;
 	--text: #171f26;
-	--muted: #56646d;
+	--muted: #51606a;
 	--faint: #62727b;
 	--sl-color-bg-nav: rgb(255 255 255 / 0.78);
 }
-.home:has(.weft-loom) {
-	--cta-bg: var(--weft-mint);
+.home:has(.weft-stage) {
+	--cta-bg: #5cf2b4;
 	--cta-bg-hover: #86f7c8;
-	--on-accent: var(--weft-slate);
-	--hero-glow-1: rgb(18 184 166 / 0.17);
-	--hero-glow-2: rgb(92 242 180 / 0.07);
-	--end-glow-1: rgb(18 184 166 / 0.2);
-	--end-glow-2: rgb(92 242 180 / 0.08);
+	--on-accent: #171f26;
+	--weft-rule: rgb(255 255 255 / 0.11);
+	--weft-edge: rgb(255 255 255 / 0.15);
+	--weft-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.9);
+	--weft-gutter: max(var(--container-pad), calc(50vw - 36rem));
+	font-size: 1.0625rem;
+	line-height: 1.7;
 }
-:root[data-theme='light'] .home:has(.weft-loom) {
-	--cta-bg: var(--weft-slate);
+:root[data-theme='light'] .home:has(.weft-stage) {
+	--cta-bg: #171f26;
 	--cta-bg-hover: #2b3842;
 	--on-accent: #ffffff;
-	--hero-glow-1: rgb(92 242 180 / 0.24);
-	--hero-glow-2: rgb(18 184 166 / 0.1);
-	--end-glow-1: rgb(92 242 180 / 0.26);
-	--end-glow-2: rgb(18 184 166 / 0.08);
-}
-/* The kit's black surfaces, on slate */
-:root:not([data-theme='light']) .home:has(.weft-loom) .home-code-window {
-	background-color: #10171c;
-}
-:root:not([data-theme='light']) .home:has(.weft-loom) .end-card {
-	background:
-		radial-gradient(68% 92% at 50% 0%, var(--end-glow-1), transparent 64%),
-		radial-gradient(50% 60% at 50% 100%, var(--end-glow-2), transparent 68%),
-		#10171c;
+	--weft-rule: rgb(23 31 38 / 0.13);
+	--weft-edge: rgb(23 31 38 / 0.16);
+	--weft-shadow: 0 34px 70px -34px rgb(23 31 38 / 0.42);
 }
 
 /* ==========================================================================
-   1. The loom
+   1. Words
    ========================================================================== */
 
-.weft-loom {
-	--gap: 1.25rem;
-	--room: 5.75rem;
-	--stroke: 13px;
-	--pane: rgb(23 31 38 / 0.66);
-	--pane-edge: rgb(214 240 232 / 0.14);
-	--thread-from: var(--weft-mint);
-	--thread-to: var(--weft-teal);
-	--missed: var(--weft-mint);
+:is(.weft-agents, .weft-beside, .weft-remote, .weft-extend, .weft-get) :is(h2, h3, p, dl, dd) {
 	margin: 0;
-	text-align: left;
 }
-:root[data-theme='light'] .weft-loom {
-	--pane: rgb(255 255 255 / 0.66);
-	--pane-edge: rgb(23 31 38 / 0.14);
-	--thread-from: #4fe6a9;
-	--thread-to: #10ab9b;
-	--missed: var(--accent);
+:is(.weft-agents, .weft-beside, .weft-remote, .weft-extend, .weft-get) h2 {
+	font-size: clamp(2rem, 1.3rem + 2.1vw, 2.875rem);
+	font-weight: 650;
+	letter-spacing: -0.028em;
+	line-height: 1.16;
+	text-wrap: balance;
 }
-.weft-loom button:focus-visible,
-.weft-queue button:focus-visible,
-.weft-get__command button:focus-visible {
+/* Chinese breaks a title after its punctuation, never within a word */
+:is(.weft-agents, .weft-beside, .weft-remote, .weft-extend, .weft-get) h2:lang(zh) {
+	word-break: keep-all;
+}
+:is(.weft-agents, .weft-beside, .weft-remote, .weft-extend, .weft-get) :is(h3, dt) {
+	font-size: 1.0625rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+:is(.weft-agents, .weft-beside, .weft-remote, .weft-extend, .weft-get) :is(p, dd) {
+	color: var(--muted);
+	text-wrap: pretty;
+}
+:is(.weft-agents, .weft-beside) kbd {
+	padding: 0.1em 0.4em;
+	border: 1px solid var(--weft-edge);
+	border-radius: 5px;
+	color: var(--text);
+	font: 500 0.875em var(--font-mono);
+	white-space: nowrap;
+}
+:is(.weft-stage__note, .weft-extend, .weft-get dl) a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+:is(.weft-stage__note, .weft-extend, .weft-get dl) a:focus-visible {
+	border-radius: 3px;
 	outline: 2px solid var(--accent);
-	outline-offset: 2px;
+	outline-offset: 3px;
 }
 
-.weft-loom__cells {
-	display: grid;
-	position: relative;
-	grid-template-columns: var(--columns);
-	gap: var(--gap);
+/* A highlighted file on the page's own ground */
+.weft-code .frame {
+	border: 0;
+	border-radius: 0;
+	background: none;
 }
-.weft-cell {
-	position: relative;
-	display: grid;
-	min-width: 0;
+.weft-code pre.shiki {
+	max-height: none;
+	padding: 0;
+	background: none !important;
+	font-size: 0.875rem;
+	line-height: 1.75;
 }
-.weft-pane {
+.weft-code .copy {
+	top: 0;
+	right: 0;
+}
+
+/* ==========================================================================
+   2. Pictures
+   ========================================================================== */
+
+.weft-window {
 	position: relative;
-	z-index: 1;
-	display: flex;
-	flex-direction: column;
-	min-width: 0;
-	min-height: 18.25rem;
-	padding-bottom: var(--room);
-	border: 1px solid var(--pane-edge);
-	border-radius: 1.125rem;
-	background-color: var(--pane);
-	box-shadow: var(--shadow);
-	backdrop-filter: blur(5px);
-	-webkit-backdrop-filter: blur(5px);
+	overflow: hidden;
+	border-radius: 14px;
+	background: var(--surface);
+	box-shadow:
+		0 0 0 1px var(--weft-edge),
+		var(--weft-shadow);
+}
+.weft-phone {
 	container-type: inline-size;
-	transition:
-		border-color 0.35s var(--ease),
-		box-shadow 0.35s var(--ease);
 }
-.weft-pane header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	height: 2.75rem;
-	padding: 0 0.625rem 0 1rem;
-	font-size: 0.8125rem;
+.weft-phone__frame {
+	overflow: hidden;
+	padding: 3.75cqw;
+	border-radius: 19cqw;
+	background: #0b0d10;
+	box-shadow:
+		0 0 0 1px #46525b,
+		0 34px 70px -24px rgb(0 0 0 / 0.7);
 }
-.weft-pane header strong {
-	font-weight: 600;
+:root[data-theme='light'] .weft-phone__frame {
+	box-shadow:
+		0 0 0 1px #46525b,
+		0 30px 60px -26px rgb(23 31 38 / 0.55);
 }
-.weft-pane__close {
+.weft-phone__frame img {
+	width: 100%;
+	border-radius: 15.4cqw;
+}
+
+/* ==========================================================================
+   3. The hero: headline left, words right, and the window under both
+   ========================================================================== */
+
+.home:has(.weft-stage) .hero {
+	padding-block: 3rem 6rem;
+}
+.home:has(.weft-stage) .hero::before {
+	content: none;
+}
+.home:has(.weft-stage) .hero-row {
+	gap: 2rem;
+}
+.home:has(.weft-stage) .hero-copy {
 	display: grid;
-	place-items: center;
+	grid-template-columns: minmax(0, 1fr) 25rem;
+	grid-template-areas:
+		'status status'
+		'title lead'
+		'title cta';
+	column-gap: 3rem;
+	align-items: end;
+	justify-items: start;
+	width: 100%;
+	max-width: none;
+	text-align: left;
+}
+.home:has(.weft-stage) .status-pill {
+	grid-area: status;
+	margin: 0 0 1.25rem;
+}
+.home:has(.weft-stage) .headline {
+	grid-area: title;
+	align-items: flex-start;
+	margin: 0;
+	font-size: clamp(2.75rem, 5.8vw, 5rem);
+	font-weight: 650;
+	letter-spacing: -0.035em;
+	line-height: 1.1;
+}
+.home:has(.weft-stage) .headline .accent {
+	background: none;
+	color: inherit;
+}
+.home:has(.weft-stage) .lead {
+	grid-area: lead;
+	font-size: 1.0625rem;
+	letter-spacing: 0;
+	line-height: 1.7;
+}
+.home:has(.weft-stage) .cta {
+	grid-area: cta;
+	justify-content: flex-start;
+	margin-top: 1.25rem;
+}
+.home:has(.weft-stage) .hero .button {
+	height: 2.75rem;
+	padding: 0 1.25rem;
+}
+.home:has(.weft-stage) .hero-stage {
+	max-width: none;
+}
+
+.home:has(.weft-stage) .hero .weft-toggle {
+	height: 2.5rem;
+	padding: 0 1.125rem 0 0.9375rem;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 0.9375rem;
+}
+.weft-toggle i {
+	width: 0.75rem;
+	height: 0.75rem;
+	border-radius: 50%;
+	background-color: #ff5f57;
+	transition: background-color 0.3s;
+}
+.is-closed .weft-toggle i {
+	background-color: #28c840;
+}
+
+.weft-scene {
+	/* How far the phone stands out of the window: as far as the page has room */
+	--out: clamp(0.75rem, calc(50vw - 37.75rem), 7.25rem);
+	position: relative;
+	container-type: inline-size;
+	margin-top: 1rem;
+}
+.weft-scene .weft-window {
+	transform-origin: 4% 3%;
+	transition:
+		opacity 0.45s,
+		transform 0.45s var(--ease),
+		visibility 0s;
+}
+.weft-scene .weft-window img {
+	width: 100%;
+}
+.weft-window__close {
+	position: absolute;
+	top: 2.75%;
+	left: 1.8%;
 	width: 1.75rem;
 	height: 1.75rem;
 	padding: 0;
 	border: 0;
 	border-radius: 50%;
 	background: none;
-	color: var(--muted);
 	cursor: pointer;
-	transition:
-		background-color 0.2s var(--ease),
-		color 0.2s var(--ease);
+	transform: translate(-50%, -50%);
 }
-.weft-pane__close:hover {
-	background-color: color-mix(in srgb, var(--text) 12%, transparent);
-	color: var(--text);
+.weft-window__close:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -3px;
 }
-.weft-pane__close svg {
-	width: 0.75rem;
-	height: 0.75rem;
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 1.5;
-	stroke-linecap: round;
+.weft-scene > * {
+	--wide: clamp(10.5rem, calc(36.46cqw - 11.25rem), 15rem);
 }
-.weft-pane__screen {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	padding: 0.125rem 1rem 0.75rem;
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	line-height: 1.375rem;
-}
-.weft-line {
-	display: flex;
-	gap: 0.75ch;
-	color: var(--text);
-	white-space: nowrap;
-}
-.weft-line i {
-	color: var(--muted);
-	font-style: normal;
-}
-.weft-line b {
-	color: #3ecfbf;
-	font-weight: 500;
-}
-.weft-line b.is-bad {
-	color: #fda4af;
-}
-:root[data-theme='light'] .weft-line b {
-	color: #0b7a6e;
-}
-:root[data-theme='light'] .weft-line b.is-bad {
-	color: #be123c;
-}
-.weft-line__what {
-	overflow: hidden;
-	min-width: 0;
-	text-overflow: ellipsis;
-}
-.weft-line__ms {
-	margin-left: auto;
-}
-/* Printed while the window was closed */
-.weft-line.is-missed {
-	box-shadow: -0.375rem 0 0 -0.0625rem var(--missed);
-}
-.weft-line.is-missed .weft-line__what {
-	color: var(--missed);
-}
-.weft-line--command {
-	display: block;
-	color: var(--muted);
-	white-space: normal;
-}
-.weft-line--command span {
-	white-space: nowrap;
-}
-:root .weft-loom .weft-line--command b {
-	color: var(--accent);
-}
-@container (max-width: 15.5rem) {
-	.weft-line__time {
-		display: none;
-	}
-}
-@container (max-width: 11rem) {
-	.weft-line__ms {
-		display: none;
-	}
-	.weft-line > b {
-		margin-left: auto;
-	}
-}
-.weft-pane__again,
-.weft-pane__gone button {
-	border: 0;
-	border-radius: 9999px;
-	background-color: color-mix(in srgb, var(--text) 10%, transparent);
-	color: var(--text);
-	font: 550 0.75rem / 1 var(--font-sans);
-	cursor: pointer;
-	transition: background-color 0.2s var(--ease);
-}
-.weft-pane__again:hover,
-.weft-pane__gone button:hover {
-	background-color: color-mix(in srgb, var(--text) 18%, transparent);
-}
-.weft-pane__again {
-	align-self: flex-start;
-	margin-top: 0.5rem;
-	padding: 0.4375rem 0.75rem;
-}
-
-/* A closed window leaves its outline, and the thread shows through */
-.weft-pane__gone {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 0.75rem;
-	color: var(--muted);
-	font-size: 0.8125rem;
-}
-.weft-pane__gone button {
-	padding: 0.5625rem 0.875rem;
-}
-.is-closed .weft-pane {
-	border-style: dashed;
-	background-color: transparent;
-	box-shadow: none;
-	backdrop-filter: none;
-	-webkit-backdrop-filter: none;
-}
-.is-closed .weft-pane header {
-	color: var(--muted);
-}
-
-/* The thread: once behind every window, and once more before those it crosses in front */
-.weft-thread {
+.weft-scene__phone {
 	position: absolute;
-	bottom: 0.75rem;
-	left: 0;
-	z-index: 0;
-	width: 100%;
-	height: 4rem;
-	overflow: visible;
-	fill: none;
-	pointer-events: none;
+	right: calc(-1 * var(--out));
+	bottom: -1.5rem;
+	width: var(--wide);
+	transition: transform 0.6s var(--ease);
 }
-.weft-thread.is-front {
-	z-index: 2;
-}
-.weft-thread.is-narrow {
-	display: none;
-}
-.weft-thread path {
-	vector-effect: non-scaling-stroke;
-}
-.weft-thread .weft-mint {
-	stop-color: var(--thread-from);
-}
-.weft-thread .weft-teal {
-	stop-color: var(--thread-to);
-}
-.weft-thread__body {
-	stroke-width: var(--stroke);
-}
-.weft-thread__shadow {
-	stroke: rgb(0 0 0 / 0.42);
-	stroke-width: var(--stroke);
-	transform: translateY(7px);
-	filter: blur(5px);
-}
-:root[data-theme='light'] .weft-thread__shadow {
-	stroke: rgb(12 74 66 / 0.24);
-}
-.weft-thread__strand {
-	stroke-width: 1.25px;
-}
-/* The session at work: a soft light along the thread */
-.weft-thread__run {
-	stroke-width: 4px;
-	stroke-dasharray: 44px 396px;
-	stroke-linecap: round;
-	opacity: 0.5;
-	filter: blur(2px);
-	animation: weft-run 7s linear infinite;
-}
-@keyframes weft-run {
-	to {
-		stroke-dashoffset: -440px;
-	}
-}
-
-/* Where the next line will be printed */
-.weft-cursor {
-	width: 0.5rem;
-	height: 0.875rem;
-	margin-top: 0.25rem;
-	background-color: var(--accent);
-	opacity: 0.75;
-	animation: weft-blink 1.6s steps(1) infinite;
-}
-@keyframes weft-blink {
-	60% {
-		opacity: 0;
-	}
-}
-
-.weft-loom:has(.is-paused) :is(.weft-thread__run, .weft-cursor) {
-	animation-play-state: paused;
-}
-
-.weft-loom__bar {
+.weft-closed {
+	position: absolute;
+	inset: 0;
 	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.875rem 1.5rem;
-	margin-top: 1.75rem;
-	font-size: 0.9375rem;
-}
-.weft-loom__state {
-	display: inline-flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0 0.5rem;
-}
-.weft-loom__state::before {
-	content: '';
-	width: 0.5rem;
-	height: 0.5rem;
-	border-radius: 50%;
-	background-color: var(--weft-teal);
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--weft-teal) 26%, transparent);
-}
-.weft-loom__state code {
-	padding: 0;
-	background: none;
-	font-family: var(--font-mono);
-	font-weight: 600;
-}
-.weft-loom__state [role='status'] {
-	color: var(--muted);
-}
-.weft-loom__actions {
-	display: inline-flex;
-	gap: 0.5rem;
-}
-.weft-loom__actions button {
-	min-height: 2.375rem;
-	padding: 0 1rem;
-	border: 1px solid var(--hairline-strong);
-	border-radius: 9999px;
-	background: none;
+	flex-direction: column;
+	margin: 0;
+	padding: 6rem 0 0 calc(var(--wide) + 4rem);
 	color: var(--text);
-	font: inherit;
-	font-size: 0.875rem;
-	font-weight: 550;
-	white-space: nowrap;
-	cursor: pointer;
+	font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.875rem);
+	font-weight: 650;
+	letter-spacing: -0.028em;
+	line-height: 1.25;
+	opacity: 0;
+	visibility: hidden;
 	transition:
-		background-color 0.2s var(--ease),
-		border-color 0.2s var(--ease);
+		opacity 0.4s,
+		visibility 0s 0.4s;
 }
-.weft-loom__actions button:hover {
-	border-color: var(--accent);
+.is-closed .weft-window {
+	opacity: 0;
+	visibility: hidden;
+	transform: scale(0.94);
+	transition:
+		opacity 0.45s,
+		transform 0.45s var(--ease),
+		visibility 0s 0.45s;
 }
-.weft-loom__actions .is-main {
-	border-color: transparent;
-	background-color: color-mix(in srgb, var(--text) 12%, transparent);
+.is-closed .weft-closed {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 0.4s 0.1s;
 }
-
-@media (max-width: 60rem) {
-	.weft-loom {
-		--gap: 0.75rem;
-		--room: 4.75rem;
-		--stroke: 10px;
-	}
-	.weft-thread {
-		bottom: 0.375rem;
-	}
-	.weft-thread.is-wide {
-		display: none;
-	}
-	/* From the first window of a row to the end of the second */
-	.weft-thread.is-narrow {
-		display: block;
-		left: calc(var(--gap) / -2);
-		width: calc(200% + var(--gap) * 2);
-	}
-	.weft-thread.is-narrow.is-front {
-		clip-path: inset(-2rem calc(50% - var(--gap) / 2) -2rem -6rem);
-	}
-	.weft-loom__cells {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	.weft-pane {
-		min-height: 16.5rem;
-	}
-	.weft-pane__screen {
-		padding-inline: 0.875rem;
-	}
-	.weft-pane header {
-		padding-left: 0.875rem;
-	}
-	.weft-loom__bar {
-		margin-top: 1.25rem;
-	}
+/* To the window's left edge and its top; the phone is 2.086 times as high as wide. */
+.is-closed .weft-scene__phone {
+	transform: translate(
+		calc(var(--wide) - 100cqw - var(--out)),
+		calc(var(--wide) * 2.086 - 62.5cqw - 1.5rem)
+	);
 }
-@media (max-width: 30rem) {
-	.weft-loom__actions {
-		width: 100%;
-	}
-	.weft-loom__actions .is-main {
-		flex: 1;
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.weft-thread__run,
-	.weft-cursor {
-		animation: none;
-	}
+.weft-stage__note {
+	max-width: 58rem;
+	margin: 1.5rem 0 0;
+	color: var(--muted);
+	font-size: 0.9375rem;
+	text-wrap: pretty;
 }
 
 /* ==========================================================================
-   2. The prompt queue
+   4. Two phones
    ========================================================================== */
 
-.weft-queue {
+.weft-agents {
+	padding-block: 6rem;
+	background: #05080a;
+}
+:root[data-theme='light'] .weft-agents {
+	background: var(--band);
+}
+.weft-agents__row {
 	display: grid;
-	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-	gap: 1.25rem;
-	max-width: 62rem;
-	margin: 0 auto;
-}
-.weft-agent {
-	--tone: var(--weft-mint);
-	display: flex;
-	flex-direction: column;
-	min-width: 0;
-	min-height: 22rem;
-	border: 1px solid var(--card-border-hover);
-	border-radius: 1.25rem;
-	background-color: var(--card-bg);
-	transition:
-		border-color 0.25s var(--ease),
-		box-shadow 0.25s var(--ease);
-}
-.weft-agent.is-idle {
-	--tone: var(--faint);
-}
-.weft-agent.is-blocked {
-	--tone: #fb7185;
-	border-color: var(--tone);
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 24%, transparent);
-}
-:root[data-theme='light'] .weft-agent {
-	--tone: var(--weft-teal);
-}
-:root[data-theme='light'] .weft-agent.is-idle {
-	--tone: #8e8e93;
-}
-:root[data-theme='light'] .weft-agent.is-blocked {
-	--tone: #e11d48;
-}
-.weft-agent header {
-	display: flex;
-	flex-wrap: wrap;
+	grid-template-columns: minmax(0, 1fr) 37.5rem;
+	gap: 4.5rem;
 	align-items: center;
-	justify-content: space-between;
-	gap: 0.625rem 1rem;
-	padding: 0.875rem 0.875rem 0.875rem 1.375rem;
-	border-bottom: 1px solid var(--hairline);
 }
-.weft-agent header strong {
-	font-family: var(--font-mono);
-	font-size: 0.875rem;
+.weft-agents section {
+	padding-block: 1.25rem;
+	border-top: 1px solid var(--weft-rule);
 }
-.weft-agent__states {
-	display: inline-flex;
-	gap: 0.125rem;
-	padding: 0.1875rem;
-	border-radius: 9999px;
-	background-color: color-mix(in srgb, var(--text) 8%, transparent);
+.weft-agents h2 {
+	margin-bottom: 2rem;
 }
-.weft-agent__states button {
-	padding: 0.375rem 0.8125rem;
-	border: 0;
-	border-radius: 9999px;
-	background: none;
-	color: var(--muted);
-	font: inherit;
-	font-size: 0.8125rem;
-	font-weight: 550;
-	line-height: 1.35;
-	white-space: nowrap;
-	cursor: pointer;
+.weft-agents section:last-child {
+	padding-bottom: 0;
 }
-.weft-agent__states button:hover {
-	color: var(--text);
-}
-.weft-agent__states button[aria-pressed='true'] {
-	background-color: var(--bg);
-	box-shadow: 0 1px 3px rgb(0 0 0 / 0.24);
-	color: var(--text);
-}
-.weft-agent__screen {
-	flex: 1;
-	padding: 1.25rem 1.375rem;
-	font-family: var(--font-mono);
-	font-size: 0.875rem;
-	line-height: 1.6;
-}
-.weft-agent__screen p {
-	margin: 0 0 0.75rem;
-}
-.weft-agent__asked b {
-	color: var(--accent);
-}
-.weft-agent__dot {
-	display: inline-block;
-	width: 0.5rem;
-	height: 0.5rem;
-	margin-right: 0.375rem;
-	border-radius: 50%;
-	background-color: var(--tone);
-}
-.weft-agent__answer {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-}
-.weft-agent__answer button {
-	padding: 0.4375rem 0.9375rem;
-	border: 1px solid var(--hairline-strong);
-	border-radius: 9999px;
-	background: none;
-	color: var(--text);
-	font: 550 0.8125rem / 1.35 var(--font-sans);
-	cursor: pointer;
-}
-.weft-agent__answer button:hover {
-	border-color: var(--text);
-}
-.weft-agent__answer button:first-child {
-	border-color: transparent;
-	background-color: var(--text);
-	color: var(--bg);
-}
-.weft-agent__queue {
-	min-height: 7.75rem;
-	padding: 1rem 1.375rem 1.125rem;
-	border-top: 1px dashed var(--hairline-strong);
-	font-size: 0.875rem;
-}
-.weft-agent__queue strong {
-	font-weight: 600;
-}
-.weft-agent__queue strong span {
-	color: var(--accent);
-	font-variant-numeric: tabular-nums;
-}
-.weft-agent__queue p {
-	margin: 0.375rem 0 0;
-	color: var(--muted);
-}
-.weft-agent__queue ol {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.375rem;
-	margin: 0.625rem 0 0;
-	padding: 0;
-	list-style: none;
-}
-.weft-agent__queue li {
-	padding: 0.25rem 0.75rem;
-	border-radius: 9999px;
-	background-color: var(--accent-soft);
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	line-height: 1.5;
-}
-
-.weft-send {
-	display: grid;
-	grid-template-rows: 1fr 1fr auto;
-	gap: 0.75rem;
-	min-width: 0;
-}
-.weft-send > button {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 0.375rem;
-	min-width: 0;
-	padding: 1.125rem 1.375rem;
-	border: 1px solid var(--card-border-hover);
-	border-radius: 1.25rem;
-	background-color: var(--card-bg);
-	color: var(--text);
-	font: inherit;
-	text-align: left;
-	cursor: pointer;
-	transition:
-		border-color 0.2s var(--ease),
-		background-color 0.2s var(--ease);
-}
-.weft-send > button:hover {
-	border-color: var(--accent);
-	background-color: var(--card-bg-hover);
-}
-.weft-send code {
-	padding: 0;
-	background: none;
-	color: var(--text);
-	font-family: var(--font-mono);
-	font-size: 0.9375rem;
-}
-.weft-send code b {
-	color: var(--accent);
-	font-weight: 600;
-}
-.weft-send > button span {
-	color: var(--muted);
-	font-size: 0.875rem;
-}
-.weft-send__outcome {
-	min-height: 4.75rem;
-	margin: 0;
-	padding: 0.5rem 1.375rem 0;
-	color: var(--muted);
-	font-size: 0.9375rem;
-	line-height: 1.5;
-	text-wrap: pretty;
-}
-.weft-send__outcome.is-refused {
-	color: #fda4af;
-	font-family: var(--font-mono);
-	font-size: 0.8125rem;
-}
-:root[data-theme='light'] .weft-send__outcome.is-refused {
-	color: #be123c;
-}
-
-.weft-facts {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 1.75rem 2rem;
-	margin: clamp(2.5rem, 4vw, 3.5rem) 0 0;
-}
-.weft-facts dt {
+.weft-agents p {
+	margin-top: 0.375rem;
 	font-size: 1rem;
-	font-weight: 640;
-	letter-spacing: -0.012em;
-	line-height: 1.35;
-	text-wrap: balance;
+	line-height: 1.65;
 }
-.weft-facts dd {
-	margin: 0.5rem 0 0;
-	color: var(--muted);
-	font-size: 0.9375rem;
-	line-height: 1.55;
-	text-wrap: pretty;
+.weft-agents p + p {
+	margin-top: 0.875rem;
 }
-@media (max-width: 60rem) {
-	.weft-facts {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
+.weft-agents code {
+	display: block;
+	color: var(--text);
+	font-size: 0.875rem;
 }
-@media (max-width: 48rem) {
-	.weft-queue {
-		grid-template-columns: minmax(0, 1fr);
-	}
-	.weft-agent {
-		min-height: 20rem;
-	}
-	.weft-send > button {
-		padding-block: 0.875rem;
-	}
+.weft-agents code b {
+	color: var(--accent);
+	font-weight: 600;
 }
-@media (max-width: 34rem) {
-	.weft-facts {
-		grid-template-columns: minmax(0, 1fr);
-	}
-	.weft-agent header {
-		padding: 0.875rem 1rem;
-	}
+.weft-agents__phones {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem;
 }
 
 /* ==========================================================================
-   3. Getting Weft
+   5. Beside the terminal: the window runs off the page's left edge, where only
+   its sidebar is lost, so the page it opened is whole at every width
+   ========================================================================== */
+
+.weft-beside {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 24rem;
+	gap: 4rem;
+	align-items: center;
+	padding: 7rem var(--weft-gutter) 0 0;
+	overflow-x: clip;
+}
+.weft-beside__copy {
+	grid-column: 2;
+}
+.weft-beside dl {
+	margin-top: 1.75rem;
+}
+.weft-beside dl > div {
+	padding-block: 0.875rem;
+	border-top: 1px solid var(--weft-rule);
+}
+.weft-beside dd {
+	font-size: 1rem;
+	line-height: 1.65;
+}
+.weft-beside code {
+	color: var(--text);
+	font-size: 0.9em;
+}
+.weft-beside__window {
+	display: flex;
+	grid-area: 1 / 1;
+	justify-content: flex-end;
+	border-radius: 0 14px 14px 0;
+}
+.weft-beside__window img {
+	flex: none;
+	width: max(100%, min(121.3%, 75rem));
+	max-width: none;
+}
+
+/* ==========================================================================
+   6. Remote, and making it one's own
+   ========================================================================== */
+
+.weft-remote {
+	padding-top: 8rem;
+}
+.weft-remote__row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 24rem;
+	gap: 4rem;
+	align-items: center;
+}
+.weft-remote__pair {
+	overflow: hidden;
+	border-radius: 16px;
+	box-shadow:
+		0 0 0 1px var(--weft-edge),
+		var(--weft-shadow);
+}
+.weft-remote h2 + p {
+	margin-top: 0.75rem;
+}
+.weft-remote section {
+	margin-top: 1.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--weft-rule);
+}
+.weft-remote h2 + p + section {
+	margin-top: 2rem;
+}
+.weft-remote section > p {
+	font-size: 1rem;
+	line-height: 1.65;
+}
+.weft-remote .weft-code {
+	margin-top: 0.75rem;
+}
+
+.weft-extend {
+	margin-top: 8rem;
+	padding-block: 5.5rem;
+	background: var(--band);
+}
+.weft-extend__row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-rows: auto auto 1fr;
+	column-gap: 4rem;
+}
+.weft-extend__row > section {
+	display: grid;
+	grid-row: span 4;
+	grid-template-rows: subgrid;
+	justify-items: start;
+}
+.weft-extend h2 {
+	font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.25rem);
+}
+.weft-extend p {
+	margin-top: 0.875rem;
+}
+.weft-extend .weft-code {
+	width: 100%;
+	margin-block: 1.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--weft-rule);
+}
+
+/* ==========================================================================
+   7. Download
    ========================================================================== */
 
 .weft-get {
+	padding-block: 7rem 6rem;
+}
+.weft-get h2 {
+	font-size: clamp(1.75rem, 0.8rem + 5.4vw, 4.25rem);
+	letter-spacing: -0.035em;
+}
+.weft-get h2 span {
+	display: block;
+}
+.weft-get__row {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 1.25rem;
-}
-.weft-get > section {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 1.125rem;
-	min-width: 0;
-	padding: 1.75rem;
-	border: 1px solid var(--card-border-hover);
-	border-radius: 1.5rem;
-	background-color: var(--card-bg);
+	gap: 4rem;
+	margin-top: 3rem;
 }
 .weft-get h3 {
-	margin: 0;
-	font-size: 1.375rem;
-	font-weight: 680;
-	letter-spacing: -0.022em;
-	line-height: 1.3;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--weft-rule);
+	font-size: 1.25rem;
 }
-.weft-get ul {
-	flex: 1;
-	width: 100%;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-.weft-get li {
-	display: grid;
-	grid-template-columns: 5.5rem minmax(0, 1fr);
-	gap: 0 1rem;
-	padding: 0.75rem 0;
-	border-top: 1px solid var(--hairline-strong);
-	font-size: 0.9375rem;
-	line-height: 1.5;
-}
-.weft-get li span,
-.weft-get p {
-	color: var(--muted);
-}
-.weft-get p {
-	margin: 0;
-	font-size: 0.9375rem;
-	line-height: 1.55;
-	text-wrap: pretty;
-}
-.weft-get .weft-get__why {
-	flex: 1;
-	color: var(--text);
-	font-size: 1.0625rem;
-}
-.weft-get__command {
+.weft-get dl > div {
 	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	width: 100%;
-	padding: 0.625rem 0.625rem 0.625rem 1.125rem;
-	border: 1px solid var(--hairline-strong);
-	border-radius: 0.875rem;
-	background-color: var(--bg);
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding-block: 0.75rem;
+	border-bottom: 1px solid var(--weft-rule);
 }
-.weft-get__command code {
-	flex: 1;
-	min-width: 0;
-	padding: 0;
-	background: none;
-	color: var(--text);
-	font-family: var(--font-mono);
-	font-size: 0.8125rem;
+.weft-get dt {
+	white-space: nowrap;
+}
+.weft-get dd {
+	text-align: right;
+}
+.weft-get .button {
+	margin-top: 1.5rem;
+}
+.weft-get h3 + p {
+	margin-top: 0.75rem;
+}
+.weft-command {
+	margin-block: 1.25rem 0.875rem;
+	padding: 1rem 3rem 1rem 1.125rem;
+	border-radius: 10px;
+	background: var(--surface);
+}
+.weft-command code {
+	font-size: 0.875rem;
 	line-height: 1.6;
 	overflow-wrap: anywhere;
 }
-.weft-get__command button {
-	display: grid;
-	flex: none;
-	place-items: center;
-	width: 2.25rem;
-	height: 2.25rem;
-	padding: 0;
-	border: 0;
-	border-radius: 0.625rem;
+.weft-command .copy {
+	opacity: 1;
+	pointer-events: auto;
+}
+.weft-command .copy button {
 	background: none;
-	color: var(--muted);
-	cursor: pointer;
 }
-.weft-get__command button:hover {
-	background-color: color-mix(in srgb, var(--text) 10%, transparent);
-	color: var(--text);
-}
-.weft-get__command button[data-copied] {
-	color: var(--accent);
-}
-.weft-get__command svg {
-	width: 1.0625rem;
-	height: 1.0625rem;
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 1.4;
-	stroke-linecap: round;
-}
-.weft-get__source {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
-	gap: 0 1.25rem;
-	margin: 1.5rem 0 0;
-	padding: 0 1.75rem;
+.weft-command + p {
 	font-size: 0.9375rem;
-	line-height: 1.55;
 }
-.weft-get__source span {
-	color: var(--muted);
+
+/* ==========================================================================
+   8. Narrower windows
+   ========================================================================== */
+
+@media (max-width: 79.99rem) and (min-width: 64rem) {
+	.weft-agents__row {
+		grid-template-columns: minmax(0, 1fr) 31rem;
+		gap: 3rem;
+	}
+	.weft-agents__phones {
+		gap: 1rem;
+	}
+	.home:has(.weft-stage) .hero-copy {
+		grid-template-columns: minmax(0, 1fr) 24rem;
+		column-gap: 2rem;
+	}
+	.weft-beside,
+	.weft-remote__row {
+		grid-template-columns: minmax(0, 1fr) 21rem;
+		gap: 3rem;
+	}
 }
-.home .weft-get__source a {
-	color: var(--accent);
-	text-underline-offset: 0.2em;
-}
-@media (max-width: 48rem) {
+
+@media (max-width: 63.99rem) {
+	.home:has(.weft-stage) .hero {
+		padding-block: 1.75rem 4rem;
+	}
+	.home:has(.weft-stage) .hero-copy {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'status' 'title' 'lead' 'cta';
+	}
+	.home:has(.weft-stage) .lead {
+		margin-top: 1.25rem;
+	}
+
+	/* The window runs off the page, and the phone stands below its corner. */
+	.weft-scene {
+		display: flow-root;
+		container-type: normal;
+		margin-right: calc(-1 * var(--container-pad));
+		padding-right: var(--container-pad);
+	}
+	.weft-scene .weft-window {
+		width: 42rem;
+		border-radius: 10px;
+	}
+	.weft-window__close {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+	.weft-scene__phone {
+		position: relative;
+		right: 0;
+		bottom: 0;
+		width: 13.5rem;
+		margin: -15rem 0 0 auto;
+	}
+	.is-closed .weft-scene__phone {
+		transform: translateY(-2.5rem);
+	}
+	.weft-closed {
+		padding: 2rem 0 0;
+	}
+
+	.weft-agents {
+		padding-block: 4rem;
+	}
+	.weft-agents__row,
+	.weft-beside,
+	.weft-remote__row,
+	.weft-get__row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.5rem;
+	}
+	.weft-agents__phones {
+		gap: 0.875rem;
+		width: 100%;
+		max-width: 36rem;
+		margin-inline: auto;
+	}
+	.weft-beside {
+		padding-top: 5rem;
+	}
+	.weft-beside__copy {
+		grid-column: 1;
+		padding-left: var(--container-pad);
+	}
+	.weft-beside__window {
+		grid-area: auto;
+		border-radius: 0 10px 10px 0;
+	}
+	.weft-beside__window img {
+		width: max(38.4rem, 121.3%);
+	}
+	.weft-remote {
+		padding-top: 5rem;
+	}
+	.weft-remote__pair {
+		max-width: 22rem;
+	}
+	.weft-extend {
+		margin-top: 5rem;
+		padding-block: 4rem;
+	}
+	.weft-extend__row {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		row-gap: 3.5rem;
+	}
+	.weft-extend__row > section {
+		display: block;
+	}
 	.weft-get {
-		grid-template-columns: minmax(0, 1fr);
+		padding-block: 5rem 4rem;
 	}
-	.weft-get > section {
-		padding: 1.375rem;
+	.weft-get__row {
+		gap: 3rem;
 	}
-	.weft-get__source {
-		grid-template-columns: minmax(0, 1fr);
-		padding: 0 1.375rem;
+}
+@media (max-width: 47.99rem) {
+	.home:has(.weft-stage) {
+		font-size: 1rem;
+	}
+	.weft-code pre.shiki {
+		font-size: 0.8125rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.weft-scene :is(.weft-window, .weft-closed, .weft-scene__phone),
+	.weft-toggle i {
+		transition: none !important;
 	}
 }

@@ -33,6 +33,12 @@ declare module 'virtual:nsgo-website/code-blocks' {
 	export const codeBlocks: Record<string, string>;
 }
 
+/** A source file beside a component, highlighted at build time in the language of its extension. */
+declare module '*?highlight' {
+	export const code: string;
+	export const html: string;
+}
+
 declare module 'virtual:nsgo-website/content' {
 	export interface Heading {
 		depth: number;
