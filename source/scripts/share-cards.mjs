@@ -852,6 +852,23 @@ const themes = {
 			`;
 		},
 	},
+	launcher: {
+		icon: './products/launcher/assets/logo.png',
+		urlLabel: 'nsgo.dev/launcher',
+		accent: '#bd3c17',
+		accentSoft: 'rgba(255, 154, 77, 0.16)',
+		accentBorder: 'rgba(242, 69, 61, 0.28)',
+		gradient: 'linear-gradient(100deg, #f0752c 0%, #d8341f 100%)',
+		glow1: 'rgba(255, 154, 77, 0.5)',
+		glow2: 'rgba(242, 69, 61, 0.24)',
+		chips: () => ['macOS · Windows · Linux', 'NSGo', 'NSGo Game'],
+		visual: (lang) => `
+			<div class="v-launcher">
+				<img class="v-launcher__window" src="${dataUri(`./products/launcher/assets/screens/guide-2-light-${lang}.webp`)}" alt="">
+				<div class="v-launcher__app"><i></i><i></i><i></i><b>myapp</b><span>Pressed 3 times</span><em>Press me</em></div>
+			</div>
+		`,
+	},
 	packsmith: {
 		icon: './products/packsmith/assets/logo.png',
 		urlLabel: 'nsgo.dev/packsmith',
@@ -2600,6 +2617,61 @@ h1 span.accent {
 	display: block;
 	width: 100%;
 	border-radius: 29px;
+}
+
+/* NSGo Launcher share card visual: the welcome page, with the first app over it */
+.v-launcher {
+	position: absolute;
+	inset: 0;
+}
+.v-launcher__window {
+	position: absolute;
+	top: 96px;
+	left: 24px;
+	width: 760px;
+	border-radius: 12px;
+	box-shadow: 0 0 0 1px rgba(43, 17, 10, 0.16), 0 34px 60px -28px rgba(120, 38, 12, 0.55);
+}
+.v-launcher__app {
+	position: absolute;
+	right: 46px;
+	bottom: 34px;
+	width: 270px;
+	height: 184px;
+	padding: 13px 20px;
+	border-radius: 12px;
+	background: #fff;
+	color: #333;
+	box-shadow: 0 0 0 1px rgba(43, 17, 10, 0.16), 0 26px 50px -16px rgba(60, 20, 8, 0.5);
+}
+.v-launcher__app i {
+	display: inline-block;
+	width: 11px;
+	height: 11px;
+	margin-right: 7px;
+	border-radius: 50%;
+	background: #ff5f57;
+}
+.v-launcher__app i:nth-child(2) { background: #febc2e; }
+.v-launcher__app i:nth-child(3) { background: #28c840; }
+.v-launcher__app b {
+	display: block;
+	margin-top: 4px;
+	font-size: 26px;
+}
+.v-launcher__app span {
+	display: block;
+	margin: 6px 0 12px;
+	font-size: 14px;
+}
+.v-launcher__app em {
+	display: inline-block;
+	padding: 9px 15px;
+	border-radius: 8px;
+	background: #0969da;
+	color: #fff;
+	font-size: 14px;
+	font-style: normal;
 }
 
 /* Packsmith share card visual: its packs as books on a shelf */

@@ -1,0 +1,251 @@
+/* NSGo Launcher's own part: the hero's window with its first steps, the first
+   app's working window, and the crop of the template pages. */
+
+/* The hero's window: pictures of the launcher whose next button can be pressed */
+.lnch-steps {
+	display: grid;
+	gap: 1.5rem;
+	justify-items: center;
+	max-width: 64rem;
+	margin-inline: auto;
+}
+.lnch-steps__text {
+	margin: 0.25rem 0 0;
+	max-width: 44rem;
+	color: var(--muted);
+	font-size: 0.9375rem;
+	text-align: center;
+	text-wrap: balance;
+}
+.lnch-steps__text span {
+	display: block;
+	color: var(--accent);
+}
+.lnch-window {
+	--shot-tone: var(--accent);
+	position: relative;
+	width: 100%;
+}
+.lnch-window__plane {
+	position: relative;
+	aspect-ratio: 8 / 5;
+}
+.lnch-window__shot {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity 0.35s;
+}
+.lnch-window__shot.is-shown {
+	z-index: 1;
+	opacity: 1;
+}
+.lnch-window__shot img {
+	width: 100%;
+}
+
+/* The next button in the picture, glowing until it is pressed */
+.lnch-spot {
+	--ring: 0 0 0 3px #ff8a3d;
+	position: absolute;
+	z-index: 2;
+	padding: 0;
+	border: 0;
+	border-radius: 9px;
+	background: none;
+	box-shadow: var(--ring);
+	cursor: pointer;
+}
+.lnch-spot::after {
+	content: '';
+	position: absolute;
+	inset: -3px;
+	border-radius: 12px;
+	box-shadow: var(--ring);
+	animation: lnch-ping 1.9s var(--ease) infinite;
+}
+.lnch-spot:hover {
+	background: rgb(255 255 255 / 0.16);
+}
+.lnch-spot:focus-visible {
+	outline: 3px solid var(--text);
+	outline-offset: 4px;
+}
+@keyframes lnch-ping {
+	70%,
+	100% {
+		opacity: 0;
+		transform: scale(1.22, 1.75);
+	}
+}
+
+/* The first app's window, in the app's own colors */
+.lnch-app {
+	--app-bg: #1e1e1e;
+	--app-text: #eaeaea;
+	overflow: hidden;
+	border-radius: 12px;
+	background: var(--app-bg);
+	box-shadow:
+		0 0 0 1px var(--hairline-strong),
+		var(--shadow-lg);
+	color: var(--app-text);
+}
+:root[data-theme='light'] .lnch-app {
+	--app-bg: #ffffff;
+	--app-text: #333333;
+	box-shadow:
+		0 0 0 1px rgb(0 0 0 / 0.09),
+		0 24px 56px -18px rgb(0 0 0 / 0.3);
+}
+.lnch-app__body {
+	display: grid;
+	gap: 1rem;
+	place-content: start;
+	justify-items: start;
+	min-height: 15rem;
+	padding: 1.25rem 1.5rem 1.5rem;
+	font-size: 0.875rem;
+	line-height: 1.3;
+}
+.lnch-app__bar {
+	padding: 0.875rem 1rem 0;
+}
+.lnch-app__body strong {
+	min-height: 2.25rem;
+	max-width: 100%;
+	overflow: hidden;
+	font-size: 1.75rem;
+	letter-spacing: -0.01em;
+	text-overflow: ellipsis;
+	white-space: pre;
+}
+.lnch-app__body button {
+	padding: 0.625rem 1rem;
+	border: 0;
+	border-radius: 8px;
+	background: #0969da;
+	color: #ffffff;
+	cursor: pointer;
+	font: inherit;
+}
+.lnch-app__body button:active {
+	opacity: 0.8;
+}
+.lnch-app__body button:focus-visible {
+	outline: 2px solid var(--app-text);
+	outline-offset: 3px;
+}
+.lnch-window .lnch-app {
+	position: absolute;
+	z-index: 3;
+	right: 7%;
+	bottom: 9%;
+	width: min(25rem, 78%);
+	animation: lnch-open 0.55s var(--ease) both;
+}
+@keyframes lnch-open {
+	from {
+		opacity: 0;
+		transform: translateY(1.5rem) scale(0.9);
+	}
+}
+
+/* The first app's code, its name a field, beside its window */
+.lnch-edit {
+	display: grid;
+	gap: 1.5rem;
+	align-items: center;
+}
+@media (min-width: 64rem) {
+	.lnch-edit {
+		grid-template-columns: minmax(0, 1fr) 20rem;
+	}
+}
+/* All of it shows at once, never scrolling inside the window */
+.lnch-edit .home-code-window pre.shiki {
+	max-height: none;
+}
+.lnch-edit input {
+	box-sizing: content-box;
+	width: calc(var(--chars, 5) * 1ch);
+	margin: 0 0.125rem;
+	padding: 0 0.25rem;
+	border: 0;
+	border-radius: 5px;
+	background: var(--accent-soft);
+	box-shadow: inset 0 -2px 0 var(--accent);
+	color: inherit;
+	font: inherit;
+}
+.lnch-edit input:focus {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+/* A template page without the launcher's sidebar */
+.lnch-crop {
+	--shot-tone: var(--accent);
+	position: relative;
+	aspect-ratio: 1.45;
+}
+.lnch-crop img {
+	position: absolute;
+	top: -7.1%;
+	left: -21.9%;
+	width: 122%;
+	max-width: none;
+}
+
+.lnch-download {
+	margin-top: 1.5rem;
+	text-align: center;
+}
+.lnch-download p {
+	margin: 0.875rem 0 0;
+	color: var(--muted);
+	font-size: 0.875rem;
+}
+
+@media (max-width: 39.99rem) {
+	.lnch-steps .home-tabs__tab {
+		padding-inline: 0.75rem;
+	}
+	/* The window magnified, moved to keep its next button in the middle */
+	.lnch-window__view {
+		aspect-ratio: 4 / 5;
+	}
+	.lnch-window__plane {
+		--zoom: 2.3;
+		width: calc(var(--zoom) * 100%);
+		transform: translate(calc(clamp(0, var(--x) - 0.5 / var(--zoom), 1 - 1 / var(--zoom)) * -100%), calc(clamp(0, var(--y) - 0.52, 0.13) * -100%));
+		transition: transform 0.6s var(--ease);
+	}
+	.lnch-window .lnch-app {
+		right: 6%;
+		bottom: 6%;
+		width: 88%;
+	}
+	/* Long lines wrap, indented, so none of the code or the command is hidden */
+	:is(.lnch-edit, .usage-code:has(.lnch-download)) pre.shiki {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	.lnch-edit .line {
+		display: inline-block;
+		width: 100%;
+		padding-left: 8ch;
+		text-indent: -8ch;
+	}
+	.usage-code:has(.lnch-download) .home-code-window pre.shiki {
+		padding-right: 3.5rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	:is(.lnch-window__plane, .lnch-window__shot) {
+		transition: none;
+	}
+	:is(.lnch-spot::after, .lnch-window .lnch-app) {
+		animation: none;
+	}
+}

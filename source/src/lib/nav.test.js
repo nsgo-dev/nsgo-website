@@ -102,17 +102,17 @@ describe('switching products', () => {
 describe('the dock and the projects page', () => {
 	const ids = (entries) => entries.map((item) => (item.kind === 'product' ? item.id : item.link.name));
 
-	test('docks the libraries in their order, keeping out the apps and tools', () => {
-		expect(ids(resolveDock(site, 'zh'))).toEqual(['nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote', 'deployer', 'cloudflare']);
+	test('docks the launcher, then the libraries in their order, keeping out the other apps and tools', () => {
+		expect(ids(resolveDock(site, 'zh'))).toEqual(['launcher', 'nsgo', 'game', 'tsx', 'ui', 'media', 'rich', 'kiln', 'stage', 'remote', 'deployer', 'cloudflare']);
 	});
 
 	test('docks products with sites of their own after the first product', () => {
 		const productLinks = [{ name: 'Demo Library', group: 'libraries', logo: './products/nsgo/assets/logo.svg', href: 'https://example.com' }];
-		expect(ids(resolveDock({ ...site, products: site.products.slice(0, 3), productLinks }, 'en'))).toEqual(['nsgo', 'Demo Library', 'game', 'tsx']);
+		expect(ids(resolveDock({ ...site, products: site.products.filter((p) => ['nsgo', 'game', 'tsx'].includes(p.id)), productLinks }, 'en'))).toEqual(['nsgo', 'Demo Library', 'game', 'tsx']);
 	});
 
 	test('defines localized group labels for every site language', () => {
-		expect(site.productGroups?.map((g) => g.id)).toEqual(['libraries', 'apps', 'tools']);
+		expect(site.productGroups?.map((g) => g.id)).toEqual(['start', 'libraries', 'apps', 'tools']);
 		for (const group of site.productGroups ?? []) {
 			for (const lang of SITE_LANGS) {
 				expect(typeof group.label === 'object' ? group.label[lang] : group.label).toBeTruthy();
@@ -153,9 +153,11 @@ describe('the dock and the projects page', () => {
 		}
 		for (const id of ['packsmith', 'hando']) expect(tagsOf(id)).toEqual(['apps']);
 		expect(tagsOf('setup-nsgo')).toEqual(['tools']);
+		expect(tagsOf('launcher')).toEqual(['apps', 'tools']);
 
 		// Fallback to productGroups when projectTags is omitted, and case-insensitive repoTags lookup.
 		expect(resolveProjectTags({ productGroups: site.productGroups, languages: site.languages }, 'en').map((t) => t.id)).toEqual([
+			'start',
 			'libraries',
 			'apps',
 			'tools',
