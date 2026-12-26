@@ -1,20 +1,60 @@
-/* Weft's home: a session as one yellow thread woven through the windows that
-   look at it, the prompt queue to try, and how to get the app. */
+/* Weft's home: a session as the one thread through the windows that look at it, the prompt queue to try, and how to get the app. */
 
-/* The icon's yellow, with its dark w on it, in place of the palette's filled
-   buttons, whose words the kit writes in white. */
+/* The icon's slate is the ground in the dark, and the filled button in the
+   light; the mint fills the button in the dark, with slate words on it. */
+:root:has(.weft-loom) {
+	--weft-mint: #5cf2b4;
+	--weft-teal: #12b8a6;
+	--weft-slate: #171f26;
+	--bg: #0a0f13;
+	--band: #0e151a;
+	--surface: #131b21;
+	--surface-2: #1b252c;
+	--border: #202b33;
+	--border-strong: #33414a;
+	--muted: #9dabb3;
+	--faint: #82919a;
+	--sl-color-bg-nav: rgb(10 15 19 / 0.78);
+}
+:root[data-theme='light']:has(.weft-loom) {
+	--bg: #ffffff;
+	--band: #f3f7f7;
+	--surface: #f3f7f7;
+	--surface-2: #e5eceb;
+	--border: #e0e8e7;
+	--border-strong: #cdd8d7;
+	--text: #171f26;
+	--muted: #56646d;
+	--faint: #62727b;
+	--sl-color-bg-nav: rgb(255 255 255 / 0.78);
+}
 .home:has(.weft-loom) {
-	--weft-yellow: #ffcc29;
-	--weft-ink: #1b1b1f;
-	--cta-bg: var(--weft-yellow);
-	--cta-bg-hover: #ffd95c;
-	--on-accent: var(--weft-ink);
+	--cta-bg: var(--weft-mint);
+	--cta-bg-hover: #86f7c8;
+	--on-accent: var(--weft-slate);
+	--hero-glow-1: rgb(18 184 166 / 0.17);
+	--hero-glow-2: rgb(92 242 180 / 0.07);
+	--end-glow-1: rgb(18 184 166 / 0.2);
+	--end-glow-2: rgb(92 242 180 / 0.08);
 }
 :root[data-theme='light'] .home:has(.weft-loom) {
-	--hero-glow-1: rgb(255 204 41 / 0.24);
-	--hero-glow-2: rgb(255 176 0 / 0.12);
-	--end-glow-1: rgb(255 204 41 / 0.26);
-	--end-glow-2: rgb(255 176 0 / 0.12);
+	--cta-bg: var(--weft-slate);
+	--cta-bg-hover: #2b3842;
+	--on-accent: #ffffff;
+	--hero-glow-1: rgb(92 242 180 / 0.24);
+	--hero-glow-2: rgb(18 184 166 / 0.1);
+	--end-glow-1: rgb(92 242 180 / 0.26);
+	--end-glow-2: rgb(18 184 166 / 0.08);
+}
+/* The kit's black surfaces, on slate */
+:root:not([data-theme='light']) .home:has(.weft-loom) .home-code-window {
+	background-color: #10171c;
+}
+:root:not([data-theme='light']) .home:has(.weft-loom) .end-card {
+	background:
+		radial-gradient(68% 92% at 50% 0%, var(--end-glow-1), transparent 64%),
+		radial-gradient(50% 60% at 50% 100%, var(--end-glow-2), transparent 68%),
+		#10171c;
 }
 
 /* ==========================================================================
@@ -23,24 +63,22 @@
 
 .weft-loom {
 	--gap: 1.25rem;
-	--band: 7.25rem;
-	--stroke: 24px;
-	--pane: rgb(30 29 26 / 0.6);
-	--pane-edge: rgb(255 255 255 / 0.14);
-	--thread-edge: #a86400;
-	--thread: #ffb800;
-	--thread-shine: #ffe48a;
-	--missed: #ffcc29;
+	--room: 5.75rem;
+	--stroke: 13px;
+	--pane: rgb(23 31 38 / 0.66);
+	--pane-edge: rgb(214 240 232 / 0.14);
+	--thread-from: var(--weft-mint);
+	--thread-to: var(--weft-teal);
+	--missed: var(--weft-mint);
 	margin: 0;
 	text-align: left;
 }
 :root[data-theme='light'] .weft-loom {
-	--pane: rgb(255 255 255 / 0.62);
-	--pane-edge: rgb(27 27 31 / 0.14);
-	--thread-edge: #d98f00;
-	--thread: #ffc400;
-	--thread-shine: #fff0b0;
-	--missed: #8a5f00;
+	--pane: rgb(255 255 255 / 0.66);
+	--pane-edge: rgb(23 31 38 / 0.14);
+	--thread-from: #4fe6a9;
+	--thread-to: #10ab9b;
+	--missed: var(--accent);
 }
 .weft-loom button:focus-visible,
 .weft-queue button:focus-visible,
@@ -52,7 +90,7 @@
 .weft-loom__cells {
 	display: grid;
 	position: relative;
-	grid-template-columns: 1.24fr 0.8fr 1.1fr 1.1fr;
+	grid-template-columns: var(--columns);
 	gap: var(--gap);
 }
 .weft-cell {
@@ -66,17 +104,16 @@
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
-	min-height: 19.5rem;
-	padding-bottom: var(--band);
+	min-height: 18.25rem;
+	padding-bottom: var(--room);
 	border: 1px solid var(--pane-edge);
 	border-radius: 1.125rem;
 	background-color: var(--pane);
 	box-shadow: var(--shadow);
-	backdrop-filter: blur(7px) saturate(1.3);
-	-webkit-backdrop-filter: blur(7px) saturate(1.3);
+	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(5px);
 	container-type: inline-size;
 	transition:
-		background-color 0.35s var(--ease),
 		border-color 0.35s var(--ease),
 		box-shadow 0.35s var(--ease);
 }
@@ -138,14 +175,14 @@
 	font-style: normal;
 }
 .weft-line b {
-	color: #4ade80;
+	color: #3ecfbf;
 	font-weight: 500;
 }
 .weft-line b.is-bad {
 	color: #fda4af;
 }
 :root[data-theme='light'] .weft-line b {
-	color: #15803d;
+	color: #0b7a6e;
 }
 :root[data-theme='light'] .weft-line b.is-bad {
 	color: #be123c;
@@ -234,108 +271,80 @@
 	color: var(--muted);
 }
 
-/* The thread: over one window, under the next */
+/* The thread: once behind every window, and once more before those it crosses in front */
 .weft-thread {
 	position: absolute;
-	bottom: 0.375rem;
-	left: calc(var(--gap) / -2);
+	bottom: 0.75rem;
+	left: 0;
 	z-index: 0;
-	width: calc(100% + var(--gap));
-	height: calc(var(--band) - 0.5rem);
+	width: 100%;
+	height: 4rem;
 	overflow: visible;
 	fill: none;
 	pointer-events: none;
 }
-.is-over .weft-thread {
+.weft-thread.is-front {
 	z-index: 2;
-	filter: drop-shadow(0 7px 7px rgb(0 0 0 / 0.34));
 }
-:root[data-theme='light'] .is-over .weft-thread {
-	filter: drop-shadow(0 7px 7px rgb(122 77 0 / 0.24));
+.weft-thread.is-narrow {
+	display: none;
 }
 .weft-thread path {
 	vector-effect: non-scaling-stroke;
 }
-.weft-thread__edge {
-	stroke: var(--thread-edge);
-	stroke-width: var(--stroke);
+.weft-thread .weft-mint {
+	stop-color: var(--thread-from);
+}
+.weft-thread .weft-teal {
+	stop-color: var(--thread-to);
 }
 .weft-thread__body {
-	stroke: var(--thread);
-	stroke-width: calc(var(--stroke) - 3px);
+	stroke-width: var(--stroke);
 }
-.weft-thread__shine {
-	stroke: var(--thread-shine);
-	stroke-width: calc(var(--stroke) * 0.3);
-	opacity: 0.55;
+.weft-thread__shadow {
+	stroke: rgb(0 0 0 / 0.42);
+	stroke-width: var(--stroke);
+	transform: translateY(7px);
+	filter: blur(5px);
 }
+:root[data-theme='light'] .weft-thread__shadow {
+	stroke: rgb(12 74 66 / 0.24);
+}
+.weft-thread__strand {
+	stroke-width: 1.25px;
+}
+/* The session at work: a soft light along the thread */
 .weft-thread__run {
-	stroke: #ffffff;
-	stroke-width: 3px;
-	stroke-dasharray: 9px 87px;
+	stroke-width: 4px;
+	stroke-dasharray: 44px 396px;
 	stroke-linecap: round;
-	opacity: 0.9;
-	animation: weft-run 1.8s linear infinite;
-}
-
-/* The thread's ends: spun from strands on the left, running on to the right */
-.weft-strands,
-.weft-cell::before,
-.weft-cell::after {
-	position: absolute;
-	bottom: calc((var(--band) - 0.5rem) / 2 + 0.375rem);
-	pointer-events: none;
-}
-.weft-cell::before,
-.weft-cell::after {
-	--reach: 5rem;
-	z-index: 0;
-	width: var(--reach);
-	height: var(--stroke);
-	background: linear-gradient(
-		var(--thread-edge) 1.5px,
-		var(--thread) 1.5px calc(35% - 0.5px),
-		color-mix(in srgb, var(--thread-shine) 55%, var(--thread)) 35% 65%,
-		var(--thread) calc(65% + 0.5px) calc(100% - 1.5px),
-		var(--thread-edge) calc(100% - 1.5px)
-	);
-	transform: translateY(50%);
-}
-.weft-cell:nth-of-type(1)::before {
-	content: '';
-	right: calc(100% + var(--gap) / 2 - 1px);
-	-webkit-mask-image: linear-gradient(90deg, transparent, #000 85%);
-	mask-image: linear-gradient(90deg, transparent, #000 85%);
-}
-.weft-cell:nth-of-type(4)::after {
-	content: '';
-	left: calc(100% + var(--gap) / 2 - 1px);
-	-webkit-mask-image: linear-gradient(270deg, transparent, #000 85%);
-	mask-image: linear-gradient(270deg, transparent, #000 85%);
-}
-.weft-strands {
-	right: calc(100% + var(--gap) / 2);
-	width: 13rem;
-	height: 6.5rem;
-	overflow: visible;
-	fill: none;
-	stroke: var(--thread);
-	stroke-width: 1.5px;
-	transform: translateY(50%);
-	-webkit-mask-image: linear-gradient(90deg, transparent, #000 60%, #000 78%, transparent);
-	mask-image: linear-gradient(90deg, transparent, #000 60%, #000 78%, transparent);
-}
-.weft-strands path {
-	vector-effect: non-scaling-stroke;
-}
-
-.weft-loom:has(.is-paused) .weft-thread__run {
-	animation-play-state: paused;
+	opacity: 0.5;
+	filter: blur(2px);
+	animation: weft-run 7s linear infinite;
 }
 @keyframes weft-run {
 	to {
-		stroke-dashoffset: -96px;
+		stroke-dashoffset: -440px;
 	}
+}
+
+/* Where the next line will be printed */
+.weft-cursor {
+	width: 0.5rem;
+	height: 0.875rem;
+	margin-top: 0.25rem;
+	background-color: var(--accent);
+	opacity: 0.75;
+	animation: weft-blink 1.6s steps(1) infinite;
+}
+@keyframes weft-blink {
+	60% {
+		opacity: 0;
+	}
+}
+
+.weft-loom:has(.is-paused) :is(.weft-thread__run, .weft-cursor) {
+	animation-play-state: paused;
 }
 
 .weft-loom__bar {
@@ -358,8 +367,8 @@
 	width: 0.5rem;
 	height: 0.5rem;
 	border-radius: 50%;
-	background-color: var(--thread);
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--thread) 26%, transparent);
+	background-color: var(--weft-teal);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--weft-teal) 26%, transparent);
 }
 .weft-loom__state code {
 	padding: 0;
@@ -401,34 +410,29 @@
 @media (max-width: 60rem) {
 	.weft-loom {
 		--gap: 0.75rem;
-		--band: 5.5rem;
-		--stroke: 18px;
+		--room: 4.75rem;
+		--stroke: 10px;
 	}
-	.weft-strands {
+	.weft-thread {
+		bottom: 0.375rem;
+	}
+	.weft-thread.is-wide {
 		display: none;
 	}
-	.weft-cell::before,
-	.weft-cell::after {
-		--reach: 3rem;
+	/* From the first window of a row to the end of the second */
+	.weft-thread.is-narrow {
+		display: block;
+		left: calc(var(--gap) / -2);
+		width: calc(200% + var(--gap) * 2);
 	}
-	/* Two rows, each with the thread running off both sides */
-	.weft-cell:nth-of-type(odd)::before {
-		content: '';
-		right: calc(100% + var(--gap) / 2 - 1px);
-		-webkit-mask-image: none;
-		mask-image: none;
-	}
-	.weft-cell:nth-of-type(even)::after {
-		content: '';
-		left: calc(100% + var(--gap) / 2 - 1px);
-		-webkit-mask-image: none;
-		mask-image: none;
+	.weft-thread.is-narrow.is-front {
+		clip-path: inset(-2rem calc(50% - var(--gap) / 2) -2rem -6rem);
 	}
 	.weft-loom__cells {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 	.weft-pane {
-		min-height: 17.75rem;
+		min-height: 16.5rem;
 	}
 	.weft-pane__screen {
 		padding-inline: 0.875rem;
@@ -449,7 +453,8 @@
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.weft-thread__run {
+	.weft-thread__run,
+	.weft-cursor {
 		animation: none;
 	}
 }
@@ -466,7 +471,7 @@
 	margin: 0 auto;
 }
 .weft-agent {
-	--tone: #ffcc29;
+	--tone: var(--weft-mint);
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
@@ -487,7 +492,7 @@
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 24%, transparent);
 }
 :root[data-theme='light'] .weft-agent {
-	--tone: #d99a00;
+	--tone: var(--weft-teal);
 }
 :root[data-theme='light'] .weft-agent.is-idle {
 	--tone: #8e8e93;
@@ -816,7 +821,7 @@
 	color: var(--text);
 }
 .weft-get__command button[data-copied] {
-	color: #22c55e;
+	color: var(--accent);
 }
 .weft-get__command svg {
 	width: 1.0625rem;

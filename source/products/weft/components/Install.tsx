@@ -1,4 +1,4 @@
-// How to get Weft: what v0.1.1 has for each system, the command line's install
+// How to get Weft: what v0.1.2 has for each system, the command line's install
 // script, and what has to be built from source. The table lists the release's
 // assets; nsgo-terminal's README already lists those of the next one.
 import type { JSX } from '@solidjs/web';
@@ -29,7 +29,7 @@ const words = {
 		copy: 'Copy the command',
 		copied: 'Copied',
 		source: 'Phone and web',
-		sourceText: 'v0.1.1 has no package for iOS, Android or the web. Their apps are in the same repository.',
+		sourceText: 'v0.1.2 has no package for iOS, Android or the web. Their apps are in the same repository. For the web app, start the server with --allow-origin and the address you serve it from.',
 		sourceLink: 'Build them from source',
 	},
 	zh: {
@@ -48,7 +48,7 @@ const words = {
 		copy: '复制命令',
 		copied: '已复制',
 		source: '手机与网页',
-		sourceText: 'v0.1.1 没有 iOS、Android 和网页版的安装包，它们的应用在同一个仓库里。',
+		sourceText: 'v0.1.2 没有 iOS、Android 和网页版的安装包，它们的应用在同一个仓库里。使用网页版时，启动服务端要用 --allow-origin 写明网页所在的地址。',
 		sourceLink: '从源码构建',
 	},
 };
