@@ -64,6 +64,13 @@
 .home:has(.ps-shelf) .cta {
 	justify-content: flex-start;
 }
+@media (max-width: 30rem) {
+	.home:has(.ps-shelf) .hero .button {
+		flex: 1 0 auto;
+		padding-inline: 0.75rem;
+		font-size: 0.9375rem;
+	}
+}
 .home:has(.ps-shelf) .hero-stage {
 	max-width: none;
 }

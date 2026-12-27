@@ -57,9 +57,9 @@ function publicDirs(site: SiteOptions, root: string): { prefix: string; dir: str
 	return site.products.flatMap((p) => (p.public ? [{ prefix: productPrefix(site, p.id), dir: resolve(root, p.public) }] : []));
 }
 
-/** Each product's latest stable release tag (vX.Y.Z) from its repository on disk, by product id. */
-function releasesOf(site: SiteOptions, root: string): Record<string, string | undefined> {
-	return Object.fromEntries(site.products.map((p) => [p.id, releaseOf(p, root)]));
+/** Products with published release data must never fall back to a possibly unpublished git tag. */
+function releasesOf(site: SiteOptions, root: string, published: Record<string, string | undefined>): Record<string, string | undefined> {
+	return Object.fromEntries(site.products.map((p) => [p.id, Object.hasOwn(published, p.id) ? published[p.id] : releaseOf(p, root)]));
 }
 
 /** Each product's share card per language, as a path of the site: its own, else its first language's. */
@@ -80,7 +80,7 @@ function shareCards(site: SiteOptions, root: string): Record<string, Record<stri
 	);
 }
 
-export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
+export function nsgoWebsitePlugin(given: SiteOptions, published: Record<string, string | undefined> = {}): Plugin {
 	let root = process.cwd();
 	let base = '/';
 	let starsPromise: Promise<Record<string, number | undefined>> | undefined;
@@ -249,7 +249,7 @@ export function nsgoWebsitePlugin(given: SiteOptions): Plugin {
 				return {
 					code: [
 						`export default ${JSON.stringify(given)};`,
-						`export const releases = ${JSON.stringify(releasesOf(given, root))};`,
+						`export const releases = ${JSON.stringify(releasesOf(given, root, published))};`,
 						`export const stars = ${JSON.stringify(stars)};`,
 						`export const shares = ${JSON.stringify(shareCards(given, root))};`,
 						`export const sharedDocs = ${JSON.stringify(sharedDocs(given, root))};`,
