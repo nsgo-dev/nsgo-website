@@ -482,7 +482,7 @@
 	font-style: italic;
 	font-weight: 600;
 	letter-spacing: -0.02em;
-	padding-inline: 0.04em;
+	padding-inline: calc(var(--room) + 0.04em);
 }
 :is(:lang(zh), :lang(ja), :lang(ko)) .home[data-surface='editorial'] .headline .accent {
 	font-style: normal;

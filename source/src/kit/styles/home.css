@@ -249,7 +249,13 @@ a.status-pill:focus-visible {
 	line-height: 1.14;
 	word-break: keep-all;
 }
+/* The gradient paints only inside the box, which the tight line height and
+   letter spacing make smaller than the glyphs: the padding gives descenders and
+   overhangs room, and the margin takes it back from the layout. */
 .headline .accent {
+	--room: 0.16em;
+	margin: calc(-1 * var(--room));
+	padding: var(--room);
 	background: var(--headline-gradient);
 	-webkit-background-clip: text;
 	background-clip: text;
