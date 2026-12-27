@@ -1051,7 +1051,10 @@ h1 span.accent {
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
-	padding-bottom: 4px;
+	/* Room for what the glyphs hang out of the box, taken back but for 4px below. */
+	box-sizing: content-box;
+	padding: 0.16em;
+	margin: -0.16em -0.16em calc(4px - 0.16em);
 }
 .tagline {
 	margin-top: 18px;
@@ -2854,7 +2857,7 @@ async function renderAll(jobs) {
 					const spans = Array.from(document.querySelectorAll('h1 span'));
 					const maxWidth = 524;
 					let size = parseFloat(getComputedStyle(h1).fontSize);
-					while (size > 28 && spans.some((el) => el.getBoundingClientRect().width > maxWidth)) {
+					while (size > 28 && spans.some((el) => parseFloat(getComputedStyle(el).width) > maxWidth)) {
 						size -= 1;
 						h1.style.fontSize = size + 'px';
 					}
