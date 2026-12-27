@@ -4,16 +4,23 @@ import { defineConfig, type Plugin } from 'vite';
 import { tanstackStart } from '@tanstack/solid-start/plugin/vite';
 import solidPlugin from '@solidjs/vite-plugin';
 import { BENCHMARK_DIR, benchmarksPlugin } from './products/nsgo/lib/benchmark-plugin';
-import site from './site.config';
+import { packsmithWithRelease } from './products/packsmith/product';
+import { loadPacksmithRelease } from './products/packsmith/release';
+import settings from './site.config';
 import { allPrerenderPaths } from './src/kit/content-loader';
 import { fetchDocs, repoDirOf } from './src/kit/repos';
 import { nsgoStaticOutputPlugin, nsgoWebsitePlugin } from './src/kit/vite-plugin';
 
 const base = '/';
 const rootDir = process.cwd();
-const nsgo = site.products.find((p) => p.id === 'nsgo')!;
+const nsgo = settings.products.find((p) => p.id === 'nsgo')!;
 
 export default defineConfig(async ({ command }) => {
+	const release = await loadPacksmithRelease();
+	const site = {
+		...settings,
+		products: settings.products.map((product) => product.id === 'packsmith' ? packsmithWithRelease(release) : product),
+	};
 	// A build reads each product's latest branch commit; the dev server keeps the clones it has.
 	fetchDocs(site, rootDir, { refresh: command === 'build', folders: { nsgo: [BENCHMARK_DIR] } });
 	const pagePaths = command === 'build' ? await allPrerenderPaths(site, rootDir, base) : [];
@@ -49,7 +56,7 @@ export default defineConfig(async ({ command }) => {
 					(server.httpServer as import('node:http').Server).keepAliveTimeout = 0;
 				},
 			} satisfies Plugin,
-			nsgoWebsitePlugin(site),
+			nsgoWebsitePlugin(site, { packsmith: release?.tag }),
 			benchmarksPlugin(repoDirOf(nsgo, rootDir)!),
 			tanstackStart({
 				prerender: {
