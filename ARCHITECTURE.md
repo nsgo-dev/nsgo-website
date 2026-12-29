@@ -6,7 +6,7 @@ A SolidJS 2 + TanStack Start + UI SDK site that prerenders nsgo.dev into static 
 
 | Path | Responsibility |
 | --- | --- |
-| `assets/` | App icon Icon Composer project (`AppIcon.icon`) and its exported `icon.png` |
+| `assets/` | Icon Composer projects: the app icon (`AppIcon.icon`, exported as `icon.png`) and the dock's applications icon (`Applications.icon`, exported into the kit's assets) |
 | `source/site.config.ts` | The site's address, languages and products, in their order, and the products with sites of their own its dock links to |
 | `source/links/` | The logos of those linked products |
 | `source/products/<id>/` | A product: `product.ts` settings, home page components and styles, assets, and its `public/` folder served under its path (favicon, share cards) |
