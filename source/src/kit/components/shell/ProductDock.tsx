@@ -10,6 +10,7 @@
 import type { JSX } from '@solidjs/web';
 import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { images } from 'virtual:nsgo-website/assets';
+import applicationsIcon from '../../assets/applications.png?url';
 import { KitIcon } from '../../icons';
 import type { Lang } from '../../locales';
 import { resolveDock, shortProductName, type DockEntry } from '../../resolve';
@@ -29,19 +30,6 @@ interface DockCard {
 	text?: string;
 	version?: string;
 	stars?: string;
-}
-
-/** An app icon for all the applications: a launcher's grid of small tiles. */
-function ApplicationsIcon(): JSX.Element {
-	const tiles = ['#ff6b5e', '#ffb02e', '#35c759', '#ff7ab6', '#8b6cff', '#1fc7b6', '#3b9cff', '#ff8f3c', '#5b6bff'];
-	return (
-		<svg class="dock-icon" aria-hidden="true" viewBox="0 0 48 48" width={52} height={52}>
-			<rect class="dock-tile" width="48" height="48" />
-			{tiles.map((color, i) => (
-				<rect x={9 + (i % 3) * 11} y={9 + Math.floor(i / 3) * 11} width="8" height="8" rx="2.4" fill={color} />
-			))}
-		</svg>
-	);
 }
 
 export function ProductDock(props: ProductDockProps): JSX.Element {
@@ -105,7 +93,7 @@ export function ProductDock(props: ProductDockProps): JSX.Element {
 	/** The icons' cards, in the icons' order. */
 	const cards = createMemo<DockCard[]>(() => [
 		...(s().paths.projects
-			? [{ name: s().t.nav.allProjects, icon: () => <ApplicationsIcon />, text: s().t.projects.description(siteOrg?.owner ?? s().name) }]
+			? [{ name: s().t.nav.allProjects, icon: () => picture(applicationsIcon), text: s().t.projects.description(siteOrg?.owner ?? s().name) }]
 			: []),
 		...entries().map(cardOf),
 	]);
@@ -184,7 +172,7 @@ export function ProductDock(props: ProductDockProps): JSX.Element {
 										aria-label={s().t.nav.allProjects}
 										aria-current={onProjectsPage() ? 'page' : undefined}
 									>
-										<ApplicationsIcon />
+										{picture(applicationsIcon)}
 										<span class="dock-name">{s().t.nav.projects}</span>
 									</SiteLink>
 									<span class="dock-sep" aria-hidden="true" />

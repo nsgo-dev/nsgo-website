@@ -5,7 +5,7 @@
 :root {
 	--header-height: 3.5rem;
 	/* What the dock of products covers at the foot of the window. */
-	--dock-space: 6rem;
+	--dock-space: 7rem;
 	--sl-nav-height: var(--header-height);
 	--sl-mobile-toc-height: 3rem;
 	--docs-sidebar-width: 12rem;
@@ -1071,13 +1071,13 @@ site-search button[data-close-modal] {
 	z-index: 39;
 	display: flex;
 	justify-content: center;
-	padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+	padding-bottom: max(1rem, env(safe-area-inset-bottom));
 	pointer-events: none;
 }
 .dock-glass {
 	--dock-icon: 3.25rem;
-	padding: 0.5rem 0.625rem;
-	border-radius: 1.375rem;
+	padding: 0.75rem 1rem;
+	border-radius: 1.625rem;
 	background-color: color-mix(in srgb, var(--surface) 78%, transparent);
 	-webkit-backdrop-filter: saturate(180%) blur(24px);
 	backdrop-filter: saturate(180%) blur(24px);
@@ -1120,7 +1120,7 @@ site-search button[data-close-modal] {
 .dock-list {
 	display: flex;
 	align-items: flex-end;
-	gap: 0.5rem;
+	gap: 0.875rem;
 	height: var(--dock-icon);
 }
 .dock-sep {
@@ -1146,12 +1146,6 @@ site-search button[data-close-modal] {
 	border-radius: 24%;
 	object-fit: contain;
 }
-.dock-tile {
-	fill: #f6f7fb;
-}
-[data-theme='light'] .dock-tile {
-	fill: #e9ebf2;
-}
 .dock-item:focus-visible .dock-icon {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
@@ -1159,7 +1153,7 @@ site-search button[data-close-modal] {
 .dock-item[aria-current='page']::after {
 	content: '';
 	position: absolute;
-	bottom: -0.3125rem;
+	bottom: -0.5rem;
 	left: calc(50% - 2px);
 	width: 4px;
 	height: 4px;
@@ -1248,10 +1242,10 @@ site-search button[data-close-modal] {
 @media (max-width: 49.99rem), (hover: none) {
 	.dock-glass {
 		--dock-icon: 2.625rem;
-		padding: 0.5rem 0.5rem 0.4375rem;
+		padding: 0.625rem 0.75rem 0.5625rem;
 	}
 	.dock-list {
-		gap: 0.25rem;
+		gap: 0.5rem;
 		height: auto;
 	}
 	.dock-item {
@@ -1274,50 +1268,63 @@ site-search button[data-close-modal] {
 		display: block;
 	}
 }
-/* Each named icon takes 3.5rem, and the dock's frame and margins 2.75rem: where
-   they do not all fit, the last give way, the applications icon never. */
-@media (max-width: 48.24rem) {
+/* Where the icons do not all fit, the last give way, the applications icon
+   never. A named icon takes 3.75rem, and the dock's frame and margins
+   2.8125rem. */
+@media (max-width: 51.55rem) {
 	.dock-item:nth-of-type(n + 13) {
 		display: none;
 	}
 }
-@media (max-width: 44.74rem) {
+@media (max-width: 47.8rem) {
 	.dock-item:nth-of-type(n + 12) {
 		display: none;
 	}
 }
-@media (max-width: 41.24rem) {
+@media (max-width: 44.05rem) {
 	.dock-item:nth-of-type(n + 11) {
 		display: none;
 	}
 }
-@media (max-width: 37.74rem) {
+@media (max-width: 40.3rem) {
 	.dock-item:nth-of-type(n + 10) {
 		display: none;
 	}
 }
-@media (max-width: 34.24rem) {
+@media (max-width: 36.55rem) {
 	.dock-item:nth-of-type(n + 9) {
 		display: none;
 	}
 }
-@media (max-width: 30.74rem) {
+@media (max-width: 32.8rem) {
 	.dock-item:nth-of-type(n + 8) {
 		display: none;
 	}
 }
-@media (max-width: 27.24rem) {
+@media (max-width: 29.05rem) {
 	.dock-item:nth-of-type(n + 7) {
 		display: none;
 	}
 }
-@media (max-width: 23.74rem) {
+@media (max-width: 25.3rem) {
 	.dock-item:nth-of-type(n + 6) {
 		display: none;
 	}
 }
-@media (max-width: 20.24rem) {
+@media (max-width: 21.55rem) {
 	.dock-item:nth-of-type(n + 5) {
+		display: none;
+	}
+}
+/* An icon with no name takes 4.125rem, and the dock's frame and margins
+   3.8125rem. */
+@media (min-width: 50rem) and (max-width: 57.42rem) and (hover: hover) {
+	.dock-item:nth-of-type(n + 13) {
+		display: none;
+	}
+}
+@media (min-width: 50rem) and (max-width: 53.3rem) and (hover: hover) {
+	.dock-item:nth-of-type(n + 12) {
 		display: none;
 	}
 }
