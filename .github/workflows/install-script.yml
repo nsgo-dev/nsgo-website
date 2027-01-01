@@ -22,14 +22,18 @@ concurrency:
 
 jobs:
   test:
-    name: Test
+    name: Test (${{ matrix.os }})
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     strategy:
       fail-fast: false
       matrix:
-        # Linux runs it with dash and macOS with its own sh, BSD tar and shasum.
-        os: [ubuntu-24.04, macos-15]
-    runs-on: ${{ matrix.os }}
+        # Linux runs it with dash and macOS with its own sh, BSD tar and shasum. Both run on Blacksmith, outside the organization's 20 shared runners, whose images match the hosted ones each job is named after.
+        include:
+          - os: ubuntu-24.04
+            runner: blacksmith-2vcpu-ubuntu-2404
+          - os: macos-15
+            runner: blacksmith-6vcpu-macos-15
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     steps:
       - name: Check out
