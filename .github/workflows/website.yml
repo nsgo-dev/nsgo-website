@@ -20,6 +20,10 @@ concurrency:
   group: website-${{ github.ref }}
   cancel-in-progress: false
 
+# On Blacksmith's Linux machines GOCACHEPROG serves Go's build cache from one every branch and pull request of the repository writes to, so the site, which a push to main publishes, compiles everything itself.
+env:
+  GOCACHEPROG: ""
+
 jobs:
   build:
     name: Build
