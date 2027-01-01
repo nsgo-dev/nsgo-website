@@ -27,8 +27,8 @@ env:
 jobs:
   build:
     name: Build
-    # Blacksmith's 4 vCPU machine, outside the organization's 20 shared runners; the build takes its ten minutes on 8 vCPUs too. deploy keeps the hosted runner for the github-pages environment.
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    # Blacksmith's 8 vCPU machine, outside the organization's 20 shared runners: the gallery and the game's examples compile side by side. deploy keeps the hosted runner for the github-pages environment.
+    runs-on: blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 30
     steps:
       - name: Check out

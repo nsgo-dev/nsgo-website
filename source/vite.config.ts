@@ -22,7 +22,7 @@ export default defineConfig(async ({ command }) => {
 		products: settings.products.map((product) => product.id === 'packsmith' ? packsmithWithRelease(release) : product),
 	};
 	// A build reads each product's latest branch commit; the dev server keeps the clones it has.
-	fetchDocs(site, rootDir, { refresh: command === 'build', folders: { nsgo: [BENCHMARK_DIR] } });
+	await fetchDocs(site, rootDir, { refresh: command === 'build', folders: { nsgo: [BENCHMARK_DIR] } });
 	const pagePaths = command === 'build' ? await allPrerenderPaths(site, rootDir, base) : [];
 	const pages =
 		command === 'build'

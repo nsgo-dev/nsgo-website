@@ -5,9 +5,10 @@
 // has.
 // NSGO_WEBSITE_REPOS names a folder of local checkouts, as
 // <folder>/<owner>/<name>, read in place instead.
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import { pickLatestVersion } from '../lib/version';
 import type { ProductOptions, SiteOptions } from './config';
 import { token } from './github';
@@ -61,11 +62,18 @@ export function docsDirOf(product: ProductOptions, rootDir: string): string | un
 /** Among fetchDocs's folders, holds the whole repository, as building its code needs. */
 export const WHOLE_REPO = '.';
 
-function git(args: string[], cwd?: string): string {
+/** git's arguments with the token, which goes to this command alone, never into the clone's config. */
+function withToken(args: string[]): string[] {
 	const auth = token();
-	// The token goes to this command alone, never into the clone's config.
-	const header = auth ? ['-c', `http.https://github.com/.extraHeader=Authorization: Basic ${Buffer.from(`x-access-token:${auth}`).toString('base64')}`] : [];
-	return execFileSync('git', [...header, ...args], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+	return auth ? ['-c', `http.https://github.com/.extraHeader=Authorization: Basic ${Buffer.from(`x-access-token:${auth}`).toString('base64')}`, ...args] : args;
+}
+
+function git(args: string[], cwd?: string): string {
+	return execFileSync('git', withToken(args), { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+}
+
+async function gitAsync(args: string[], cwd?: string): Promise<void> {
+	await promisify(execFile)('git', withToken(args), { cwd });
 }
 
 /**
@@ -99,8 +107,11 @@ export function releaseOf(product: ProductOptions, rootDir: string): string | un
 	}
 }
 
+/** The fetch of this process, which every later caller waits for. */
+let fetching: Promise<void> | undefined;
+
 /**
- * Clones or updates every product's docs repository. refresh fetches a
+ * Clones or updates every product's docs repository, all at once. refresh fetches a
  * clone that is there already; without it only missing clones and folders
  * are made. folders names what else to hold of a repository, by product id,
  * where WHOLE_REPO is all of it.
@@ -108,11 +119,21 @@ export function releaseOf(product: ProductOptions, rootDir: string): string | un
 export function fetchDocs(
 	site: SiteOptions,
 	rootDir: string,
+	options: { refresh: boolean; folders?: Record<string, string[]> },
+): Promise<void> {
+	// Vite loads its config more than once a build, each time anew; fetch once a process, and not in the processes it starts.
+	if (process.env.NSGO_WEBSITE_DOCS_FETCHED) return Promise.resolve();
+	fetching ??= fetchRepos(site, rootDir, options).then(() => {
+		process.env.NSGO_WEBSITE_DOCS_FETCHED = '1';
+	});
+	return fetching;
+}
+
+async function fetchRepos(
+	site: SiteOptions,
+	rootDir: string,
 	{ refresh, folders = {} }: { refresh: boolean; folders?: Record<string, string[]> },
-): void {
-	// Vite loads its config more than once a build, each time anew; fetch once a process.
-	if (process.env.NSGO_WEBSITE_DOCS_FETCHED) return;
-	process.env.NSGO_WEBSITE_DOCS_FETCHED = '1';
+): Promise<void> {
 	// One clone a repository, holding every docs folder products read from it.
 	const byRepo = new Map<string, { source: DocsSource; dirs: Set<string> }>();
 	for (const product of site.products) {
@@ -123,25 +144,26 @@ export function fetchDocs(
 		for (const dir of [source.dir, ...(folders[product.id] ?? [])]) entry.dirs.add(dir);
 		byRepo.set(key, entry);
 	}
-	for (const { source, dirs } of byRepo.values()) {
+	const fetchRepo = async ({ source, dirs }: { source: DocsSource; dirs: Set<string> }) => {
 		const dir = cloneDir(rootDir, source);
 		const label = `${source.owner}/${source.name}`;
 		const url = `https://github.com/${label}.git`;
 		try {
 			if (!existsSync(path.join(dir, '.git'))) {
 				mkdirSync(path.dirname(dir), { recursive: true });
-				git(['clone', '--quiet', '--depth', '1', '--filter=blob:none', '--sparse', '--branch', source.branch, url, dir]);
+				await gitAsync(['clone', '--quiet', '--depth', '1', '--filter=blob:none', '--sparse', '--branch', source.branch, url, dir]);
 			} else if (refresh) {
-				git(['fetch', '--quiet', '--depth', '1', 'origin', source.branch], dir);
-				git(['reset', '--quiet', '--hard', 'FETCH_HEAD'], dir);
+				await gitAsync(['fetch', '--quiet', '--depth', '1', 'origin', source.branch], dir);
+				await gitAsync(['reset', '--quiet', '--hard', 'FETCH_HEAD'], dir);
 			} else if (!dirs.has(WHOLE_REPO) && [...dirs].every((d) => existsSync(path.join(dir, d)))) {
-				continue;
+				return;
 			}
-			git(dirs.has(WHOLE_REPO) ? ['sparse-checkout', 'disable'] : ['sparse-checkout', 'set', ...dirs], dir);
+			await gitAsync(dirs.has(WHOLE_REPO) ? ['sparse-checkout', 'disable'] : ['sparse-checkout', 'set', ...dirs], dir);
 			console.log(`[docs] ${label}@${docsRefOf(source)}: ${[...dirs].join(', ')}`);
 		} catch (error) {
 			const message = error instanceof Error && 'stderr' in error ? String((error as { stderr: unknown }).stderr).trim() : String(error);
 			throw new Error(`nsgo-website: could not fetch the docs of ${label}: ${message}`);
 		}
-	}
+	};
+	await Promise.all([...byRepo.values()].map(fetchRepo));
 }

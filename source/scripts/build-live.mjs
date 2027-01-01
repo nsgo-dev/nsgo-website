@@ -14,7 +14,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { parseLive, programId } from '../src/lib/live.mjs';
 import { buildWeb, fetchNsgo, website } from './web-build.mjs';
 
-const repo = fetchNsgo();
+const repo = await fetchNsgo();
 const docs = path.join(repo, 'docs', 'public');
 const previews = path.join(repo, 'examples', 'previews');
 // scratch's name starts with _ so ./... patterns skip it, and not with .,
@@ -96,7 +96,7 @@ func Root(cx *core.Scope) core.Node {
   );
   writeFileSync(path.join(scratch, 'nsgo.yaml'), 'name: Live\nid: dev.oneo.nsgo.docs\nversion: 0.1.0\n');
   console.log(`Building the docs' previews and ${programs.size} programs for the web...`);
-  buildWeb({ repo, app: `./${path.relative(repo, scratch)}`, name: 'Live', output: path.join(website, 'public', 'live') });
+  await buildWeb({ repo, app: `./${path.relative(repo, scratch)}`, name: 'Live', output: path.join(website, 'public', 'live') });
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }
