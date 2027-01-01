@@ -64,7 +64,7 @@ const themeLocales = SITE_LANGS.map((code) => ({
 	theme: locales[code].ui.theme,
 }));
 
-const gameRepo = fetchProductRepo('game');
+const gameRepo = await fetchProductRepo('game');
 const requested = process.argv.slice(2);
 const validIds = new Set(GAME_EXAMPLES.map((e) => e.id));
 const unknown = requested.filter((id) => !validIds.has(id));
@@ -91,14 +91,15 @@ const engine = emitModule('gallery-engine.js', (source) =>
 const iconsScript = await bundleIcons();
 const loaderTemplate = readFileSync(path.join(website, 'scripts', 'game-demo-loader.html'), 'utf8');
 
-const manifest = [];
-for (const example of GAME_EXAMPLES) {
+// buildExample builds an example and writes its page, and returns its
+// manifest entry.
+async function buildExample(example) {
 	const exOutput = path.join(demoDir, example.id);
 	let app;
 	if (toBuild.has(example.id) || !existsSync(path.join(exOutput, 'nsgo.json'))) {
 		console.log(`Building NSGo Game demo "${example.title}" (${example.id}) for the web...`);
 		const exampleDir = path.join(gameRepo, 'examples', example.id);
-		app = buildWeb({ repo: exampleDir, app: '.', name: example.title, output: exOutput });
+		app = await buildWeb({ repo: exampleDir, app: '.', name: example.title, output: exOutput });
 	} else {
 		app = JSON.parse(readFileSync(path.join(exOutput, 'nsgo.json'), 'utf8'));
 	}
@@ -117,13 +118,18 @@ for (const example of GAME_EXAMPLES) {
 			.replaceAll('__URL__', `${gameDemo}?example=${example.id}`),
 	);
 
-	manifest.push({
+	return {
 		...example,
 		stream: app.stream,
 		streamSize: app.streamSize,
 		wasmSize: app.wasmSize,
-	});
+	};
 }
+
+// The first compiles the packages every example shares, then the others build
+// side by side.
+const [first, ...others] = GAME_EXAMPLES;
+const manifest = [await buildExample(first), ...(await Promise.all(others.map(buildExample)))];
 
 const exampleTabs = manifest
 	.map((ex, idx) => {

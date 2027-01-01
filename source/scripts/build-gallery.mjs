@@ -66,11 +66,11 @@ const themeLocales = SITE_LANGS.map((code) => ({
   theme: locales[code].ui.theme,
 }));
 
-const repo = fetchNsgo();
+const repo = await fetchNsgo();
 rmSync(galleryDir, { recursive: true, force: true });
 
 console.log('Building the gallery for the web...');
-const app = buildWeb({ repo, app: 'examples/gallery', name: 'Gallery', output: galleryDir });
+const app = await buildWeb({ repo, app: 'examples/gallery', name: 'Gallery', output: galleryDir });
 const icon =
   readFileSync(path.join(galleryDir, 'index.html'), 'utf8').match(/<link rel="icon" href="([^"]+)">/)?.[1] ?? '';
 
